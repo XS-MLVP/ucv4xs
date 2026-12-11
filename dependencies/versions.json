@@ -1,9 +1,9 @@
 {
   "toffee": {
     "repository": "https://github.com/XS-MLVP/toffee.git",
-    "commit": "1ea5c42c45b77ffc9501b5ccecfe3c1d99545bbf",
+    "commit": "6fd6e3568af8645f42c28597a3045e8c35b5c84a",
     "distribution": "uc-toffee",
-    "package_version": "2.3.0"
+    "package_version": "2.4.0"
   },
   "picker": {
     "repository": "https://github.com/XS-MLVP/picker.git",
@@ -11,7 +11,7 @@
     "dependencies": {
       "xcomm": {
         "repository": "https://github.com/XS-MLVP/xcomm.git",
-        "commit": "595e1ca33d6c11e980e934a72030ea2832018d0a"
+        "commit": "cadf7dbf2b4e1985206c347d0109f95629533852"
       },
       "yaml-cpp": {
         "repository": "https://github.com/jbeder/yaml-cpp.git",
@@ -36,9 +36,9 @@
   },
   "xcomm": {
     "repository": "https://github.com/XS-MLVP/xcomm.git",
-    "commit": "595e1ca33d6c11e980e934a72030ea2832018d0a",
+    "commit": "cadf7dbf2b4e1985206c347d0109f95629533852",
     "distribution": "uc-xcomm",
-    "package_version": "2.0.0",
+    "package_version": "2.0.2",
     "native_abi": 6,
     "coverage_protocol": 5,
     "patches": [

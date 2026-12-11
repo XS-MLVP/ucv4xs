@@ -1,4 +1,10 @@
-# l2_slice
+# l2_slice0_pipeline
+
+- [Design specification](../../docs/spec/design/l2_slice0_pipeline.md)
+- [Verification specification](../../docs/spec/verification/l2_slice0_pipeline.md)
+- [Source manifest](../../manifest/l2_slice0_pipeline-ucagent.json)
+
+`./scripts/ucv run mbist --dut l2_slice0_pipeline --workers 1 --seed 1 --require-unified-baseline`
 
 <!-- ucv:module:start -->
 
@@ -12,9 +18,9 @@
 
 - 设计规格：[docs/spec/design/l2_slice0_pipeline.md](../../docs/spec/design/l2_slice0_pipeline.md)
 - 验证合同与计划：[docs/spec/verification/l2_slice0_pipeline.md](../../docs/spec/verification/l2_slice0_pipeline.md)
-- 公开环境：[testbenches/l2_slice0_pipeline/env.py](env.py)
+- 公开环境：[testbenches/l2_slice0_pipeline/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/l2_slice0_pipeline/tests](tests)
-- 实现职责：[testbenches/l2_slice0_pipeline/transactions.py](transactions.py)
+- 实现职责：[testbenches/l2_slice0_pipeline/transactions.py](transactions.py) · [testbenches/l2_slice0_pipeline/model.py](model.py) · [testbenches/l2_slice0_pipeline/checker.py](checker.py) · [testbenches/l2_slice0_pipeline/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +28,7 @@
 ```sh
 ./scripts/ucv info mbist --dut l2_slice0_pipeline
 ./scripts/ucv run mbist --dut l2_slice0_pipeline --collect-only --workers 1
-./scripts/ucv run mbist --dut l2_slice0_pipeline --workers 1 -- testbenches/l2_slice0_pipeline/tests/test_l2_slice_smoke.py::test_smoke
+./scripts/ucv run mbist --dut l2_slice0_pipeline --workers 1 -- testbenches/l2_slice0_pipeline/tests/test_api.py::test_fixed_leaf_history
 ./scripts/ucv report
 ```
 

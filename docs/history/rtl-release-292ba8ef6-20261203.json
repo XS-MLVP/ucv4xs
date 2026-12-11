@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-03",
+  "operation": "adopt the published whole-chip RTL release as the default public baseline",
+  "baseline": "public-292ba8ef6",
+  "commit": "292ba8ef6aa8095595a480d08030cbfbd1947259",
+  "tag": "xiangshan-292ba8ef6",
+  "release_url": "https://github.com/XS-MLVP/ucv4xs/releases/tag/xiangshan-292ba8ef6",
+  "asset_url": "https://github.com/XS-MLVP/ucv4xs/releases/download/xiangshan-292ba8ef6/xiangshan-292ba8ef6-rtl.tar.gz",
+  "asset_sha256": "fa161ab2afbc654296a198c5e365c07ffc46322fb797e79ceaae59527d27fdb3",
+  "asset_bytes": 12219119,
+  "baseline_sha256": "ac96ed87efea3c973c2ed23be64e36a8dcd19a96c7b3162f791a3d3fef346b2e",
+  "source": {
+    "repository": "https://github.com/OpenXiangShan/XiangShan.git",
+    "branch": "kunminghu-v3",
+    "recursive_submodules": 76,
+    "changes_from_public_e716c7658": {
+      "top_commit": {
+        "before": "e716c765824900ff78816b92ac827fd4aa2cab35",
+        "after": "292ba8ef6aa8095595a480d08030cbfbd1947259"
+      },
+      "difftest": {
+        "before": "ecdf41e225a93699b9a1141ec4d0fc1ff485b890",
+        "after": "bcd505b3a01f93b0f0f62c2c6842304819d02bd4"
+      },
+      "other_recursive_submodules": "unchanged"
+    }
+  },
+  "contents": {
+    "rtl/*.sv": 2006,
+    "rtl/*.v": 22,
+    "filelist_entries": 2028,
+    "filelist_entries_with_dot_prefix": 23,
+    "top_module": "XSTop",
+    "chisel_assertions_in_firrtl": 9757,
+    "systemverilog_fatal": 0
+  },
+  "verification": {
+    "sidecar_sha256": "PASS: downloaded .sha256 matches the archive",
+    "ucv_release_import": "PASS: archive hash, SHA256SUMS, BUILD-PARAMETERS.json and filelist validated by ucv.releases.fetch_release",
+    "public_dut_top_inventory": {
+      "registered": 324,
+      "present": 321,
+      "missing": [
+        "ftq/commit_queue -> CommitQueue",
+        "ifu/perf_analysis -> IfuPerfAnalysis",
+        "mmu/tlbn -> TLBNonBlock"
+      ]
+    }
+  },
+  "not_claimed": [
+    "No DUT closure build, native smoke, functional regression or coverage run is implied by importing the whole-chip release.",
+    "Existing module catalog and workspace observations remain bound to their recorded baselines until a reviewed modules diff/apply update.",
+    "Historical PASS, FAIL, XFAIL and issue conclusions are not transferred to public-292ba8ef6."
+  ]
+}

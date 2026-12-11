@@ -1,0 +1,722 @@
+{
+  "schema": 1,
+  "date": "2026-12-10T01:09:05.745350+00:00",
+  "pr": "https://github.com/XS-MLVP/ucv4xs/pull/6",
+  "artifact_commit": "252156d24dcb77b180350f1c84aec46f65c9c3c4",
+  "baseline": {
+    "name": "public-292ba8ef6",
+    "config": "DefaultConfig",
+    "commit": "292ba8ef6aa8095595a480d08030cbfbd1947259"
+  },
+  "scope": "Seven DUT artifact packages; all semantic verdicts remain INCOMPLETE.",
+  "working_tree_boundary": "Unrelated local changes are excluded. Each accepted artifact is independently compared with artifact_commit; checks also report the current workspace.",
+  "hash_policy": "migrated_sha256 is historical. Explicit current_destination_sha256 plus reconciliation identifies a later repository file; otherwise migrated_sha256 is the expected current hash. Original hashes and signed run files are not rewritten.",
+  "acceptance": [
+    {
+      "command": "./scripts/ucv accept l2 --dut arbiter --require-unified-baseline --json",
+      "exit_code": 0,
+      "log": "results/pr6-premerge-20261210/accept-arbiter.log",
+      "log_sha256": "8d23af2807b54a616322227690b2454a058646379f7fb120a67b308742341d40",
+      "result": {
+        "status": "PASS",
+        "scope": "dut-artifact-acceptance",
+        "certifies": [
+          "canonical schema2 ownership",
+          "complete canonical specs",
+          "provenance consistency",
+          "artifact hashes"
+        ],
+        "does_not_certify": [
+          "hardware correctness",
+          "semantic approval beyond the recorded verdict"
+        ],
+        "errors": [],
+        "notices": [
+          "M-74c5502fcebf: historical reference relocated: suites/memblock/lsq/testbenches/freelist/README.md",
+          "M-b8dbaf9976aa: historical reference relocated: suites/memblock/lsq/testbenches/cam/README.md",
+          "M-98bb23839881: historical reference relocated: suites/memblock/lsq/testbenches/uncache_entry/README.md",
+          "M-26766856e82a: historical reference relocated: suites/memblock/lsq/testbenches/cam/README.md",
+          "M-4110a665bb93: historical reference relocated: suites/vector/vagq/testbenches/pipeline/README.md"
+        ],
+        "duts": [
+          {
+            "suite": "l2",
+            "dut": "arbiter",
+            "status": "PASS",
+            "semantic_verdict": "INCOMPLETE",
+            "errors": [],
+            "artifacts": [
+              {
+                "role": "testbench",
+                "path": "testbenches/arbiter",
+                "sha256": "8b7582e8713ed92f501df7f502d555cb25b95d5b8b64fd74f0af39632317bd9a",
+                "files": 23
+              },
+              {
+                "role": "design_spec",
+                "path": "docs/spec/design/arbiter.md",
+                "sha256": "7b1a03d102cdddbd8a7f401bfd207c9ce62c58dae7a688b87edadb39bd4d58df",
+                "bytes": 76918
+              },
+              {
+                "role": "verification_spec",
+                "path": "docs/spec/verification/arbiter.md",
+                "sha256": "474cfdf6a846d67f90f32dc2aa12d307af82ea5f7474ebd1a5e583144751a26c",
+                "bytes": 69495
+              },
+              {
+                "role": "source_manifest",
+                "path": "manifest/arbiter-ucagent-v2.json",
+                "sha256": "4f05a5df472a8e191428dc5c07260ec8ab1903f06f76b4ce813a94c2a686dfa2",
+                "bytes": 15293
+              }
+            ]
+          }
+        ]
+      },
+      "suite_root": "suites/cache/l2"
+    },
+    {
+      "command": "./scripts/ucv accept l2 --dut sink_c --require-unified-baseline --json",
+      "exit_code": 0,
+      "log": "results/pr6-premerge-20261210/accept-sink_c.log",
+      "log_sha256": "99ca9d458e32df1ec119ed98baa8a9b52b7be9bc8980baa58c61d4ee87758123",
+      "result": {
+        "status": "PASS",
+        "scope": "dut-artifact-acceptance",
+        "certifies": [
+          "canonical schema2 ownership",
+          "complete canonical specs",
+          "provenance consistency",
+          "artifact hashes"
+        ],
+        "does_not_certify": [
+          "hardware correctness",
+          "semantic approval beyond the recorded verdict"
+        ],
+        "errors": [],
+        "notices": [
+          "M-74c5502fcebf: historical reference relocated: suites/memblock/lsq/testbenches/freelist/README.md",
+          "M-b8dbaf9976aa: historical reference relocated: suites/memblock/lsq/testbenches/cam/README.md",
+          "M-98bb23839881: historical reference relocated: suites/memblock/lsq/testbenches/uncache_entry/README.md",
+          "M-26766856e82a: historical reference relocated: suites/memblock/lsq/testbenches/cam/README.md",
+          "M-4110a665bb93: historical reference relocated: suites/vector/vagq/testbenches/pipeline/README.md"
+        ],
+        "duts": [
+          {
+            "suite": "l2",
+            "dut": "sink_c",
+            "status": "PASS",
+            "semantic_verdict": "INCOMPLETE",
+            "errors": [],
+            "artifacts": [
+              {
+                "role": "testbench",
+                "path": "testbenches/sink_c",
+                "sha256": "2d82729a8fda8fdd0b4d044e8bcadafa296f55a11b8d543888308dddbbdabe4f",
+                "files": 25
+              },
+              {
+                "role": "design_spec",
+                "path": "docs/spec/design/sink_c.md",
+                "sha256": "9a1a3357f15b4b99271d1bbd3f778425e297c0270df1a13957cbc8a24fcecff1",
+                "bytes": 75847
+              },
+              {
+                "role": "verification_spec",
+                "path": "docs/spec/verification/sink_c.md",
+                "sha256": "c5c8571956104a35f451f8058b8c2cdf707f358f7ac66a1b49acd8f24d774615",
+                "bytes": 70850
+              },
+              {
+                "role": "source_manifest",
+                "path": "manifest/sink-c-ucagent-v2.json",
+                "sha256": "8065f519cb33afa30f154c8d0855c154121f65a2daf53f47dc38a585d8df593a",
+                "bytes": 19098
+              }
+            ]
+          }
+        ]
+      },
+      "suite_root": "suites/cache/l2"
+    },
+    {
+      "command": "./scripts/ucv accept l2 --dut txdat --require-unified-baseline --json",
+      "exit_code": 0,
+      "log": "results/pr6-premerge-20261210/accept-txdat.log",
+      "log_sha256": "4d571582f1d3fb5789cb4cfc50f6e2b1adfa2c71876107032d2db71bb8bbfc48",
+      "result": {
+        "status": "PASS",
+        "scope": "dut-artifact-acceptance",
+        "certifies": [
+          "canonical schema2 ownership",
+          "complete canonical specs",
+          "provenance consistency",
+          "artifact hashes"
+        ],
+        "does_not_certify": [
+          "hardware correctness",
+          "semantic approval beyond the recorded verdict"
+        ],
+        "errors": [],
+        "notices": [
+          "M-74c5502fcebf: historical reference relocated: suites/memblock/lsq/testbenches/freelist/README.md",
+          "M-b8dbaf9976aa: historical reference relocated: suites/memblock/lsq/testbenches/cam/README.md",
+          "M-98bb23839881: historical reference relocated: suites/memblock/lsq/testbenches/uncache_entry/README.md",
+          "M-26766856e82a: historical reference relocated: suites/memblock/lsq/testbenches/cam/README.md",
+          "M-4110a665bb93: historical reference relocated: suites/vector/vagq/testbenches/pipeline/README.md"
+        ],
+        "duts": [
+          {
+            "suite": "l2",
+            "dut": "txdat",
+            "status": "PASS",
+            "semantic_verdict": "INCOMPLETE",
+            "errors": [],
+            "artifacts": [
+              {
+                "role": "testbench",
+                "path": "testbenches/txdat",
+                "sha256": "8e267383aedeb68c54b95cf19a6341653a896855e5570bff8b811127d28303b6",
+                "files": 28
+              },
+              {
+                "role": "design_spec",
+                "path": "docs/spec/design/txdat.md",
+                "sha256": "ca62ed4b737a9ee198bb7f7e72bd66dc1ebbb9bfd793d75a231f8dd4beb796c4",
+                "bytes": 75068
+              },
+              {
+                "role": "verification_spec",
+                "path": "docs/spec/verification/txdat.md",
+                "sha256": "85a9eab972c7a37bc01e3d499a7ef2677cdc6e4ff32775744165f7d9a8ade970",
+                "bytes": 65364
+              },
+              {
+                "role": "source_manifest",
+                "path": "manifest/txdat-ucagent-v2.json",
+                "sha256": "1df77bd0d545e055e8f40ec5ef0e0161da272b2b47458bb62f967e27e633bcb3",
+                "bytes": 127483
+              }
+            ]
+          }
+        ]
+      },
+      "suite_root": "suites/cache/l2"
+    },
+    {
+      "command": "./scripts/ucv accept l2 --dut mmio_bridge_entry --require-unified-baseline --json",
+      "exit_code": 0,
+      "log": "results/pr6-premerge-20261210/accept-mmio_bridge_entry.log",
+      "log_sha256": "e84f2ae104400ad28561ace8bff4d3fe7fa82b627733c33e2af1e2690dab749d",
+      "result": {
+        "status": "PASS",
+        "scope": "dut-artifact-acceptance",
+        "certifies": [
+          "canonical schema2 ownership",
+          "complete canonical specs",
+          "provenance consistency",
+          "artifact hashes"
+        ],
+        "does_not_certify": [
+          "hardware correctness",
+          "semantic approval beyond the recorded verdict"
+        ],
+        "errors": [],
+        "notices": [
+          "M-74c5502fcebf: historical reference relocated: suites/memblock/lsq/testbenches/freelist/README.md",
+          "M-b8dbaf9976aa: historical reference relocated: suites/memblock/lsq/testbenches/cam/README.md",
+          "M-98bb23839881: historical reference relocated: suites/memblock/lsq/testbenches/uncache_entry/README.md",
+          "M-26766856e82a: historical reference relocated: suites/memblock/lsq/testbenches/cam/README.md",
+          "M-4110a665bb93: historical reference relocated: suites/vector/vagq/testbenches/pipeline/README.md"
+        ],
+        "duts": [
+          {
+            "suite": "l2",
+            "dut": "mmio_bridge_entry",
+            "status": "PASS",
+            "semantic_verdict": "INCOMPLETE",
+            "errors": [],
+            "artifacts": [
+              {
+                "role": "testbench",
+                "path": "testbenches/mmio_bridge_entry",
+                "sha256": "35715a5911bdae0f3885ad9b69ddacba8154b5343f4217604645c163fe19422b",
+                "files": 22
+              },
+              {
+                "role": "design_spec",
+                "path": "docs/spec/design/mmio_bridge_entry.md",
+                "sha256": "cbe4ffee19ad24433e6b9dc68dbe48ae676218097dc7cd5a28405723af671026",
+                "bytes": 92825
+              },
+              {
+                "role": "verification_spec",
+                "path": "docs/spec/verification/mmio_bridge_entry.md",
+                "sha256": "af3e0b3b5027730ddab484767713d7cbaf6682a54d1d87218c025f7d9b721496",
+                "bytes": 66222
+              },
+              {
+                "role": "source_manifest",
+                "path": "manifest/mmio-bridge-entry-ucagent-v2.json",
+                "sha256": "617d81060ff0f1b453e14791bd9f318551de42565c17ef2ad42cb3253868ed78",
+                "bytes": 645847
+              }
+            ]
+          }
+        ]
+      },
+      "suite_root": "suites/cache/l2"
+    },
+    {
+      "command": "./scripts/ucv accept l2 --dut bus_error_unit --require-unified-baseline --json",
+      "exit_code": 0,
+      "log": "results/pr6-premerge-20261210/accept-bus_error_unit.log",
+      "log_sha256": "775cba3f9aa0337c696aa77822eb3bd27c5921fa1786d2d43efbc330cdee4156",
+      "result": {
+        "status": "PASS",
+        "scope": "dut-artifact-acceptance",
+        "certifies": [
+          "canonical schema2 ownership",
+          "complete canonical specs",
+          "provenance consistency",
+          "artifact hashes"
+        ],
+        "does_not_certify": [
+          "hardware correctness",
+          "semantic approval beyond the recorded verdict"
+        ],
+        "errors": [],
+        "notices": [
+          "M-74c5502fcebf: historical reference relocated: suites/memblock/lsq/testbenches/freelist/README.md",
+          "M-b8dbaf9976aa: historical reference relocated: suites/memblock/lsq/testbenches/cam/README.md",
+          "M-98bb23839881: historical reference relocated: suites/memblock/lsq/testbenches/uncache_entry/README.md",
+          "M-26766856e82a: historical reference relocated: suites/memblock/lsq/testbenches/cam/README.md",
+          "M-4110a665bb93: historical reference relocated: suites/vector/vagq/testbenches/pipeline/README.md"
+        ],
+        "duts": [
+          {
+            "suite": "l2",
+            "dut": "bus_error_unit",
+            "status": "PASS",
+            "semantic_verdict": "INCOMPLETE",
+            "errors": [],
+            "artifacts": [
+              {
+                "role": "testbench",
+                "path": "testbenches/bus_error_unit",
+                "sha256": "54bf790645591319f56c29c57b09401dac7ae127f4959ca2d9e97920bbd9f38e",
+                "files": 32
+              },
+              {
+                "role": "design_spec",
+                "path": "docs/spec/design/bus_error_unit.md",
+                "sha256": "f3c87af65743c74437a2915da2a4306e557c310e234c96e6834238738bdfacfb",
+                "bytes": 22385
+              },
+              {
+                "role": "verification_spec",
+                "path": "docs/spec/verification/bus_error_unit.md",
+                "sha256": "611fde9f9aca3b604be40496282b0c28b61f83808ed9a7f453498b0efe472de7",
+                "bytes": 25570
+              },
+              {
+                "role": "source_manifest",
+                "path": "manifest/bus-error-unit-ucagent-v2.json",
+                "sha256": "b3cae756c310696685780f058bcb4c798927d959538cd39b3b234744a6842ec3",
+                "bytes": 36669
+              }
+            ]
+          }
+        ]
+      },
+      "suite_root": "suites/cache/l2"
+    },
+    {
+      "command": "./scripts/ucv accept l2 --dut queue --require-unified-baseline --json",
+      "exit_code": 0,
+      "log": "results/pr6-premerge-20261210/accept-queue.log",
+      "log_sha256": "68b18cc8c0d0f2aa8ade1ff12aef4106df0b3e9b241319a63ed305fa53b2105d",
+      "result": {
+        "status": "PASS",
+        "scope": "dut-artifact-acceptance",
+        "certifies": [
+          "canonical schema2 ownership",
+          "complete canonical specs",
+          "provenance consistency",
+          "artifact hashes"
+        ],
+        "does_not_certify": [
+          "hardware correctness",
+          "semantic approval beyond the recorded verdict"
+        ],
+        "errors": [],
+        "notices": [
+          "M-74c5502fcebf: historical reference relocated: suites/memblock/lsq/testbenches/freelist/README.md",
+          "M-b8dbaf9976aa: historical reference relocated: suites/memblock/lsq/testbenches/cam/README.md",
+          "M-98bb23839881: historical reference relocated: suites/memblock/lsq/testbenches/uncache_entry/README.md",
+          "M-26766856e82a: historical reference relocated: suites/memblock/lsq/testbenches/cam/README.md",
+          "M-4110a665bb93: historical reference relocated: suites/vector/vagq/testbenches/pipeline/README.md"
+        ],
+        "duts": [
+          {
+            "suite": "l2",
+            "dut": "queue",
+            "status": "PASS",
+            "semantic_verdict": "INCOMPLETE",
+            "errors": [],
+            "artifacts": [
+              {
+                "role": "testbench",
+                "path": "testbenches/queue",
+                "sha256": "23ccd82e6c6f52e76e1901e909f910a5ed01c7a5ee6e3768f4b895b23ae473b5",
+                "files": 17
+              },
+              {
+                "role": "design_spec",
+                "path": "docs/spec/design/queue.md",
+                "sha256": "7f8e9b07085942dd7996f96b8f3a326ce0dc89238c46de64398d767875878d78",
+                "bytes": 56066
+              },
+              {
+                "role": "verification_spec",
+                "path": "docs/spec/verification/queue.md",
+                "sha256": "4cb273aced4828934755c1c5d71f4d1335c55c8fb9a9fda2a839e66a58226d90",
+                "bytes": 63243
+              },
+              {
+                "role": "source_manifest",
+                "path": "manifest/queue-ucagent-v2.json",
+                "sha256": "8175a17d6fab895b3efdba349d819c4d08f8cf8fc8130e45cae636fe384e006a",
+                "bytes": 17885
+              }
+            ]
+          }
+        ]
+      },
+      "suite_root": "suites/cache/l2"
+    },
+    {
+      "command": "./scripts/ucv accept mbist --dut l2_cache_pipeline --require-unified-baseline --json",
+      "exit_code": 0,
+      "log": "results/pr6-premerge-20261210/accept-l2_cache_pipeline.log",
+      "log_sha256": "f4f0d66dc1ddf6df7c7c2b9cc6ebf742201ed09e67368314436d897cce5a02fc",
+      "result": {
+        "status": "PASS",
+        "scope": "dut-artifact-acceptance",
+        "certifies": [
+          "canonical schema2 ownership",
+          "complete canonical specs",
+          "provenance consistency",
+          "artifact hashes"
+        ],
+        "does_not_certify": [
+          "hardware correctness",
+          "semantic approval beyond the recorded verdict"
+        ],
+        "errors": [],
+        "notices": [
+          "M-74c5502fcebf: historical reference relocated: suites/memblock/lsq/testbenches/freelist/README.md",
+          "M-b8dbaf9976aa: historical reference relocated: suites/memblock/lsq/testbenches/cam/README.md",
+          "M-98bb23839881: historical reference relocated: suites/memblock/lsq/testbenches/uncache_entry/README.md",
+          "M-26766856e82a: historical reference relocated: suites/memblock/lsq/testbenches/cam/README.md",
+          "M-4110a665bb93: historical reference relocated: suites/vector/vagq/testbenches/pipeline/README.md"
+        ],
+        "duts": [
+          {
+            "suite": "mbist",
+            "dut": "l2_cache_pipeline",
+            "status": "PASS",
+            "semantic_verdict": "INCOMPLETE",
+            "errors": [],
+            "artifacts": [
+              {
+                "role": "testbench",
+                "path": "testbenches/l2_cache_pipeline",
+                "sha256": "5cc3c374d2d9767c034978009251efee8e6726ddfa7c838d19b1caa1a54685f5",
+                "files": 19
+              },
+              {
+                "role": "design_spec",
+                "path": "docs/spec/design/l2_cache_pipeline.md",
+                "sha256": "ee60c6ae9c13df1adb5098a0f545fd4405a6872603863da20113333f289e0968",
+                "bytes": 68655
+              },
+              {
+                "role": "verification_spec",
+                "path": "docs/spec/verification/l2_cache_pipeline.md",
+                "sha256": "5a2aa512ba8bd9d2b5e99f6541882f24bd036ab0301e51b08677c7ff2f359d69",
+                "bytes": 52288
+              },
+              {
+                "role": "source_manifest",
+                "path": "manifest/l2-cache-pipeline-ucagent-v2.json",
+                "sha256": "48d153dcdecd1ac2114531f2b73ad794e9bc59aebfc35e1d09c33985f4a3d2cc",
+                "bytes": 11266
+              }
+            ]
+          }
+        ]
+      },
+      "suite_root": "suites/soc/mbist"
+    }
+  ],
+  "migration_audit": [
+    {
+      "suite": "l2",
+      "dut": "arbiter",
+      "manifest": "suites/cache/l2/manifest/arbiter-ucagent-v2.json",
+      "semantic_fields_unchanged_from": "4e5c58e73948b66ab964f5fc0a2099e755d210ab",
+      "semantic_scope": "Canonical schema2 package and provenance accepted; open production contracts and system sign-off remain outside this artifact gate.",
+      "destination_entries_checked": 19,
+      "explicit_reconciliations": [],
+      "unexplained_mismatches": [],
+      "committed_artifact_files_checked": 26
+    },
+    {
+      "suite": "l2",
+      "dut": "sink_c",
+      "manifest": "suites/cache/l2/manifest/sink-c-ucagent-v2.json",
+      "semantic_fields_unchanged_from": "4e5c58e73948b66ab964f5fc0a2099e755d210ab",
+      "semantic_scope": "Canonical SinkC package and provenance accepted; the specifications retain their explicit production and parent-integration boundaries.",
+      "destination_entries_checked": 0,
+      "explicit_reconciliations": [],
+      "unexplained_mismatches": [],
+      "committed_artifact_files_checked": 28
+    },
+    {
+      "suite": "l2",
+      "dut": "txdat",
+      "manifest": "suites/cache/l2/manifest/txdat-ucagent-v2.json",
+      "semantic_fields_unchanged_from": "4e5c58e73948b66ab964f5fc0a2099e755d210ab",
+      "semantic_scope": "Canonical TXDAT package and provenance accepted; CHI production encodings, consumer obligations and system sign-off remain outside this artifact gate.",
+      "destination_entries_checked": 22,
+      "explicit_reconciliations": [
+        {
+          "entry": ".schema2.source_files.8",
+          "destination": "suites/cache/l2/testbenches/txdat/tests/test_bundle.py",
+          "historical_migrated_sha256": "966d0e602f942bf46de8b5bd781f63bfd053ca1048524497c61a6ac69ba9cd37",
+          "current_destination_sha256": "fe6bb85b0eb4809db5664c7fbf7d77cfabf2311c97cf204e0a4f5130257dd768",
+          "reconciliation": {
+            "date": "2026-12-10",
+            "kind": "repository port-contract lookup",
+            "historical_evidence": "results/l2-txdat-task82-final-20261206/run.json:source.files",
+            "explanation": "The historical run and migration index retain the old hash. The current binding selftest reads port_contract.ports from the canonical repository manifest instead of the task-local CSV. The original task file and CSV remain available; exact intermediate bytes matching migrated_sha256 were not recovered, so an exact intermediate diff is not certified.",
+            "current_validation": "results/pr6-txdat-binding-reconciliation-20261210",
+            "current_validation_counts": {
+              "PASS": 2
+            },
+            "port_contract_validation": {
+              "source_csv_sha256": "de6099eab56326caef7a99037fb9b28e8168a73e95109ddfe323aafe40c6441f",
+              "ports": 138,
+              "name_direction_width_comparison": "identical to original CSV"
+            },
+            "scope": "Fresh native binding selftests only; does not replace the historical 116-node full run or close semantic OPEN items."
+          },
+          "historical_run_identity_confirmed": true
+        },
+        {
+          "entry": ".schema2.source_files.21",
+          "destination": "suites/cache/l2/testbenches/txdat/tests/fixtures.py",
+          "historical_migrated_sha256": "9ac6830b0328417c0e1f31bff6e77b69d511f646ad8de47038bc63007f4aef34",
+          "current_destination_sha256": "76230f61f17a9afb42e891f258748bb65e8cd80bb88c12ef7725124f08fc241e",
+          "reconciliation": {
+            "date": "2026-12-10",
+            "kind": "one trailing newline removed before integration commit",
+            "reconstruction": "SHA256(current_destination_bytes + LF) equals migrated_sha256 exactly; Python statements are unchanged.",
+            "historical_git_blob": "88786620c27292fa7a0f6f71d674c531f1fefe99",
+            "scope": "Preserves the historical migration hash; current_destination_sha256 identifies the committed fixture. The fresh binding run exercises this fixture."
+          },
+          "old_bytes_reconstructed_by_appending_LF": true
+        }
+      ],
+      "unexplained_mismatches": [],
+      "committed_artifact_files_checked": 31
+    },
+    {
+      "suite": "l2",
+      "dut": "mmio_bridge_entry",
+      "manifest": "suites/cache/l2/manifest/mmio-bridge-entry-ucagent-v2.json",
+      "semantic_fields_unchanged_from": "4e5c58e73948b66ab964f5fc0a2099e755d210ab",
+      "semantic_scope": "Canonical leaf package and provenance accepted; parent routing, protocol and system obligations remain outside this artifact gate.",
+      "destination_entries_checked": 18,
+      "explicit_reconciliations": [
+        {
+          "entry": ".schema2.source_files.17",
+          "destination": "suites/cache/l2/testbenches/mmio_bridge_entry/tests/fixtures.py",
+          "historical_migrated_sha256": "aca62b7e540c5f62aeeefc30a0871bb1e450fce5737257dc032b6327e0237c2b",
+          "current_destination_sha256": "ca0a0dd95758431510851d5582a34096c5ac2732112d0be0ee3dea3264e6d42f",
+          "reconciliation": {
+            "date": "2026-12-10",
+            "kind": "one trailing newline removed before integration commit",
+            "reconstruction": "SHA256(current_destination_bytes + LF) equals migrated_sha256 exactly; Python statements are unchanged.",
+            "historical_git_blob": "7f27edc539d41c625a3e6419a0d61c7646cac8a8",
+            "scope": "Preserves the historical migration hash; current_destination_sha256 identifies the committed fixture."
+          },
+          "old_bytes_reconstructed_by_appending_LF": true
+        }
+      ],
+      "unexplained_mismatches": [],
+      "committed_artifact_files_checked": 25
+    },
+    {
+      "suite": "l2",
+      "dut": "bus_error_unit",
+      "manifest": "suites/cache/l2/manifest/bus-error-unit-ucagent-v2.json",
+      "semantic_fields_unchanged_from": "4e5c58e73948b66ab964f5fc0a2099e755d210ab",
+      "semantic_scope": "BEU leaf package and provenance accepted; the recorded product verdict and open contracts remain outside this artifact gate.",
+      "destination_entries_checked": 0,
+      "explicit_reconciliations": [],
+      "unexplained_mismatches": [],
+      "committed_artifact_files_checked": 35
+    },
+    {
+      "suite": "l2",
+      "dut": "queue",
+      "manifest": "suites/cache/l2/manifest/queue-ucagent-v2.json",
+      "semantic_fields_unchanged_from": "4e5c58e73948b66ab964f5fc0a2099e755d210ab",
+      "semantic_scope": "Canonical schema2 Queue package, complete main specs and provenance are accepted; inferred leaf behavior, missing independent owner contracts, missing task waveforms and system sign-off remain outside this artifact gate.",
+      "destination_entries_checked": 15,
+      "explicit_reconciliations": [],
+      "unexplained_mismatches": [],
+      "committed_artifact_files_checked": 20
+    },
+    {
+      "suite": "mbist",
+      "dut": "l2_cache_pipeline",
+      "manifest": "suites/soc/mbist/manifest/l2-cache-pipeline-ucagent-v2.json",
+      "semantic_fields_unchanged_from": "4e5c58e73948b66ab964f5fc0a2099e755d210ab",
+      "semantic_scope": "Canonical L2Cache MBIST pipeline package and provenance accepted; production handshake, response, reset, binding and system sign-off remain open.",
+      "destination_entries_checked": 14,
+      "explicit_reconciliations": [],
+      "unexplained_mismatches": [],
+      "committed_artifact_files_checked": 22
+    }
+  ],
+  "checks": [
+    {
+      "command": "./scripts/ucv check all --json",
+      "exit_code": 0,
+      "log": "results/pr6-premerge-20261210/check-all.log",
+      "log_sha256": "7d31cc7434066d8fdbf01c810ebd2188ab091ad8394e2d40649623162e064288",
+      "summary": ": \"VAGQ-MASKGEN-ELEMENT-WINDOW-56\",\n          \"title\": \"MaskGen 元素窗口策略保留 56/9024 个 native policy mismatch\",\n          \"kind\": \"investigation\",\n          \"versions\": [\n            {\n              \"baseline\": \"internal-d4566d58a\",\n              \"status\": \"open\",\n              \"evidence\": [\n                \"suites/vector/vagq/tests/maskgen/testcase/test_element_windows.py\",\n                \"docs/status.md\"\n              ],\n              \"note\": \"results/ucv-vagq-20261031 记录 1 FAIL；迁移前已存在，未登记 XFAIL，根因待确认\"\n            }\n          ],\n          \"state\": \"open\",\n          \"path\": \"docs/bugs/open/VAGQ-MASKGEN-ELEMENT-WINDOW-56.md\",\n          \"sha256\": \"24b58310305bca599f9153ac4e4d87aaa69ef07f78570e732107c0e1ff325758\"\n        },\n        {\n          \"id\": \"VAGQ-SPARSE-SEGMENT-MASK-CANARY\",\n          \"title\": \"稀疏 v0 字节掩码下 segment 元素归属仍保留反例\",\n          \"kind\": \"rtl\",\n          \"versions\": [\n            {\n              \"baseline\": \"internal-d4566d58a\",\n              \"status\": \"unverified\",\n              \"evidence\": [\n                \"suites/vector/vagq/tests/vagq/test_sparse_segment_canary.py\",\n                \"suites/vector/vagq/tools/build_vagq_reference_fix_report.py\"\n              ],\n              \"note\": \"显式 canary 默认 SKIP；外部复盘记录 2 个反例，本次未重跑或复制证据\"\n            }\n          ],\n          \"state\": \"open\",\n          \"path\": \"docs/bugs/open/VAGQ-SPARSE-SEGMENT-MASK-CANARY.md\",\n          \"sha256\": \"6bd7ad0cc9a155890bd48c5d6658a7c8dda149ee74a42f223bcfb0a0fca6ef6e\"\n        }\n      ]\n    }\n  ]\n}"
+    },
+    {
+      "command": "./scripts/ucv modules check --json",
+      "exit_code": 0,
+      "log": "results/pr6-premerge-20261210/modules-check.log",
+      "log_sha256": "8460eb83cc4766f68323b909d568ef3ef5f90193c5307f771fda1a735b2edbcd",
+      "summary": "     \"dut\": \"VAGQManager\",\n      \"module_id\": \"M-2d12a24539a8\",\n      \"testbench\": \"manager\"\n    }\n  ],\n  \"errors\": [],\n  \"notices\": [\n    \"ftq/commit_queue: module availability=absent\",\n    \"ifu/perf_analysis: module availability=absent\",\n    \"mmu/tlbn: module availability=absent\",\n    \"vagq/AddrGen: module availability=documented\",\n    \"vagq/MaskGen: module availability=documented\",\n    \"vagq/MergeCtrl: module availability=documented\",\n    \"vagq/NewPipelineConnectPipe: module availability=documented\",\n    \"vagq/NewPipelineConnectPipe_3: module availability=documented\",\n    \"vagq/OrderedPermitCtrl: module availability=documented\",\n    \"vagq/SplitCtrl: module availability=documented\",\n    \"vagq/StoreDataCtrl: module availability=documented\",\n    \"vagq/VAGQ: module availability=documented\",\n    \"vagq/VAGQArbiter: module availability=documented\",\n    \"vagq/VAGQEntryTable: module availability=documented\",\n    \"vagq/VAGQManager: module availability=documented\",\n    \"M-74c5502fcebf: historical reference relocated: suites/memblock/lsq/testbenches/freelist/README.md\",\n    \"M-b8dbaf9976aa: historical reference relocated: suites/memblock/lsq/testbenches/cam/README.md\",\n    \"M-98bb23839881: historical reference relocated: suites/memblock/lsq/testbenches/uncache_entry/README.md\",\n    \"M-26766856e82a: historical reference relocated: suites/memblock/lsq/testbenches/cam/README.md\",\n    \"M-4110a665bb93: historical reference relocated: suites/vector/vagq/testbenches/pipeline/README.md\"\n  ]\n}"
+    },
+    {
+      "command": ".venv/bin/python scripts/audit-suite-layout.py --strict",
+      "exit_code": 0,
+      "log": "results/pr6-premerge-20261210/suite-layout.log",
+      "log_sha256": "1cdf931fb0f9939abb28d39c2d1a8127a3288688e8a3d09f6404125861c32093",
+      "summary": "| no-static-leak-found | ok |\n| ibuffer | 2 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 8 | yes | no-static-leak-found | ok |\n| icache | 44 | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 11 | yes | no-static-leak-found | ok |\n| ifu | 12 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | yes | no-static-leak-found | ok |\n| instr_uncache | 3 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 9 | yes | no-static-leak-found | ok |\n| dcache | 17 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | yes | no-static-leak-found | ok |\n| frontend_bridge | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | yes | no-static-leak-found | ok |\n| lsq | 225 | 49 | 0 | 0 | 0 | 3 | 0 | 0 | 4 | yes | needs-adapter | ok |\n| lsu | 27 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | yes | no-static-leak-found | ok |\n| mmu | 28 | 52 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | yes | no-static-leak-found | ok |\n| prefetch | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | yes | no-static-leak-found | ok |\n| sbuffer | 3 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | yes | no-static-leak-found | ok |\n| aia | 8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | yes | no-static-leak-found | ok |\n| clock_reset | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | yes | no-static-leak-found | ok |\n| debug | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | yes | no-static-leak-found | ok |\n| mbist | 17 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | yes | no-static-leak-found | ok |\n| plic | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | yes | no-static-leak-found | ok |\n| timer | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | yes | no-static-leak-found | ok |\n| vagq | 53 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 7 | yes | no-static-leak-found | ok |"
+    },
+    {
+      "command": ".venv/bin/python scripts/audit-skills.py --strict --check-framework",
+      "exit_code": 0,
+      "log": "results/pr6-premerge-20261210/skills.log",
+      "log_sha256": "6db569fe1ecb8a12922f6f5750c63336363450c5a8d786822017c19ce736f079",
+      "summary": "on-completeness\"\n    }\n  ],\n  \"pending_drafts\": [\n    {\n      \"path\": \"skills/pending/dependency-upgrade-and-capability-audit.md\",\n      \"name\": \"dependency-upgrade-and-capability-audit\"\n    },\n    {\n      \"path\": \"skills/pending/fixture-consolidation.md\",\n      \"name\": \"fixture-consolidation\"\n    },\n    {\n      \"path\": \"skills/pending/framework-capability-selection.md\",\n      \"name\": \"framework-capability-selection\"\n    },\n    {\n      \"path\": \"skills/pending/module-identity-and-lifecycle.md\",\n      \"name\": \"module-identity-and-lifecycle\"\n    },\n    {\n      \"path\": \"skills/pending/pin-schema-and-suite-migration.md\",\n      \"name\": \"pin-schema-and-suite-migration\"\n    }\n  ],\n  \"support_documents\": 13,\n  \"framework\": {\n    \"checked\": true,\n    \"module\": \"/home/gc/ucv4xs/ucv4xs/.venv/lib/python3.12/site-packages/toffee/__init__.py\",\n    \"checked_exports\": [\n      \"Bundle\",\n      \"SignalDriver\",\n      \"Agent\",\n      \"Scoreboard\",\n      \"SamplingMonitor\",\n      \"ReadyValidMonitor\",\n      \"SyncSingleCycleDriver\",\n      \"AsyncSingleCycleDriver\",\n      \"SyncMultiCycleDriver\",\n      \"AsyncDriver\",\n      \"CoverGroupDef\",\n      \"CoverPointDef\",\n      \"CrossDef\"\n    ],\n    \"missing\": []\n  },\n  \"errors\": [],\n  \"limits\": [\n    \"Does not prove client discovery, registration or permissions.\",\n    \"Entry/draft/support counts classify project intent, not a live registry.\",\n    \"API presence is not behavioral certification.\",\n    \"Link fragments and methodological correctness need review.\"\n  ]\n}"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q tests",
+      "exit_code": 1,
+      "log": "results/pr6-premerge-20261210/root-tests.log",
+      "log_sha256": "dc13d76277a73afbd5fa68e7849d656fbba4f17293b0afb87750c302d679d1a0",
+      "summary": "ption.\n                    process.wait()\n                raise\n            except:  # Including KeyboardInterrupt, communicate handled that.\n                process.kill()\n                # We don't call process.wait() as .__exit__ does that for us.\n                raise\n            retcode = process.poll()\n            if check and retcode:\n>               raise CalledProcessError(retcode, process.args,\n                                         output=stdout, stderr=stderr)\nE               subprocess.CalledProcessError: Command '['c++', '-std=c++17', '-UNDEBUG', '-I/home/gc/ucv4xs/ucv4xs/.tools/include', '/tmp/pytest-of-gc/pytest-212/test_wide_trace_words_are_live0/wide.cpp', '-L/home/gc/ucv4xs/ucv4xs/.tools/lib', '-Wl,-rpath,/home/gc/ucv4xs/ucv4xs/.tools/lib', '-lxspcomm', '-o', PosixPath('/tmp/pytest-of-gc/pytest-212/test_wide_trace_words_are_live0/wide')]' returned non-zero exit status 1.\n\n../../.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/subprocess.py:571: CalledProcessError\n=========================== short test summary info ============================\nERROR tests/test_picker_trace.py::test_split_calls_keep_scope_independent_of_filename_and_definition_order\nERROR tests/test_picker_trace.py::test_unresolved_split_call_is_a_hard_error\nERROR tests/test_picker_trace.py::test_flat_declaration_fixture_remains_supported\nFAILED tests/test_xcomm_wide_trace.py::test_wide_trace_words_are_live_bounded_and_read_only\n1 failed, 499 passed, 3 errors in 29.77s",
+      "disposition": "Preserved initial environment failure: 499 PASS, 1 FAIL, 3 ERROR. Rechecked with compiler/stdlib matching the existing SDK; see root-tests-clang18.log."
+    },
+    {
+      "command": "env PATH=\"$PWD/.cache/clang18-no-lto:$PATH\" .venv/bin/python -m pytest -q tests",
+      "exit_code": 0,
+      "log": "results/pr6-premerge-20261210/root-tests-clang18.log",
+      "log_sha256": "489c66bb19e9c308116e24e9bd1e09244c01868ec222c0819a74ec665b982fa0",
+      "summary": "........................................................................ [ 14%]\n........................................................................ [ 28%]\n........................................................................ [ 42%]\n........................................................................ [ 57%]\n........................................................................ [ 71%]\n........................................................................ [ 85%]\n.......................................................................  [100%]\n503 passed in 38.46s",
+      "environment": {
+        "reason": "Native Picker and xcomm SDK were built with Clang 18 and libc++; default /usr/bin/c++ selects an incompatible compiler/standard library.",
+        "launcher": ".cache/clang18-no-lto/c++",
+        "launcher_sha256": "5c50f1eba5d521480f3a6fb1571b54ddd80911db0bd07b35238199d415a6294b",
+        "launcher_contents": "#!/usr/bin/env bash\nset -euo pipefail\n\nargs=()\nfor arg in \"$@\"; do\n    case \"$arg\" in\n        -flto|-flto=*) ;;\n        *) args+=(\"$arg\") ;;\n    esac\ndone\nexec /home/gc/tools/clang18-root/usr/bin/clang++-18 \\\n    -stdlib=libc++ \\\n    -fuse-ld=/home/gc/ucv4xs/ucv4xs/.tools/host/usr/bin/ld.lld-18 \\\n    -L/home/gc/tools/clang18-root/usr/lib/llvm-18/lib \\\n    -L/home/gc/tools/clang18-root/usr/lib/x86_64-linux-gnu \\\n    -Wl,-rpath,/home/gc/tools/clang18-root/usr/lib/llvm-18/lib \\\n    -Wl,-rpath,/home/gc/tools/clang18-root/usr/lib/x86_64-linux-gnu \\\n    \"${args[@]}\"\n",
+        "focused_control": "tests/test_picker_trace.py tests/test_xcomm_wide_trace.py: 4 passed in 9.59s with the same PATH",
+        "scope": "Local existing compiler launcher only; no source, SDK binaries or tests modified."
+      }
+    }
+  ],
+  "txdat_port_contract_audit": {
+    "source": "$UCV_UCAGENT_MASTER_ROOT/task-000082/workspace/inputs/rtl2spec/evidence/ports.csv",
+    "sha256": "de6099eab56326caef7a99037fb9b28e8168a73e95109ddfe323aafe40c6441f",
+    "ports": 138,
+    "name_direction_width_comparison": "identical",
+    "full_csv_rows_identical": true
+  },
+  "current_binding_validation": {
+    "command": ".venv/bin/ucv run l2 --dut txdat --workers 1 --seed 1 --require-unified-baseline --output results/pr6-txdat-binding-reconciliation-20261210 -- testbenches/txdat/tests/test_bundle.py",
+    "counts": {
+      "PASS": 2
+    },
+    "cases": {
+      "l2::testbenches/txdat/tests/test_bundle.py::test_export_and_claim": "PASS",
+      "l2::testbenches/txdat/tests/test_bundle.py::test_missing_and_incompatible_field": "PASS"
+    },
+    "verification_source": "b1febcf92fd2379c0f854a4cc625a2375113c0fb0b01a0e5832a20fb79985263",
+    "artifacts": [
+      {
+        "path": "results/pr6-txdat-binding-reconciliation-20261210/run.json",
+        "sha256": "ef5fb66c873509f82905917cb212c595f7e771e766163fc07268ec571792ce0f"
+      },
+      {
+        "path": "results/pr6-txdat-binding-reconciliation-20261210/summary.json",
+        "sha256": "7f8c3667dc1253380cadf6359e53a2fb2a63867911d6208109326b2c39ef3891"
+      },
+      {
+        "path": "results/pr6-txdat-binding-reconciliation-20261210/l2/manifest.json",
+        "sha256": "8cdc833b0c746622581e6a8b08ce6da7bb5247c281cc9b70e8a915ec795ce8a0"
+      },
+      {
+        "path": "results/pr6-txdat-binding-reconciliation-20261210/cases/l2/cases.json",
+        "sha256": "ea5f0c2cea447765ea74bf2bf0c190cf4a123d577cd50dfa88c6cb1f56611942"
+      }
+    ],
+    "scope": "Current native binding selftests and fixtures; not a new full DUT semantic acceptance or coverage claim."
+  },
+  "audit_totals": {
+    "duts": 7,
+    "artifact_groups": 28,
+    "destination_entries_checked": 88,
+    "explicit_reconciliations": 3,
+    "unexplained_mismatches": 0,
+    "committed_artifact_files_checked": 187
+  },
+  "remaining_limits": [
+    "All seven semantic verdicts remain INCOMPLETE; canonical main specs and their OPEN items are unchanged.",
+    "The exact intermediate TXDAT test_bundle.py bytes with hash 966d0e60... were not recovered. Its historical hash remains recorded; the current port contract is independently compared with the original CSV and current native selftests passed.",
+    "No complete current seven-DUT simulation or coverage rerun was performed for this documentation reconciliation. Historical full-run receipts retain their original source identities.",
+    "Queue's documented missing task waveforms remain missing; no waveform evidence is created or claimed here.",
+    "Full results remain local ignored artifacts; hashes in Git do not make those artifacts remotely downloadable.",
+    "The bulk PR still combines seven DUTs, shared tooling and baseline updates; maintainer review of that scope is not implied by artifact PASS.",
+    "ucv accept checks packaging and declarations; this separate reconciliation audit checks explicit destination hashes and committed artifact bytes, not independent semantic approval."
+  ],
+  "publication_checks": {
+    "asset_audit": {
+      "command": ".venv/bin/python scripts/audit-assets.py",
+      "python": "3.12",
+      "status": "PASS",
+      "source_files": 7989,
+      "suites": 29,
+      "duts": 336,
+      "historical_evidence_entries": 134685,
+      "errors": []
+    },
+    "documentation_links": {
+      "command": "./scripts/ucv check all",
+      "status": "PASS (structure-only)",
+      "scope": "Rerun after adding the acceptance record and maintenance link; historical notices retained."
+    }
+  },
+  "status": "PASS",
+  "failed_checks": []
+}

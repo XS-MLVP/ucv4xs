@@ -67,8 +67,8 @@ PYTHONPATH=src python3.12 -m ucv setup --profile full --jobs 8
 CIRCT 的 `firtool-1.149.0` 只发布 `linux-x64` 与 `macos-arm64`，**没有 linux-arm64**。
 因此在 aarch64 上从 Chisel 生成 RTL 需要额外准备，二选一：
 
-1. **使用已发布 RTL 盘**（推荐）：`public-e716c7658`（`xiangshan-e716c7658`）与
-   `public-a0c2a26cb` 已登记在 `baselines/rtl-releases.json`，默认
+1. **使用已发布 RTL 盘**（推荐）：`public-292ba8ef6`（`xiangshan-292ba8ef6`）、
+   `public-e716c7658` 与 `public-a0c2a26cb` 已登记在 `baselines/rtl-releases.json`，默认
    `ucv prepare <suite>` 就会取包，不调用 firtool；`--rtl-source release` 可显式指定。
 2. **自建 firtool**：把本机编译的 firtool 路径写进 `.ucv/local.json` 的 `firtool`，
    `ucv setup --profile full` 会复制并校验它是本机架构的 ELF。

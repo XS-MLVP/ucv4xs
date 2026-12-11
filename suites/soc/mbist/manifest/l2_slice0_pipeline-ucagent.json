@@ -1,0 +1,1015 @@
+{
+  "schema_version": 1,
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "mbist",
+    "dut": "l2_slice0_pipeline",
+    "module_id": "M-d4e79a1206d1",
+    "top": "L2Slice",
+    "baseline": {
+      "name": "public-292ba8ef6",
+      "commit": "292ba8ef6aa8095595a480d08030cbfbd1947259",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/l2_slice0_pipeline",
+      "design_spec": "docs/spec/design/l2_slice0_pipeline.md",
+      "verification_spec": "docs/spec/verification/l2_slice0_pipeline.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_path": "task_lineage",
+    "lineage_complete": true,
+    "node_mapping_path": "node_mapping",
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "Artifact and provenance acceptance. Open leaf requirements and integration contracts are not signed off; repository regression is separate from the signed run."
+  },
+  "task_lineage": [
+    {
+      "task": "task-000024",
+      "master": "loopback:8800",
+      "client_id": "18f9ce5a9467454697a40a3b9c3b09b3",
+      "role": "accepted RTL2Spec input",
+      "validation_sha256": "c0bada52044a409c00be7cd2c0264e4279dab6b2eeaddefd5f277fe693cbf9d5",
+      "validation_signature": "0fdde7c5e705449e9ec4d0c66856daacffc6f8dd059cb5865042f6bdc522ed52",
+      "path": "$UCV_UCAGENT_MASTER_ROOT/task-000024/workspace/output-master-20261208/validation.json"
+    },
+    {
+      "task": "task-000097",
+      "master": "loopback:8800",
+      "client_id": "dee2ca122f8d4f7aae4b684ca0efa156",
+      "archive": "$UCV_UCAGENT_MASTER_ROOT/.ucagent/master_db/task_history/task-000097/dee2ca122f8d4f7aae4b684ca0efa156/accepted",
+      "master_receipt_sha256": "76915d11c57a801ebd02b2291e872279857a41a879ed2e76cef6dc539428a590",
+      "delivery_sha256": "9ff43986102bb5e7eddd7f8bb1121cbb153acf135ccc0913819217f6cd8aa377",
+      "master_outcome": "succeeded",
+      "master_evidence": "accepted",
+      "receipt_artifacts_verified": 128,
+      "stages_resolved": 39
+    }
+  ],
+  "locked_inputs": {
+    "document_mode": "provided",
+    "documents": {
+      "inputs/rtl2spec/L2Slice_design_document_zh.md": "9226f2b5ca4fb9bc7fb40d3d329837b126ee20da935311f6080bbbcfadbcade2",
+      "inputs/rtl2spec/L2Slice_document_quality_review.md": "83fadba35bd71ed4a7381a765f106e52a465b4710eba07aea4ed514ea39be19c",
+      "inputs/docs/l2-slice0-mbist-boundary.md": "3c25f4383523fa6708643088a156e7c39eb3c72db1ba7c6c67df811cd36b7326"
+    },
+    "rtl": {
+      "inputs/rtl/L2Slice.sv": "bee598806e028be9fde6fb8749e6d8173b1d7c7c518a840eb853bcf8a5e37cbd"
+    },
+    "input_provenance_sha256": "83ba42274360f55f6a46dbe4d8888cae4fa173d4645574e2300138e317864310"
+  },
+  "signed_delivery": {
+    "run": "results/20261210T014128Z-09f7119d",
+    "seed": 1,
+    "signed_receipt": "dc5142f72991d418e470a0155ad26500ffe620dfc94f41254c488ee402fc80d5",
+    "source_identity": {
+      "files": 50,
+      "sha256": "fe24fddc2868ba0340c253120302334740607dd88e3f19458c56b35824e97693"
+    },
+    "native_build_ids": [
+      "e330cdb3022f5b024da7cd22ea502b1d0c7fa31d38d41e6dc1e8930b792734ff"
+    ],
+    "case_counts": {
+      "all": {
+        "outcomes": {
+          "PASS": 186
+        },
+        "total": 186
+      },
+      "functional": {
+        "outcomes": {
+          "PASS": 147
+        },
+        "total": 147
+      },
+      "selftest": {
+        "outcomes": {
+          "PASS": 39
+        },
+        "total": 39
+      }
+    },
+    "semantic_verdict": "INCOMPLETE",
+    "functional_coverage": 100.0,
+    "native_coverage": {
+      "line": {
+        "raw": {
+          "coverage": 75.0,
+          "hit": 33,
+          "found": 44,
+          "state": "collected"
+        },
+        "judged": {
+          "effective_coverage": 100.0,
+          "eligible_points": 33,
+          "justified_points": 11,
+          "optional_points": 0,
+          "state": "met",
+          "threshold": 99
+        }
+      },
+      "branch": {
+        "raw": {
+          "coverage": 90.0,
+          "hit": 9,
+          "found": 10,
+          "state": "collected"
+        },
+        "judged": {
+          "effective_coverage": 100.0,
+          "eligible_points": 9,
+          "justified_points": 1,
+          "optional_points": 0,
+          "state": "met",
+          "threshold": 99
+        }
+      },
+      "toggle": {
+        "raw": {
+          "coverage": 100.0,
+          "hit": 2323,
+          "found": 2323,
+          "state": "collected"
+        },
+        "judged": {
+          "effective_coverage": 100.0,
+          "eligible_points": 2323,
+          "justified_points": 0,
+          "optional_points": 0,
+          "state": "met",
+          "threshold": 90
+        }
+      }
+    },
+    "open_requirements": [
+      "P-SELECT",
+      "P-PAYLOAD",
+      "P-ACK",
+      "P-RETURN",
+      "P-RESET"
+    ],
+    "scope_exclusions": [
+      "SC-GAP-CTRL",
+      "SC-GAP-ACK",
+      "SC-GAP-RETURN",
+      "SC-GAP-RESET",
+      "SC-GAP-X",
+      "SC-GAP-EXEC",
+      "SC-SCOPE-L2",
+      "SC-SCOPE-ARRAY",
+      "static:S-L2S0-ACK-01",
+      "static:S-L2S0-RETURN-01"
+    ],
+    "issues": [],
+    "order": 49,
+    "signed_waveforms": 0
+  },
+  "archived_sha256": {
+    "docs/README.md": "5809a5f6fc795e2dd9333b6e3c3a42bf6bb14f1c07ec18b7e44e9e92117f5daf",
+    "docs/bugs/issue-template.md": "47b09dcf9b65f97172528c0c838d47de52d9b880c66a4723a680768c76a00da7",
+    "docs/delivery-summary.json": "9ff43986102bb5e7eddd7f8bb1121cbb153acf135ccc0913819217f6cd8aa377",
+    "docs/reviews/l2_slice0_pipeline-handoff-inventory.md": "3b0d3ff8b9e9262c54e1a0e79f0d8efa9fb10e8b81e7146d26812c309473f3fb",
+    "docs/reviews/l2_slice0_pipeline-stage-evidence.md": "256dda182d81ea0858a3f039b13418f5e998d7e5b4d04a816fb7ee29347d66f6",
+    "docs/reviews/l2_slice0_pipeline-stage14-review.md": "fe1cf29408f894a4b503c600e30c7d09c71c71ff2d2ad37dfd736562b9db926b",
+    "docs/reviews/l2_slice0_pipeline-static-review.md": "de61d575b0db50cb70812536b938b0ba5edcaf204ea82353f668fc934c05a472",
+    "docs/spec/design/l2_slice0_pipeline.md": "05c4a14c372409f25fa167155052bd39d2b7a79334ebb30cfc2fc60e4c604c60",
+    "docs/spec/verification/l2_slice0_pipeline-line-map.md": "234d696390b8589d77ae4a6a824b921695fd01d3a0e1f7d876f0e4d86628986e",
+    "docs/spec/verification/l2_slice0_pipeline.md": "520727f07574b3a9ba845bdd10d4f90bfa24556b0c6fbe7de50d0383872df5e2",
+    "pytest.ini": "fe4c9454d9a920a5abf167f44b3b1c10886b4e58517b816ebbf78e2e1295ace5",
+    "results/20261210T014128Z-09f7119d/cases.json": "4821073e36d9377e0bd62847ed6475fdaeff5bb556aa6eba207cf57b9c560c75",
+    "results/20261210T014128Z-09f7119d/receipt.json": "857fbcbf84b75d48ed9942230a1b77bdb58302a96ecd7114bb3a3542869c9da7",
+    "results/input_inventory.json": "d1bf02c26d108d0adbf73f93d50e954c46ceb34fdc17f750e0985a11d07c7c01",
+    "toffee.toml": "83d6922dd74ed1659963e6bdc6249e149af14af43d405dc5d3f1f25348ef0753",
+    "workspace.json": "c081422d99ad9c086840b588f17a96b045428c0e59372b5e95a9674d2ce6a351",
+    "checker.py": "9dd22537702b2a9d6955044dd90e257b0d4ea22af65d7a87447072e965b8a4b5",
+    "coverage.py": "f6f05b58717efc7f37320c44e95b735e0a91bb0992e131072a99c43d242bd549",
+    "env/__init__.py": "2ea3fd7dc9801ceae920f10c5c111dfc5d8a5ae3e04fa6833703842855080b41",
+    "env/agent.py": "52c0cec42a4c648f9070cf882b1ad1a7f7e9112a20362e11f344136778e3d880",
+    "env/backend.py": "c6bb0839ecc29b3ae4c28ff7788dee80a693268df91164f909e9b2448c9447dd",
+    "env/bundle.py": "5ed5e9aa8e4ef885820878961b5a1b5afa8e773b7f026240b2ca24c0465d54ef",
+    "env/driver.py": "a00f208559af26378afad78ca3c7daca5a165a72838171bb75ef3f95ba1a806a",
+    "env/monitor.py": "77fbf34dafd5553f3248b6d5641e48c4ece1ea26a062b66dae7b5b3495103e0b",
+    "model.py": "3ebe75ca7f125375a51bfb43e50b789161aa285268d4c6b1095965e0aa160829",
+    "tests/test_api.py": "effaea4b8f56c0588aa5433bf17f7e48e10843f4f7c75aa00af665cf232a5504",
+    "tests/test_bundle.py": "f54314611641097af6710266e2b330f1498ac90b121394155e5f446c53b362a0",
+    "tests/test_coverage.py": "f9cb3fe8488aff7f4046e63fa612beef805c2c8faacfc352272b5875686917d9",
+    "tests/test_env.py": "83a95a85bcff62505298f064fe4e4a0c526b22c9cd25e713f18b922b3bcbf25c",
+    "tests/test_leaf_scenarios.py": "379044b7576ce2ce2213a9b6d3bf5dcf338a7b98bf0b588fd757222816fae2ce",
+    "tests/test_model.py": "509ac0536e6b9f46b5b56738439768cad076d087316e465a7c198dc826358537",
+    "transactions.py": "922eea9fc770e5c7c0f8bb90e8d747ac3cbcb59d48bf83d8058e8f2240dbf56c",
+    "conftest.py": "8aad85d4f467c942b9a0a69c0079380f54f4ab0a2f757bf0026afaf1a2d03546"
+  },
+  "node_mapping": {
+    "tests/test_api.py::test_fixed_leaf_history": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_api.py::test_fixed_leaf_history",
+      "signed_status": "PASS"
+    },
+    "tests/test_bundle.py::test_bundle_rejects_broken_native_view[mbist_array-mbist_be-mbist_array: expected input.*width=8]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_bundle.py::test_bundle_rejects_broken_native_view[mbist_array-mbist_be-mbist_array: expected input.*width=8]",
+      "signed_status": "PASS"
+    },
+    "tests/test_bundle.py::test_bundle_rejects_broken_native_view[mbist_req-None-missing=.*mbist_req]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_bundle.py::test_bundle_rejects_broken_native_view[mbist_req-None-missing=.*mbist_req]",
+      "signed_status": "PASS"
+    },
+    "tests/test_bundle.py::test_bundle_rejects_broken_native_view[mbist_req-mbist_ack-mbist_req: expected input]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_bundle.py::test_bundle_rejects_broken_native_view[mbist_req-mbist_ack-mbist_req: expected input]",
+      "signed_status": "PASS"
+    },
+    "tests/test_bundle.py::test_native_bundle_ownership": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_bundle.py::test_native_bundle_ownership",
+      "signed_status": "PASS"
+    },
+    "tests/test_coverage.py::test_coverage_sampling": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_coverage.py::test_coverage_sampling",
+      "signed_status": "PASS"
+    },
+    "tests/test_env.py::test_leaf_input_construction": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_env.py::test_leaf_input_construction",
+      "signed_status": "PASS"
+    },
+    "tests/test_env.py::test_native_leaf_phases": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_env.py::test_native_leaf_phases",
+      "signed_status": "PASS"
+    },
+    "tests/test_env.py::test_obligations_reject_early_wrong_phase_and_incomplete_samples": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_env.py::test_obligations_reject_early_wrong_phase_and_incomplete_samples",
+      "signed_status": "PASS"
+    },
+    "tests/test_env.py::test_public_api_admission_and_reset_windows": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_env.py::test_public_api_admission_and_reset_windows",
+      "signed_status": "PASS"
+    },
+    "tests/test_env.py::test_wrong_expected_rejected[async-reset-word-mbist_outdata-0-window]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_env.py::test_wrong_expected_rejected[async-reset-word-mbist_outdata-0-window]",
+      "signed_status": "PASS"
+    },
+    "tests/test_env.py::test_wrong_expected_rejected[new-route-return-mbist_outdata-87112285931760246646623899502532662133338-edge]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_env.py::test_wrong_expected_rejected[new-route-return-mbist_outdata-87112285931760246646623899502532662133338-edge]",
+      "signed_status": "PASS"
+    },
+    "tests/test_env.py::test_wrong_expected_rejected[outside-array-toNextPipeline_0_array-17-edge]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_env.py::test_wrong_expected_rejected[outside-array-toNextPipeline_0_array-17-edge]",
+      "signed_status": "PASS"
+    },
+    "tests/test_env.py::test_wrong_expected_rejected[unselected-ack-mbist_ack-0-edge]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_env.py::test_wrong_expected_rejected[unselected-ack-mbist_ack-0-edge]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_ack_request_edges_and_low_ack_updates[low-ack-overwrite]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_ack_request_edges_and_low_ack_updates[low-ack-overwrite]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_ack_request_edges_and_low_ack_updates[request-transitions]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_ack_request_edges_and_low_ack_updates[request-transitions]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_ack_truth_table_across_qualification_histories[req-high-directory]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_ack_truth_table_across_qualification_histories[req-high-directory]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_ack_truth_table_across_qualification_histories[req-high-empty]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_ack_truth_table_across_qualification_histories[req-high-empty]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_ack_truth_table_across_qualification_histories[req-high-in-range-broadcast]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_ack_truth_table_across_qualification_histories[req-high-in-range-broadcast]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_ack_truth_table_across_qualification_histories[req-high-outside-broadcast]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_ack_truth_table_across_qualification_histories[req-high-outside-broadcast]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_ack_truth_table_across_qualification_histories[req-high-storage]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_ack_truth_table_across_qualification_histories[req-high-storage]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_ack_truth_table_across_qualification_histories[req-low-directory]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_ack_truth_table_across_qualification_histories[req-low-directory]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_ack_truth_table_across_qualification_histories[req-low-empty]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_ack_truth_table_across_qualification_histories[req-low-empty]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_ack_truth_table_across_qualification_histories[req-low-in-range-broadcast]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_ack_truth_table_across_qualification_histories[req-low-in-range-broadcast]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_ack_truth_table_across_qualification_histories[req-low-outside-broadcast]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_ack_truth_table_across_qualification_histories[req-low-outside-broadcast]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_ack_truth_table_across_qualification_histories[req-low-storage]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_ack_truth_table_across_qualification_histories[req-low-storage]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[broadcast-en-00]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[broadcast-en-00]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[broadcast-en-01]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[broadcast-en-01]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[broadcast-en-10]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[broadcast-en-10]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[broadcast-en-11]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[broadcast-en-11]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[idle-en-00]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[idle-en-00]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[idle-en-01]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[idle-en-01]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[idle-en-10]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[idle-en-10]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[idle-en-11]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[idle-en-11]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[miss-en-00]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[miss-en-00]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[miss-en-01]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[miss-en-01]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[miss-en-10]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[miss-en-10]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[miss-en-11]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[miss-en-11]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[request-en-00-storage-to-directory]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[request-en-00-storage-to-directory]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[request-en-00]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[request-en-00]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[request-en-01]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[request-en-01]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[request-en-10]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[request-en-10]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[request-en-11]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_enable_cross_and_zero_enable_switches[request-en-11]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[all-one]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[all-one]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[all-zero]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[all-zero]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[base]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[base]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[broadcast-high-array-bit]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[broadcast-high-array-bit]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[byte_enable-bit-0]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[byte_enable-bit-0]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[byte_enable-bit-1]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[byte_enable-bit-1]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[byte_enable-bit-7]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[byte_enable-bit-7]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[directory-only]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[directory-only]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[read_address-bit-10]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[read_address-bit-10]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[read_address-bit-12]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[read_address-bit-12]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[read_address-bit-9]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[read_address-bit-9]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[storage-only]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[storage-only]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[write_address-bit-10]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[write_address-bit-10]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[write_address-bit-12]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[write_address-bit-12]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[write_address-bit-9]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[write_address-bit-9]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[write_data-bit-136]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[write_data-bit-136]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[write_data-bit-137]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[write_data-bit-137]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[write_data-bit-147]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_payload_width_bit_pairs_and_unqualified_route[write_data-bit-147]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_reset_clears_command_and_retains_or_updates_read_word[asserted]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_reset_clears_command_and_retains_or_updates_read_word[asserted]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_reset_clears_command_and_retains_or_updates_read_word[released-control]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_reset_clears_command_and_retains_or_updates_read_word[released-control]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_reset_release_recovers_from_held_and_cleared_words[directory-first-cleared-word]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_reset_release_recovers_from_held_and_cleared_words[directory-first-cleared-word]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_reset_release_recovers_from_held_and_cleared_words[directory-first-held-word]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_reset_release_recovers_from_held_and_cleared_words[directory-first-held-word]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_reset_release_recovers_from_held_and_cleared_words[storage-first-cleared-word]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_reset_release_recovers_from_held_and_cleared_words[storage-first-cleared-word]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_reset_release_recovers_from_held_and_cleared_words[storage-first-held-word]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_reset_release_recovers_from_held_and_cleared_words[storage-first-held-word]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_return_broadcast_uses_one_old_array_route[broadcast-old-dual-old-directory]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_return_broadcast_uses_one_old_array_route[broadcast-old-dual-old-directory]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_return_broadcast_uses_one_old_array_route[broadcast-old-dual-old-storage]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_return_broadcast_uses_one_old_array_route[broadcast-old-dual-old-storage]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_return_broadcast_uses_one_old_array_route[broadcast-old-single-old-directory]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_return_broadcast_uses_one_old_array_route[broadcast-old-single-old-directory]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_return_broadcast_uses_one_old_array_route[broadcast-old-single-old-storage]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_return_broadcast_uses_one_old_array_route[broadcast-old-single-old-storage]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_return_broadcast_uses_one_old_array_route[request-old-dual-old-directory]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_return_broadcast_uses_one_old_array_route[request-old-dual-old-directory]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_return_broadcast_uses_one_old_array_route[request-old-dual-old-storage]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_return_broadcast_uses_one_old_array_route[request-old-dual-old-storage]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_return_broadcast_uses_one_old_array_route[request-old-single-old-directory]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_return_broadcast_uses_one_old_array_route[request-old-single-old-directory]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_return_broadcast_uses_one_old_array_route[request-old-single-old-storage]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_return_broadcast_uses_one_old_array_route[request-old-single-old-storage]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_return_low_ack_nonactivity_holds_then_active_empty_clears[active-empty-old-directory]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_return_low_ack_nonactivity_holds_then_active_empty_clears[active-empty-old-directory]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_return_low_ack_nonactivity_holds_then_active_empty_clears[active-empty-old-storage]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_return_low_ack_nonactivity_holds_then_active_empty_clears[active-empty-old-storage]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_return_low_ack_nonactivity_holds_then_active_empty_clears[inactive-miss-old-directory]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_return_low_ack_nonactivity_holds_then_active_empty_clears[inactive-miss-old-directory]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_return_low_ack_nonactivity_holds_then_active_empty_clears[inactive-miss-old-storage]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_return_low_ack_nonactivity_holds_then_active_empty_clears[inactive-miss-old-storage]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_return_uses_old_route_and_current_tagged_frame": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_return_uses_old_route_and_current_tagged_frame",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[adjacent-crossings]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[adjacent-crossings]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-00]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-00]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-01]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-01]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-02]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-02]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-03]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-03]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-04]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-04]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-05]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-05]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-06]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-06]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-07]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-07]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-08]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-08]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-09]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-09]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-0a]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-0a]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-0b]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-0b]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-0c]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-0c]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-0d]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-0d]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-0e]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-0e]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-0f]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-0f]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-10]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-10]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-11]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-11]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-12]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-12]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-13]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-13]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-14]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-14]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-15]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-15]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-16]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-16]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-17]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-17]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-18]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-18]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-19]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-19]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-1a]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-1a]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-1b]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-1b]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-1c]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-1c]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-1d]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-1d]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-1e]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-1e]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-1f]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-1f]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-20]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-20]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-21]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-21]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-22]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-22]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-23]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-23]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-24]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-24]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-25]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-25]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-26]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-26]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-27]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-27]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-28]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-28]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-29]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-29]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-2a]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-2a]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-2b]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-2b]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-2c]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-2c]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-2d]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-2d]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-2e]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-2e]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-2f]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-2f]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-30]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-30]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-31]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-31]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-32]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-32]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-33]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-33]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-34]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-34]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-35]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-35]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-36]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-36]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-37]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-37]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-38]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-38]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-39]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-39]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-3a]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-3a]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-3b]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-3b]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-3c]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-3c]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-3d]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-3d]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-3e]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-3e]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[array-3f]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[array-3f]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_array_ranges[high-bit-crossing]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_array_ranges[high-bit-crossing]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_broadcast_with_low_request[off-directory]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_broadcast_with_low_request[off-directory]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_broadcast_with_low_request[off-outside]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_broadcast_with_low_request[off-outside]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_broadcast_with_low_request[off-storage]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_broadcast_with_low_request[off-storage]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_broadcast_with_low_request[on-directory]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_broadcast_with_low_request[on-directory]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_broadcast_with_low_request[on-outside]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_broadcast_with_low_request[on-outside]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_broadcast_with_low_request[on-storage]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_broadcast_with_low_request[on-storage]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_holds_four_histories[idle-directory]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_holds_four_histories[idle-directory]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_holds_four_histories[idle-in-range-broadcast]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_holds_four_histories[idle-in-range-broadcast]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_holds_four_histories[idle-outside-broadcast]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_holds_four_histories[idle-outside-broadcast]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_holds_four_histories[idle-storage]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_holds_four_histories[idle-storage]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_holds_four_histories[miss-directory]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_holds_four_histories[miss-directory]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_holds_four_histories[miss-in-range-broadcast]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_holds_four_histories[miss-in-range-broadcast]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_holds_four_histories[miss-outside-broadcast]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_holds_four_histories[miss-outside-broadcast]",
+      "signed_status": "PASS"
+    },
+    "tests/test_leaf_scenarios.py::test_select_holds_four_histories[miss-storage]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py::test_select_holds_four_histories[miss-storage]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_checker_enforces_read_word_domain[omitted-at-zero]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_model.py::test_checker_enforces_read_word_domain[omitted-at-zero]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_checker_enforces_read_word_domain[reported-too-soon]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_model.py::test_checker_enforces_read_word_domain[reported-too-soon]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_checker_rejects_drive_mismatch_before_prediction[edge-after]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_model.py::test_checker_rejects_drive_mismatch_before_prediction[edge-after]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_checker_rejects_drive_mismatch_before_prediction[edge-before]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_model.py::test_checker_rejects_drive_mismatch_before_prediction[edge-before]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_checker_rejects_drive_mismatch_before_prediction[window]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_model.py::test_checker_rejects_drive_mismatch_before_prediction[window]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_fixed_answers_reject_wrong_rules[asynchronous-word-clear]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_model.py::test_fixed_answers_reject_wrong_rules[asynchronous-word-clear]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_fixed_answers_reject_wrong_rules[current-request-ack]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_model.py::test_fixed_answers_reject_wrong_rules[current-request-ack]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_fixed_answers_reject_wrong_rules[early-edge]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_model.py::test_fixed_answers_reject_wrong_rules[early-edge]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_fixed_answers_reject_wrong_rules[early-word]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_model.py::test_fixed_answers_reject_wrong_rules[early-word]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_fixed_answers_reject_wrong_rules[exchange-addresses]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_model.py::test_fixed_answers_reject_wrong_rules[exchange-addresses]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_fixed_answers_reject_wrong_rules[low-ack-backpressure]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_model.py::test_fixed_answers_reject_wrong_rules[low-ack-backpressure]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_fixed_answers_reject_wrong_rules[masked-array-alias]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_model.py::test_fixed_answers_reject_wrong_rules[masked-array-alias]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_fixed_answers_reject_wrong_rules[new-route-0-to-1]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_model.py::test_fixed_answers_reject_wrong_rules[new-route-0-to-1]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_fixed_answers_reject_wrong_rules[new-route-1-to-0]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_model.py::test_fixed_answers_reject_wrong_rules[new-route-1-to-0]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_fixed_answers_reject_wrong_rules[previous-return-frame]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_model.py::test_fixed_answers_reject_wrong_rules[previous-return-frame]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_fixed_answers_reject_wrong_rules[read-enable-gate]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_model.py::test_fixed_answers_reject_wrong_rules[read-enable-gate]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_fixed_answers_reject_wrong_rules[reset-blocks-active-word-write]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_model.py::test_fixed_answers_reject_wrong_rules[reset-blocks-active-word-write]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_fixed_answers_reject_wrong_rules[routed-ack]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_model.py::test_fixed_answers_reject_wrong_rules[routed-ack]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_fixed_answers_reject_wrong_rules[sign-extension]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_model.py::test_fixed_answers_reject_wrong_rules[sign-extension]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_fixed_answers_reject_wrong_rules[synchronous-command-clear]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_model.py::test_fixed_answers_reject_wrong_rules[synchronous-command-clear]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_fixed_answers_reject_wrong_rules[unselected-payload-gated]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_model.py::test_fixed_answers_reject_wrong_rules[unselected-payload-gated]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_fixed_answers_reject_wrong_rules[zero-word-omitted]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_model.py::test_fixed_answers_reject_wrong_rules[zero-word-omitted]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_low_request_broadcast_slices_and_isolates_history[base]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_model.py::test_low_request_broadcast_slices_and_isolates_history[base]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_low_request_broadcast_slices_and_isolates_history[bit-137]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_model.py::test_low_request_broadcast_slices_and_isolates_history[bit-137]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_model_phase_history_and_reset[clear-word]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_model.py::test_model_phase_history_and_reset[clear-word]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_model_phase_history_and_reset[hold-word]": {
+      "node": "testbenches/l2_slice0_pipeline/tests/test_model.py::test_model_phase_history_and_reset[hold-word]",
+      "signed_status": "PASS"
+    }
+  },
+  "schema2_migration": {
+    "replaced_scaffold": "testbenches/l2_slice0_pipeline/tests/test_l2_slice_smoke.py::test_smoke",
+    "smoke": "testbenches/l2_slice0_pipeline/tests/test_api.py::test_fixed_leaf_history",
+    "fixture_names": {
+      "reference_model": "l2_slice0_pipeline_reference_model",
+      "native_dut": "l2_slice0_pipeline_native_dut",
+      "env": "l2_slice0_pipeline_env"
+    },
+    "changes": [
+      "Move the task-specific fixture plugin under tests; keep one suite pytest root and DUT-scoped fixture names.",
+      "Use the repository Picker export and UCV_SEED. Keep the managed Toffee native registration and case lifecycle.",
+      "Route simulator waveforms to the case temporary directory; do not treat them as signed task artifacts.",
+      "Use the qualified coverage adapter instead of mutating sys.path."
+    ],
+    "current_source_sha256": {
+      "testbenches/l2_slice0_pipeline/README.md": "0c662488d3c70d648b35c9b3ec29a1d4423c8fef716c0af354dea1c795cf2f03",
+      "testbenches/l2_slice0_pipeline/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "testbenches/l2_slice0_pipeline/checker.py": "9dd22537702b2a9d6955044dd90e257b0d4ea22af65d7a87447072e965b8a4b5",
+      "testbenches/l2_slice0_pipeline/coverage.py": "f6f05b58717efc7f37320c44e95b735e0a91bb0992e131072a99c43d242bd549",
+      "testbenches/l2_slice0_pipeline/env/__init__.py": "2ea3fd7dc9801ceae920f10c5c111dfc5d8a5ae3e04fa6833703842855080b41",
+      "testbenches/l2_slice0_pipeline/env/agent.py": "52c0cec42a4c648f9070cf882b1ad1a7f7e9112a20362e11f344136778e3d880",
+      "testbenches/l2_slice0_pipeline/env/backend.py": "c6bb0839ecc29b3ae4c28ff7788dee80a693268df91164f909e9b2448c9447dd",
+      "testbenches/l2_slice0_pipeline/env/bundle.py": "5ed5e9aa8e4ef885820878961b5a1b5afa8e773b7f026240b2ca24c0465d54ef",
+      "testbenches/l2_slice0_pipeline/env/driver.py": "a00f208559af26378afad78ca3c7daca5a165a72838171bb75ef3f95ba1a806a",
+      "testbenches/l2_slice0_pipeline/env/monitor.py": "77fbf34dafd5553f3248b6d5641e48c4ece1ea26a062b66dae7b5b3495103e0b",
+      "testbenches/l2_slice0_pipeline/model.py": "3ebe75ca7f125375a51bfb43e50b789161aa285268d4c6b1095965e0aa160829",
+      "testbenches/l2_slice0_pipeline/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "testbenches/l2_slice0_pipeline/tests/fixtures.py": "2e3e76c6a39c3b4ad260cff452e426b85b58891bf831d7725e14318e40f881e0",
+      "testbenches/l2_slice0_pipeline/tests/test_api.py": "179726cb6b636d1605d4a408832298b468f2f2f1006bc75e6e8621dc797c0910",
+      "testbenches/l2_slice0_pipeline/tests/test_bundle.py": "d07c6e689bf05dd548ff5a5211cef3ed29be93fc8b51df19355d7ff2e9773d79",
+      "testbenches/l2_slice0_pipeline/tests/test_coverage.py": "9003d7cbeb071090376a8cbe05d04724b8ac933d05fb4c2a6e350ca090aac545",
+      "testbenches/l2_slice0_pipeline/tests/test_env.py": "33938a3c41e8010f603c50930e9bf856d2f250a7571ffec10e24d1ef80f04b1d",
+      "testbenches/l2_slice0_pipeline/tests/test_leaf_scenarios.py": "97a9bbdc84b0a3e00811294563a7e60fc3f6f7f4103d2ae36bc857ec80cd71c0",
+      "testbenches/l2_slice0_pipeline/tests/test_model.py": "2a9521386f28652fb65bd44a00363a315797b71c6bc74b07536c6f0233c77a83",
+      "testbenches/l2_slice0_pipeline/transactions.py": "922eea9fc770e5c7c0f8bb90e8d747ac3cbcb59d48bf83d8058e8f2240dbf56c"
+    },
+    "current_main_spec_sha256": {
+      "design_spec": "7e638d7cfe40345b6cad1fee8404b3ef8aef7bdcde8bc02f2dba7f598ea0f298",
+      "verification_spec": "b8a8ae2f45d33b6c689438fed4327db05970d96b7c1c14185d8cca67f9f8df43"
+    }
+  },
+  "repository_regression": {
+    "output": "results/merge-ut-20261211T073717Z-mbist-l2_slice0_pipeline",
+    "seed": 1,
+    "workers": 1,
+    "run_status": "PASS",
+    "case_counts": {
+      "PASS": 186
+    },
+    "hashes": {
+      "run.json": "e80273d232a6d1b809ae36580416229254120cfedc7abe9fb54217afcdba5f0f",
+      "summary.json": "9ea6e94848f1b8ea1504fba74e4d5c12baa478405e64518873832425f4c2da0f",
+      "cases/mbist/cases.json": "7127ce8c8987e9423646e6f3625d2f7ff41e1e0a090990ba7062a53f7ac20518",
+      "mbist-builds.json": "cd33979b516610ebe7bb83b10da22e59550c6badfe97480a91d765e1371c9bef",
+      "logs/mbist.log": "805b4a9027b4eaac48080921bd3e911c003f298268f9259a3fd97aa8bac7df2d"
+    },
+    "native_build": "7fbe5e3bc2186ed701af7b6aee28d969255fb5938699170cd51bea2a2a4cdbe9",
+    "rtl_matches_locked_inputs": true,
+    "all_signed_nodes_and_verdicts_preserved": true,
+    "semantic_scope": "Repository case results only; signed product verdict remains INCOMPLETE."
+  },
+  "supplemental_evidence_sha256": {}
+}

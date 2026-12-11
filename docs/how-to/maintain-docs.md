@@ -91,7 +91,10 @@ DUT 的 `testbenches/<testbench>/README.md` 是 schema2 的工作入口：链接
 4. 修改问题记录或 DUT/shared 入口后执行 `ucv docs <suite> --write`，刷新问题汇总与各 README
    的生成区块。
 5. 执行 `ucv check <suite>`，运行与实际变更相关的检查。
-6. PR 描述记录本次修改摘要，Git 保存修改历史。运行结果链接到对应证据。
+6. DUT 已完成并准备合并时，确认只登记一份设计主规格、一份验证主规格和一份
+   `source_manifest`，执行 `ucv accept <suite> --dut <dut>`。保存门检列出的完整规格文件
+   SHA-256；同 DUT 增量更新原文件和原清单，不另建平行主规格。
+7. PR 描述记录本次修改摘要，Git 保存修改历史。运行结果链接到对应证据。
 
 人和 AI 使用相同流程。路径解析、目录创建、release 获取、关联检查和结果统计由 `ucv`
 承担；工程师负责行为定义、独立预期、语义 review 与缺陷归因。

@@ -36,7 +36,7 @@
 | soc | [aia](suites/soc/aia/README.md)、[plic](suites/soc/plic/README.md)、[debug](suites/soc/debug/README.md)、[timer](suites/soc/timer/README.md)、[clock_reset](suites/soc/clock_reset/README.md)、[mbist](suites/soc/mbist/README.md) |
 | vector | [vagq](suites/vector/vagq/README.md)，独立 internal 基线 |
 
-公开根基线为 `public-e716c7658`（`e716c765824900ff78816b92ac827fd4aa2cab35`）；
+公开根基线为 `public-292ba8ef6`（`292ba8ef6aa8095595a480d08030cbfbd1947259`）；
 VAGQ 显式使用 `internal-d4566d58a`。各工程设计规格索引登记 Chisel / RTL / 实例映射。
 `ftq/commit_queue` 和 `mmu/tlbn` 的历史 top 在新基线缺失，保留实现并明确待适配。
 
@@ -87,8 +87,8 @@ VAGQ 显式使用 `internal-d4566d58a`。各工程设计规格索引登记 Chise
 
 ## 快速开始：BPU/MainBTB 示例
 
-资源导航只需要 Python 3.12；源码获取需要 Git。当前 `public-e716c7658` 已有锁定的
-RTL release（`xiangshan-e716c7658`），默认直接取用；只有显式 `--rtl-source source`
+资源导航只需要 Python 3.12；源码获取需要 Git。当前 `public-292ba8ef6` 已有锁定的
+RTL release（`xiangshan-292ba8ef6`），默认直接取用；只有显式 `--rtl-source source`
 才需要 Java 17 生成。
 仿真支持 Linux 与 macOS（x86_64 / aarch64），宿主需提供 Make、CMake、C++20 编译器、
 SWIG ≥ 4.2、Autoconf/Flex/Bison/help2man 及 zlib/lz4 开发文件。工具和 Python 环境安装在 `.tools/` 与 `.venv/`。

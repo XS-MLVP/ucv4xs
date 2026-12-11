@@ -1,0 +1,578 @@
+{
+  "schema_version": 1,
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "l2",
+    "dut": "stash_prefetcher",
+    "module_id": "M-6b67f0e62d76",
+    "top": "StashPrefetcher",
+    "baseline": {
+      "name": "public-292ba8ef6",
+      "commit": "292ba8ef6aa8095595a480d08030cbfbd1947259",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/stash_prefetcher",
+      "design_spec": "docs/spec/design/stash_prefetcher.md",
+      "verification_spec": "docs/spec/verification/stash_prefetcher.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_path": "task_lineage",
+    "lineage_complete": true,
+    "node_mapping_path": "node_mapping",
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "Artifact and provenance acceptance. Open leaf requirements and integration contracts are not signed off; repository regression is separate from the signed run."
+  },
+  "task_lineage": [
+    {
+      "task": "task-000015",
+      "master": "loopback:8800",
+      "client_id": "74548d46bd414c5997ded53fd07a5611",
+      "role": "accepted RTL2Spec input",
+      "validation_sha256": "437545f651ec1b1f0441affe5a5173489d2de8d2735a03cdc4d34291be496034",
+      "validation_signature": "0ba5680d371de28be901b7554ef949f0086c8908c3a865fbdf55d7ce425e2b5f",
+      "path": "$UCV_UCAGENT_MASTER_ROOT/task-000015/workspace/output-master-20261208/validation.json"
+    },
+    {
+      "task": "task-000092",
+      "master": "loopback:8800",
+      "client_id": "d0844e3e62f044ba8d3e9d02e1d6c4be",
+      "archive": "$UCV_UCAGENT_MASTER_ROOT/.ucagent/master_db/task_history/task-000092/d0844e3e62f044ba8d3e9d02e1d6c4be/accepted",
+      "master_receipt_sha256": "1091ea2c83513b034174ed49d3804ab148270a0634ba7ad138c6c9a73739690f",
+      "delivery_sha256": "a7e4b9b21aa73d4996babc25eceab7cd6678080ebeab3385967626219046afba",
+      "master_outcome": "succeeded",
+      "master_evidence": "accepted",
+      "receipt_artifacts_verified": 291,
+      "stages_resolved": 39
+    }
+  ],
+  "locked_inputs": {
+    "document_mode": "provided",
+    "documents": {
+      "inputs/rtl2spec/StashPrefetcher_design_document_zh.md": "690fcf78b7c7f7dee04ccdaa14c3d718e407dfe8bcf323b98c0a34ecb778c596",
+      "inputs/rtl2spec/StashPrefetcher_document_quality_review.md": "013ab3e37a35af44a983c12192342ef33b41865028514bfcb254ece2bbb783ce",
+      "inputs/docs/stash_prefetcher.md": "4461315cec2c676baaca0e1618e76a260b80b283f7235e73442b4dfe94e2b179"
+    },
+    "rtl": {
+      "inputs/rtl/FastArbiter_23.sv": "c748b442503088f85b6106dff47b52a2bcb21e70d5662ffad5fa4fd475971ccf",
+      "inputs/rtl/OverwriteQueue.sv": "3dbe7f0faea923e868cdebd9bf64de314df38895d16b8506c8bce26b560824fa",
+      "inputs/rtl/StashPrefetchEntry.sv": "27d2b74c4c7e918345abee8712dd44dc6c05ca0b4c507254353a6f2b0a844062",
+      "inputs/rtl/StashPrefetcher.sv": "69f3806cde1929371f2932278166435fe8acb6a90d7fa42cb46075a0161155c7",
+      "inputs/rtl/TwoLevelRRArbiter_11.sv": "21abcc86632a4f14a5a70005827ddc8cecb3008baccd7cd581d259323706abb6"
+    },
+    "input_provenance_sha256": "fbd0965ef1a1b9bc7ff00c7758bee383992ab665590651222b4396d6034e9cf7"
+  },
+  "signed_delivery": {
+    "run": "results/20261211T041222Z-8188653b",
+    "seed": 1,
+    "signed_receipt": "f8f892b932208ac8db1e6c704f5c850ea36536e15e0d193276f161715cb2809a",
+    "source_identity": {
+      "files": 53,
+      "sha256": "e8aae8625a5da09c5461bf995510e21e1749c2a3e27412941541fd43f0aaba2e"
+    },
+    "native_build_ids": [
+      "6503e875cd7f8e915ef8cd0b32b3dc55ea12335640e0ef485169103dc9474aab"
+    ],
+    "case_counts": {
+      "all": {
+        "outcomes": {
+          "PASS": 72
+        },
+        "total": 72
+      },
+      "functional": {
+        "outcomes": {
+          "PASS": 29
+        },
+        "total": 29
+      },
+      "selftest": {
+        "outcomes": {
+          "PASS": 43
+        },
+        "total": 43
+      }
+    },
+    "semantic_verdict": "INCOMPLETE",
+    "functional_coverage": 100.0,
+    "native_coverage": {
+      "line": {
+        "raw": {
+          "coverage": 98.4375,
+          "hit": 126,
+          "found": 128,
+          "state": "collected"
+        },
+        "judged": {
+          "effective_coverage": 100.0,
+          "eligible_points": 126,
+          "justified_points": 2,
+          "optional_points": 0,
+          "state": "met",
+          "threshold": 99
+        }
+      },
+      "branch": {
+        "raw": {
+          "coverage": 100.0,
+          "hit": 54,
+          "found": 54,
+          "state": "collected"
+        },
+        "judged": {
+          "effective_coverage": 100.0,
+          "eligible_points": 54,
+          "justified_points": 0,
+          "optional_points": 0,
+          "state": "met",
+          "threshold": 99
+        }
+      },
+      "toggle": {
+        "raw": {
+          "coverage": 73.45798931520156,
+          "hit": 3025,
+          "found": 4118,
+          "state": "collected"
+        },
+        "judged": {
+          "effective_coverage": 100.0,
+          "eligible_points": 3025,
+          "justified_points": 1093,
+          "optional_points": 0,
+          "state": "met",
+          "threshold": 90
+        }
+      }
+    },
+    "open_requirements": [
+      "P-RECV",
+      "P-QUEUE",
+      "P-ENTRY",
+      "P-TX",
+      "P-TX-ARB",
+      "P-RSP",
+      "P-RESET",
+      "P-ADDR-DOMAIN",
+      "P-QUEUE-INTENT",
+      "P-TX-PARENT",
+      "P-RSP-PARENT",
+      "P-CHI-COMP",
+      "P-PROGRESS",
+      "P-RESET-EPOCH"
+    ],
+    "scope_exclusions": [
+      "S-ADDR-DOMAIN",
+      "S-QUEUE-INTENT",
+      "S-TX-PARENT",
+      "S-RSP-PARENT",
+      "S-CHI-COMP",
+      "S-PROGRESS-CONTRACT",
+      "S-RESET-EPOCH",
+      "S-CHI-CACHE-EFFECT",
+      "static:SR-ADDR-HIGH",
+      "static:SR-QUEUE-FULL",
+      "static:SR-RSP-ID",
+      "static:SR-RSP-EARLY",
+      "static:SR-TX-WAIT",
+      "static:SR-ARB-SAVED",
+      "static:SR-RESET-EPOCH"
+    ],
+    "issues": [],
+    "order": 95,
+    "signed_waveforms": 29
+  },
+  "archived_sha256": {
+    "docs/README.md": "c5888af38f8655d5b5d56b589d82dac8e9fba86a2a774bd8e2256504abdf6f46",
+    "docs/bugs/issue-template.md": "1b11416e5c32efdb0328b162bd757147052ba498950816bcf28251a72a71c33c",
+    "docs/delivery-summary.json": "a7e4b9b21aa73d4996babc25eceab7cd6678080ebeab3385967626219046afba",
+    "docs/reviews/stash_prefetcher-handoff-inventory.md": "2d203bf19642073e007d76687d488a9ae2c6a14f01fba5d9d9fb0fdc495930c4",
+    "docs/reviews/stash_prefetcher-stage-evidence.md": "c76c52c26ff8859aeff499601ed0d75ff6447e480baab004057bd3ab4d5fd25c",
+    "docs/reviews/stash_prefetcher-static-review.md": "8fb3badd0b6e5c5d7e2202c35625ae10a4a6835023255150b05f8ac27dacf118",
+    "docs/spec/design/stash_prefetcher.md": "48c7c99c0b695cc1f16ab753835417d39eac9acde41115a4439eee5daf56f75d",
+    "docs/spec/verification/stash_prefetcher-line-map.md": "6bade5e1301f93b34189cde2acc8876c6215f927f7d99624b279fc0936b0309f",
+    "docs/spec/verification/stash_prefetcher.md": "3a9e4756e92ab7cb5e8050fe20b9c7f54a86821d91122729df5703113ee42b26",
+    "pytest.ini": "dd5c5ea8b0aea4fee4cbd1043c765547923bb8596d3d1d6456849dcfa2f303ea",
+    "results/20261211T041222Z-8188653b/cases.json": "89376e5827360f1123bf092fec1a98432d1f3ee28820416340db0ee0e0dd20bf",
+    "results/20261211T041222Z-8188653b/receipt.json": "cb3f789ef84dc89e3fb0135bd8f7d367e126eaf1c1adca8315585f3121114989",
+    "results/input_inventory.json": "91d78d6cb45bf799e22265ae7384cda4b4c795bb32be497c9901c5e17e5a5e6a",
+    "toffee.toml": "83d6922dd74ed1659963e6bdc6249e149af14af43d405dc5d3f1f25348ef0753",
+    "workspace.json": "5b2c7d349aadf5587d1d4dce4c34ddd2dd5c65e125fc8e294594e92e782b0cd8",
+    "checker.py": "13912a691fb5277d46b6c9286ab543435e21810f689ea7cf398f834084251a27",
+    "coverage.py": "2266c148217f3b1c31ccaf1f2100debd6a038d11e53f05513d91fb8ac61b08b4",
+    "env/__init__.py": "b2b8cfc4ba95297fbc2285bfc27b61d1af323e4f01e030e76cee62c2dc13d7f2",
+    "env/agent.py": "9c976f1b8c3145904f270d3f5f63ffc0eb45bd5f36fe8a6bce9efe592bd81347",
+    "env/backend.py": "5e2228cb5d5ea31c9135c56ccc5e8fa2d296d25e9eb4499eedec0825ed0ac111",
+    "env/bundle.py": "30c14d4f404b7add7760c7fa7f4cb4bfc5d645b468279daf68e1934ae70277c5",
+    "env/driver.py": "a588b651115c6584a90ad0aa6e4399625fda6096c2e0d90a735052692b0298c3",
+    "env/monitor.py": "9923d9707efa681db616c164d659f02fd17ca26c7bbc9f40e1818a84a598f29d",
+    "model.py": "7e5df91f0e9a198f9a1d5bd6ebe597b7e9c497424580e9fa2b721d5b7b32af35",
+    "tests/test_api.py": "22a3dccdbd9344119cd9ef4ab0402345b5943e8da8af2ae82cb4b0d0f25fa090",
+    "tests/test_env_binding.py": "9be6ca0ec73a96f6d9ea9f52faab7b5e6aba802968f714c77967eba2fc7e554d",
+    "tests/test_env_controls.py": "edbf8b852a276d0dcd9acc942e146fcdd96653dae5bef1dc56d32107d46e171e",
+    "tests/test_model_controls.py": "767ba98afd1640d9f6290e9b4366c71a4772dc93920e9becc4e94939f5e28610",
+    "tests/test_scenarios.py": "e29fda59cc197aee113f44d293d5eff75c994a7170cfedb9cd59bb4c9519a211",
+    "transactions.py": "9c019092aa605a9a29d5f70792584a6d68c6fefd6d9464620e8056b1d4cd238c",
+    "conftest.py": "6948b524a52274e4b0d4a39257d826fe02363bf07c8a3d17cfcbefcb0902225f"
+  },
+  "node_mapping": {
+    "tests/test_api.py::test_isolated_hint_request_response": {
+      "node": "testbenches/stash_prefetcher/tests/test_api.py::test_isolated_hint_request_response",
+      "signed_status": "PASS"
+    },
+    "tests/test_api.py::test_response_rejects_early_and_high_bit_aliases": {
+      "node": "testbenches/stash_prefetcher/tests/test_api.py::test_response_rejects_early_and_high_bit_aliases",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_binding.py::test_conflicting_input_claim_fails_and_releases": {
+      "node": "testbenches/stash_prefetcher/tests/test_env_binding.py::test_conflicting_input_claim_fails_and_releases",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_binding.py::test_live_export_shape": {
+      "node": "testbenches/stash_prefetcher/tests/test_env_binding.py::test_live_export_shape",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_controls.py::test_all_channels_share_one_edge": {
+      "node": "testbenches/stash_prefetcher/tests/test_env_controls.py::test_all_channels_share_one_edge",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_controls.py::test_backpressure_preserves_pending_uid_and_budget": {
+      "node": "testbenches/stash_prefetcher/tests/test_env_controls.py::test_backpressure_preserves_pending_uid_and_budget",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_controls.py::test_comparison_exception_releases_environment": {
+      "node": "testbenches/stash_prefetcher/tests/test_env_controls.py::test_comparison_exception_releases_environment",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_controls.py::test_coverage_adapter_isolated": {
+      "node": "testbenches/stash_prefetcher/tests/test_env_controls.py::test_coverage_adapter_isolated",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_controls.py::test_field_comparison_rejects_wrong_expected[wrong_address]": {
+      "node": "testbenches/stash_prefetcher/tests/test_env_controls.py::test_field_comparison_rejects_wrong_expected[wrong_address]",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_controls.py::test_field_comparison_rejects_wrong_expected[wrong_full_id]": {
+      "node": "testbenches/stash_prefetcher/tests/test_env_controls.py::test_field_comparison_rejects_wrong_expected[wrong_full_id]",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_controls.py::test_missing_and_duplicate_response_detected_at_distinct_checks": {
+      "node": "testbenches/stash_prefetcher/tests/test_env_controls.py::test_missing_and_duplicate_response_detected_at_distinct_checks",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_controls.py::test_public_api_separates_sampled_sent_and_completed": {
+      "node": "testbenches/stash_prefetcher/tests/test_env_controls.py::test_public_api_separates_sampled_sent_and_completed",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_controls.py::test_reset_cancellation_does_not_settle_new_epoch": {
+      "node": "testbenches/stash_prefetcher/tests/test_env_controls.py::test_reset_cancellation_does_not_settle_new_epoch",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_controls.py::test_transaction_input_validation[accept-without-permission]": {
+      "node": "testbenches/stash_prefetcher/tests/test_env_controls.py::test_transaction_input_validation[accept-without-permission]",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_controls.py::test_transaction_input_validation[address-width]": {
+      "node": "testbenches/stash_prefetcher/tests/test_env_controls.py::test_transaction_input_validation[address-width]",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_controls.py::test_transaction_input_validation[boolean-address]": {
+      "node": "testbenches/stash_prefetcher/tests/test_env_controls.py::test_transaction_input_validation[boolean-address]",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_controls.py::test_transaction_input_validation[integer-valid]": {
+      "node": "testbenches/stash_prefetcher/tests/test_env_controls.py::test_transaction_input_validation[integer-valid]",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_controls.py::test_transaction_input_validation[missing-address]": {
+      "node": "testbenches/stash_prefetcher/tests/test_env_controls.py::test_transaction_input_validation[missing-address]",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_controls.py::test_transaction_input_validation[missing-uid]": {
+      "node": "testbenches/stash_prefetcher/tests/test_env_controls.py::test_transaction_input_validation[missing-uid]",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_controls.py::test_transaction_input_validation[response-width]": {
+      "node": "testbenches/stash_prefetcher/tests/test_env_controls.py::test_transaction_input_validation[response-width]",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_controls.py::test_transaction_input_validation[unknown-field]": {
+      "node": "testbenches/stash_prefetcher/tests/test_env_controls.py::test_transaction_input_validation[unknown-field]",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_controls.py::test_transaction_input_validation[untyped-response]": {
+      "node": "testbenches/stash_prefetcher/tests/test_env_controls.py::test_transaction_input_validation[untyped-response]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_controls.py::test_address_preserves_low_48_byte_value[lsb-one]": {
+      "node": "testbenches/stash_prefetcher/tests/test_model_controls.py::test_address_preserves_low_48_byte_value[lsb-one]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_controls.py::test_address_preserves_low_48_byte_value[lsb-zero]": {
+      "node": "testbenches/stash_prefetcher/tests/test_model_controls.py::test_address_preserves_low_48_byte_value[lsb-zero]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_controls.py::test_ambiguous_wait_has_no_owner_and_fire_requires_one": {
+      "node": "testbenches/stash_prefetcher/tests/test_model_controls.py::test_ambiguous_wait_has_no_owner_and_fire_requires_one",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_controls.py::test_bad_request_vector_rejected_before_receipt[missing-exp-comp-ack]": {
+      "node": "testbenches/stash_prefetcher/tests/test_model_controls.py::test_bad_request_vector_rejected_before_receipt[missing-exp-comp-ack]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_controls.py::test_bad_request_vector_rejected_before_receipt[wrong-allow-retry]": {
+      "node": "testbenches/stash_prefetcher/tests/test_model_controls.py::test_bad_request_vector_rejected_before_receipt[wrong-allow-retry]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_controls.py::test_first_issue_preserves_other_id_concurrent_completion": {
+      "node": "testbenches/stash_prefetcher/tests/test_model_controls.py::test_first_issue_preserves_other_id_concurrent_completion",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_controls.py::test_first_issue_same_id_probe_uses_pre_edge_ownership[hide-post-edge-eligibility]": {
+      "node": "testbenches/stash_prefetcher/tests/test_model_controls.py::test_first_issue_same_id_probe_uses_pre_edge_ownership[hide-post-edge-eligibility]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_controls.py::test_first_issue_same_id_probe_uses_pre_edge_ownership[register-before-looking-up]": {
+      "node": "testbenches/stash_prefetcher/tests/test_model_controls.py::test_first_issue_same_id_probe_uses_pre_edge_ownership[register-before-looking-up]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_controls.py::test_free_selection_accepts_either_eligible_uid[older]": {
+      "node": "testbenches/stash_prefetcher/tests/test_model_controls.py::test_free_selection_accepts_either_eligible_uid[older]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_controls.py::test_free_selection_accepts_either_eligible_uid[younger]": {
+      "node": "testbenches/stash_prefetcher/tests/test_model_controls.py::test_free_selection_accepts_either_eligible_uid[younger]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_controls.py::test_frozen_full_vector_and_quiet_window": {
+      "node": "testbenches/stash_prefetcher/tests/test_model_controls.py::test_frozen_full_vector_and_quiet_window",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_controls.py::test_missing_response_duplicate_feedback_and_double_terminal": {
+      "node": "testbenches/stash_prefetcher/tests/test_model_controls.py::test_missing_response_duplicate_feedback_and_double_terminal",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_controls.py::test_model_fixture_starts_with_an_isolated_ledger[first-case]": {
+      "node": "testbenches/stash_prefetcher/tests/test_model_controls.py::test_model_fixture_starts_with_an_isolated_ledger[first-case]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_controls.py::test_model_fixture_starts_with_an_isolated_ledger[second-case]": {
+      "node": "testbenches/stash_prefetcher/tests/test_model_controls.py::test_model_fixture_starts_with_an_isolated_ledger[second-case]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_controls.py::test_named_acceptance_rejects_a_different_candidate": {
+      "node": "testbenches/stash_prefetcher/tests/test_model_controls.py::test_named_acceptance_rejects_a_different_candidate",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_controls.py::test_reset_cancels_pending_and_owned_uids_before_reuse": {
+      "node": "testbenches/stash_prefetcher/tests/test_model_controls.py::test_reset_cancels_pending_and_owned_uids_before_reuse",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_controls.py::test_response_lookup_uses_full_id[low-byte-alias]": {
+      "node": "testbenches/stash_prefetcher/tests/test_model_controls.py::test_response_lookup_uses_full_id[low-byte-alias]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_controls.py::test_response_lookup_uses_full_id[top-bit-alias]": {
+      "node": "testbenches/stash_prefetcher/tests/test_model_controls.py::test_response_lookup_uses_full_id[top-bit-alias]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_controls.py::test_same_epoch_reuse_rejects_previous_generation": {
+      "node": "testbenches/stash_prefetcher/tests/test_model_controls.py::test_same_epoch_reuse_rejects_previous_generation",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_controls.py::test_wrong_address_rules_fail_at_payload_comparison[line-aligned]": {
+      "node": "testbenches/stash_prefetcher/tests/test_model_controls.py::test_wrong_address_rules_fail_at_payload_comparison[line-aligned]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_controls.py::test_wrong_address_rules_fail_at_payload_comparison[line-number]": {
+      "node": "testbenches/stash_prefetcher/tests/test_model_controls.py::test_wrong_address_rules_fail_at_payload_comparison[line-number]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_controls.py::test_wrong_address_rules_fail_at_payload_comparison[low-32-bits]": {
+      "node": "testbenches/stash_prefetcher/tests/test_model_controls.py::test_wrong_address_rules_fail_at_payload_comparison[low-32-bits]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_controls.py::test_wrong_address_rules_fail_at_payload_comparison[unclipped-hint]": {
+      "node": "testbenches/stash_prefetcher/tests/test_model_controls.py::test_wrong_address_rules_fail_at_payload_comparison[unclipped-hint]",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_address_transport_all_entries_and_queue_slots[aligned]": {
+      "node": "testbenches/stash_prefetcher/tests/test_scenarios.py::test_address_transport_all_entries_and_queue_slots[aligned]",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_address_transport_all_entries_and_queue_slots[raw-leaf]": {
+      "node": "testbenches/stash_prefetcher/tests/test_scenarios.py::test_address_transport_all_entries_and_queue_slots[raw-leaf]",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_arb_group": {
+      "node": "testbenches/stash_prefetcher/tests/test_scenarios.py::test_arb_group",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_arb_history": {
+      "node": "testbenches/stash_prefetcher/tests/test_scenarios.py::test_arb_history",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_hint_bits": {
+      "node": "testbenches/stash_prefetcher/tests/test_scenarios.py::test_hint_bits",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_hint_gate": {
+      "node": "testbenches/stash_prefetcher/tests/test_scenarios.py::test_hint_gate",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_hint_stream": {
+      "node": "testbenches/stash_prefetcher/tests/test_scenarios.py::test_hint_stream",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_id_alloc": {
+      "node": "testbenches/stash_prefetcher/tests/test_scenarios.py::test_id_alloc",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_id_repeat": {
+      "node": "testbenches/stash_prefetcher/tests/test_scenarios.py::test_id_repeat",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_id_reuse": {
+      "node": "testbenches/stash_prefetcher/tests/test_scenarios.py::test_id_reuse",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_progress_drain": {
+      "node": "testbenches/stash_prefetcher/tests/test_scenarios.py::test_progress_drain",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_queue_full": {
+      "node": "testbenches/stash_prefetcher/tests/test_scenarios.py::test_queue_full",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_queue_hold": {
+      "node": "testbenches/stash_prefetcher/tests/test_scenarios.py::test_queue_hold",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_queue_swap": {
+      "node": "testbenches/stash_prefetcher/tests/test_scenarios.py::test_queue_swap",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_random_mixed_owned_transactions": {
+      "node": "testbenches/stash_prefetcher/tests/test_scenarios.py::test_random_mixed_owned_transactions",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_reset_after_deasserted_start": {
+      "node": "testbenches/stash_prefetcher/tests/test_scenarios.py::test_reset_after_deasserted_start",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_reset_cancel": {
+      "node": "testbenches/stash_prefetcher/tests/test_scenarios.py::test_reset_cancel",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_reset_hint": {
+      "node": "testbenches/stash_prefetcher/tests/test_scenarios.py::test_reset_hint",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_reset_restart": {
+      "node": "testbenches/stash_prefetcher/tests/test_scenarios.py::test_reset_restart",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_rsp_concurrent": {
+      "node": "testbenches/stash_prefetcher/tests/test_scenarios.py::test_rsp_concurrent",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_rsp_dup_before_reissue": {
+      "node": "testbenches/stash_prefetcher/tests/test_scenarios.py::test_rsp_dup_before_reissue",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_rsp_early_held_to_next_edge": {
+      "node": "testbenches/stash_prefetcher/tests/test_scenarios.py::test_rsp_early_held_to_next_edge",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_rsp_match_out_of_order": {
+      "node": "testbenches/stash_prefetcher/tests/test_scenarios.py::test_rsp_match_out_of_order",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_rsp_reject_unowned_pending_and_boundary_ids": {
+      "node": "testbenches/stash_prefetcher/tests/test_scenarios.py::test_rsp_reject_unowned_pending_and_boundary_ids",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_rsp_source_receipt_ownership": {
+      "node": "testbenches/stash_prefetcher/tests/test_scenarios.py::test_rsp_source_receipt_ownership",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_tx_payload_multiple_candidates": {
+      "node": "testbenches/stash_prefetcher/tests/test_scenarios.py::test_tx_payload_multiple_candidates",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_tx_wait": {
+      "node": "testbenches/stash_prefetcher/tests/test_scenarios.py::test_tx_wait",
+      "signed_status": "PASS"
+    }
+  },
+  "schema2_migration": {
+    "replaced_scaffold": "testbenches/stash_prefetcher/tests/test_stash_prefetcher_smoke.py::test_smoke",
+    "smoke": "testbenches/stash_prefetcher/tests/test_api.py::test_isolated_hint_request_response",
+    "fixture_names": {
+      "native_dut": "stash_prefetcher_native_dut",
+      "env": "stash_prefetcher_env",
+      "reference_model": "stash_prefetcher_reference_model"
+    },
+    "changes": [
+      "Move the task-specific fixture plugin under tests; keep one suite pytest root and DUT-scoped fixture names.",
+      "Use the repository Picker export and UCV_SEED. Keep the managed Toffee native registration and case lifecycle.",
+      "Route simulator waveforms to the case temporary directory; do not treat them as signed task artifacts.",
+      "Use the package-local fixed-vector test helper."
+    ],
+    "current_source_sha256": {
+      "testbenches/stash_prefetcher/README.md": "2d010a17eff49579c5f35da5c46337d3ccdfa0820c26f58a8b16989614c381c6",
+      "testbenches/stash_prefetcher/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "testbenches/stash_prefetcher/checker.py": "271461d7d602816af51de01cabf4060bd9fe0d6dfea028fa696de66352253b2b",
+      "testbenches/stash_prefetcher/coverage.py": "2266c148217f3b1c31ccaf1f2100debd6a038d11e53f05513d91fb8ac61b08b4",
+      "testbenches/stash_prefetcher/env/__init__.py": "2dd29c3467cc05080bb098abe17ce0b01dadf23c65bf04ccbebf3c24dbba83b3",
+      "testbenches/stash_prefetcher/env/agent.py": "e5b37174cc14057f11cdd58485f94608cd732484dce06365152b3a9742e3c3ee",
+      "testbenches/stash_prefetcher/env/backend.py": "5e2228cb5d5ea31c9135c56ccc5e8fa2d296d25e9eb4499eedec0825ed0ac111",
+      "testbenches/stash_prefetcher/env/bundle.py": "30c14d4f404b7add7760c7fa7f4cb4bfc5d645b468279daf68e1934ae70277c5",
+      "testbenches/stash_prefetcher/env/driver.py": "a588b651115c6584a90ad0aa6e4399625fda6096c2e0d90a735052692b0298c3",
+      "testbenches/stash_prefetcher/env/monitor.py": "f77e7ced2fb9f775886abbeb2b2df6eb193d34e1123c83895d6eec9ac4ee1910",
+      "testbenches/stash_prefetcher/model.py": "46fd121e50da904464675fd5ddd7610d6e394cec20b7a2ba9c20ffdab8664d6b",
+      "testbenches/stash_prefetcher/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "testbenches/stash_prefetcher/tests/fixtures.py": "1e0bfdc43140fbbe0232c34af5b95ccc482becf2f320189d2f8d8674cda98cb5",
+      "testbenches/stash_prefetcher/tests/test_api.py": "39f95f4e2f5ba73816c91fdf21b440b4025de413f5a8f120d365051fc72796a4",
+      "testbenches/stash_prefetcher/tests/test_env_binding.py": "cc95173d8df92ad9eb001deb37a2f60fff9d3c60bbc4189c0e114579f2e3a29c",
+      "testbenches/stash_prefetcher/tests/test_env_controls.py": "fee0805ab0d364dbdd61d9e0dd1586c9b301dd0f7d4ec25043195a910e625d7d",
+      "testbenches/stash_prefetcher/tests/test_model_controls.py": "716b136666e4ef2bf14b54372977ca0705a1ec7448e4293edc58d6e560024712",
+      "testbenches/stash_prefetcher/tests/test_scenarios.py": "a26a8b1b5d0f259a595907d37a9b9979da55c6ef1def962a1704800e42d3b0e1",
+      "testbenches/stash_prefetcher/transactions.py": "9c019092aa605a9a29d5f70792584a6d68c6fefd6d9464620e8056b1d4cd238c"
+    },
+    "current_main_spec_sha256": {
+      "design_spec": "796f0c2d103bff57ac36717c42d1b67f68e425cf6c987c2b37388c1e44ccfd76",
+      "verification_spec": "7a595dd260ae73e827b4c3c4bbf5a9eab02ec7fa5ca632d3cb1c8a8b4ea88dd1"
+    }
+  },
+  "repository_regression": {
+    "output": "results/merge-ut-20261211T073717Z-l2-stash_prefetcher",
+    "seed": 1,
+    "workers": 1,
+    "run_status": "PASS",
+    "case_counts": {
+      "PASS": 72
+    },
+    "hashes": {
+      "run.json": "7ea7e221f1edd7dfd0edbe1bff0546c9271d72a1eba24470333cebe895aeac28",
+      "summary.json": "a42e01c1710bb43c93ebcddca3d4dd8b38f2c5e26ece038818d5c397dee54e12",
+      "cases/l2/cases.json": "6c48776cbc91f47d342420f469a803a32f3ca25e16ada4afe79acbfa01f5173b",
+      "l2-builds.json": "8b9aee59eadb1be8594159d20e94faa0c13b496b90a82d75c7077cdb6691fcf5",
+      "logs/l2.log": "44a261f245129d8fb8e390dc128a6fe02f5f148bd138a4a789131fd2be5dd5ec"
+    },
+    "native_build": "8348287b6ab8da09a443b0371506ed626bf2e89577c509fbf4afea226cbdb47e",
+    "rtl_matches_locked_inputs": true,
+    "all_signed_nodes_and_verdicts_preserved": true,
+    "semantic_scope": "Repository case results only; signed product verdict remains INCOMPLETE."
+  },
+  "supplemental_evidence_sha256": {
+    "master:controller/task092-qos-tgtid-proof-20261211/review.md": "93e6dad98814088390ab8c0775c574932b57a4db2b8a36d8ef75834e3eaec84f",
+    "master:controller/task092-qos-tgtid-proof-20261211/input-sha256s.txt": "3aff5cf861b5da1fcda83a2b49527ddf42fa83d6e5049df1de2b3ee549c911ee",
+    "master:controller/task092-qos-tgtid-proof-20261211/constant-toggle-candidates.tsv": "72514d3f8711dcbfbf6bbee92f3f5bf08d378d78042308a513fc15ac6d6c3f02"
+  }
+}

@@ -1,5 +1,6 @@
-"""Replace this placeholder with a real DUT transaction check."""
-import pytest
+"""Check a real local read through the public agent and fixed expectations."""
+from .test_api_single_request import test_sample_single_request_native as check_single_read
 
-def test_smoke():
-    pytest.fail("TODO: register the DUT fixture and implement the smoke contract")
+
+async def test_smoke(env, reference_model):
+    await check_single_read(env, reference_model)

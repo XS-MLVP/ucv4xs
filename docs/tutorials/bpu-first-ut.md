@@ -44,7 +44,7 @@ suites/frontend/bpu/testbenches/mbtb/tests/testcase/test_reset.py
 
 ## 3. 安装工具并准备 RTL
 
-当前默认基线 `public-e716c7658` 已登记锁定 RTL release（`xiangshan-e716c7658`）。
+当前默认基线 `public-292ba8ef6` 已登记锁定 RTL release（`xiangshan-292ba8ef6`）。
 本教程先按 release 路线准备，最后给出显式从源码生成的做法。
 依赖和工具安装到当前检出的 `.venv/`、`.tools/`。
 

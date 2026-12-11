@@ -501,18 +501,18 @@
       "testbench": "txsnp",
       "design_spec": "docs/spec/design/txsnp.md",
       "verification_spec": "docs/spec/verification/txsnp.md",
-      "environment": "testbenches/txsnp/env.py",
+      "environment": "testbenches/txsnp/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/openLLC/chi/TXSNP.scala"
       ],
       "tests": [
         "testbenches/txsnp/tests"
       ],
-      "smoke": "testbenches/txsnp/tests/test_txsnp_smoke.py::test_smoke",
+      "smoke": "testbenches/txsnp/tests/test_api.py::test_stall_release",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "TXSNP",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.chi_openllc_opt.slices_0.txsnpUp",
         "direct_parents": [
@@ -527,7 +527,8 @@
           "line": 26
         }
       },
-      "module_id": "M-12ccfc6d5d17"
+      "module_id": "M-12ccfc6d5d17",
+      "source_manifest": "manifest/txsnp-ucagent.json"
     },
     "slice": {
       "testbench": "slice",

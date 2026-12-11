@@ -13,6 +13,7 @@
 | `init SUITE --group GROUP --dut KEY --top TOP --export-name CLASS [--module-id ID]` | 每个新 DUT 独立最小骨架；配置模块目录时 module-id 必填；已有工程沿用 schema 并保护已有文件 |
 | `modules list/check/adopt/diff/apply` | 模块身份、层次、逐 DUT 关联与离线增量维护；[完整参数与 JSON 契约](modules.md) |
 | `check <suite> [--json]` | workspace、testbench 结构、DUT 工作索引/README/问题汇总时效和当前文档路径检查；无 native 导入 |
+| `accept <suite> --dut KEY [--dut KEY…] [--json]` | 已完成 schema2 DUT 的合并产物门检：唯一实现、两份主规格、唯一来源清单、谱系/节点迁移一致性及 SHA-256；不执行仿真 |
 | `docs <suite> [--json] [--write]` | 预览 DUT 工作索引与问题汇总；--write 刷新验证规格首页、bugs/README.md 与 DUT/shared README 的生成区块 |
 | `prepare <suite> --source-only` | 精确源码与子模块获取；需要 Git |
 | `prepare/build <suite> --rtl-source auto\|release\|source` | RTL 提供方选择；默认 auto |
@@ -29,7 +30,7 @@
 
 | 参数 | 默认值 / 限制 |
 |---|---|
-| `--dut KEY` | `info/prepare/build/run` 支持重复指定；省略时为所选工程全部 DUT |
+| `--dut KEY` | `info/prepare/build/run` 支持重复指定；`accept` 必须显式指定已完成 DUT；其余命令省略时为所选工程全部 DUT |
 | `--jobs N` | `setup/prepare/build` 默认16，必须为正数；资源有限时显式降低 |
 | `--workers N` | `run` 默认8，必须为正数，顶层总预算 |
 | `--seed N` | `run` 默认1，范围0…4294967295；不保证覆盖测试中显式写定的参数种子 |
@@ -37,11 +38,11 @@
 | `--collect-only` | 仍检查运行工具、导入测试与 internal 来源；不是无需环境的源码扫描 |
 | `--archive PATH` | 仅与 `--rtl-source release` 同用，文件须匹配锁定附件哈希 |
 | `--source-only` | 仅 `prepare`；不能再指定 RTL 来源或 --archive |
-| `--json` | `list/info/check/docs/doctor` 和 modules 子命令；report 本来输出 JSON 汇总，无此选项 |
+| `--json` | `list/info/check/accept/docs/doctor` 和 modules 子命令；report 本来输出 JSON 汇总，无此选项 |
 
 ### 选择器与参数转发
 
-`list/info/check/docs/doctor/prepare/build/run` 支持多个工程、分组或集合选择器，
+`list/info/check/accept/docs/doctor/prepare/build/run` 支持多个工程、分组或集合选择器，
 省略时选 `public`。`setup/init/report/modules` 不接受这些集合选择器或统一基线选项。
 
 | 选择器 | 含义 |
@@ -50,7 +51,7 @@
 | `frontend` / `memblock` / `vector` | 对应硬件分组 |
 | `public` | 根 profiles 中的公开工程集合 |
 | `full` | 根 profiles 中的完整集合，当前包括 internal VAGQ |
-| `--require-unified-baseline` | 对上述八类选择命令在执行前拒绝混合有效基线；不证明 DUT 已构建 |
+| `--require-unified-baseline` | 对上述选择命令在执行前拒绝混合有效基线；不证明 DUT 已构建 |
 
 只有 `run` 接受 `--` 后的 pytest 参数。支持显式路径/nodeid、`-k`、`-m` 等选择；
 `ucv` 管理 pytest 根、结果、worker 和 BPU 分区，因此拒绝转发 `-c`、`-o`、`-n`、
@@ -83,14 +84,16 @@ BPU 为 `testbenches/shared/env/dut.py`。workspace 的 schema 与配方 `ucv.js
 | `module_id` | 字符串 | 当前 DUT 关联的持久模块 ID；配置模块目录时必填；同 ID 不决定实现复用 |
 | `design_spec` | 路径或路径列表 | 默认 docs/spec/design/<dut>.md，其次该目录 README.md |
 | `verification_spec` | 路径或路径列表 | 默认 docs/spec/verification/<dut>.md，其次该目录 README.md |
+| `source_manifest` | 字符串路径 | 已完成 DUT 的唯一来源清单，固定放在工程 `manifest/`；草稿 DUT 可不登记，准备合并时必须登记 |
 | `environment` | 路径或路径列表 | 实现包内查找顺序为 `env/agent/main.py`、`env/agent.py`、`env/__init__.py`、`env.py`；登记路径须位于本 testbench 的 `env/` 内或为其 `env.py` |
 | `chisel` | 路径列表 | 相对基线源码根；在线 URL 使用所属仓库的锁定 commit，递归子模块取最深匹配项 |
 | `tests` | 路径列表 | 工程相对测试根，默认 `testbenches/<testbench>/tests`；登记路径须位于本 testbench 的 `tests/` 内 |
 | `smoke` | 字符串 | 一个具体 pytest nodeid，工程相对路径 |
 | `binding` | 可选对象 | 一次基线的设计身份观察：`observed_baseline`、`observed_top`、`availability`、`verification_state`、`sample_instance`、`direct_parents`、`declaration`；由 info/docs 展示，不参与构建或改变基线 |
 
-`verification_state` 的现有观察值为 `scaffold`（骨架）和 `existing-unrevalidated`
-（已有资产，观察基线待复验）；它不是运行状态，也不是完成度。`observed_baseline` 与
+`verification_state` 的观察值包括 `scaffold`（骨架）、`existing-unrevalidated`
+（已有资产，观察基线待复验）和 `implemented`（验证资产已接入，验收见合同与运行证据）。
+`observed_baseline` 与
 有效基线不同则显示旧观察需重核，缺失记录显示未登记。`availability=absent` 明示历史
 top 缺失。`docs` 的 JSON 回执含 `work_index` 的路径、DUT 数量及生成区块是否最新。
 工作索引位于既有 `docs/spec/verification/README.md`，生成区块之外的合同、负责人和
@@ -253,3 +256,26 @@ smoke 不能自动成为当前身份的凭据。用 `ucv build` 建立真实收�
 源码身份包含工程 Markdown，因而规格/合同/问题在运行中变化会触发完整性错误。
 
 `check` 是结构检查：不执行仿真、不判断自然语言规格是否充分、不授予设计确认或硬件通过。
+
+## 已完成 DUT 的合并验收
+
+`ucv accept <suite> --dut <dut>` 是显式门检，不改变 `ucv check` 对草稿骨架的兼容。它要求
+workspace schema2、DUT 独占 testbench、`binding.verification_state=implemented`，并固定登记：
+
+```text
+testbenches/<dut>/
+docs/spec/design/<dut>.md
+docs/spec/verification/<dut>.md
+manifest/<registered-source>.json
+```
+
+设计和验证规格必须各是一个 DUT 专用主文件，不能用目录 `README.md` 或路径列表代替。
+`source_manifest` 中的 `ucv_acceptance` 对象须绑定同一 suite、DUT、module ID、top、有效基线
+和上述三项路径，并声明设计/验证规格完成、任务谱系完整、节点迁移完整及同 DUT 增量已经归并。
+谱系和节点映射正文可继续使用清单内已有字段，由 `lineage_path`、`node_mapping_path` 指向，
+避免复制历史签名、哈希和运行记录。
+
+门检输出 testbench 树摘要、两份完整规格文件和来源清单的 SHA-256。该 PASS 认证的是
+**规范化组织、产物完整性和来源一致性**；`semantic_verdict` 仍按清单的证据边界报告，
+不会因文件存在而认证硬件正确性、自然语言语义充分性或系统签核。新增完成 DUT、接入同 DUT
+增量或改变主规格/来源清单后都重新执行本命令，并将输出随合并记录保存。

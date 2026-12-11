@@ -8,8 +8,32 @@ import pytest
 
 from ucv import host
 from ucv.common import UcvError, file_hash, write
-from ucv.setup import install_generation_tools
+from ucv.setup import install_generation_tools, reset_xcomm_build_if_lock_changed
 import ucv.setup as installation
+
+
+def test_xcomm_lock_change_discards_staged_build(tmp_path):
+    staged = tmp_path/'.tools/build/xcomm/share/picker/python/xspcomm'
+    staged.mkdir(parents=True)
+    (staged/'libxspcomm.so.2.0.0').write_text('stale')
+    old = {'commit': 'a'*40, 'package_version': '2.0.0'}
+    new = {'commit': 'b'*40, 'package_version': '2.0.2'}
+
+    reset_xcomm_build_if_lock_changed(tmp_path/'.tools', {'tools': {'xcomm': old}}, new)
+
+    assert not (tmp_path/'.tools/build/xcomm').exists()
+
+
+def test_unchanged_xcomm_lock_keeps_incremental_build(tmp_path):
+    build = tmp_path/'.tools/build/xcomm'
+    build.mkdir(parents=True)
+    marker = build/'kept'
+    marker.write_text('current')
+    pin = {'commit': 'a'*40, 'package_version': '2.0.2'}
+
+    reset_xcomm_build_if_lock_changed(tmp_path/'.tools', {'tools': {'xcomm': pin}}, pin)
+
+    assert marker.read_text() == 'current'
 
 
 def test_macos_generation_downloads_and_validates_macho(tmp_path, monkeypatch):

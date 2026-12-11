@@ -1,0 +1,386 @@
+{
+  "schema_version": 1,
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "llc",
+    "dut": "txsnp",
+    "module_id": "M-12ccfc6d5d17",
+    "top": "TXSNP",
+    "baseline": {
+      "name": "public-292ba8ef6",
+      "commit": "292ba8ef6aa8095595a480d08030cbfbd1947259",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/txsnp",
+      "design_spec": "docs/spec/design/txsnp.md",
+      "verification_spec": "docs/spec/verification/txsnp.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_path": "task_lineage",
+    "lineage_complete": true,
+    "node_mapping_path": "node_mapping",
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "Artifact and provenance acceptance. Open leaf requirements and integration contracts are not signed off; repository regression is separate from the signed run."
+  },
+  "task_lineage": [
+    {
+      "task": "task-000055",
+      "master": "loopback:8800",
+      "role": "retired separate RTL2Spec route; no signed spec consumed",
+      "input_mode": "derive"
+    },
+    {
+      "task": "task-000004",
+      "master": "loopback:8801",
+      "client_id": "7ca6ff7051384eea9b2229002410063c",
+      "archive": "$UCV_UCAGENT_MASTER_ROOT/.ucagent/master_db/task_history/task-000004/7ca6ff7051384eea9b2229002410063c/accepted",
+      "master_receipt_sha256": "bcac2f36f15dba36bdbb1019d58e461b54b586b6ef710491c7e7a484fa5b0cd7",
+      "delivery_sha256": "a655e82b16609af898a6650391af29be58ee25c2fbab28eccf4b167641875380",
+      "master_outcome": "succeeded",
+      "master_evidence": "accepted",
+      "receipt_artifacts_verified": 146,
+      "stages_resolved": 39
+    }
+  ],
+  "locked_inputs": {
+    "document_mode": "derive",
+    "documents": {},
+    "rtl": {
+      "inputs/rtl/TXSNP.sv": "de476d00911d2accd114d3984b735f1449258c93edfb03e024249383f4e7bd63"
+    },
+    "input_provenance_sha256": "0cd15fff03735e9119399aa5d4771a3cdd89f669618468117c3d35af0667957d"
+  },
+  "signed_delivery": {
+    "run": "results/20261210T051944Z-03fa36fc",
+    "seed": 1,
+    "signed_receipt": "1a86aa51129b01c7568ee1521c08b914151f0301773a9ec0e85e8e90311ae6c6",
+    "source_identity": {
+      "files": 39,
+      "sha256": "beef7b3432867f0498a5a2dcca85992573d3f258ba8a87d4fdab4a07b2956d0b"
+    },
+    "native_build_ids": [
+      "d4178461149120ab79575143f43c0bad42e1467d6597cf9cd9e1b06264f6d9ce"
+    ],
+    "case_counts": {
+      "all": {
+        "outcomes": {
+          "PASS": 30
+        },
+        "total": 30
+      },
+      "functional": {
+        "outcomes": {
+          "PASS": 15
+        },
+        "total": 15
+      },
+      "selftest": {
+        "outcomes": {
+          "PASS": 15
+        },
+        "total": 15
+      }
+    },
+    "semantic_verdict": "INCOMPLETE",
+    "functional_coverage": 100.0,
+    "native_coverage": {
+      "line": {
+        "raw": {
+          "coverage": 60.0,
+          "hit": 3,
+          "found": 5,
+          "state": "collected"
+        },
+        "judged": {
+          "effective_coverage": 100.0,
+          "eligible_points": 3,
+          "justified_points": 2,
+          "optional_points": 0,
+          "state": "met",
+          "threshold": 99
+        }
+      },
+      "branch": {
+        "raw": {
+          "coverage": null,
+          "hit": 0,
+          "found": 0,
+          "state": "not_collected"
+        },
+        "judged": {
+          "effective_coverage": null,
+          "eligible_points": 0,
+          "justified_points": 0,
+          "optional_points": 0,
+          "state": "not_collected",
+          "threshold": null
+        }
+      },
+      "toggle": {
+        "raw": {
+          "coverage": 98.32402234636872,
+          "hit": 704,
+          "found": 716,
+          "state": "collected"
+        },
+        "judged": {
+          "effective_coverage": 100.0,
+          "eligible_points": 704,
+          "justified_points": 12,
+          "optional_points": 0,
+          "state": "met",
+          "threshold": 90
+        }
+      }
+    },
+    "open_requirements": [
+      "TXSNP-READY",
+      "TXSNP-VALID",
+      "TXSNP-TXNID",
+      "TXSNP-FWDNID",
+      "TXSNP-FWDTXNID",
+      "TXSNP-OPCODE",
+      "TXSNP-ADDR",
+      "TXSNP-DONOTGOTOSD",
+      "TXSNP-RETTOSRC",
+      "TXSNP-MASK",
+      "TXSNP-LEGAL-DOMAIN",
+      "TXSNP-ACCEPT-HOLD",
+      "TXSNP-CONSUME",
+      "TXSNP-OPCODE-PRECISION",
+      "TXSNP-ADDR-PRECISION",
+      "TXSNP-ROUTE-OBSERVATION"
+    ],
+    "scope_exclusions": [
+      "S-TXSNP-LEGAL-DOMAIN",
+      "S-TXSNP-ACCEPT-HOLD",
+      "S-TXSNP-CONSUME",
+      "S-TXSNP-OPCODE-PRECISION",
+      "S-TXSNP-ADDR-PRECISION",
+      "S-TXSNP-ROUTE-OBSERVATION",
+      "static:TXSNP-STATIC-OPCODE-1",
+      "static:TXSNP-STATIC-ADDR-1"
+    ],
+    "issues": [],
+    "order": 53,
+    "signed_waveforms": 15
+  },
+  "archived_sha256": {
+    "docs/README.md": "d7f5b6aa2f2f56e1063fb32bf7e86d2e43b2376cca53bd073b04e17b79a1b001",
+    "docs/bugs/issue_template.md": "c303a43c713c4e11a45b4c899d944995e8786fde0d246bf417f4165e237adfa2",
+    "docs/delivery-summary.json": "a655e82b16609af898a6650391af29be58ee25c2fbab28eccf4b167641875380",
+    "docs/reviews/8801-operator-run-evidence.md": "b5b3ffac466a34ef29401ed431a9bdbc09ba701a4b2f3472edfa5fa51001fa47",
+    "docs/reviews/8801-picker-teardown-evidence.md": "06a19ee7781b3e8f2c0486d2cc1aaa45c8ec54d38b54042e748df0c4829505ca",
+    "docs/reviews/txsnp-handoff-inventory.md": "16831bfa99cf8cc825351e0cb97cf55d4326112deac896b7c0367b94af65a196",
+    "docs/reviews/txsnp-stage-evidence.md": "3151effd841838f93b251d0c467e65f6f0061435beb29ea838d7af1b587ddb24",
+    "docs/reviews/txsnp-static-review.md": "5a8f547a68760cfdc53ca455419266be81a8177851579c35583af1bbaf4bdb67",
+    "docs/spec/design/txsnp.md": "4b537e1de66521bfd6647e5a98365b1164cee054ac54451526d1cf73a1e54391",
+    "docs/spec/verification/txsnp.md": "ed9e37b9256cea32859f1482b79fc1989f0af328f648b53d566608ba1f830f21",
+    "pytest.ini": "46e7c13412c8d853fa801e916cd20e10aaeef1b74e1789a4beffc67257b8f5d7",
+    "results/20261210T051944Z-03fa36fc/cases.json": "d7fc60271ff7fa313b180eb84747d980e8b56562718dc7ba7e421d92da63b0b0",
+    "results/20261210T051944Z-03fa36fc/receipt.json": "5590587ba5a940c852b97aad28c27bb3a5508fd24815d162ef7ecf84c5798d8b",
+    "results/input_inventory.json": "b503337e99614f7c405baa00b1f74de6d829990295892af57c8d4312639ac7f2",
+    "toffee.toml": "83d6922dd74ed1659963e6bdc6249e149af14af43d405dc5d3f1f25348ef0753",
+    "workspace.json": "87f85fc2daa92a46d97f30d57955d14039b7e61592f9aaa9a6f3f59e764a4a24",
+    "checker.py": "2c001a5473cf2e39f5738a785f33b3c2c8c6165db063b5e2f632bdac32e5294b",
+    "coverage.py": "1bb4e535d10611cd3a1b2219c696849cfe6f89a6134bb8eca16228c2ed91bb65",
+    "env/__init__.py": "aededb4cb77bfcc3a6266dd7317252263e5b7a5c02795ece10d15a8e39571e29",
+    "model.py": "12d7b3adf68cef4c729e9659b7d602212799c8698f93141ab349e7ea441bca79",
+    "tests/test_api.py": "9e344bac2e6f77b4e01ae21e180b3de8f01ad94ac3e03f9999f50d8e3abf34f0",
+    "tests/test_env_selftest.py": "9a2f556d408347c4568af174fbc63fad76ba14a2360c41a4ea9029cf5c3dbaf8",
+    "tests/test_model_selftest.py": "7e71ee6be55447e8919eea64dfbc451cd0b1fe39f9aa3e16e2f4ede82c11a29d",
+    "tests/test_txsnp_scenarios.py": "5ad07864683b851855fee2c9d96d179784a95039e357b37f2932ad7251ae428b",
+    "transactions.py": "ff53eed1e77c8607dcfeb1056661a0a6c3b9e437cc552a1780278eba17e71575",
+    "conftest.py": "c3222dfd0a6ed710bda347df858eb2e6f8cb527e3e2d6010c99b1bd24f80d03f"
+  },
+  "node_mapping": {
+    "tests/test_api.py::test_stall_release": {
+      "node": "testbenches/txsnp/tests/test_api.py::test_stall_release",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_selftest.py::test_missing_vector_is_rejected_at_finish": {
+      "node": "testbenches/txsnp/tests/test_env_selftest.py::test_missing_vector_is_rejected_at_finish",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_selftest.py::test_replayed_snapshot_is_rejected": {
+      "node": "testbenches/txsnp/tests/test_env_selftest.py::test_replayed_snapshot_is_rejected",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_selftest.py::test_stable_snapshots": {
+      "node": "testbenches/txsnp/tests/test_env_selftest.py::test_stable_snapshots",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_selftest.py::test_wrong_expected_field": {
+      "node": "testbenches/txsnp/tests/test_env_selftest.py::test_wrong_expected_field",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_selftest.py::test_known_encoding_answers": {
+      "node": "testbenches/txsnp/tests/test_model_selftest.py::test_known_encoding_answers",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_selftest.py::test_known_handoff_answers": {
+      "node": "testbenches/txsnp/tests/test_model_selftest.py::test_known_handoff_answers",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_selftest.py::test_rejects_duplicate_observation": {
+      "node": "testbenches/txsnp/tests/test_model_selftest.py::test_rejects_duplicate_observation",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_selftest.py::test_rejects_missing_observation_at_finish": {
+      "node": "testbenches/txsnp/tests/test_model_selftest.py::test_rejects_missing_observation_at_finish",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_selftest.py::test_rejects_omitted_submission_at_finish": {
+      "node": "testbenches/txsnp/tests/test_model_selftest.py::test_rejects_omitted_submission_at_finish",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_selftest.py::test_rejects_one_bit_address_displacement_in_model": {
+      "node": "testbenches/txsnp/tests/test_model_selftest.py::test_rejects_one_bit_address_displacement_in_model",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_selftest.py::test_rejects_replay_one_phase_late": {
+      "node": "testbenches/txsnp/tests/test_model_selftest.py::test_rejects_replay_one_phase_late",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_selftest.py::test_rejects_stale_identity_at_correct_ordinal[stale-input]": {
+      "node": "testbenches/txsnp/tests/test_model_selftest.py::test_rejects_stale_identity_at_correct_ordinal[stale-input]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_selftest.py::test_rejects_stale_identity_at_correct_ordinal[stale-output]": {
+      "node": "testbenches/txsnp/tests/test_model_selftest.py::test_rejects_stale_identity_at_correct_ordinal[stale-output]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_selftest.py::test_rejects_wrong_output_fields[ready-gated-mask]": {
+      "node": "testbenches/txsnp/tests/test_model_selftest.py::test_rejects_wrong_output_fields[ready-gated-mask]",
+      "signed_status": "PASS"
+    },
+    "tests/test_model_selftest.py::test_rejects_wrong_output_fields[swapped-transaction-roles]": {
+      "node": "testbenches/txsnp/tests/test_model_selftest.py::test_rejects_wrong_output_fields[swapped-transaction-roles]",
+      "signed_status": "PASS"
+    },
+    "tests/test_txsnp_scenarios.py::test_address_segments": {
+      "node": "testbenches/txsnp/tests/test_txsnp_scenarios.py::test_address_segments",
+      "signed_status": "PASS"
+    },
+    "tests/test_txsnp_scenarios.py::test_current_txn_id": {
+      "node": "testbenches/txsnp/tests/test_txsnp_scenarios.py::test_current_txn_id",
+      "signed_status": "PASS"
+    },
+    "tests/test_txsnp_scenarios.py::test_do_not_go_to_sd": {
+      "node": "testbenches/txsnp/tests/test_txsnp_scenarios.py::test_do_not_go_to_sd",
+      "signed_status": "PASS"
+    },
+    "tests/test_txsnp_scenarios.py::test_forward_node_id": {
+      "node": "testbenches/txsnp/tests/test_txsnp_scenarios.py::test_forward_node_id",
+      "signed_status": "PASS"
+    },
+    "tests/test_txsnp_scenarios.py::test_forward_txn_id": {
+      "node": "testbenches/txsnp/tests/test_txsnp_scenarios.py::test_forward_txn_id",
+      "signed_status": "PASS"
+    },
+    "tests/test_txsnp_scenarios.py::test_native_address_and_sideband_rails": {
+      "node": "testbenches/txsnp/tests/test_txsnp_scenarios.py::test_native_address_and_sideband_rails",
+      "signed_status": "PASS"
+    },
+    "tests/test_txsnp_scenarios.py::test_opcode_ignores_bit_five": {
+      "node": "testbenches/txsnp/tests/test_txsnp_scenarios.py::test_opcode_ignores_bit_five",
+      "signed_status": "PASS"
+    },
+    "tests/test_txsnp_scenarios.py::test_opcode_ignores_bit_six": {
+      "node": "testbenches/txsnp/tests/test_txsnp_scenarios.py::test_opcode_ignores_bit_six",
+      "signed_status": "PASS"
+    },
+    "tests/test_txsnp_scenarios.py::test_opcode_low_bits": {
+      "node": "testbenches/txsnp/tests/test_txsnp_scenarios.py::test_opcode_low_bits",
+      "signed_status": "PASS"
+    },
+    "tests/test_txsnp_scenarios.py::test_random_joint_identity": {
+      "node": "testbenches/txsnp/tests/test_txsnp_scenarios.py::test_random_joint_identity",
+      "signed_status": "PASS"
+    },
+    "tests/test_txsnp_scenarios.py::test_ready_quadrants": {
+      "node": "testbenches/txsnp/tests/test_txsnp_scenarios.py::test_ready_quadrants",
+      "signed_status": "PASS"
+    },
+    "tests/test_txsnp_scenarios.py::test_return_to_source": {
+      "node": "testbenches/txsnp/tests/test_txsnp_scenarios.py::test_return_to_source",
+      "signed_status": "PASS"
+    },
+    "tests/test_txsnp_scenarios.py::test_target_mask": {
+      "node": "testbenches/txsnp/tests/test_txsnp_scenarios.py::test_target_mask",
+      "signed_status": "PASS"
+    },
+    "tests/test_txsnp_scenarios.py::test_valid_quadrants": {
+      "node": "testbenches/txsnp/tests/test_txsnp_scenarios.py::test_valid_quadrants",
+      "signed_status": "PASS"
+    }
+  },
+  "schema2_migration": {
+    "replaced_scaffold": "testbenches/txsnp/tests/test_txsnp_smoke.py::test_smoke",
+    "smoke": "testbenches/txsnp/tests/test_api.py::test_stall_release",
+    "fixture_names": {
+      "reference_model": "txsnp_reference_model",
+      "native_dut": "txsnp_native_dut",
+      "env": "txsnp_env"
+    },
+    "changes": [
+      "Move the task-specific fixture plugin under tests; keep one suite pytest root and DUT-scoped fixture names.",
+      "Use the repository Picker export and UCV_SEED. Keep the managed Toffee native registration and case lifecycle.",
+      "Route simulator waveforms to the case temporary directory; do not treat them as signed task artifacts."
+    ],
+    "current_source_sha256": {
+      "testbenches/txsnp/README.md": "534699db4adc0e0192d606ce8be7a69e83c1f9d0c936f207e14523c842aaadec",
+      "testbenches/txsnp/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "testbenches/txsnp/checker.py": "4af89e70c1dda8bb6228c4609b54d042203b4da5e6f8e12cd5c6af2496f21971",
+      "testbenches/txsnp/coverage.py": "1bb4e535d10611cd3a1b2219c696849cfe6f89a6134bb8eca16228c2ed91bb65",
+      "testbenches/txsnp/env/__init__.py": "918037f7d61b07e70c6b2f9759dbce41e0e7855d030ff8238b8b6caf870872a5",
+      "testbenches/txsnp/model.py": "c3db7da8124256de8b6e9ee31a91c1d1a2d13231065717f125b55fcbf27352bf",
+      "testbenches/txsnp/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "testbenches/txsnp/tests/fixtures.py": "d07173152e01cc49fb037edd25a3f6d4aa1e453549ecc1b467c1d36d7f06e80b",
+      "testbenches/txsnp/tests/test_api.py": "19bce6087b249d8d31ab2f9a775a944820824c6003280167e6759b378d2d5eb1",
+      "testbenches/txsnp/tests/test_env_selftest.py": "7023ca0b9fe059571b1d48abfaa008fab08ea5351250b9e6306399ed130584ba",
+      "testbenches/txsnp/tests/test_model_selftest.py": "bb2a7d61fca5d2706cff51c67f95e4516816b6c7bccc502ab395844c39d256e8",
+      "testbenches/txsnp/tests/test_txsnp_scenarios.py": "e6dc961bc60bb2d5bfc31dbdb8a4ebecc863e2e6fd08f7d096e0a22d33b8ea89",
+      "testbenches/txsnp/transactions.py": "1b328e3de27a8ed26b79eb02d326297c5cbfb4c5fe853c90cb7fe72211b26069"
+    },
+    "current_main_spec_sha256": {
+      "design_spec": "0569db9eff93425a201a07dc8df69711377cf0b3d9767a6485908f25b4c4077e",
+      "verification_spec": "801dec64e8ace814e10e11c7a6381eed39d543f8d45376d46e6ee3d8348c6dec"
+    }
+  },
+  "repository_regression": {
+    "output": "results/merge-ut-20261211T073717Z-llc-txsnp",
+    "seed": 1,
+    "workers": 1,
+    "run_status": "PASS",
+    "case_counts": {
+      "PASS": 30
+    },
+    "hashes": {
+      "run.json": "575da9ae2f0db3859a119c87d94a9381450eaadd433b166100a76a050e819e7b",
+      "summary.json": "6d22e627fa7113ecf5e71adf2a2db0c94c1c121d10cd698cf044a1b662d2fad3",
+      "cases/llc/cases.json": "af4fb09ab38987eafaff40577bf2b033cc381e9a71a336fd44c4f650e1daaa99",
+      "llc-builds.json": "7e4fcd6d704af43b640369abdce0f9c6feb47648e2d8b981cedd4f12938b425b",
+      "logs/llc.log": "3cd670ba197f603db1f5478c4109a87bfcd04287fb2f4c31fe8ac5b84dee72c7"
+    },
+    "native_build": "b9cd9cf64b51e4d1a276ba23af9172ed164ee1a7bdbf71a703800a6401fd68fb",
+    "rtl_matches_locked_inputs": true,
+    "all_signed_nodes_and_verdicts_preserved": true,
+    "semantic_scope": "Repository case results only; signed product verdict remains INCOMPLETE."
+  },
+  "supplemental_evidence_sha256": {
+    "master:leaf-contract-research-2026-12-10.md": "c4ca58603cdd43fd3aab6bfd673c55ecd116ab699d172679ac8778619aa0aac2",
+    "master:native-toolchain-recovery.md": "d6f8d2ef82a4ca1261d15f32efceb4ea1b14217e321dbb7078e4d765512b6fd9",
+    "master:8801-ucv-handoff-evidence.json": "2065dc2b2f0287daf3e5f92fea6b3cc8be13fd168fb10a369726103def79d53c",
+    "master:8801-supervision-review-2026-12-11.md": "20e67f722a9e7dd97a53654809bf62db0505c2a12ec18e00f68846b19d452a5e",
+    "workspace:native-coverage-boundary-reference.md": "818d67f2f5744153ea3ea01b8dfbdfc055f30fa639c959a99891f6435ab38973",
+    "workspace:leaf-contract-research-2026-12-10.md": "75d1ae310ecafc80786c4ef3ee479312de5fcf833d10afcc90e5083251980484",
+    "master:native-recovery/branch-applicability/txsnp-ut-branch-not-applicable.yaml": "fbb90d5fa11217692000afa14a4f3c7489374887ecf69b5c04f83e129f25bf2e"
+  }
+}

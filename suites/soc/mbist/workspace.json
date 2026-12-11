@@ -198,7 +198,8 @@
       "testbench": "l2_cache_pipeline",
       "design_spec": "docs/spec/design/l2_cache_pipeline.md",
       "verification_spec": "docs/spec/verification/l2_cache_pipeline.md",
-      "environment": "testbenches/l2_cache_pipeline/env.py",
+      "source_manifest": "manifest/l2-cache-pipeline-ucagent-v2.json",
+      "environment": "testbenches/l2_cache_pipeline/env/__init__.py",
       "chisel": [
         "utility/src/main/scala/utility/mbist/MbistPipeline.scala"
       ],
@@ -207,9 +208,9 @@
       ],
       "smoke": "testbenches/l2_cache_pipeline/tests/test_l2_cache_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "L2Cache",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.mbistPl",
         "direct_parents": [
@@ -230,18 +231,18 @@
       "testbench": "l2_slice0_pipeline",
       "design_spec": "docs/spec/design/l2_slice0_pipeline.md",
       "verification_spec": "docs/spec/verification/l2_slice0_pipeline.md",
-      "environment": "testbenches/l2_slice0_pipeline/env.py",
+      "environment": "testbenches/l2_slice0_pipeline/env/__init__.py",
       "chisel": [
         "utility/src/main/scala/utility/mbist/MbistPipeline.scala"
       ],
       "tests": [
         "testbenches/l2_slice0_pipeline/tests"
       ],
-      "smoke": "testbenches/l2_slice0_pipeline/tests/test_l2_slice_smoke.py::test_smoke",
+      "smoke": "testbenches/l2_slice0_pipeline/tests/test_api.py::test_fixed_leaf_history",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "L2Slice",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.slices_0.mbistPl",
         "direct_parents": [
@@ -256,7 +257,8 @@
           "line": 164
         }
       },
-      "module_id": "M-d4e79a1206d1"
+      "module_id": "M-d4e79a1206d1",
+      "source_manifest": "manifest/l2_slice0_pipeline-ucagent.json"
     },
     "mbist_pipe_sms": {
       "testbench": "mbist_pipe_sms",
@@ -326,18 +328,18 @@
       "testbench": "l2_slice2_pipeline",
       "design_spec": "docs/spec/design/l2_slice2_pipeline.md",
       "verification_spec": "docs/spec/verification/l2_slice2_pipeline.md",
-      "environment": "testbenches/l2_slice2_pipeline/env.py",
+      "environment": "testbenches/l2_slice2_pipeline/env/__init__.py",
       "chisel": [
         "utility/src/main/scala/utility/mbist/MbistPipeline.scala"
       ],
       "tests": [
         "testbenches/l2_slice2_pipeline/tests"
       ],
-      "smoke": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_smoke.py::test_smoke",
+      "smoke": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_api.py::test_cycle_samples_new_command_and_old_return_path",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "L2Slice_2",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.slices_2.mbistPl",
         "direct_parents": [
@@ -352,24 +354,25 @@
           "line": 164
         }
       },
-      "module_id": "M-d4e79a1206d1"
+      "module_id": "M-d4e79a1206d1",
+      "source_manifest": "manifest/l2_slice2_pipeline-ucagent.json"
     },
     "l2_slice3_pipeline": {
       "testbench": "l2_slice3_pipeline",
       "design_spec": "docs/spec/design/l2_slice3_pipeline.md",
       "verification_spec": "docs/spec/verification/l2_slice3_pipeline.md",
-      "environment": "testbenches/l2_slice3_pipeline/env.py",
+      "environment": "testbenches/l2_slice3_pipeline/env/__init__.py",
       "chisel": [
         "utility/src/main/scala/utility/mbist/MbistPipeline.scala"
       ],
       "tests": [
         "testbenches/l2_slice3_pipeline/tests"
       ],
-      "smoke": "testbenches/l2_slice3_pipeline/tests/test_l2_slice3_pipeline_smoke.py::test_smoke",
+      "smoke": "testbenches/l2_slice3_pipeline/tests/test_active_scenarios.py::test_ack_live_complete_truth_table_with_withdrawal_and_wait_controls",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "L2Slice_3",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.slices_3.mbistPl",
         "direct_parents": [
@@ -384,7 +387,8 @@
           "line": 164
         }
       },
-      "module_id": "M-d4e79a1206d1"
+      "module_id": "M-d4e79a1206d1",
+      "source_manifest": "manifest/l2_slice3_pipeline-ucagent.json"
     }
   }
 }

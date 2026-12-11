@@ -70,6 +70,8 @@ def test_work_index_keeps_contracts_and_variant_acceptance_separate(tmp_path):
     assert text.count('../../../modules/one/README.md')==2
     assert 'PASS' not in text and '100%' not in text
     assert not refresh_work_index(project,suite,meta,True)['updated']
+    meta['duts']['one']['binding']['verification_state']='implemented'
+    assert '| `one` / `One` | 验证资产已接入；查合同与运行证据' in refresh_work_index(project,suite,meta)['markdown']
     meta['duts']['two']['binding']={'observed_baseline':'test','observed_top':'Two','availability':'absent'}
     assert '当前 top 缺失' in refresh_work_index(project,suite,meta)['markdown']
     meta['duts']['two']['binding']['observed_top']='HistoricalTwo'

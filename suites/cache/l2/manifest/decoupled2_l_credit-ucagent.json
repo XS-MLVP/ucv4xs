@@ -1,0 +1,398 @@
+{
+  "schema_version": 1,
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "l2",
+    "dut": "decoupled2_l_credit",
+    "module_id": "M-34fd83a68963",
+    "top": "Decoupled2LCredit",
+    "baseline": {
+      "name": "public-292ba8ef6",
+      "commit": "292ba8ef6aa8095595a480d08030cbfbd1947259",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/decoupled2_l_credit",
+      "design_spec": "docs/spec/design/decoupled2_l_credit.md",
+      "verification_spec": "docs/spec/verification/decoupled2_l_credit.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_path": "task_lineage",
+    "lineage_complete": true,
+    "node_mapping_path": "node_mapping",
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "Artifact and provenance acceptance. Open leaf requirements and integration contracts are not signed off; repository regression is separate from the signed run."
+  },
+  "task_lineage": [
+    {
+      "task": "task-000056",
+      "master": "loopback:8800",
+      "client_id": "54bc061b07a24e718bc897bf806951ec",
+      "role": "accepted RTL2Spec input",
+      "validation_sha256": "05a733351e08e77646e3bb333fd2ce008723a82adf24bbdefb6296f35ba5db88",
+      "validation_signature": "e3ca38e17a84886156d6bfea93e0d34c88305146d53e1298020b02d3601dcb80",
+      "path": "$UCV_UCAGENT_MASTER_ROOT/task-000056/workspace/output-master-20261208/validation.json"
+    },
+    {
+      "task": "task-000116",
+      "master": "loopback:8800",
+      "client_id": "e50c46a291ef45d286cab7b4e98a075d",
+      "archive": "$UCV_UCAGENT_MASTER_ROOT/.ucagent/master_db/task_history/task-000116/e50c46a291ef45d286cab7b4e98a075d/accepted",
+      "master_receipt_sha256": "9ab857a4ca83ea1b2a65d6210e6c467429bf105333faac45083cefc191aa4432",
+      "delivery_sha256": "5552e8415278be741ff390e8f8493fd89ea37848f906085e65fe6f3d362a7ec9",
+      "master_outcome": "succeeded",
+      "master_evidence": "accepted",
+      "receipt_artifacts_verified": 230,
+      "stages_resolved": 39
+    }
+  ],
+  "locked_inputs": {
+    "document_mode": "provided",
+    "documents": {
+      "inputs/rtl2spec/Decoupled2LCredit_design_document_zh.md": "319f40eb1973d4df08d37d0cf4e8d51b9bfb579176f997ab3ab3dc881645f7bf",
+      "inputs/rtl2spec/Decoupled2LCredit_document_quality_review.md": "289029a12ee83a5177567fa9e7d1bef748b943443c0ca4c0ec02fa254e7be44c"
+    },
+    "rtl": {
+      "inputs/rtl/Decoupled2LCredit.sv": "62208083fbfc90e7c861ad2fc1fe58415276a49ed150031092812d42a6e5c1ba"
+    },
+    "input_provenance_sha256": "7c29676170650a4b5f4a74833e4e34ec4c330ce09dd8de9e5e3bff431a003f14"
+  },
+  "signed_delivery": {
+    "run": "results/20261210T063355Z-eab48826",
+    "seed": 1,
+    "signed_receipt": "6fd1ae2380e1f7043ba5292fdf345645b73369184e884187232612668ead33bb",
+    "source_identity": {
+      "files": 47,
+      "sha256": "995ade7d247b0f9517ab8b376ce42ae8e488ed32e527a956f660616cf6751187"
+    },
+    "native_build_ids": [
+      "a1955ab22702f8dade6b1ad267a71ef17ab79055f1c784ac46445e52522ec01c"
+    ],
+    "case_counts": {
+      "all": {
+        "outcomes": {
+          "PASS": 33
+        },
+        "total": 33
+      },
+      "functional": {
+        "outcomes": {
+          "PASS": 12
+        },
+        "total": 12
+      },
+      "selftest": {
+        "outcomes": {
+          "PASS": 21
+        },
+        "total": 21
+      }
+    },
+    "semantic_verdict": "INCOMPLETE",
+    "functional_coverage": 100.0,
+    "native_coverage": {
+      "line": {
+        "raw": {
+          "coverage": 96.49122807017544,
+          "hit": 55,
+          "found": 57,
+          "state": "collected"
+        },
+        "judged": {
+          "effective_coverage": 100.0,
+          "eligible_points": 55,
+          "justified_points": 2,
+          "optional_points": 0,
+          "state": "met",
+          "threshold": 99
+        }
+      },
+      "branch": {
+        "raw": {
+          "coverage": 100.0,
+          "hit": 10,
+          "found": 10,
+          "state": "collected"
+        },
+        "judged": {
+          "effective_coverage": 100.0,
+          "eligible_points": 10,
+          "justified_points": 0,
+          "optional_points": 0,
+          "state": "met",
+          "threshold": 99
+        }
+      },
+      "toggle": {
+        "raw": {
+          "coverage": 100.0,
+          "hit": 836,
+          "found": 836,
+          "state": "collected"
+        },
+        "judged": {
+          "effective_coverage": 100.0,
+          "eligible_points": 836,
+          "justified_points": 0,
+          "optional_points": 0,
+          "state": "met",
+          "threshold": 90
+        }
+      }
+    },
+    "open_requirements": [
+      "P-READY",
+      "P-POOL",
+      "P-FLIT",
+      "P-RESET",
+      "OPEN-PROTOCOL-01",
+      "OPEN-PARENT-01",
+      "OPEN-RESET-01",
+      "OPEN-EXEC-01"
+    ],
+    "scope_exclusions": [
+      "SC-OPEN-PROTOCOL",
+      "SC-OPEN-PARENT",
+      "SC-OPEN-RESET",
+      "SC-OPEN-EXEC",
+      "static:S-RESET-RAW-01"
+    ],
+    "issues": [],
+    "order": 83,
+    "signed_waveforms": 1
+  },
+  "archived_sha256": {
+    "docs/README.md": "9d17ee42bf1b32b169b07ed278c07b50cb41bb7e7790330346274aeb2e6abba5",
+    "docs/bugs/issue-template.md": "1fdd082ec6d02d2bca7a4c4a927b83190b0a72e45ccb4b0dc8891873ee53b2d7",
+    "docs/delivery-summary.json": "5552e8415278be741ff390e8f8493fd89ea37848f906085e65fe6f3d362a7ec9",
+    "docs/reviews/decoupled2_l_credit-environment-review.md": "a77d1773477afb64d7397c9728c5d6bb76ac2dad5bca38024c8c209ca8ac2da1",
+    "docs/reviews/decoupled2_l_credit-handoff-inventory.md": "e0b24d8f1d7c6931230745000be77f33c21981f500f87524cbb455363e465e36",
+    "docs/reviews/decoupled2_l_credit-stage-evidence.md": "081ef7174dbba2954329680c796306503774afe7c286f575bb4ba4cab421c366",
+    "docs/reviews/decoupled2_l_credit-static-review.md": "266786d97c81b0dd6151520a4fd363801ba08dde92b45cd6b4a1f3e7f3426dee",
+    "docs/spec/design/decoupled2_l_credit.md": "3e08b85c1125c2986325fd7e7a7efdd97e09b7fc7070b8fe7aafedbd30d7d04b",
+    "docs/spec/verification/decoupled2_l_credit-line-map.md": "837487206348eb552e8c7de6193999fbc89376c8e8ae7750a2ff48ccd5712ac3",
+    "docs/spec/verification/decoupled2_l_credit.md": "ba7d4402f519b2e549b1d4aec5c1a8ecb786538c4289239d99e32a24c9333b14",
+    "pytest.ini": "9828eaffe5ecdc891ee6bf4cbf5c97c77e38051c3e27bb3fab343db8b6ba3f2a",
+    "results/20261210T063355Z-eab48826/cases.json": "7980308d4a4625c0d3d420525b5941e66be114f2ec4769eeb5632ac2dc383a87",
+    "results/20261210T063355Z-eab48826/receipt.json": "77489457e4799ddbb0befd1f9cf21bb8bd0871ba1d3a57ba4b989b03c7fd1886",
+    "results/input_inventory.json": "343742c0ff7993ce39c197c8140a1979b55f4ed80984d182559ca262a751d098",
+    "toffee.toml": "83d6922dd74ed1659963e6bdc6249e149af14af43d405dc5d3f1f25348ef0753",
+    "workspace.json": "4b114327098497759068027281f94fd1c8b013821170e23180b5dd505adb9abc",
+    "checker.py": "40bdb19f151ba41e826b29ac24f356222aa69791d8ff462449571e910381d25d",
+    "coverage.py": "9dfe65cfddb80ea5ff05e55f846cd833e69b8a65e23d99debb2cb7fd2ebabbdd",
+    "env/__init__.py": "143c460ad4b16bce46da3a4c9f86987b54aa93bd52a58667a5d66186f63f546d",
+    "model.py": "686bde020de8576e8ae5e8eaebe358261163435c51d4da95a65fa9186ec02a37",
+    "tests/scenario_windows.py": "f897ca1a23f1379eaf6f0205729bdf88c2a2bb16f36e9fdf2ba10e312260757d",
+    "tests/test_api.py": "006a6b0419dcfd037a337d87703a0ea5f96dd938a47ecbd2e8d4a7bb309eaf4d",
+    "tests/test_bundle.py": "01c25aa4f6fccacd8888a0d3d585119aae900ad97167838509190de70d244c2e",
+    "tests/test_credit_admission.py": "47006a70ada2be7152222f048a5c85772154fe69783e5172e2d2e09aac34362a",
+    "tests/test_envcheck.py": "bf65b182c280066ccdd64cd2d98924349e89703d06deb10ef5e62750e664fa0a",
+    "tests/test_flit_random.py": "0f0d6c5dffecf2875f37a5fe7535fdd9415c836e7457eea985af6e948ca9287e",
+    "tests/test_flit_scenarios.py": "02c8677e6a62863f93919606aec3625457711247797c19b3babc950319e4c1d7",
+    "tests/test_modelcheck.py": "e17c02d826a6fc4d461b985bfc35bac5f026610c090094774ec830c01ad96268",
+    "tests/test_reset_scenarios.py": "1f8a7d87524550a446e557f33784e5c32e157fe631afec8f44883f93c4b1f6ef",
+    "transactions.py": "020c74e84372d1ce76e5b409aa43b219b1bf7c3c4d9add132531d33338b4c6ea",
+    "conftest.py": "e1796b4dcaa5edccd7748d4cc4135e68f4c53f5e08411dc944a92679702f9562"
+  },
+  "node_mapping": {
+    "tests/test_api.py::test_checker_tracks_uid_history_without_reoffering": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_api.py::test_checker_tracks_uid_history_without_reoffering",
+      "signed_status": "PASS"
+    },
+    "tests/test_api.py::test_cycle_stimulus_validates_state_and_credit_domains": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_api.py::test_cycle_stimulus_validates_state_and_credit_domains",
+      "signed_status": "PASS"
+    },
+    "tests/test_api.py::test_public_api_one_credit_transaction": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_api.py::test_public_api_one_credit_transaction",
+      "signed_status": "PASS"
+    },
+    "tests/test_api.py::test_request_mapping_validates_complete_named_fields": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_api.py::test_request_mapping_validates_complete_named_fields",
+      "signed_status": "PASS"
+    },
+    "tests/test_bundle.py::test_bundle_driver_claim": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_bundle.py::test_bundle_driver_claim",
+      "signed_status": "PASS"
+    },
+    "tests/test_bundle.py::test_bundle_rejects_invalid_ports": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_bundle.py::test_bundle_rejects_invalid_ports",
+      "signed_status": "PASS"
+    },
+    "tests/test_bundle.py::test_installed_bundle_api": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_bundle.py::test_installed_bundle_api",
+      "signed_status": "PASS"
+    },
+    "tests/test_bundle.py::test_native_bundle_mapping": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_bundle.py::test_native_bundle_mapping",
+      "signed_status": "PASS"
+    },
+    "tests/test_credit_admission.py::test_credit_pool_wrap_and_concurrent_send_diagnostic": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_credit_admission.py::test_credit_pool_wrap_and_concurrent_send_diagnostic",
+      "signed_status": "PASS"
+    },
+    "tests/test_credit_admission.py::test_ready_uses_old_credit_and_state_encoding": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_credit_admission.py::test_ready_uses_old_credit_and_state_encoding",
+      "signed_status": "PASS"
+    },
+    "tests/test_credit_admission.py::test_small_credit_pool_net_change_and_last_credit": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_credit_admission.py::test_small_credit_pool_net_change_and_last_credit",
+      "signed_status": "PASS"
+    },
+    "tests/test_envcheck.py::test_env_phase_and_completion": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_envcheck.py::test_env_phase_and_completion",
+      "signed_status": "PASS"
+    },
+    "tests/test_envcheck.py::test_env_rejects_unfinished_uid": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_envcheck.py::test_env_rejects_unfinished_uid",
+      "signed_status": "PASS"
+    },
+    "tests/test_envcheck.py::test_env_rejects_wrong_flit": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_envcheck.py::test_env_rejects_wrong_flit",
+      "signed_status": "PASS"
+    },
+    "tests/test_flit_random.py::test_seeded_ordinary_flits_and_quiet_gaps": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_flit_random.py::test_seeded_ordinary_flits_and_quiet_gaps",
+      "signed_status": "PASS"
+    },
+    "tests/test_flit_scenarios.py::test_consecutive_ordinary_flits_preserve_all_request_fields": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_flit_scenarios.py::test_consecutive_ordinary_flits_preserve_all_request_fields",
+      "signed_status": "PASS"
+    },
+    "tests/test_flit_scenarios.py::test_quiet_edges_hold_known_raw_word_until_next_ordinary_flit": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_flit_scenarios.py::test_quiet_edges_hold_known_raw_word_until_next_ordinary_flit",
+      "signed_status": "PASS"
+    },
+    "tests/test_flit_scenarios.py::test_state_three_distinguishes_zero_word_request_from_empty_flit": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_flit_scenarios.py::test_state_three_distinguishes_zero_word_request_from_empty_flit",
+      "signed_status": "PASS"
+    },
+    "tests/test_modelcheck.py::test_plan_rejects_changed_held_field": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_modelcheck.py::test_plan_rejects_changed_held_field",
+      "signed_status": "PASS"
+    },
+    "tests/test_modelcheck.py::test_plan_requires_explicit_cancellation_of_held_uid": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_modelcheck.py::test_plan_requires_explicit_cancellation_of_held_uid",
+      "signed_status": "PASS"
+    },
+    "tests/test_modelcheck.py::test_reconcile_rejects_missing_cancellation": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_modelcheck.py::test_reconcile_rejects_missing_cancellation",
+      "signed_status": "PASS"
+    },
+    "tests/test_modelcheck.py::test_reconcile_rejects_wrong_receipt[lost-credit]": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_modelcheck.py::test_reconcile_rejects_wrong_receipt[lost-credit]",
+      "signed_status": "PASS"
+    },
+    "tests/test_modelcheck.py::test_reconcile_rejects_wrong_receipt[missing-completion]": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_modelcheck.py::test_reconcile_rejects_wrong_receipt[missing-completion]",
+      "signed_status": "PASS"
+    },
+    "tests/test_modelcheck.py::test_reconcile_rejects_wrong_receipt[wrong-edge]": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_modelcheck.py::test_reconcile_rejects_wrong_receipt[wrong-edge]",
+      "signed_status": "PASS"
+    },
+    "tests/test_modelcheck.py::test_reconcile_rejects_wrong_receipt[wrong-uid]": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_modelcheck.py::test_reconcile_rejects_wrong_receipt[wrong-uid]",
+      "signed_status": "PASS"
+    },
+    "tests/test_modelcheck.py::test_reconcile_requires_exact_window_count[duplicate-receipt]": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_modelcheck.py::test_reconcile_requires_exact_window_count[duplicate-receipt]",
+      "signed_status": "PASS"
+    },
+    "tests/test_modelcheck.py::test_reconcile_requires_exact_window_count[missing-receipt]": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_modelcheck.py::test_reconcile_requires_exact_window_count[missing-receipt]",
+      "signed_status": "PASS"
+    },
+    "tests/test_modelcheck.py::test_reference_plan_freezes_inputs_and_reconciles": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_modelcheck.py::test_reference_plan_freezes_inputs_and_reconciles",
+      "signed_status": "PASS"
+    },
+    "tests/test_modelcheck.py::test_reset_transition_receipt_rejects_credit_sample": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_modelcheck.py::test_reset_transition_receipt_rejects_credit_sample",
+      "signed_status": "PASS"
+    },
+    "tests/test_reset_scenarios.py::test_async_reset_clears_controls_in_idle_and_credited_histories": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_reset_scenarios.py::test_async_reset_clears_controls_in_idle_and_credited_histories",
+      "signed_status": "PASS"
+    },
+    "tests/test_reset_scenarios.py::test_credit_pulse_while_reset_is_held_does_not_fund_a_send": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_reset_scenarios.py::test_credit_pulse_while_reset_is_held_does_not_fund_a_send",
+      "signed_status": "PASS"
+    },
+    "tests/test_reset_scenarios.py::test_explicit_reset_recovers_same_leaf_behavior_from_cold_and_credited_histories": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_reset_scenarios.py::test_explicit_reset_recovers_same_leaf_behavior_from_cold_and_credited_histories",
+      "signed_status": "PASS"
+    },
+    "tests/test_reset_scenarios.py::test_reset_recovery_waits_for_new_credit_before_registering_new_uid": {
+      "node": "testbenches/decoupled2_l_credit/tests/test_reset_scenarios.py::test_reset_recovery_waits_for_new_credit_before_registering_new_uid",
+      "signed_status": "PASS"
+    }
+  },
+  "schema2_migration": {
+    "replaced_scaffold": "testbenches/decoupled2_l_credit/tests/test_decoupled2_l_credit_smoke.py::test_smoke",
+    "smoke": "testbenches/decoupled2_l_credit/tests/test_api.py::test_public_api_one_credit_transaction",
+    "fixture_names": {
+      "reference_plan": "decoupled2_l_credit_reference_plan",
+      "planned_env": "decoupled2_l_credit_planned_env",
+      "ut_seed": "decoupled2_l_credit_ut_seed",
+      "native_dut": "decoupled2_l_credit_native_dut",
+      "env": "decoupled2_l_credit_env"
+    },
+    "changes": [
+      "Move the task-specific fixture plugin under tests; keep one suite pytest root and DUT-scoped fixture names.",
+      "Use the repository Picker export and UCV_SEED. Keep the managed Toffee native registration and case lifecycle.",
+      "Route simulator waveforms to the case temporary directory; do not treat them as signed task artifacts.",
+      "Use the package-local scenario-window helper."
+    ],
+    "current_source_sha256": {
+      "testbenches/decoupled2_l_credit/README.md": "294b38621537e276110cc5eb6c3127898b176bcc9c2ceade625e255b823d5fa2",
+      "testbenches/decoupled2_l_credit/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "testbenches/decoupled2_l_credit/checker.py": "45bd4550b323307d1ed9a07254141a9becb3fd62e3ba54279bdd1c64898838c1",
+      "testbenches/decoupled2_l_credit/coverage.py": "85333605084d9b8dc50e52fee47fd26c9e03b6e8664f06e359750eb8edeb1e9e",
+      "testbenches/decoupled2_l_credit/env/__init__.py": "db57f8b67705779eadcc50316f9749c1a039537666fb17b1242db5d60e43b59e",
+      "testbenches/decoupled2_l_credit/model.py": "b9d2a867ceb4eb93393501f2fe32080d91d75e7c1a5bc0ed06d3085667ebd741",
+      "testbenches/decoupled2_l_credit/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "testbenches/decoupled2_l_credit/tests/fixtures.py": "8d33bd7f0ba53a4e0a8e4985d2d9e1ca73c183640bbc213a84bf84ff8a42ae19",
+      "testbenches/decoupled2_l_credit/tests/scenario_windows.py": "7abfe1f212bed03d64d6d10165621a93ab6fbc7e976cdc3e7a870cfe08ada148",
+      "testbenches/decoupled2_l_credit/tests/test_api.py": "c173e08831b2764b9f7919e51bfa64f1866a29ee1ec77ad2d48f9dce8de2741b",
+      "testbenches/decoupled2_l_credit/tests/test_bundle.py": "2d46d31a9f829c5c831fb975f0870a3ac66dd8f202637896a0ad64a9d7aa1662",
+      "testbenches/decoupled2_l_credit/tests/test_credit_admission.py": "cb3e564df1d6ef7ecfcd540b316a8558e06a6fa2d9425c4874998d04da31bf5c",
+      "testbenches/decoupled2_l_credit/tests/test_envcheck.py": "23f376d276df3cead85be564902b47d0500b672dc4a370cade89e8fdb6e5652c",
+      "testbenches/decoupled2_l_credit/tests/test_flit_random.py": "8b71865c03b809d5592b3617c40c213f6b6b976e45102cdc2302220d5be081fa",
+      "testbenches/decoupled2_l_credit/tests/test_flit_scenarios.py": "86d1b327aa37819115e81ac1b55277a36df6dbc654c5343215336dbf2b83eb10",
+      "testbenches/decoupled2_l_credit/tests/test_modelcheck.py": "a217b12831d7393a2a1f0bf93d42621474f8a85d3f527a65014db205079ef5d6",
+      "testbenches/decoupled2_l_credit/tests/test_reset_scenarios.py": "a7cc73b82310b58515107daab3b0f520ad6b4dcc61752714ec9e56cc5f120adb",
+      "testbenches/decoupled2_l_credit/transactions.py": "020c74e84372d1ce76e5b409aa43b219b1bf7c3c4d9add132531d33338b4c6ea"
+    },
+    "current_main_spec_sha256": {
+      "design_spec": "2207fa2cf7f025951fe16b7b0aad1b2f26f72103118a189124b677e380b0f278",
+      "verification_spec": "250061ff2990db3b7dc47a02adda67fa04e2317f63f9c4b044c626ba06170ed6"
+    }
+  },
+  "repository_regression": {
+    "output": "results/merge-ut-20261211T073717Z-l2-decoupled2_l_credit",
+    "seed": 1,
+    "workers": 1,
+    "run_status": "PASS",
+    "case_counts": {
+      "PASS": 33
+    },
+    "hashes": {
+      "run.json": "bafe917801700d9ffd851d017e62c1359429d7cebdcd31581ddbc3909adccd18",
+      "summary.json": "866c8f09171c0690706c60d1bb8b77493cd158ccde6fb7dc7cf37f2f48788334",
+      "cases/l2/cases.json": "ac2b47395ae1b04a3af4ebe52c79cd1ed4a0db8d25a619d55507a5c9bd75b0cf",
+      "l2-builds.json": "94fa72633bb61bb862f479c538e11081bee3b8a0abd8dd93f50c0913676eb4ad",
+      "logs/l2.log": "3768d8ef16102bd040e53a33c2bb785f7912f21643147a0a56255a61076754cd"
+    },
+    "native_build": "2a5e58dc16dd55040eef2a35695d3ba23c5fc2bfe8fabe703e20ac99732196aa",
+    "rtl_matches_locked_inputs": true,
+    "all_signed_nodes_and_verdicts_preserved": true,
+    "semantic_scope": "Repository case results only; signed product verdict remains INCOMPLETE."
+  },
+  "supplemental_evidence_sha256": {}
+}

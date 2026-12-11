@@ -31,6 +31,11 @@ def main(argv=None):
             p.add_argument('--seed',type=int,default=1)
             p.add_argument('--collect-only',action='store_true')
             p.add_argument('--output',type=Path)
+    p=sub.add_parser('accept',help='validate merge artifacts for completed schema2 DUTs')
+    p.add_argument('selection',nargs='+',help='suite or group selection')
+    p.add_argument('--dut',action='append',required=True,help='completed DUT to accept; repeat as needed')
+    p.add_argument('--require-unified-baseline',action='store_true')
+    p.add_argument('--json',action='store_true')
     p=sub.add_parser('setup');p.add_argument('--jobs',type=int,default=16)
     p.add_argument('--profile',choices=('runtime','full'),default='runtime')
     p=sub.add_parser('init')
@@ -94,6 +99,19 @@ def main(argv=None):
             print(json.dumps({k:v for k,v in result.items() if k not in {'cases','coverage_reports','coverage_artifacts'}},ensure_ascii=False,indent=2))
             return 0 if result['hardware_verdict'] in {'PASS','UNCERTAIN'} else 1
         suites=project.select(args.selection,args.require_unified_baseline)
+        if args.command=='accept':
+            from .acceptance import accept
+            result=accept(project,suites,args.dut)
+            if args.json:print(json.dumps(result,ensure_ascii=False,indent=2))
+            else:
+                print(result['status']+' (DUT artifact acceptance)')
+                for message in result['errors']:print('ERROR: '+message)
+                for row in result['duts']:
+                    print(f"{row['suite']}/{row['dut']}: {row['status']} semantic_verdict={row.get('semantic_verdict') or 'UNRECORDED'}")
+                    for artifact in row['artifacts']:
+                        suffix=f" files={artifact['files']}" if 'files' in artifact else f" bytes={artifact['bytes']}"
+                        print(f"  {artifact['role']}: {artifact['path']} sha256={artifact['sha256']}{suffix}")
+            return int(bool(result['errors']))
         if args.command=='docs':
             from .documents import refresh_index, refresh_work_index
             from .layout import layout_names, refresh_readmes

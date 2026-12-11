@@ -1,0 +1,418 @@
+{
+  "schema_version": 1,
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "l2",
+    "dut": "queue",
+    "module_id": "M-9e6e1d19fbc2",
+    "top": "Queue4_PrefetchTrain",
+    "baseline": {
+      "name": "public-292ba8ef6",
+      "commit": "292ba8ef6aa8095595a480d08030cbfbd1947259",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/queue",
+      "design_spec": "docs/spec/design/queue.md",
+      "verification_spec": "docs/spec/verification/queue.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_path": "source.history",
+    "lineage_complete": true,
+    "node_mapping_path": "schema2.node_mapping",
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "Canonical schema2 Queue package, complete main specs and provenance are accepted; inferred leaf behavior, missing independent owner contracts, missing task waveforms and system sign-off remain outside this artifact gate."
+  },
+  "work_item": "l2/queue",
+  "module_id": "M-9e6e1d19fbc2",
+  "rtl_top": "Queue4_PrefetchTrain",
+  "destination": "suites/cache/l2/testbenches/queue",
+  "baseline": {
+    "name": "public-292ba8ef6",
+    "configuration": "DefaultConfig",
+    "commit": "292ba8ef6aa8095595a480d08030cbfbd1947259",
+    "rtl": {
+      "Queue4_PrefetchTrain.sv": "e5eaddaa40d7b5d3663e9dd1f538fb03b63a50aa38cc5a8148c198a1c86db0e9",
+      "ram_4x95.sv": "32247be83e0269003807a952d78701b6a5497065d92c3ec0979e686805e5c38c"
+    }
+  },
+  "source": {
+    "master_root": "$UCV_UCAGENT_MASTER_ROOT",
+    "workflow": "toffee-ut:ut",
+    "backend": "codex",
+    "history": [
+      {
+        "task": "task-000014",
+        "role": "accepted RTL2Spec source",
+        "client_id": "cd35778af2f8435abb2f81024234a462",
+        "outcome": "accepted",
+        "validation_signature": "90b9dbe55127970dbbbcc2ec3060610764893c4bc253a05f96557dd574e5cf06",
+        "validation_sha256": "e9bcf4c481058cf562fed7e6beb3217da3019f16411133a70b7824f6faf2caeb"
+      },
+      {
+        "task": "task-000088",
+        "role": "accepted ToffeeUT delivery",
+        "outcome": "succeeded",
+        "attempts": [
+          {
+            "client_id": "f5275fcb1469426188a97fa7bb2bbd08",
+            "status": "failed",
+            "completed_stages": 10,
+            "total_stages": 39,
+            "error": "quit"
+          },
+          {
+            "client_id": "214380b30fc547bf9b766b36979b8095",
+            "status": "failed",
+            "completed_stages": 15,
+            "total_stages": 39,
+            "error": "quit"
+          },
+          {
+            "client_id": "29e79fc03a1541fc83ac100a2e97cc3c",
+            "status": "succeeded",
+            "completed_stages": 39,
+            "total_stages": 39,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "task": "task-000088",
+    "client_id": "29e79fc03a1541fc83ac100a2e97cc3c",
+    "master_execution": "completed",
+    "master_evidence_status": "accepted",
+    "master_exit_code": 0,
+    "master_receipt_sha256": "ff36326ea3e7f0cf2f0919c7a20b5fedabbfd22561c0bcc631426994101208c3",
+    "signed_full": {
+      "path": "results/20261209T084935Z-6f410c4c",
+      "order": 59,
+      "seed": 1,
+      "full_selection": true,
+      "signature": "593e7d4473086cd203338e4f860e150d2314993b884872dac404155d3a383bf3",
+      "counts": {
+        "PASS": 74,
+        "functional": 51,
+        "selftest": 23
+      },
+      "hashes": {
+        "receipt.json": "14af1d64faa36bdbcba5b31c1a2b7e99207a7f4b16ecf00c030623ccb8abe58d",
+        "cases.json": "7b1de298bad7f2ab9c36e62f2f6e3c48f66036458bda5858b3f5d8270fdbff4d",
+        "manifest.json": "d1deab75bf610ebe6e8900de894d3237b94f69a3b44b06aa3e3ea0841955b411"
+      }
+    },
+    "delivery_summary_sha256": "abc13a758247cbead8f5981e153bbc509a4d717060447beb3a91038dd755a497",
+    "original_delivery_status": "INCOMPLETE",
+    "rtl2spec": {
+      "validation_sha256": "e9bcf4c481058cf562fed7e6beb3217da3019f16411133a70b7824f6faf2caeb",
+      "semantic_review_sha256": "701986b824ba875504ecf1a9a52912f18fece2143ddcc672435e48fbc8db97b6",
+      "evidence_manifest_sha256": "d6be1e3659a315034c6f3b8baadbdff5aed8c7a252d032fac6b539c1f5dd7223",
+      "design_document_sha256": "cfa2119a7ebfaf0cf556ca1763d759997f05ab055ded86f6cd6c423684f3d5a9",
+      "quality_review_sha256": "e10c2d644043d2b5b7074fb4a45df748f7c2a4dca324f043855d07dad139a5b6"
+    }
+  },
+  "schema2": {
+    "integration_verdict": "PASS",
+    "date": "2026-12-09",
+    "repository_build": {
+      "status": "PASS",
+      "smoke": "PASS",
+      "cache_key": "e9db9959860cad2cacdab952a1cb81fd3b1158b2130c2061515bfbac910e7990",
+      "build_receipt_sha256": "f82c8603267a32c2d510d7d40a2a6ff8b201185393103c01ebc0ff926d60b5d8",
+      "rtl_origin": "locked public-292ba8ef6 release",
+      "completed_at": "2026-12-09T09:55:06.626950+00:00"
+    },
+    "repository_runs": {
+      "smoke": {
+        "path": "results/queue-task88-integration-smoke-20261209",
+        "seed": 1,
+        "workers": 1,
+        "counts": {
+          "PASS": 1
+        },
+        "run_status": "PASS",
+        "hardware_verdict": "PASS",
+        "run_sha256": "1d28c2c0460086ea7b23ebe5fa87885826105d4859076df095f868cf729e404f",
+        "summary_sha256": "a5928eb941da674f3c3da46265823736d50d34598509c649c867ca29aca37535"
+      },
+      "full": {
+        "path": "results/queue-task88-integration-final-20261209",
+        "seed": 1,
+        "workers": 1,
+        "selection": "testbenches/queue/tests",
+        "counts": {
+          "PASS": 75
+        },
+        "run_status": "PASS",
+        "hardware_verdict": "PASS",
+        "verification_source": "14d021cf7dc5a815838d1736679e1aa184f13966a5573bff36ae477bc1feabc6",
+        "run_sha256": "d3f1145cb40ea0ae151e2f9c2837899b9b54eab75bc30c80ba32046da3babaa5",
+        "summary_sha256": "ce70593574e3301cb144caf9c4861455a4119c3529583f1b656a2ec9f89ac6a8",
+        "builds_sha256": "5b5c666a6fec9399c611c65d79332cece00d88332b0fa96a12f63528adef61db",
+        "execution_manifest_sha256": "49fce6ad81bf3651b134c2a7c17ed48f0c0c4d8de31cd772c7d0d9c5fdb6c1e4",
+        "functional_groups": 8,
+        "coverage_complete": true,
+        "native_coverage_build_id": "a62ec91823bd723ba98e2008acb62c1b1dc2788ce085352b08c5f067b140e94f",
+        "native_coverage_sha256": "5d1088c4233953dce06abaf2011d6a63714c4bfbcad60302bee5020447ec1566",
+        "coverage_html_sha256": "9c5797a7566c7573ebb5b18e32ff1540ca80e27a54e394de72e1d6dad8162ff0",
+        "waveform_artifact": "MISSING",
+        "verdict_boundary": "The reported hardware_verdict applies only to the selected Queue leaf nodes and does not close the unconfirmed product contracts or system sign-off."
+      }
+    },
+    "selection": "testbenches/queue/tests",
+    "counts": {
+      "collected": 75,
+      "preserved_signed_nodes": 74,
+      "repository_additions": 1
+    },
+    "node_mapping": {
+      "preserved": 74,
+      "original_verdicts_preserved": true,
+      "additional": [
+        "testbenches/queue/tests/test_queue_smoke.py::test_smoke"
+      ]
+    },
+    "signed_task_native_build_id": "f71028362ce601c41414a8256a03fa23bc54127eca776a61bc8422b5b322ae3d",
+    "native_build_id": "a62ec91823bd723ba98e2008acb62c1b1dc2788ce085352b08c5f067b140e94f",
+    "raw_native_coverage": {
+      "line": {
+        "hit": 24,
+        "found": 26,
+        "coverage": 92.3076923076923
+      },
+      "branch": {
+        "hit": 12,
+        "found": 12,
+        "coverage": 100
+      },
+      "toggle": {
+        "hit": 714,
+        "found": 714,
+        "coverage": 100
+      }
+    },
+    "reviewed_native_coverage": {
+      "line": {
+        "hit": 24,
+        "found": 26,
+        "justified": 2,
+        "eligible": 24,
+        "effective_coverage": 100,
+        "threshold": 99
+      },
+      "branch": {
+        "hit": 12,
+        "found": 12,
+        "effective_coverage": 100,
+        "threshold": 99
+      },
+      "toggle": {
+        "hit": 714,
+        "found": 714,
+        "effective_coverage": 100,
+        "threshold": 90
+      }
+    },
+    "zero_dispositions": [
+      {
+        "type": "line",
+        "source": "generated queue_top.sv",
+        "line": 73,
+        "disposition": "justified",
+        "reason": "Generated DPI termination function declaration is outside Queue4_PrefetchTrain leaf transactions; normal fixture cleanup uses the native owner Finish lifecycle."
+      },
+      {
+        "type": "line",
+        "source": "generated queue_top.sv",
+        "line": 74,
+        "disposition": "justified",
+        "reason": "The generated $finish executes only through the explicit DPI termination entry, which the verified Queue and RAM closure cannot call."
+      }
+    ],
+    "functional_coverage": {
+      "covered": true,
+      "coverage": 100,
+      "groups": 8,
+      "points": 11,
+      "required_bins": 53
+    },
+    "waveform_evidence": {
+      "task_waveforms": 0,
+      "status": "missing",
+      "diagnostic": "Native DUT produced no waveform; check trace build and registration before simulation",
+      "effect": "Signed monitor/checker and coverage evidence is retained, but no task waveform is claimed for phase review."
+    },
+    "source_files": [
+      {
+        "source": "$UCV_UCAGENT_MASTER_ROOT/task-000088/workspace/ut_project/transactions.py",
+        "destination": "suites/cache/l2/testbenches/queue/transactions.py",
+        "original_sha256": "7630263edfc7dcdd8e3c9f4c210f2cc5b23327abaa0e3188560d12fdbe1735a9",
+        "migrated_sha256": "5089cb6967d513320106251f229462c52d95c2540195d4387b13ce1b23ef7e12"
+      },
+      {
+        "source": "$UCV_UCAGENT_MASTER_ROOT/task-000088/workspace/ut_project/model.py",
+        "destination": "suites/cache/l2/testbenches/queue/model.py",
+        "original_sha256": "f3f78ad4999376a649fdc7d01f9ee32e71804756c57cb2fd31d4c75df16850d4",
+        "migrated_sha256": "d177871b646acfe2e31458c93aed4fe8898995ea05e296ac764d9c0ce03c4157"
+      },
+      {
+        "source": "$UCV_UCAGENT_MASTER_ROOT/task-000088/workspace/ut_project/checker.py",
+        "destination": "suites/cache/l2/testbenches/queue/checker.py",
+        "original_sha256": "da6cbd39d194799a5553a58783dffe4d911e2fa5fb39f7c4dcd1d3479ade1831",
+        "migrated_sha256": "cdf8fe0a819d241afeaffa18f273dd475a6e2aecc21359424e3825d489bb9122"
+      },
+      {
+        "source": "$UCV_UCAGENT_MASTER_ROOT/task-000088/workspace/ut_project/coverage.py",
+        "destination": "suites/cache/l2/testbenches/queue/coverage.py",
+        "original_sha256": "b87d3fe2e3b76a42a26f465f696d36020de55cbdd113fc8eed08c8984849a582",
+        "migrated_sha256": "b87d3fe2e3b76a42a26f465f696d36020de55cbdd113fc8eed08c8984849a582"
+      },
+      {
+        "source": "$UCV_UCAGENT_MASTER_ROOT/task-000088/workspace/ut_project/env/__init__.py",
+        "destination": "suites/cache/l2/testbenches/queue/env/__init__.py",
+        "original_sha256": "ea0ab8784c2f77ce66216f9ddf0503cf21a4cf58e4d576f65acc13aba1011c48",
+        "migrated_sha256": "dffa9c5a4d31015ffb96a7a1739a093fb976f0e54ccca4ba0d40efa850d15a41"
+      },
+      {
+        "source": "$UCV_UCAGENT_MASTER_ROOT/task-000088/workspace/ut_project/conftest.py",
+        "destination": "suites/cache/l2/testbenches/queue/tests/fixtures.py",
+        "original_sha256": "e41c14f0bf2ed2121a266e5cbae9f728c39634558508e8b51da8990a23735930",
+        "migrated_sha256": "77d4bf3b4745e53599a5cf04c81c79832d45f34d6cdc7aac15670f383d7f788a"
+      },
+      {
+        "source": "$UCV_UCAGENT_MASTER_ROOT/task-000088/workspace/ut_project/tests/test_queue_api.py",
+        "destination": "suites/cache/l2/testbenches/queue/tests/test_queue_api.py",
+        "original_sha256": "22a072b96836e6be392c8ece98cf1f3d9c75a92e2df1e52ac98d11cc92f9c006",
+        "migrated_sha256": "171f131b7e0e92d6fedc90f156f2d05805dcdd475ff153fdd90443781a156433"
+      },
+      {
+        "source": "$UCV_UCAGENT_MASTER_ROOT/task-000088/workspace/ut_project/tests/test_queue_bundle.py",
+        "destination": "suites/cache/l2/testbenches/queue/tests/test_queue_bundle.py",
+        "original_sha256": "bc6dc815e71df3f5c9929d7ec2a380665114f189ae23d2062e88a3fa28c2953b",
+        "migrated_sha256": "75da782a6bdcdd91827f11fb6b2d18f38ec3117a18adc9f1d44a085857d67951"
+      },
+      {
+        "source": "$UCV_UCAGENT_MASTER_ROOT/task-000088/workspace/ut_project/tests/test_queue_env.py",
+        "destination": "suites/cache/l2/testbenches/queue/tests/test_queue_env.py",
+        "original_sha256": "10ac4744f8e9f3cca71b5cf120e469ec66ffe7c47397d1ab5aa97dabe41ba7f4",
+        "migrated_sha256": "aa829d10c72dd8007d2b89bf30535ef4faf03a5a3bb73df411f9fccaa581b646"
+      },
+      {
+        "source": "$UCV_UCAGENT_MASTER_ROOT/task-000088/workspace/ut_project/tests/test_queue_model.py",
+        "destination": "suites/cache/l2/testbenches/queue/tests/test_queue_model.py",
+        "original_sha256": "783dd53400fc4947f03b22d456b50656397de1342840bc896b5aa2a15daef03e",
+        "migrated_sha256": "cf07deddaeef1a051217b2447c9cb0a730cab8a61355f35cb19c3af29ab5dd22"
+      },
+      {
+        "source": "$UCV_UCAGENT_MASTER_ROOT/task-000088/workspace/ut_project/tests/test_queue_random.py",
+        "destination": "suites/cache/l2/testbenches/queue/tests/test_queue_random.py",
+        "original_sha256": "620814fce46156214b6b46c3a73fc0930458fe4f79bf9fee230d8434cdaa3df6",
+        "migrated_sha256": "181d0506ce44b837073cd7ce2d43ca920372a09ee9d1bd791f2e3908eae5ed12"
+      },
+      {
+        "source": "$UCV_UCAGENT_MASTER_ROOT/task-000088/workspace/ut_project/tests/test_queue_scenarios.py",
+        "destination": "suites/cache/l2/testbenches/queue/tests/test_queue_scenarios.py",
+        "original_sha256": "5f9a5a6e503fffdfb319b6f920bf1099b961321e48f4f9541f078537ace39826",
+        "migrated_sha256": "1127704fd5ea75ec342ae34649ff55587e1cc76aec5c0bf5d604e3752ae54ca9"
+      },
+      {
+        "source": "$UCV_UCAGENT_MASTER_ROOT/task-000088/workspace/ut_project/tests/test_queue_startup.py",
+        "destination": "suites/cache/l2/testbenches/queue/tests/test_queue_startup.py",
+        "original_sha256": "2445a03b6b46369f8d048d0c7a54a0c7950bed87fc54419a062b939c3ac99a29",
+        "migrated_sha256": "83bead717c1873b0436bce3158646cc528d6cccc1fe1ffcbadacc053f8b4d7b0"
+      }
+    ],
+    "repository_additions": [
+      {
+        "destination": "suites/cache/l2/testbenches/queue/tests/test_queue_smoke.py",
+        "sha256": "59eb4135de0c858ea9ea5d6cd2298f1ea1b1195037e4427c9361b914537e7345",
+        "purpose": "Public schema2 transaction smoke"
+      }
+    ],
+    "spec_files": {
+      "design": {
+        "source": "$UCV_UCAGENT_MASTER_ROOT/task-000088/workspace/ut_project/docs/spec/design/queue.md",
+        "original_sha256": "15cafd5d1f95e79f97577b1b48cfea922061dfd6c07f762541f41746f7d87642",
+        "destination": "suites/cache/l2/docs/spec/design/queue.md",
+        "migrated_sha256": "7f8e9b07085942dd7996f96b8f3a326ce0dc89238c46de64398d767875878d78"
+      },
+      "verification": {
+        "source": "$UCV_UCAGENT_MASTER_ROOT/task-000088/workspace/ut_project/docs/spec/verification/queue.md",
+        "original_sha256": "e8dafc859e1b95e81d40838d953918ed9863126061f83a8a304c25899f4e1692",
+        "destination": "suites/cache/l2/docs/spec/verification/queue.md",
+        "migrated_sha256": "4cb273aced4828934755c1c5d71f4d1335c55c8fb9a9fda2a839e66a58226d90"
+      }
+    },
+    "adapter_changes": [
+      "Use suite-qualified Python imports and queue-prefixed fixtures",
+      "Load the repository-managed DUTQueueDut native package and request temporary FST/DAT outputs",
+      "Add one public transaction smoke while preserving all 74 signed task nodes",
+      "Resolve repository implementation links in place and route task-private evidence links through the canonical source manifest"
+    ]
+  },
+  "acceptance": {
+    "workflow": "PASS",
+    "leaf_execution": "PASS",
+    "functional_coverage": "PASS",
+    "native_coverage": "PASS after two generated wrapper termination lines were individually justified",
+    "waveform_evidence": "MISSING in the signed task run",
+    "system_hardware": "INCOMPLETE",
+    "requirement_basis": "inferred",
+    "unconfirmed_requirements": [
+      "Q-SAMPLE",
+      "Q-FIELDS",
+      "Q-FIELDS-ISOLATION",
+      "Q-EMPTY",
+      "Q-FULL",
+      "Q-MIDDLE",
+      "Q-STALL",
+      "Q-FIFO",
+      "Q-RESET",
+      "Q-OPEN-DOMAIN",
+      "Q-OPEN-FIELDS",
+      "Q-OPEN-FLOW",
+      "Q-OPEN-PARENT",
+      "Q-OPEN-RESET"
+    ],
+    "scope_exclusions": [
+      "S-Q-DOMAIN",
+      "S-Q-FIELD-CONTRACT",
+      "S-Q-FLOW-CONTRACT",
+      "S-Q-PARENT",
+      "S-Q-RESET-CONTRACT",
+      "S-Q-PARENT-POLICY",
+      "static:S-FLOW-01",
+      "static:S-FIELDS-01",
+      "static:S-RESET-01"
+    ],
+    "report_boundary": "The accepted leaf regression characterizes the current generated closure. It does not independently approve producer encodings, parent retry/drop policy, reset timing, RAM physical effects, VBOP/PBOP end behavior or system sign-off."
+  },
+  "consolidation": {
+    "canonical_dut": "queue",
+    "canonical_design_spec": "docs/spec/design/queue.md",
+    "canonical_verification_spec": "docs/spec/verification/queue.md",
+    "canonical_testbench": "testbenches/queue",
+    "canonical_source_manifest": "manifest/queue-ucagent-v2.json",
+    "merged_tasks": [
+      "task-000014",
+      "task-000088"
+    ],
+    "same_dut_increments_consolidated": true,
+    "excluded_from_git": [
+      "generated RTL and native libraries",
+      "coverage databases and waveforms",
+      "complete UCAgent result directories"
+    ]
+  },
+  "evidence_locator": {
+    "logical_root": "ucagent-master/public-292ba8ef6",
+    "local_root_env": "UCV_UCAGENT_MASTER_ROOT",
+    "root_expression": "$UCV_UCAGENT_MASTER_ROOT",
+    "policy": "Resolve the local evidence root externally and verify recorded hashes; local filesystem ownership is not part of the evidence identity."
+  }
+}

@@ -1,8 +1,11 @@
 # 验证工作组织与当前状态
 
-更新于 **2026-11-20**。当前登记 **29 suite / 336 DUT / 336 独立 testbench 实现包**。
-公开工程继承 `public-e716c7658 / DefaultConfig`；VAGQ 使用外部
+更新于 **2026-12-03**。当前登记 **29 suite / 336 DUT / 336 独立 testbench 实现包**。
+公开工程继承 `public-292ba8ef6 / DefaultConfig`；VAGQ 使用外部
 `internal-d4566d58a / DefaultConfig`。有效基线、数量与选择范围以 `ucv list/info` 为准。
+
+2026-12-11 的 [UT 入库验收记录](history/ucagent-ut-acceptance-20261211.md)登记
+最新 9 个 schema2 UT 交付及其开放验证范围；产物接收不代表产品语义签核。
 
 ## 当前结构与入口
 
@@ -62,16 +65,40 @@ workspace.module_id 唯一关联；目录与测试选择仍按工程配方。`uc
 公开检查使用 `--require-unified-baseline`；`full/all` 因 VAGQ 基线不同会被统一基线检查拒绝。
 历史 `public-a0c2a26cb` 等基线结果不转记为新基线已复验。
 
-**两项明确的历史接口缺口：**
+**三项需要显式处置的接口缺口：**
 
 - `ftq/commit_queue`：当前源码和完整 RTL 无 CommitQueue；提交逻辑已在 Ftq 内。保留旧实现
   与历史配方，待重新审查父级提交合同，未自动改绑。
 - `mmu/tlbn`：当前源码和完整 RTL 无 TLBNonBlock；load/store/prefetch 的三个 TLB 变体分别
   建骨架。旧多端口合同不能直接当作变体已适配。
+- `ifu/perf_analysis`：`public-292ba8ef6` 完整 RTL 不再生成 `IfuPerfAnalysis`；旧基线中该
+  top 存在。保留原 DUT、合同和历史证据，待按模块生命周期方法确认其内联、替代或退役关系，
+  不因文件消失自动删除测试或转记结论。
 
-其余 322 个公开 DUT top 在该次完整生成中存在；存在和来源可定位不证明端口兼容或硬件正确。
+其余 321 个公开 DUT top 在 `public-292ba8ef6` 完整 RTL 中存在；存在和来源可定位不证明
+端口兼容、合同延续或硬件正确。模块目录的最新正式观察仍属于 `public-e716c7658`，本次基线
+切换不会伪造新源码观察；后续需用 `ucv modules diff/apply` 完成身份增量复核。
 
 ## 最近核验
+
+### 默认公开基线与 RTL release 更新（`xiangshan-292ba8ef6`）
+
+2026-12-03 将公开根默认切换到 `public-292ba8ef6`，对应香山
+`292ba8ef6aa8095595a480d08030cbfbd1947259`。完整基线继续锁定 76 条递归子模块；相对
+`public-e716c7658` 只有顶层 `difftest` gitlink 从 `ecdf41e2…` 更新到 `bcd505b3…`，
+DefaultConfig、单核、CHI E.b、OpenLLC、生成参数和工具版本保持不变。
+
+锁定 release 包含 2006 个 `*.sv`、22 个 `*.v` 和 2028 项原始 `filelist.f`。本机完成：
+
+- 压缩包与 `.sha256` 附件一致：`fa161ab2afbc654296a198c5e365c07ffc46322fb797e79ceaae59527d27fdb3`
+- `ucv.releases.fetch_release()` 完整导入通过，逐文件 `SHA256SUMS`、生成参数、基线摘要和
+  filelist 均通过项目门禁，缓存收据绑定新命名基线
+- 324 个公开 DUT top 对账为 **321 present / 3 missing**；新增缺口是
+  `ifu/perf_analysis -> IfuPerfAnalysis`，既有缺口为 `ftq/commit_queue` 和 `mmu/tlbn`
+
+这次只完成基线、release 锁和资源导入，不宣称 321 个 DUT 已完成闭包构建、原生冒烟、功能
+回归或覆盖验收。旧基线的 PASS/FAIL/XFAIL、workspace 绑定观察和模块目录观察保持原版本含义。
+接入记录见 [release 更新记录](history/rtl-release-292ba8ef6-20261203.json)。
 
 ### macOS 主机接入（Darwin aarch64）
 
@@ -107,9 +134,9 @@ Mill/firtool 在下载和检查完成后才原子安装，失败不留下会被�
 未执行 Intel Mac 实机验证、从 Chisel 完整生成 RTL、全部 DUT 重建或 Linux 同选择对比回归。
 本轮不调整 RTL、模型、预期或豁免，不以安装支持代替硬件功能与覆盖验收。
 
-### 公开基线 RTL release（`xiangshan-e716c7658`）
+### 历史公开基线 RTL release（`xiangshan-e716c7658`）
 
-2026-11-19 为默认基线 `public-e716c7658` 发布整芯片 RTL 包，按既有规则执行：
+2026-11-19 为当时的默认基线 `public-e716c7658` 发布整芯片 RTL 包，按既有规则执行：
 来源是 `.cache/generated/1016962d…/rtl`（2026-11-13 生成），不从 DUT 闭包拼装；
 包内 2002 个 `*.sv`、22 个 `*.v`、firtool 自带 `filelist.f`（2024 项，其中 23 项带
 `./` 前缀，原样保留）、`BUILD-PARAMETERS.json`、上游许可、逐文件 `SHA256SUMS`
@@ -127,8 +154,9 @@ Mill/firtool 在下载和检查完成后才原子安装，失败不留下会被�
   不同字节但内容相同（2028 项逐文件校验和一致，lint 结论不变）
 - `ucv prepare sbuffer --dut sbuffer --rtl-source release` → **PREPARED**
 
-效果：默认基线不再需要 Java 17 或本机 Chisel 生成，也是 Linux aarch64 上唯一可用的
-准备路线。登记在 `baselines/rtl-releases.json`，用 `scripts/publish-rtl-release.py`
+效果：该基线不再需要 Java 17 或本机 Chisel 生成。它继续登记在
+`baselines/rtl-releases.json` 供历史重放；当前默认使用更新的 `public-292ba8ef6` release。
+用 `scripts/publish-rtl-release.py`
 可重复暂存与打包。记录见
 [发布记录](history/rtl-release-e716c7658-20261119.json)。
 
@@ -172,7 +200,25 @@ Mill/firtool 在下载和检查完成后才原子安装，失败不留下会被�
 和 336 个 DUT 的重建全部**尚未执行**，不能算作已验证支持。操作路径见
 [Linux ARM 主机准备](how-to/linux-arm-host.md)。
 
-### 工具链升级到 Toffee 2.3.0 / xcomm 2.0.0 / Picker 3.0.0
+### 工具链升级到 Toffee 2.4.0 / xcomm 2.0.2
+
+2026-12-04 将公共锁从 `uc-toffee 2.3.0` / `uc-xcomm 2.0.0` 升级到正式发布的
+`uc-toffee 2.4.0`（commit `6fd6e356…`）/ `uc-xcomm 2.0.2`（commit
+`cadf7dbf…`）。xcomm 原生 ABI 仍为 6、coverage protocol 仍为 5；Picker 的内嵌 xcomm
+检出同步到同一提交。既有 wide-word trace 补丁在 2.0.2 上继续可直接应用，内容和哈希不变。
+
+升级时确认并修复了一个安装器缓存缺陷：xcomm 锁变化后复用旧 CMake build staging 会把
+2.0.0 与 2.0.2 文件一起重新安装。`ucv setup` 现在仅在 xcomm 锁变化或缺少同锁收据时
+清理该 build 目录；同锁重跑仍保留增量构建。安装后 `.tools/lib`、Picker SDK 和 Python
+staging 只保留 2.0.2 文件，工具收据与 `dependencies/versions.json` 完全一致。
+
+已验证：`pip check` 通过；`validate_runtime()` 报 2.4.0 / 2.0.2 / ABI 6 / coverage 5；
+公共工具回归 **499 PASS**；Toffee 2.4 工程检查、RTL coverage、scoreboard 代表性上游测试
+**101 PASS**；skill/API 审计通过；`ucv doctor l2 --stage run --require-unified-baseline`
+通过。工具锁参与 DUT 构建缓存身份，旧原生 DUT 结果不能转记为新锁结果，后续按实际验证
+范围重新构建和运行。
+
+### 历史工具链升级到 Toffee 2.3.0 / xcomm 2.0.0 / Picker 3.0.0
 
 2026-11-18 按上游发布把锁从 `uc-toffee 2.1.0`（ABI 3）升到 `uc-toffee 2.3.0`、
 `uc-xcomm 2.0.0`（ABI 6）、`picker 3.0.0`，Python 依赖同步到 `pip 26.3`、

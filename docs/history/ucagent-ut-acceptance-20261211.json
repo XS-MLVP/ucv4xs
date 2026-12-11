@@ -1,0 +1,965 @@
+{
+  "schema": 1,
+  "recorded_date": "2026-12-11",
+  "baseline": {
+    "name": "public-292ba8ef6",
+    "commit": "292ba8ef6aa8095595a480d08030cbfbd1947259",
+    "config": "DefaultConfig"
+  },
+  "master_accepted_task_counts": {
+    "8800": 13,
+    "8801": 5
+  },
+  "unique_duts": 16,
+  "new_duts": 9,
+  "new_dut_repository_case_counts": {
+    "PASS": 492,
+    "UNCERTAIN": 14
+  },
+  "certifies": [
+    "artifact completeness",
+    "canonical schema2 layout",
+    "artifact SHA-256",
+    "new-DUT signed node/outcome and locked RTL reproduction"
+  ],
+  "does_not_certify": [
+    "system semantics",
+    "closure of OPEN contracts",
+    "remote publication"
+  ],
+  "accepted": [
+    {
+      "suite_root": "suites/cache/l2",
+      "dut": "arbiter",
+      "new_delivery": false,
+      "gate": {
+        "suite": "l2",
+        "dut": "arbiter",
+        "status": "PASS",
+        "semantic_verdict": "INCOMPLETE",
+        "errors": [],
+        "artifacts": [
+          {
+            "role": "testbench",
+            "path": "testbenches/arbiter",
+            "sha256": "8b7582e8713ed92f501df7f502d555cb25b95d5b8b64fd74f0af39632317bd9a",
+            "files": 23
+          },
+          {
+            "role": "design_spec",
+            "path": "docs/spec/design/arbiter.md",
+            "sha256": "7b1a03d102cdddbd8a7f401bfd207c9ce62c58dae7a688b87edadb39bd4d58df",
+            "bytes": 76918
+          },
+          {
+            "role": "verification_spec",
+            "path": "docs/spec/verification/arbiter.md",
+            "sha256": "474cfdf6a846d67f90f32dc2aa12d307af82ea5f7474ebd1a5e583144751a26c",
+            "bytes": 69495
+          },
+          {
+            "role": "source_manifest",
+            "path": "manifest/arbiter-ucagent-v2.json",
+            "sha256": "4f05a5df472a8e191428dc5c07260ec8ab1903f06f76b4ce813a94c2a686dfa2",
+            "bytes": 15293
+          }
+        ]
+      }
+    },
+    {
+      "suite_root": "suites/cache/l2",
+      "dut": "sink_c",
+      "new_delivery": false,
+      "gate": {
+        "suite": "l2",
+        "dut": "sink_c",
+        "status": "PASS",
+        "semantic_verdict": "INCOMPLETE",
+        "errors": [],
+        "artifacts": [
+          {
+            "role": "testbench",
+            "path": "testbenches/sink_c",
+            "sha256": "2d82729a8fda8fdd0b4d044e8bcadafa296f55a11b8d543888308dddbbdabe4f",
+            "files": 25
+          },
+          {
+            "role": "design_spec",
+            "path": "docs/spec/design/sink_c.md",
+            "sha256": "9a1a3357f15b4b99271d1bbd3f778425e297c0270df1a13957cbc8a24fcecff1",
+            "bytes": 75847
+          },
+          {
+            "role": "verification_spec",
+            "path": "docs/spec/verification/sink_c.md",
+            "sha256": "c5c8571956104a35f451f8058b8c2cdf707f358f7ac66a1b49acd8f24d774615",
+            "bytes": 70850
+          },
+          {
+            "role": "source_manifest",
+            "path": "manifest/sink-c-ucagent-v2.json",
+            "sha256": "8065f519cb33afa30f154c8d0855c154121f65a2daf53f47dc38a585d8df593a",
+            "bytes": 19098
+          }
+        ]
+      }
+    },
+    {
+      "suite_root": "suites/cache/l2",
+      "dut": "txdat",
+      "new_delivery": false,
+      "gate": {
+        "suite": "l2",
+        "dut": "txdat",
+        "status": "PASS",
+        "semantic_verdict": "INCOMPLETE",
+        "errors": [],
+        "artifacts": [
+          {
+            "role": "testbench",
+            "path": "testbenches/txdat",
+            "sha256": "8e267383aedeb68c54b95cf19a6341653a896855e5570bff8b811127d28303b6",
+            "files": 28
+          },
+          {
+            "role": "design_spec",
+            "path": "docs/spec/design/txdat.md",
+            "sha256": "ca62ed4b737a9ee198bb7f7e72bd66dc1ebbb9bfd793d75a231f8dd4beb796c4",
+            "bytes": 75068
+          },
+          {
+            "role": "verification_spec",
+            "path": "docs/spec/verification/txdat.md",
+            "sha256": "85a9eab972c7a37bc01e3d499a7ef2677cdc6e4ff32775744165f7d9a8ade970",
+            "bytes": 65364
+          },
+          {
+            "role": "source_manifest",
+            "path": "manifest/txdat-ucagent-v2.json",
+            "sha256": "1df77bd0d545e055e8f40ec5ef0e0161da272b2b47458bb62f967e27e633bcb3",
+            "bytes": 127483
+          }
+        ]
+      }
+    },
+    {
+      "suite_root": "suites/cache/l2",
+      "dut": "mmio_bridge_entry",
+      "new_delivery": false,
+      "gate": {
+        "suite": "l2",
+        "dut": "mmio_bridge_entry",
+        "status": "PASS",
+        "semantic_verdict": "INCOMPLETE",
+        "errors": [],
+        "artifacts": [
+          {
+            "role": "testbench",
+            "path": "testbenches/mmio_bridge_entry",
+            "sha256": "ca877b3f594ef6f3ef6964654254fb43175fc36d2eaba1ec0ebceee2e6192b4e",
+            "files": 22
+          },
+          {
+            "role": "design_spec",
+            "path": "docs/spec/design/mmio_bridge_entry.md",
+            "sha256": "cbe4ffee19ad24433e6b9dc68dbe48ae676218097dc7cd5a28405723af671026",
+            "bytes": 92825
+          },
+          {
+            "role": "verification_spec",
+            "path": "docs/spec/verification/mmio_bridge_entry.md",
+            "sha256": "af3e0b3b5027730ddab484767713d7cbaf6682a54d1d87218c025f7d9b721496",
+            "bytes": 66222
+          },
+          {
+            "role": "source_manifest",
+            "path": "manifest/mmio-bridge-entry-ucagent-v2.json",
+            "sha256": "c19d0917cb03c037d7b3f8116cb198584db31d8c621e164ed744d17a6927aa2a",
+            "bytes": 636136
+          }
+        ]
+      },
+      "repository_recheck": {
+        "output": "results/merge-ut-20261211T074257Z-l2-mmio_bridge_entry",
+        "seed": 1,
+        "workers": 1,
+        "run_status": "PASS",
+        "case_counts": {
+          "PASS": 184
+        },
+        "hashes": {
+          "run.json": "fa6f354e37b3e410b0dfd426cec653311c518c2ab9af63fb48f444b8f510babc",
+          "summary.json": "0d8ab874b089f4303be0b2e5629501b99755b8b8f8634043e9e8099b75d26863",
+          "cases/l2/cases.json": "526bb368ad74ea2e128b59ae92409eb6b4d59fbd1dce1314751e0601fee21dde",
+          "l2-builds.json": "4c0455c774dd1c3f634288b999b1530f55f08fd0fd76d502cdf2878ccaddd2c5",
+          "logs/l2.log": "77c9b4a995e3573ad8d6bd39f628d79c991171c57a8c551c2890af89f422e133"
+        },
+        "native_build": "d2ea9421a15a2d6a229e1de092db12dee96378b125b103ef6d829781813ad55b"
+      }
+    },
+    {
+      "suite_root": "suites/cache/l2",
+      "dut": "decoupled2_l_credit",
+      "new_delivery": true,
+      "gate": {
+        "suite": "l2",
+        "dut": "decoupled2_l_credit",
+        "status": "PASS",
+        "semantic_verdict": "INCOMPLETE",
+        "errors": [],
+        "artifacts": [
+          {
+            "role": "testbench",
+            "path": "testbenches/decoupled2_l_credit",
+            "sha256": "f88f834f079bd07f0b5aaf74d5dcc86cc7c56cfdba681b83642986d5e84d81ad",
+            "files": 18
+          },
+          {
+            "role": "design_spec",
+            "path": "docs/spec/design/decoupled2_l_credit.md",
+            "sha256": "2207fa2cf7f025951fe16b7b0aad1b2f26f72103118a189124b677e380b0f278",
+            "bytes": 61050
+          },
+          {
+            "role": "verification_spec",
+            "path": "docs/spec/verification/decoupled2_l_credit.md",
+            "sha256": "250061ff2990db3b7dc47a02adda67fa04e2317f63f9c4b044c626ba06170ed6",
+            "bytes": 42138
+          },
+          {
+            "role": "source_manifest",
+            "path": "manifest/decoupled2_l_credit-ucagent.json",
+            "sha256": "41f5bca49d3c747f7d94c05d97b03a1338c6e08a89576499d0a4c86f06acae22",
+            "bytes": 21012
+          }
+        ]
+      },
+      "master": {
+        "task": "task-000116",
+        "master": "loopback:8800",
+        "client_id": "e50c46a291ef45d286cab7b4e98a075d",
+        "archive": "$UCV_UCAGENT_MASTER_ROOT/.ucagent/master_db/task_history/task-000116/e50c46a291ef45d286cab7b4e98a075d/accepted",
+        "master_receipt_sha256": "9ab857a4ca83ea1b2a65d6210e6c467429bf105333faac45083cefc191aa4432",
+        "delivery_sha256": "5552e8415278be741ff390e8f8493fd89ea37848f906085e65fe6f3d362a7ec9",
+        "master_outcome": "succeeded",
+        "master_evidence": "accepted",
+        "receipt_artifacts_verified": 230,
+        "stages_resolved": 39
+      },
+      "repository_regression": {
+        "output": "results/merge-ut-20261211T073717Z-l2-decoupled2_l_credit",
+        "seed": 1,
+        "workers": 1,
+        "run_status": "PASS",
+        "case_counts": {
+          "PASS": 33
+        },
+        "hashes": {
+          "run.json": "bafe917801700d9ffd851d017e62c1359429d7cebdcd31581ddbc3909adccd18",
+          "summary.json": "866c8f09171c0690706c60d1bb8b77493cd158ccde6fb7dc7cf37f2f48788334",
+          "cases/l2/cases.json": "ac2b47395ae1b04a3af4ebe52c79cd1ed4a0db8d25a619d55507a5c9bd75b0cf",
+          "l2-builds.json": "94fa72633bb61bb862f479c538e11081bee3b8a0abd8dd93f50c0913676eb4ad",
+          "logs/l2.log": "3768d8ef16102bd040e53a33c2bb785f7912f21643147a0a56255a61076754cd"
+        },
+        "native_build": "2a5e58dc16dd55040eef2a35695d3ba23c5fc2bfe8fabe703e20ac99732196aa",
+        "rtl_matches_locked_inputs": true,
+        "all_signed_nodes_and_verdicts_preserved": true,
+        "semantic_scope": "Repository case results only; signed product verdict remains INCOMPLETE."
+      }
+    },
+    {
+      "suite_root": "suites/cache/l2",
+      "dut": "bus_error_unit",
+      "new_delivery": false,
+      "gate": {
+        "suite": "l2",
+        "dut": "bus_error_unit",
+        "status": "PASS",
+        "semantic_verdict": "INCOMPLETE",
+        "errors": [],
+        "artifacts": [
+          {
+            "role": "testbench",
+            "path": "testbenches/bus_error_unit",
+            "sha256": "54bf790645591319f56c29c57b09401dac7ae127f4959ca2d9e97920bbd9f38e",
+            "files": 32
+          },
+          {
+            "role": "design_spec",
+            "path": "docs/spec/design/bus_error_unit.md",
+            "sha256": "f3c87af65743c74437a2915da2a4306e557c310e234c96e6834238738bdfacfb",
+            "bytes": 22385
+          },
+          {
+            "role": "verification_spec",
+            "path": "docs/spec/verification/bus_error_unit.md",
+            "sha256": "611fde9f9aca3b604be40496282b0c28b61f83808ed9a7f453498b0efe472de7",
+            "bytes": 25570
+          },
+          {
+            "role": "source_manifest",
+            "path": "manifest/bus-error-unit-ucagent-v2.json",
+            "sha256": "9e8f73a20c4a160ceb29c3b5e09d5406b831a177d1d3b03e49e40654319fc0e8",
+            "bytes": 38156
+          }
+        ]
+      },
+      "repository_recheck": {
+        "output": "results/merge-ut-20261211T073948Z-l2-bus_error_unit",
+        "seed": 1,
+        "workers": 1,
+        "run_status": "PASS",
+        "case_counts": {
+          "PASS": 303
+        },
+        "hashes": {
+          "run.json": "0b51695729b891b41169a7eaca03b1221f3590d8b77363460799a2035d4f2e12",
+          "summary.json": "fada1475a8e947278b0d5095768c1dc90f0483ad871b107d53f2e394b233f991",
+          "cases/l2/cases.json": "5d27ce843d7636559edf1f53bb01bd477ca16bfd3291e1c97b364c58fb3f1bdc",
+          "l2-builds.json": "057616c049d0535f8866094087a2207c18d35ee84ad7f602c7d3708375e7af4c",
+          "logs/l2.log": "f5a12fd75b1f39b620bebb6671e526a860f39cc246b1c2bf069a7013d2c60ada"
+        },
+        "native_build": "ae5adad84c828dae6497f1a83317fca30a58596ce830b6c8b9b50afd74fd20cb",
+        "scope": "Current consolidated testbench; not a rerun of retired task-000060 code or a new semantic decision."
+      }
+    },
+    {
+      "suite_root": "suites/cache/l2",
+      "dut": "stash_prefetcher",
+      "new_delivery": true,
+      "gate": {
+        "suite": "l2",
+        "dut": "stash_prefetcher",
+        "status": "PASS",
+        "semantic_verdict": "INCOMPLETE",
+        "errors": [],
+        "artifacts": [
+          {
+            "role": "testbench",
+            "path": "testbenches/stash_prefetcher",
+            "sha256": "b3f7fcf568fb71c130852bea28a383072af3c7279dd77cba6e9f2e96a6cf3301",
+            "files": 19
+          },
+          {
+            "role": "design_spec",
+            "path": "docs/spec/design/stash_prefetcher.md",
+            "sha256": "796f0c2d103bff57ac36717c42d1b67f68e425cf6c987c2b37388c1e44ccfd76",
+            "bytes": 68922
+          },
+          {
+            "role": "verification_spec",
+            "path": "docs/spec/verification/stash_prefetcher.md",
+            "sha256": "7a595dd260ae73e827b4c3c4bbf5a9eab02ec7fa5ca632d3cb1c8a8b4ea88dd1",
+            "bytes": 90469
+          },
+          {
+            "role": "source_manifest",
+            "path": "manifest/stash_prefetcher-ucagent.json",
+            "sha256": "a2bd6d4ecda7ffda5751ff63e98cfdbadca15ddf33e81bf725ff9a0056d27e02",
+            "bytes": 30845
+          }
+        ]
+      },
+      "master": {
+        "task": "task-000092",
+        "master": "loopback:8800",
+        "client_id": "d0844e3e62f044ba8d3e9d02e1d6c4be",
+        "archive": "$UCV_UCAGENT_MASTER_ROOT/.ucagent/master_db/task_history/task-000092/d0844e3e62f044ba8d3e9d02e1d6c4be/accepted",
+        "master_receipt_sha256": "1091ea2c83513b034174ed49d3804ab148270a0634ba7ad138c6c9a73739690f",
+        "delivery_sha256": "a7e4b9b21aa73d4996babc25eceab7cd6678080ebeab3385967626219046afba",
+        "master_outcome": "succeeded",
+        "master_evidence": "accepted",
+        "receipt_artifacts_verified": 291,
+        "stages_resolved": 39
+      },
+      "repository_regression": {
+        "output": "results/merge-ut-20261211T073717Z-l2-stash_prefetcher",
+        "seed": 1,
+        "workers": 1,
+        "run_status": "PASS",
+        "case_counts": {
+          "PASS": 72
+        },
+        "hashes": {
+          "run.json": "7ea7e221f1edd7dfd0edbe1bff0546c9271d72a1eba24470333cebe895aeac28",
+          "summary.json": "a42e01c1710bb43c93ebcddca3d4dd8b38f2c5e26ece038818d5c397dee54e12",
+          "cases/l2/cases.json": "6c48776cbc91f47d342420f469a803a32f3ca25e16ada4afe79acbfa01f5173b",
+          "l2-builds.json": "8b9aee59eadb1be8594159d20e94faa0c13b496b90a82d75c7077cdb6691fcf5",
+          "logs/l2.log": "44a261f245129d8fb8e390dc128a6fe02f5f148bd138a4a789131fd2be5dd5ec"
+        },
+        "native_build": "8348287b6ab8da09a443b0371506ed626bf2e89577c509fbf4afea226cbdb47e",
+        "rtl_matches_locked_inputs": true,
+        "all_signed_nodes_and_verdicts_preserved": true,
+        "semantic_scope": "Repository case results only; signed product verdict remains INCOMPLETE."
+      }
+    },
+    {
+      "suite_root": "suites/cache/l2",
+      "dut": "queue",
+      "new_delivery": false,
+      "gate": {
+        "suite": "l2",
+        "dut": "queue",
+        "status": "PASS",
+        "semantic_verdict": "INCOMPLETE",
+        "errors": [],
+        "artifacts": [
+          {
+            "role": "testbench",
+            "path": "testbenches/queue",
+            "sha256": "23ccd82e6c6f52e76e1901e909f910a5ed01c7a5ee6e3768f4b895b23ae473b5",
+            "files": 17
+          },
+          {
+            "role": "design_spec",
+            "path": "docs/spec/design/queue.md",
+            "sha256": "7f8e9b07085942dd7996f96b8f3a326ce0dc89238c46de64398d767875878d78",
+            "bytes": 56066
+          },
+          {
+            "role": "verification_spec",
+            "path": "docs/spec/verification/queue.md",
+            "sha256": "4cb273aced4828934755c1c5d71f4d1335c55c8fb9a9fda2a839e66a58226d90",
+            "bytes": 63243
+          },
+          {
+            "role": "source_manifest",
+            "path": "manifest/queue-ucagent-v2.json",
+            "sha256": "8175a17d6fab895b3efdba349d819c4d08f8cf8fc8130e45cae636fe384e006a",
+            "bytes": 17885
+          }
+        ]
+      }
+    },
+    {
+      "suite_root": "suites/cache/l2",
+      "dut": "l_credit2_decoupled",
+      "new_delivery": true,
+      "gate": {
+        "suite": "l2",
+        "dut": "l_credit2_decoupled",
+        "status": "PASS",
+        "semantic_verdict": "INCOMPLETE",
+        "errors": [],
+        "artifacts": [
+          {
+            "role": "testbench",
+            "path": "testbenches/l_credit2_decoupled",
+            "sha256": "feed16728370d344a97402508d88d641d829e278eec0f6135c642fd4ab729261",
+            "files": 20
+          },
+          {
+            "role": "design_spec",
+            "path": "docs/spec/design/l_credit2_decoupled.md",
+            "sha256": "fee7c329bd301815cbde0873efa9b24b089b17f4e417e457282712dfc6dc0c6f",
+            "bytes": 55337
+          },
+          {
+            "role": "verification_spec",
+            "path": "docs/spec/verification/l_credit2_decoupled.md",
+            "sha256": "6dea31224c4d6018be63f71856e1498e96e7c6e632e5bab5901fe811d66df5be",
+            "bytes": 73191
+          },
+          {
+            "role": "source_manifest",
+            "path": "manifest/l_credit2_decoupled-ucagent.json",
+            "sha256": "0421fdb2e8021276bd0af4d1b574a6c7ca3844925a9dc219a3f5ea929c9ed775",
+            "bytes": 31061
+          }
+        ]
+      },
+      "master": {
+        "task": "task-000087",
+        "master": "loopback:8800",
+        "client_id": "5c509efd85f845d98616278f616a48d9",
+        "archive": "$UCV_UCAGENT_MASTER_ROOT/.ucagent/master_db/task_history/task-000087/5c509efd85f845d98616278f616a48d9/accepted",
+        "master_receipt_sha256": "8cf32adc016b635b005d34146eac1f80591457ad31f738aad1f9d78a8f589bd0",
+        "delivery_sha256": "275241db83252a938626cfdb51334035e82f666378c51bb7b0c6c2aba1443b5b",
+        "master_outcome": "succeeded",
+        "master_evidence": "accepted",
+        "receipt_artifacts_verified": 251,
+        "stages_resolved": 39
+      },
+      "repository_regression": {
+        "output": "results/merge-ut-20261211T073832Z-l2-l_credit2_decoupled",
+        "seed": 1,
+        "workers": 1,
+        "run_status": "UNCERTAIN",
+        "case_counts": {
+          "UNCERTAIN": 14,
+          "PASS": 51
+        },
+        "hashes": {
+          "run.json": "f965108ccd22f3004346d815d0ef545681d5410d00ba994b54def3daca4735b6",
+          "summary.json": "352872d4bb6d0debf688fbaa97aaf881f2f6474f2acb715197e0554e4874d22b",
+          "cases/l2/cases.json": "843e24d449850e6e327388f64c5a0a9a9824774c3745140cda808bf60636882a",
+          "l2-builds.json": "cfb8e18e63ae78676e33502e9dcc296357a6e305d471fd47d68e7afaef5db24f",
+          "logs/l2.log": "cac6ccb8e0b5ee2594f4a45b5d1c8105998a307098746e37c464cddf55902090"
+        },
+        "native_build": "3fe6b084031460b064ebf526035b23521a6397c26c35690598a6e0d8909d098d",
+        "rtl_matches_locked_inputs": true,
+        "all_signed_nodes_and_verdicts_preserved": true,
+        "semantic_scope": "Repository case results only; signed product verdict remains INCOMPLETE."
+      }
+    },
+    {
+      "suite_root": "suites/cache/l2",
+      "dut": "rxrsp",
+      "new_delivery": true,
+      "gate": {
+        "suite": "l2",
+        "dut": "rxrsp",
+        "status": "PASS",
+        "semantic_verdict": "INCOMPLETE",
+        "errors": [],
+        "artifacts": [
+          {
+            "role": "testbench",
+            "path": "testbenches/rxrsp",
+            "sha256": "1fc1bafb83717d848074f38e67809938541acbf88d9c1c29d79fb86052abd654",
+            "files": 18
+          },
+          {
+            "role": "design_spec",
+            "path": "docs/spec/design/rxrsp.md",
+            "sha256": "1ce2ad5eaa42652ac0115fdc194e10208924aedac81f612d967ec517b4fea7f1",
+            "bytes": 43409
+          },
+          {
+            "role": "verification_spec",
+            "path": "docs/spec/verification/rxrsp.md",
+            "sha256": "fc38092c0b4deef13a65e3e545509ae283653aa210d3b267567a3dd2f6a7ae40",
+            "bytes": 42521
+          },
+          {
+            "role": "source_manifest",
+            "path": "manifest/rxrsp-ucagent.json",
+            "sha256": "ea9df6b691fcbaee129ebe365f2d46e3f01d3ab3e6aef5810f4dd03172d87fd5",
+            "bytes": 17795
+          }
+        ]
+      },
+      "master": {
+        "task": "task-000003",
+        "master": "loopback:8801",
+        "client_id": "e8cc170725e34b58936dd721c3c4d5f1",
+        "archive": "$UCV_UCAGENT_MASTER_ROOT/.ucagent/master_db/task_history/task-000003/e8cc170725e34b58936dd721c3c4d5f1/accepted",
+        "master_receipt_sha256": "5ab03be0bdf793f53b3b6b2046cca3cc895728999673c0b7af70b03066ab1ede",
+        "delivery_sha256": "bb53fd6c10703243562954195345dd1242313fc5ef8fa6125744225677810117",
+        "master_outcome": "succeeded",
+        "master_evidence": "accepted",
+        "receipt_artifacts_verified": 152,
+        "stages_resolved": 39
+      },
+      "repository_regression": {
+        "output": "results/merge-ut-20261211T073717Z-l2-rxrsp",
+        "seed": 1,
+        "workers": 1,
+        "run_status": "PASS",
+        "case_counts": {
+          "PASS": 24
+        },
+        "hashes": {
+          "run.json": "7ba621aa12a3d03cfe91548b596e688e1127e3609a6660b449d9512539610452",
+          "summary.json": "bf3a9d255d57ba9ca1ff088a1eb6762badc4295f5939f4a4ed9e863dce0e1a73",
+          "cases/l2/cases.json": "d99193f7c4374dfb54940a4a8dbc26ccddfdb681a037551c6b7f5b3cabd319f0",
+          "l2-builds.json": "b13233bdbacccf8ff86c20851000bfcd5fd5f8a3ca19742a7c74e150e7e401e7",
+          "logs/l2.log": "19cb35ea293ffd57f9d1a1af86d96582ddb162c0031f54c2ff1a15e69345f543"
+        },
+        "native_build": "9dab02c4f0ea1edc3da2105d72be452e3bd68e4a6f7977ef8be0a347daabb3cf",
+        "rtl_matches_locked_inputs": true,
+        "all_signed_nodes_and_verdicts_preserved": true,
+        "semantic_scope": "Repository case results only; signed product verdict remains INCOMPLETE."
+      }
+    },
+    {
+      "suite_root": "suites/cache/llc",
+      "dut": "txsnp",
+      "new_delivery": true,
+      "gate": {
+        "suite": "llc",
+        "dut": "txsnp",
+        "status": "PASS",
+        "semantic_verdict": "INCOMPLETE",
+        "errors": [],
+        "artifacts": [
+          {
+            "role": "testbench",
+            "path": "testbenches/txsnp",
+            "sha256": "17e309351cbf6c229781e626e66f787d8d41c4de4ca809973959b2cd1b0681c0",
+            "files": 13
+          },
+          {
+            "role": "design_spec",
+            "path": "docs/spec/design/txsnp.md",
+            "sha256": "0569db9eff93425a201a07dc8df69711377cf0b3d9767a6485908f25b4c4077e",
+            "bytes": 48188
+          },
+          {
+            "role": "verification_spec",
+            "path": "docs/spec/verification/txsnp.md",
+            "sha256": "801dec64e8ace814e10e11c7a6381eed39d543f8d45376d46e6ee3d8348c6dec",
+            "bytes": 32977
+          },
+          {
+            "role": "source_manifest",
+            "path": "manifest/txsnp-ucagent.json",
+            "sha256": "434ef45c7ae9214cdd0f71e63865ae518fde2f6044348485f45cd59a0aa1bf5d",
+            "bytes": 17970
+          }
+        ]
+      },
+      "master": {
+        "task": "task-000004",
+        "master": "loopback:8801",
+        "client_id": "7ca6ff7051384eea9b2229002410063c",
+        "archive": "$UCV_UCAGENT_MASTER_ROOT/.ucagent/master_db/task_history/task-000004/7ca6ff7051384eea9b2229002410063c/accepted",
+        "master_receipt_sha256": "bcac2f36f15dba36bdbb1019d58e461b54b586b6ef710491c7e7a484fa5b0cd7",
+        "delivery_sha256": "a655e82b16609af898a6650391af29be58ee25c2fbab28eccf4b167641875380",
+        "master_outcome": "succeeded",
+        "master_evidence": "accepted",
+        "receipt_artifacts_verified": 146,
+        "stages_resolved": 39
+      },
+      "repository_regression": {
+        "output": "results/merge-ut-20261211T073717Z-llc-txsnp",
+        "seed": 1,
+        "workers": 1,
+        "run_status": "PASS",
+        "case_counts": {
+          "PASS": 30
+        },
+        "hashes": {
+          "run.json": "575da9ae2f0db3859a119c87d94a9381450eaadd433b166100a76a050e819e7b",
+          "summary.json": "6d22e627fa7113ecf5e71adf2a2db0c94c1c121d10cd698cf044a1b662d2fad3",
+          "cases/llc/cases.json": "af4fb09ab38987eafaff40577bf2b033cc381e9a71a336fd44c4f650e1daaa99",
+          "llc-builds.json": "7e4fcd6d704af43b640369abdce0f9c6feb47648e2d8b981cedd4f12938b425b",
+          "logs/llc.log": "3cd670ba197f603db1f5478c4109a87bfcd04287fb2f4c31fe8ac5b84dee72c7"
+        },
+        "native_build": "b9cd9cf64b51e4d1a276ba23af9172ed164ee1a7bdbf71a703800a6401fd68fb",
+        "rtl_matches_locked_inputs": true,
+        "all_signed_nodes_and_verdicts_preserved": true,
+        "semantic_scope": "Repository case results only; signed product verdict remains INCOMPLETE."
+      }
+    },
+    {
+      "suite_root": "suites/soc/mbist",
+      "dut": "l2_cache_pipeline",
+      "new_delivery": false,
+      "gate": {
+        "suite": "mbist",
+        "dut": "l2_cache_pipeline",
+        "status": "PASS",
+        "semantic_verdict": "INCOMPLETE",
+        "errors": [],
+        "artifacts": [
+          {
+            "role": "testbench",
+            "path": "testbenches/l2_cache_pipeline",
+            "sha256": "5cc3c374d2d9767c034978009251efee8e6726ddfa7c838d19b1caa1a54685f5",
+            "files": 19
+          },
+          {
+            "role": "design_spec",
+            "path": "docs/spec/design/l2_cache_pipeline.md",
+            "sha256": "ee60c6ae9c13df1adb5098a0f545fd4405a6872603863da20113333f289e0968",
+            "bytes": 68655
+          },
+          {
+            "role": "verification_spec",
+            "path": "docs/spec/verification/l2_cache_pipeline.md",
+            "sha256": "5a2aa512ba8bd9d2b5e99f6541882f24bd036ab0301e51b08677c7ff2f359d69",
+            "bytes": 52288
+          },
+          {
+            "role": "source_manifest",
+            "path": "manifest/l2-cache-pipeline-ucagent-v2.json",
+            "sha256": "48d153dcdecd1ac2114531f2b73ad794e9bc59aebfc35e1d09c33985f4a3d2cc",
+            "bytes": 11266
+          }
+        ]
+      }
+    },
+    {
+      "suite_root": "suites/soc/mbist",
+      "dut": "l2_slice0_pipeline",
+      "new_delivery": true,
+      "gate": {
+        "suite": "mbist",
+        "dut": "l2_slice0_pipeline",
+        "status": "PASS",
+        "semantic_verdict": "INCOMPLETE",
+        "errors": [],
+        "artifacts": [
+          {
+            "role": "testbench",
+            "path": "testbenches/l2_slice0_pipeline",
+            "sha256": "a834cdad95140563a58bf930935635d1a61d024c9c7c3575ea55fb1642beee79",
+            "files": 20
+          },
+          {
+            "role": "design_spec",
+            "path": "docs/spec/design/l2_slice0_pipeline.md",
+            "sha256": "7e638d7cfe40345b6cad1fee8404b3ef8aef7bdcde8bc02f2dba7f598ea0f298",
+            "bytes": 47975
+          },
+          {
+            "role": "verification_spec",
+            "path": "docs/spec/verification/l2_slice0_pipeline.md",
+            "sha256": "b8a8ae2f45d33b6c689438fed4327db05970d96b7c1c14185d8cca67f9f8df43",
+            "bytes": 62077
+          },
+          {
+            "role": "source_manifest",
+            "path": "manifest/l2_slice0_pipeline-ucagent.json",
+            "sha256": "b13991dda34a429e29d16d42b9d035250b4d1974f37ef75dacd6750d68011580",
+            "bytes": 61429
+          }
+        ]
+      },
+      "master": {
+        "task": "task-000097",
+        "master": "loopback:8800",
+        "client_id": "dee2ca122f8d4f7aae4b684ca0efa156",
+        "archive": "$UCV_UCAGENT_MASTER_ROOT/.ucagent/master_db/task_history/task-000097/dee2ca122f8d4f7aae4b684ca0efa156/accepted",
+        "master_receipt_sha256": "76915d11c57a801ebd02b2291e872279857a41a879ed2e76cef6dc539428a590",
+        "delivery_sha256": "9ff43986102bb5e7eddd7f8bb1121cbb153acf135ccc0913819217f6cd8aa377",
+        "master_outcome": "succeeded",
+        "master_evidence": "accepted",
+        "receipt_artifacts_verified": 128,
+        "stages_resolved": 39
+      },
+      "repository_regression": {
+        "output": "results/merge-ut-20261211T073717Z-mbist-l2_slice0_pipeline",
+        "seed": 1,
+        "workers": 1,
+        "run_status": "PASS",
+        "case_counts": {
+          "PASS": 186
+        },
+        "hashes": {
+          "run.json": "e80273d232a6d1b809ae36580416229254120cfedc7abe9fb54217afcdba5f0f",
+          "summary.json": "9ea6e94848f1b8ea1504fba74e4d5c12baa478405e64518873832425f4c2da0f",
+          "cases/mbist/cases.json": "7127ce8c8987e9423646e6f3625d2f7ff41e1e0a090990ba7062a53f7ac20518",
+          "mbist-builds.json": "cd33979b516610ebe7bb83b10da22e59550c6badfe97480a91d765e1371c9bef",
+          "logs/mbist.log": "805b4a9027b4eaac48080921bd3e911c003f298268f9259a3fd97aa8bac7df2d"
+        },
+        "native_build": "7fbe5e3bc2186ed701af7b6aee28d969255fb5938699170cd51bea2a2a4cdbe9",
+        "rtl_matches_locked_inputs": true,
+        "all_signed_nodes_and_verdicts_preserved": true,
+        "semantic_scope": "Repository case results only; signed product verdict remains INCOMPLETE."
+      }
+    },
+    {
+      "suite_root": "suites/soc/mbist",
+      "dut": "l2_slice2_pipeline",
+      "new_delivery": true,
+      "gate": {
+        "suite": "mbist",
+        "dut": "l2_slice2_pipeline",
+        "status": "PASS",
+        "semantic_verdict": "INCOMPLETE",
+        "errors": [],
+        "artifacts": [
+          {
+            "role": "testbench",
+            "path": "testbenches/l2_slice2_pipeline",
+            "sha256": "e2b1fc410d8cd2ef0fb53f355998a2adf923227b9794cb16dcd88686e5322b4c",
+            "files": 18
+          },
+          {
+            "role": "design_spec",
+            "path": "docs/spec/design/l2_slice2_pipeline.md",
+            "sha256": "c5542f9f1d38e4b6bff4840a466233900952bd2a3d0134588990a45cc43fddae",
+            "bytes": 62448
+          },
+          {
+            "role": "verification_spec",
+            "path": "docs/spec/verification/l2_slice2_pipeline.md",
+            "sha256": "440c3b8a8941ae7dcd5224725cbd4c7207a690ac355c77a809a3fc2393f67d50",
+            "bytes": 48156
+          },
+          {
+            "role": "source_manifest",
+            "path": "manifest/l2_slice2_pipeline-ucagent.json",
+            "sha256": "332c9587f0cf256bb0e8277a687cd1b04099f45a10a29b7c96cd8b84d947316d",
+            "bytes": 20585
+          }
+        ]
+      },
+      "master": {
+        "task": "task-000001",
+        "master": "loopback:8801",
+        "client_id": "28c67ca6ca3546fabb0c281cc13a8808",
+        "archive": "$UCV_UCAGENT_MASTER_ROOT/.ucagent/master_db/task_history/task-000001/28c67ca6ca3546fabb0c281cc13a8808/accepted",
+        "master_receipt_sha256": "f46ccb68d3f22d725951c9531f9b95692aa6bfd80ca4d59beaa6f832bc4af6b8",
+        "delivery_sha256": "ee81dce8311590e124bfd93587af2d569e74f68e355572ff20126cb53e2bbf0e",
+        "master_outcome": "succeeded",
+        "master_evidence": "accepted",
+        "receipt_artifacts_verified": 169,
+        "stages_resolved": 39
+      },
+      "repository_regression": {
+        "output": "results/merge-ut-20261211T073717Z-mbist-l2_slice2_pipeline",
+        "seed": 1,
+        "workers": 1,
+        "run_status": "PASS",
+        "case_counts": {
+          "PASS": 25
+        },
+        "hashes": {
+          "run.json": "b2a2b6603c139db24b116c8ca1176fd4057e53949cef83b249060a1ecddb490b",
+          "summary.json": "22bed91717270c793b296541b8c706ef8545ec8c49481d021d9cb90db8a5e1aa",
+          "cases/mbist/cases.json": "1053ea61ecf38b70b26fee74d323239c4e97a71dc5d3dcdc5a920bda6e6686bd",
+          "mbist-builds.json": "508c9c76b636b2baa73df28ba921ad7538905042c093e41446511b78a3e64278",
+          "logs/mbist.log": "5525cdf587ac9a4f96a988039c0c3ba3a221534fc0e19ba644605a32532458aa"
+        },
+        "native_build": "df89e9ba71f59a3382393bd9729b6e1681bf9f75d97826d0ad5e09569b160928",
+        "rtl_matches_locked_inputs": true,
+        "all_signed_nodes_and_verdicts_preserved": true,
+        "semantic_scope": "Repository case results only; signed product verdict remains INCOMPLETE."
+      }
+    },
+    {
+      "suite_root": "suites/soc/mbist",
+      "dut": "l2_slice3_pipeline",
+      "new_delivery": true,
+      "gate": {
+        "suite": "mbist",
+        "dut": "l2_slice3_pipeline",
+        "status": "PASS",
+        "semantic_verdict": "INCOMPLETE",
+        "errors": [],
+        "artifacts": [
+          {
+            "role": "testbench",
+            "path": "testbenches/l2_slice3_pipeline",
+            "sha256": "1a205baf79bcb281b7fd4933d8c91f3c60e236f0fe230f7dee8ae2dd3878b175",
+            "files": 22
+          },
+          {
+            "role": "design_spec",
+            "path": "docs/spec/design/l2_slice3_pipeline.md",
+            "sha256": "75f533b972aa3ec37053994d4561677dd32aa9ee88cd8186f55bd0ac7f8f3e2c",
+            "bytes": 63269
+          },
+          {
+            "role": "verification_spec",
+            "path": "docs/spec/verification/l2_slice3_pipeline.md",
+            "sha256": "79989494fb84bbe53415a3cc50a699472d5ba4f39b6179c338bf2a027effe296",
+            "bytes": 62190
+          },
+          {
+            "role": "source_manifest",
+            "path": "manifest/l2_slice3_pipeline-ucagent.json",
+            "sha256": "e0d3733fea20464a8e75aca9660b4b214f31ace6b4eba36b295a65d05695a86e",
+            "bytes": 28502
+          }
+        ]
+      },
+      "master": {
+        "task": "task-000002",
+        "master": "loopback:8801",
+        "client_id": "13876e6bcab8427cb8d5688866a21ca4",
+        "archive": "$UCV_UCAGENT_MASTER_ROOT/.ucagent/master_db/task_history/task-000002/13876e6bcab8427cb8d5688866a21ca4/accepted",
+        "master_receipt_sha256": "5237c197018bb640e695ce3aa4fbad940b846bd53f5862af2185a13fd9826c4f",
+        "delivery_sha256": "c7e054d1997b5429a382bc1bcadd7cfd66a08c79037724c209e7b0073fc0e8b7",
+        "master_outcome": "succeeded",
+        "master_evidence": "accepted",
+        "receipt_artifacts_verified": 241,
+        "stages_resolved": 39
+      },
+      "repository_regression": {
+        "output": "results/merge-ut-20261211T075128Z-mbist-l2_slice3_pipeline",
+        "seed": 1,
+        "workers": 1,
+        "run_status": "PASS",
+        "case_counts": {
+          "PASS": 51
+        },
+        "hashes": {
+          "run.json": "35460954392fd92ef45b5f814807cc6783d7c476b6402de33cc9503a79ab7ddd",
+          "summary.json": "2430570096f11217fb39534128184b673d264fc75ebfe1505c41fb7298e9bf6c",
+          "cases/mbist/cases.json": "f20f48fbef16eae52decb5f3d871441bee2536e4f304f39086b16fec86e1ff8e",
+          "mbist-builds.json": "9d7d2a74a6c7ac3b2a744b1f78bc89e5a18588d50929b1957065da589bbc717f",
+          "logs/mbist.log": "60876703b05175c2ba5ec4d34c87f27c9dc2f6b859d44908f19f470df71e2e13"
+        },
+        "native_build": "41e99e57a2972571b6f8109e973512944d0825d7110a733f0301b7aa2183ebcf",
+        "rtl_matches_locked_inputs": true,
+        "all_signed_nodes_and_verdicts_preserved": true,
+        "semantic_scope": "Repository case results only; signed product verdict remains INCOMPLETE.",
+        "previous_output_before_transaction_uid_cleanup": "results/merge-ut-20261211T073717Z-mbist-l2_slice3_pipeline"
+      }
+    },
+    {
+      "suite_root": "suites/soc/plic",
+      "dut": "int_buffer",
+      "new_delivery": true,
+      "gate": {
+        "suite": "plic",
+        "dut": "int_buffer",
+        "status": "PASS",
+        "semantic_verdict": "INCOMPLETE",
+        "errors": [],
+        "artifacts": [
+          {
+            "role": "testbench",
+            "path": "testbenches/int_buffer",
+            "sha256": "5b950e967cd0d9b227727a406351162db4d95a567bce0b400a6ec0efbb2514c3",
+            "files": 17
+          },
+          {
+            "role": "design_spec",
+            "path": "docs/spec/design/int_buffer.md",
+            "sha256": "12bdabd03f4e380910de9f22b7f8babe2791fde76bb027b8fef003f74c2a36e2",
+            "bytes": 41016
+          },
+          {
+            "role": "verification_spec",
+            "path": "docs/spec/verification/int_buffer.md",
+            "sha256": "c7fc957f2786fa346c2d59d900ac7c1c0f3a06423e60c2e6365361c6b1020ce4",
+            "bytes": 21281
+          },
+          {
+            "role": "source_manifest",
+            "path": "manifest/int_buffer-ucagent.json",
+            "sha256": "b101d84a2633c4e8454e8cee732088e196d8744749cdfd9c50bcffbde570c63c",
+            "bytes": 17340
+          }
+        ]
+      },
+      "master": {
+        "task": "task-000005",
+        "master": "loopback:8801",
+        "client_id": "034be535d278491e906f4ea1873c7bc6",
+        "archive": "$UCV_UCAGENT_MASTER_ROOT/.ucagent/master_db/task_history/task-000005/034be535d278491e906f4ea1873c7bc6/accepted",
+        "master_receipt_sha256": "0b52045ffaa50df3e53b50a55fcca5f9c287eda04994d826a9ba58d5cbd42ae5",
+        "delivery_sha256": "9eb4de04ddab89f286b1428e1461fe66e77575e81d914f9eb287bf3bd2fbe1b6",
+        "master_outcome": "succeeded",
+        "master_evidence": "accepted",
+        "receipt_artifacts_verified": 123,
+        "stages_resolved": 39
+      },
+      "repository_regression": {
+        "output": "results/merge-ut-20261211T073717Z-plic-int_buffer",
+        "seed": 1,
+        "workers": 1,
+        "run_status": "PASS",
+        "case_counts": {
+          "PASS": 20
+        },
+        "hashes": {
+          "run.json": "450b6603609e41091bd6097f5e272c0101be486a6b56c1168c1542e94f900a97",
+          "summary.json": "8891b357bb96fda905126750c0da303b585287730aac9c903acff93707864696",
+          "cases/plic/cases.json": "776c60d107b89fff3238211618038ba53ddaf003926b0f41a2f85269230ff8fc",
+          "plic-builds.json": "330e4ded26c4f8cdf87b347ebab597ee0d95615b98d139c267cbaee098456c28",
+          "logs/plic.log": "e810d70b34825480c10a0c8798c0f7f57a0d31cc4567da092e80727f584e7471"
+        },
+        "native_build": "154a21f723f4d4568d1ab1d3ae5d000faed99ae04fea90c545f38e2e86f52740",
+        "rtl_matches_locked_inputs": true,
+        "all_signed_nodes_and_verdicts_preserved": true,
+        "semantic_scope": "Repository case results only; signed product verdict remains INCOMPLETE."
+      }
+    }
+  ]
+}

@@ -1,0 +1,996 @@
+{
+  "schema_version": 1,
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "l2",
+    "dut": "bus_error_unit",
+    "module_id": "M-2f4b7cb0807c",
+    "top": "BusErrorUnit",
+    "baseline": {
+      "name": "public-292ba8ef6",
+      "commit": "292ba8ef6aa8095595a480d08030cbfbd1947259",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/bus_error_unit",
+      "design_spec": "docs/spec/design/bus_error_unit.md",
+      "verification_spec": "docs/spec/verification/bus_error_unit.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_path": "work_item.task_lineage",
+    "lineage_complete": true,
+    "node_mapping_path": "consolidation.node_preservation",
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "BEU leaf package and provenance accepted; the recorded product verdict and open contracts remain outside this artifact gate."
+  },
+  "work_item": {
+    "name": "l2/bus_error_unit",
+    "queue_key": "dut:l2/bus_error_unit",
+    "module_id": "M-2f4b7cb0807c",
+    "rtl_top": "BusErrorUnit",
+    "contract_id": "BEU-LEAF-292ba8ef6-v1",
+    "current_task": "task-000084",
+    "master_root": "$UCV_UCAGENT_MASTER_ROOT",
+    "master_history": ".ucagent/master_db/task_history",
+    "design_spec": "docs/spec/design/bus_error_unit.md",
+    "verification_spec": "docs/spec/verification/bus_error_unit.md",
+    "task_lineage": [
+      {
+        "id": "task-000002",
+        "role": "accepted RTL2Spec",
+        "output": "workspace/output-retry-20261203",
+        "validation_sha256": "64b95c860eac062db9ba2c90bbbcf5f996e3c6ca235809c7eb951b090eae6a3e",
+        "consumed_by": "task-000060/workspace/inputs/rtl2spec"
+      },
+      {
+        "id": "task-000059",
+        "role": "initial ToffeeUT launch",
+        "outcome": "failed before publication of a final workflow receipt"
+      },
+      {
+        "id": "task-000060",
+        "role": "initial ToffeeUT assets and historical signed run",
+        "signed_order": 85
+      },
+      {
+        "id": "task-000074",
+        "role": "incremental ToffeeUT and Stage 32 evidence",
+        "predecessor": "task-000060",
+        "signed_order": 139
+      },
+      {
+        "id": "task-000084",
+        "role": "accepted leaf ToffeeUT delivery",
+        "predecessor": "task-000074",
+        "signed_order": 13
+      }
+    ]
+  },
+  "dut": "bus_error_unit",
+  "destination": "suites/cache/l2/testbenches/bus_error_unit",
+  "baseline": {
+    "name": "public-292ba8ef6",
+    "xiangshan_commit": "292ba8ef6aa8095595a480d08030cbfbd1947259",
+    "config": "DefaultConfig"
+  },
+  "source": {
+    "system": "UCAgent 2.0 ToffeeUT",
+    "task": "task-000060",
+    "order": 85,
+    "workspace_relative_to_repository": "$UCV_UCAGENT_MASTER_ROOT/task-000060/workspace/ut_project",
+    "run": "results/20261204T073942Z-91156248",
+    "runtime": {
+      "uc_toffee": "2.4.0",
+      "uc_xcomm": "2.0.2",
+      "seed": 1
+    },
+    "receipt_signature": "8192f88877692a14737fb1b4d72dfdcd07617bf98824f54285af08cd7e15acca",
+    "hashes": {
+      "docs/delivery-summary.json": "8c48322b30c96ea7573fc59cb18231cc36d1517012c49fb9b543b2831b03e272",
+      "results/20261204T073942Z-91156248/receipt.json": "58742776403c2561b0f369cfc48d1834214f4a74d3a59a7b0f1e03f7022b9f08",
+      "results/20261204T073942Z-91156248/cases.json": "684b2434ecbe2fc2db52be0e21629c2921e0be1b15fdd0215f768b5c04ea38a6",
+      "transactions.py": "3c1487f098226a5ce844ef4df0eff28840be7d73dddf19ec8b402813f18800dd",
+      "coverage.py": "5666a7fbd8e4641b0572640795756b631ca9dd54f6c6a03b783b4a9356b625f9",
+      "env/__init__.py": "637ed54dfbfee693df28747c63e67e649d5a6b91a3c97eb317c1b62a46e4e7c6",
+      "env/backend.py": "b7b976c5e46ca15e9093b7e37017d36a02de2e2654f41f47ab160290153961f7",
+      "env/bundle.py": "32d4c59c213a675cae15cf45251cfa4e3fa2f5145b384f14f2f8b9987bc7182d",
+      "env/driver.py": "cd020329c337559d4a89f56bfa9f9b0af69c02161f160778ecb6ee026431d308",
+      "env/ledger.py": "c20b08c316c41e5cf7d85faae80991d3d880f873fece6e0d1c92a42686fb4ace",
+      "env/monitor.py": "07c164dbabafae2e27c3b3c1624665747d3ffe0b1254bc3901fdb3ece22d7377",
+      "tests/test_coverage_accounting.py": "ef9497fdd34b140b23d06cd2d5a43b33b948782ba876fef444543f2b5db148c7"
+    },
+    "accepted_master_archive": {
+      "task": "task-000060",
+      "master": "loopback:8800",
+      "client_id": "943c9fbdd11047c19744bb4a0865e0b4",
+      "archive": "$UCV_UCAGENT_MASTER_ROOT/.ucagent/master_db/task_history/task-000060/943c9fbdd11047c19744bb4a0865e0b4/accepted",
+      "master_receipt_sha256": "4442c8fe7030dee9cc5a10120cb487b82c097294fbb53b714cd0631ea851e1ea",
+      "delivery_sha256": "8c48322b30c96ea7573fc59cb18231cc36d1517012c49fb9b543b2831b03e272",
+      "master_outcome": "succeeded",
+      "master_evidence": "accepted",
+      "receipt_artifacts_verified": 552
+    }
+  },
+  "historical_result": {
+    "evidence_role": "provenance only; not repository rerun acceptance",
+    "tests": {
+      "all": {
+        "PASS": 146,
+        "FAIL": 0,
+        "ERROR": 0,
+        "UNCERTAIN": 0
+      },
+      "functional": {
+        "PASS": 94
+      },
+      "selftest": {
+        "PASS": 52
+      }
+    },
+    "native_coverage": {
+      "line_raw": {
+        "hit": 104,
+        "found": 106,
+        "coverage": 98.11320754716981
+      },
+      "line_effective": {
+        "hit": 104,
+        "eligible": 104,
+        "coverage": 100,
+        "justified": 2
+      },
+      "branch_raw": {
+        "hit": 32,
+        "found": 32,
+        "coverage": 100
+      },
+      "toggle_raw": {
+        "hit": 825,
+        "found": 861,
+        "coverage": 95.81881533101046
+      },
+      "toggle_effective": {
+        "hit": 825,
+        "eligible": 825,
+        "coverage": 100,
+        "justified": 36
+      },
+      "historical_targets": {
+        "line": 99,
+        "branch": 99,
+        "toggle": 90
+      }
+    },
+    "functional_coverage": {
+      "coverage": 30.208333333333336,
+      "covered": false,
+      "groups": {
+        "COV-LINK": 75,
+        "COV-WAIT": 33.333333333333336,
+        "COV-DECODE": 41.666666666666664,
+        "COV-RECORD": 8.333333333333334,
+        "COV-CAPTURE": 0,
+        "COV-IRQ": 12.5,
+        "COV-RESET": 40.625
+      }
+    },
+    "verdict": "INCOMPLETE"
+  },
+  "migration": {
+    "source_to_destination": {
+      "transactions.py": "testbenches/bus_error_unit/transactions.py",
+      "model.py": "testbenches/bus_error_unit/model.py",
+      "checker.py": "testbenches/bus_error_unit/checker.py",
+      "coverage.py": "testbenches/bus_error_unit/coverage.py",
+      "env": "testbenches/bus_error_unit/env",
+      "tests": "testbenches/bus_error_unit/tests"
+    },
+    "mechanical_changes": [
+      "task-local short imports changed to suites.cache.l2 package-relative imports",
+      "fixtures prefixed with bus_error_ and registered from the suite-root conftest.py",
+      "task-local native package loader changed to repository dut/bus_error_unit and DUTBusErrorUnitDut",
+      "task-local smoke replaced with repository-managed native fixture smoke",
+      "workspace schema2 environment mapped to testbenches/bus_error_unit/env/__init__.py",
+      "repository-native design and verification specs replace task-local paths and stage history",
+      "startup test no longer assumes an unspecified Picker wrapper initial clock level; phase preservation and full-cycle return remain checked",
+      "task-local indexed SWIG result adapter removed after the standard Toffee 2.4.0 backend passed a real-cycle xcomm 2.0.2 probe"
+    ],
+    "unchanged_byte_identity": [
+      "transactions.py",
+      "coverage.py",
+      "env/bundle.py",
+      "env/driver.py",
+      "env/ledger.py",
+      "env/monitor.py",
+      "tests/test_coverage_accounting.py"
+    ]
+  },
+  "repository_policy": {
+    "uc_toffee": "2.4.0",
+    "uc_xcomm": "2.0.2",
+    "rtl_line_coverage_threshold_percent": 60,
+    "functional_coverage_targets_unchanged": true,
+    "open_contracts": [
+      "OPEN-BUS-01",
+      "OPEN-POLICY-01",
+      "OPEN-RESET-01",
+      "OPEN-VERIFY-01"
+    ]
+  },
+  "repository_rerun": {
+    "status": "complete",
+    "date": "2026-12-04",
+    "runtime": {
+      "uc_toffee": "2.4.0",
+      "uc_xcomm": "2.0.2",
+      "native_abi": 6,
+      "coverage_protocol": 5,
+      "seed": 1,
+      "workers": 1
+    },
+    "build": {
+      "cache_key": "ae5adad84c828dae6497f1a83317fca30a58596ce830b6c8b9b50afd74fd20cb",
+      "native_build_id": "2ba9b1c27aa39a69fc70a66af8db24717fc8d54f289fd9e1a59d10d93ce1a44c",
+      "rtl_sha256": "450859d5eb72ba84827ba2775061fe0413ae9c58878b73c55dcc911f85b739ff",
+      "rtl_origin": "xiangshan-292ba8ef6-rtl release"
+    },
+    "runs": {
+      "smoke": {
+        "path": "results/l2-bus-error-unit-schema2-smoke-20261204T092113Z",
+        "tests": {
+          "PASS": 1
+        }
+      },
+      "selftest": {
+        "path": "results/l2-bus-error-unit-schema2-selftest-20261204T092113Z",
+        "tests": {
+          "PASS": 52
+        }
+      },
+      "initial_full": {
+        "path": "results/l2-bus-error-unit-schema2-full-20261204T092113Z",
+        "tests": {
+          "PASS": 145,
+          "FAIL": 1
+        },
+        "failure": "test_native_startup assumed an unspecified Picker wrapper initial clock level of zero"
+      },
+      "startup_fix": {
+        "path": "results/l2-bus-error-unit-schema2-startup-fix-20261204T092113Z",
+        "tests": {
+          "PASS": 1
+        }
+      },
+      "adapter_full": {
+        "path": "results/l2-bus-error-unit-schema2-full-20261204T092900Z",
+        "tests": {
+          "PASS": 146,
+          "FAIL": 0,
+          "ERROR": 0,
+          "UNCERTAIN": 0
+        },
+        "receipt_sha256": "53b9bfc5188c875b55e51c8803d86bd774fbe7cbfbd083eabbc2f84b1fa15aed",
+        "hashes": {
+          "run.json": "26645973c0f672515abe360a10f56661ccd9639d37a3613c5ba0fb41f32dfbb0",
+          "summary.json": "ced1565870da7a8b51a14b9beec8c52015c00c3374c21a78f5617148da605cba",
+          "l2-builds.json": "057616c049d0535f8866094087a2207c18d35ee84ad7f602c7d3708375e7af4c",
+          "l2/manifest.json": "5130263222e27fb2f00fba593f272a5f27119f06ed302a9e584fb18cb481e252",
+          "cases/l2/cases.json": "a1eeed3c6a042cb8ac0de80c47601c740cbe5ff5ebdedfc218b34c03e0674656",
+          "l2/coverage.html": "1543ffab8f0bd98d6f2205c372a0af12b30f88decaf29a77d02a6b26a86b39e9",
+          "coverage.dat": "e125dd1e283bbd9e5b67db83f660a353f1b2e2ae7ce89804f53246daed7d3693"
+        }
+      },
+      "standard_backend_probe": {
+        "path": "results/l2-bus-error-unit-standard-backend-probe-20261204T093400Z",
+        "tests": {
+          "PASS": 2
+        },
+        "scope": "seeded random history and startup/reset path"
+      },
+      "final_full": {
+        "path": "results/l2-bus-error-unit-schema2-full-standard-backend-20261204T093700Z",
+        "tests": {
+          "PASS": 146,
+          "FAIL": 0,
+          "ERROR": 0,
+          "UNCERTAIN": 0
+        },
+        "backend": "toffee.XCommClockBackend",
+        "receipt_sha256": "fe52c5bfaae91f00d16831fc5a368f849e68a7b81d5884a9ebb7a16b5e1e0f12",
+        "hashes": {
+          "run.json": "3f201a3080578da8cc3ea9515b4b0c2f1a2d020c2db8007098e6e77e7d6a4249",
+          "summary.json": "bfcb5f8696df99f3d117f7e6b9d49b54512d49b0e9d8253f360895349541623e",
+          "l2-builds.json": "057616c049d0535f8866094087a2207c18d35ee84ad7f602c7d3708375e7af4c",
+          "l2/manifest.json": "54d52d5e60a05679fe214f3f6b2e2982c968d238acb7f9615cf851f73efc3df3",
+          "cases/l2/cases.json": "7c4b1e5636dfa09cd4de257d70f58a89c56302eeef8a7b0d93d57bfc2e1c907c",
+          "l2/coverage.html": "5b5987503386920da1dd3dd064ac9ed1669b6f2022aa26f53f91f1e370b65d9b",
+          "coverage.dat": "e125dd1e283bbd9e5b67db83f660a353f1b2e2ae7ce89804f53246daed7d3693"
+        }
+      }
+    },
+    "native_coverage": {
+      "line": {
+        "hit": 97,
+        "found": 99,
+        "coverage": 97.97979797979798,
+        "threshold": 60,
+        "met": true
+      },
+      "branch": {
+        "hit": 50,
+        "found": 50,
+        "coverage": 100
+      },
+      "toggle": {
+        "hit": 1513,
+        "found": 1722,
+        "coverage": 87.86295005807202
+      }
+    },
+    "functional_coverage": {
+      "coverage": 30.208333333333336,
+      "covered": false,
+      "groups": {
+        "COV-LINK": 75,
+        "COV-WAIT": 33.333333333333336,
+        "COV-DECODE": 41.666666666666664,
+        "COV-RECORD": 8.333333333333334,
+        "COV-CAPTURE": 0,
+        "COV-IRQ": 12.5,
+        "COV-RESET": 40.625
+      }
+    },
+    "integration_verdict": "PASS",
+    "product_verdict": "INCOMPLETE"
+  },
+  "final_verdict": "PASS",
+  "final_verdict_scope": "BEU-LEAF-292ba8ef6-v1",
+  "leaf_acceptance_task_000084": {
+    "predecessor": "task-000074",
+    "workflow": "toffee-ut:ut",
+    "ucagent": "2.0.3",
+    "backend": "codex",
+    "input_admission_sha256": "d8e4f71c0ea5aab2943badc636b4054573900791bd076dd8972cc20fb5ede8ba",
+    "contract": {
+      "path": "docs/spec/design/bus_error_unit.md#leaf-contract",
+      "canonical_document_sha256": "f3c87af65743c74437a2915da2a4306e557c310e234c96e6834238738bdfacfb",
+      "historical_input": {
+        "path": "inputs/acceptance/beu-leaf-acceptance-v1.md",
+        "sha256": "817cf2302765b1ba0e3716a1b41fa347a258d9b3a72dff570f23ce783942dda9"
+      },
+      "confirmed_requirements": 13,
+      "active_scenarios": 29
+    },
+    "master": {
+      "client_id": "c27b619cc6b14b79a4e73342b60cabd5",
+      "execution": "completed",
+      "task_outcome": "succeeded",
+      "evidence_status": "accepted",
+      "exit_code": 0,
+      "run_result_sha256": "93dc63ab4b78f7146f2ca4c8003bc140bb11f5ef15c22c67691b6fd50b59762a",
+      "final_checker": {
+        "stage_index": 37,
+        "worker": "stage-038-record-and-report-bugs-sub-001",
+        "event_id": 1627,
+        "ok": true,
+        "verification_status": "PASS"
+      }
+    },
+    "signed_full": {
+      "path": "$UCV_UCAGENT_MASTER_ROOT/task-000084/workspace/ut_project/results/20261206T083351Z-b522ec91",
+      "order": 13,
+      "seed": 1,
+      "counts": {
+        "PASS": 303,
+        "FAIL": 0,
+        "ERROR": 0,
+        "UNCERTAIN": 0
+      },
+      "functional_cases": 245,
+      "selftests": 58,
+      "functional_coverage": {
+        "coverage": 100,
+        "covered": true,
+        "groups_met": 7
+      },
+      "native_coverage": {
+        "line": {
+          "hit": 104,
+          "found": 106,
+          "eligible": 104,
+          "threshold": 99
+        },
+        "branch": {
+          "hit": 32,
+          "found": 32,
+          "eligible": 32,
+          "threshold": 99
+        },
+        "toggle": {
+          "hit": 825,
+          "found": 861,
+          "eligible": 825,
+          "threshold": 90
+        }
+      },
+      "hashes": {
+        "receipt.json": "c0c6559f6ca349240bda77d5fa0d95c4b3e19a8f83aa6d7138fe8e86a45b8621",
+        "cases.json": "c1ea30205ec37b41e9f3f9a684304a8f3186117f0d030619987d1e7e51171e17",
+        "manifest.json": "f1b50b241a7369584506611bb972f1f3dcd482c3f36f46fa324a6c5ab4031267",
+        "functional-coverage.json": "f465867656569a1c273749028a1bec0f48f3f794252b114c7c3f16aa1f8b1006"
+      },
+      "delivery_summary_sha256": "1e4e942255081a564c82d7a0ad319e330a38d73065e4becc1d2867f312bd5d27",
+      "predecessor_run": "results/20261206T074210Z-b69f0c7a",
+      "predecessor_run_order": 11,
+      "predecessor_receipt_sha256": "0a008a6b97e0eb6ecb84fd5fa5114aee89320383aa1b4bba7d91ed7f4bb75628"
+    },
+    "schema2": {
+      "integration_verdict": "PASS",
+      "path": "results/l2-beu-leaf-v1-full-20261206T081534Z",
+      "collect_only": "results/l2-beu-leaf-v1-collect-20261206T082107Z",
+      "smoke": "results/l2-beu-leaf-v1-smoke-20261206T082107Z",
+      "seed": 1,
+      "collected": 303,
+      "counts": {
+        "PASS": 303,
+        "FAIL": 0,
+        "ERROR": 0,
+        "UNCERTAIN": 0
+      },
+      "native_build_id": "2ba9b1c27aa39a69fc70a66af8db24717fc8d54f289fd9e1a59d10d93ce1a44c",
+      "collection_sha256": "0d2cc80a1b2ff7854c20e6bb128e0c624a7123a1e74be0f6aa3e86d40679b7b2",
+      "collection_mapping": {
+        "matching_nodes_after_removing_testbench_prefix": 302,
+        "managed_smoke": "tests/test_native_fixture.py::test_read_reset_enable",
+        "repository_smoke": "tests/test_bus_error_unit_smoke.py::test_smoke",
+        "shared_assertions": "idle before and after the reset-enable read, and the same ready/valid, response header, source, and data"
+      },
+      "task_local_artifacts": {
+        "conftest.py": "fixture registration in suite conftest.py and DUT tests/fixtures.py",
+        "env/backend.py": "standard toffee.XCommClockBackend",
+        "tests/test_envcheck_sdk_probe.py": "empty in the final source and collects no nodes",
+        "docs/reviews": "retained in the managed workspace and acceptance archive; contract and scenario dispositions are linked from the repository specs",
+        "generated_rtl_native_and_results": "retained externally and referenced by run and build identity"
+      },
+      "functional_coverage": {
+        "coverage": 100,
+        "covered": true,
+        "groups_met": 7
+      },
+      "raw_native_coverage": {
+        "line": {
+          "hit": 97,
+          "found": 99,
+          "threshold": 60
+        },
+        "branch": {
+          "hit": 50,
+          "found": 50
+        },
+        "toggle": {
+          "hit": 1554,
+          "found": 1722
+        }
+      },
+      "gate_results": {
+        "ucv_check_l2_unified_baseline": "PASS",
+        "module_bindings": "PASS",
+        "strict_transaction_boundary": "PASS",
+        "doctor_unified_baseline": "PASS",
+        "native_build_and_smoke": "PASS",
+        "asset_audit": "PASS"
+      },
+      "hashes": {
+        "run.json": "bd7c8152d8eab361e49eb3675a62ad9abdc8139c41529119a16321bbc531400f",
+        "summary.json": "5503c0abe868029f7c474ad6dcd43ad7c85bb67b27ea46db18b55bfe27c34779",
+        "cases/l2/cases.json": "cd8be27c351fa43113e31b2ba994e229727a7c9fc039adf69347fe2704dd6e7d",
+        "l2/manifest.json": "addbe3b0219ecc6e192c8a33c867d8fe831dc2bb18b4b2e3df98f07d7e23a3a1",
+        "l2/coverage.html": "d77ce106b0a8535afbd36ecbffdbf840135fbce00647f5df75fe30686800ff9d"
+      }
+    }
+  },
+  "incremental_task_000074": {
+    "evidence_role": "incremental ToffeeUT source plus current schema2 repository acceptance; does not replace task-000060 history",
+    "latest_order": 139,
+    "previous_order": 109,
+    "stage_32_reset_source_review": {
+      "task_workspace": "task-000074/workspace",
+      "baseline": "public-292ba8ef6",
+      "config": "DefaultConfig",
+      "scope": "Functional-mode L2Top/XSTile producer trace; not a criterion decision or execution receipt",
+      "source_sha256": {
+        "operator_inputs/l2top-reset-source-review-20261206.md": "279ef03e9107a38381f7a2f26f4d3144bc7669897b0ec0392bb0173d033707e3",
+        "operator_inputs/l2top-reset-public-292ba8ef6-v1/bundle.json": "781bd9b3dd590e35a5f950ab1336e0556bd552104e2db0e80902d99a45fee47e",
+        "operator_inputs/l2top-reset-public-292ba8ef6-extra-v1/source-index.json": "7f4d0f0246c7630bb563708d43e524c846cc81ac859bc6010c8d9566c9f09c24",
+        "ut_project/docs/reviews/bus_error_unit-stage-evidence.md": "48ddc19153961aa3e0a54db49b465448fd944670a8f4e59bdf1784a7d521d527"
+      },
+      "release_member_sha256": {
+        "rtl/TLBuffer_18.sv": "7db64c4542686ecc3eeb3521a3d18e1238abbd7257471db8b811181a0636bb52",
+        "rtl/Queue2_TLBundleA_9.sv": "ec1fc91c866c5412c81351ee93500c18c98e04235677bbb69bfae37b7a78809d",
+        "rtl/ram_2x117.sv": "7612692b33d34c51cee18a16ff83cc2ec10db3ed9c759581ec01a45cdd74e738"
+      },
+      "queue_release_diagnostic": {
+        "path": "results/beu-stage32-reset-queue-20261206",
+        "scope": "Unmodified release A queue and RAM only; not a BusErrorUnit coverage receipt",
+        "tool": "Verilator 5.052",
+        "status": "PASS",
+        "without_reset_edge_1": {
+          "enqueue": 1,
+          "deliver": 1
+        },
+        "with_reset_edge_1": {
+          "enqueue": 1,
+          "deliver": 0
+        },
+        "with_reset_first_delivery_edge": 2,
+        "sha256": {
+          "reset_queue_probe.sv": "76fcffd0eefe18130256369b5fe015f78b57be4f62c6af6d151f11d3b5cd33b3",
+          "run.log": "dc4898bc9e9ae08bf3e30c91ffacb9853b0ffdf8e46a75c8332f5412d81a86fa"
+        }
+      },
+      "repository_smoke_recheck": {
+        "path": "results/l2-bus-error-unit-schema2-smoke-20261206",
+        "seed": 1,
+        "tests": {
+          "PASS": 1
+        },
+        "sha256": {
+          "run.json": "4ee82fcaccd2d3b664ab7be57c7a4df172891b085957ba0ffd1b8b5c2e919eca",
+          "cases/l2/cases.json": "0bd75755b55b5a92290c0d63699aac5e22269d2ff0d9e45d54ed57d5594a7d64"
+        }
+      },
+      "repository_collection_recheck": {
+        "path": "results/l2-bus-error-unit-schema2-collect-recheck-20261206",
+        "node_count": 302,
+        "same_collection_as_order_139": true,
+        "collection_sha256": "7ce892d568b1c97a8d7f17a362be45d22eaa1636aae04ba5b5bed2d5c8134932",
+        "cases_sha256": "92af0cd961dc4085f254044909fc91f19916678a472399eda545e00655f92ca6"
+      },
+      "master_review": {
+        "task": "task-000074",
+        "operation_id": "b437550d2d9143f29732804912e4b2bc",
+        "issue_id": "a2a9eb06cfdf4e9dab46315d3f9d6a32",
+        "stage": 32,
+        "status": "waiting_human",
+        "decision": "No new managed witness admitted by the current versioned contract; no authorized criterion decision or Checker waiver input",
+        "raw_diagnostic_inputs": "operator_inputs/stage32-raw-20261206"
+      },
+      "icache_producer_diagnostic": {
+        "scope": "I-cache leaf publication with reset low; no parent reset crossing or BusErrorUnit coverage credit",
+        "native_build_id": "c9306f9bfe7e3ae2c50c0c471b1acfd1d8e3c0606237a51af2b9b324af825453",
+        "seed": 1,
+        "first_run": "results/icache-beu-producer-20261206",
+        "first_run_outcome": "ERROR: fixture expected retired unencoded topdown ports",
+        "path": "results/icache-beu-producer-r2-20261206",
+        "tests": {
+          "PASS": 1
+        },
+        "qualified_report_samples": 5,
+        "first_report_paddr": "0xd000",
+        "trace": "results/beu-stage32-producer-probe/icache-ecc-retry.fst",
+        "control_path": "results/icache-beu-producer-controls-20261206",
+        "control_tests": {
+          "PASS": 2
+        },
+        "sha256": {
+          "run.json": "17e4dba38bff7aeee2a55ce8e03bfdd19654fc00aca60e0be246f6a33e9883c6",
+          "cases/icache/cases.json": "5e7442cd6cef11605ea025f7cc85afb39a85c88c47025c9bd9eb5a487c7162bf",
+          "icache-builds.json": "532e30c5954cc838cb4f4f5f55b76902bc585b3f01e947650b40f26dc28be215",
+          "icache-ecc-retry.fst": "027c39b9dd9169e72a8c09bebb85341eae1becdfdd7ec05ff2d4b723849f1c1b",
+          "beu_icache_wave.py": "f04c2397b5129f3362ff0fbedf67d4d82d5932083fe673e1a2d2a8568a0c0330",
+          "read_icache_wave.py": "705bccbe757077f71d4a461fd75813e3776b8167e8d6c74c31cfb5cc4bc764af"
+        }
+      }
+    },
+    "workflow": {
+      "order": 109,
+      "run": "results/20261205T031411Z-ba118a9a",
+      "receipt_sha256": "279127510aa16dda406052f2f3b4ab1bcc18f24a0aed7554011bd0f5f3397feb",
+      "tests": {
+        "PASS": 212,
+        "FAIL": 0,
+        "ERROR": 0,
+        "UNCERTAIN": 0,
+        "deselected": 0
+      },
+      "functional_coverage": {
+        "coverage": 60.01322751322751,
+        "covered": false,
+        "groups": {
+          "COV-LINK": 91.66666666666667,
+          "COV-WAIT": 50,
+          "COV-DECODE": 72.68518518518519,
+          "COV-RECORD": 40.74074074074074,
+          "COV-CAPTURE": 40,
+          "COV-IRQ": 75,
+          "COV-RESET": 50
+        }
+      },
+      "open_contracts": [
+        "OPEN-BUS-01",
+        "OPEN-POLICY-01",
+        "OPEN-RESET-01",
+        "OPEN-VERIFY-01"
+      ]
+    },
+    "repository_acceptance": {
+      "order": 109,
+      "status": "preserved previous schema2 acceptance",
+      "path": "results/l2-bus-error-unit-incremental-full-20261205T0540Z",
+      "git_commit_at_run": "8f0fde61cde2541c0e9005ef7c36905bfebd10a6",
+      "baseline": "public-292ba8ef6",
+      "config": "DefaultConfig",
+      "uc_toffee": "2.4.0",
+      "uc_xcomm": "2.0.2",
+      "seed": 1,
+      "collected": 212,
+      "tests": {
+        "PASS": 212,
+        "FAIL": 0,
+        "ERROR": 0,
+        "UNCERTAIN": 0,
+        "deselected": 0
+      },
+      "native_build_id": "2ba9b1c27aa39a69fc70a66af8db24717fc8d54f289fd9e1a59d10d93ce1a44c",
+      "rtl_sha256": "450859d5eb72ba84827ba2775061fe0413ae9c58878b73c55dcc911f85b739ff",
+      "coverage_dat_sha256": "bccd285a08675fa3e2e8d59a3f2b5ba7a9b1b5034066c19d2e9f25a490ff08cd",
+      "coverage_dat_verilator_summary": {
+        "line": {
+          "hit": 97,
+          "found": 99,
+          "coverage": 97.97979797979798,
+          "threshold": 60,
+          "met": true
+        },
+        "branch": {
+          "hit": 50,
+          "found": 50,
+          "coverage": 100
+        },
+        "toggle": {
+          "hit": 1538,
+          "found": 1722,
+          "coverage": 89.31475029036005
+        }
+      },
+      "functional_coverage": {
+        "coverage": 60.01322751322751,
+        "covered": false,
+        "groups": {
+          "COV-LINK": 91.66666666666667,
+          "COV-WAIT": 50,
+          "COV-DECODE": 72.68518518518519,
+          "COV-RECORD": 40.74074074074074,
+          "COV-CAPTURE": 40,
+          "COV-IRQ": 75,
+          "COV-RESET": 50
+        }
+      },
+      "integration_verdict": "PASS",
+      "product_verdict": "INCOMPLETE",
+      "hashes": {
+        "run.json": "f405f9f5bec6e9cfd79bf5c134557fb5b2cf6b68e87a897bb7004f9ea1ddd3a9",
+        "summary.json": "fa97015c5db9c65e65fa72d9c4c66c72f298ef8cba825fc02d10c96c0ce03d4c",
+        "cases/l2/cases.json": "e68323f8301c8f26358cd2d3c9f8fc939c665b4920a9e7411549627ff19475db",
+        "l2/manifest.json": "2903422e1923ebd66a7e68df17997ed35b1995eb02269c97cf98b4b9a25576d0",
+        "l2/coverage.html": "5df882d3075263c84e470e135adfd15429f19f8e9871f4265e25a7a86e530957"
+      }
+    },
+    "order_115": {
+      "task_result": {
+        "run": "results/20261205T033832Z-99af9ac2",
+        "receipt_sha256": "6ebd16dc7692274a7e559492ee2afac959d1d077a7ec123a168894d487a84955",
+        "receipt_signature": "2a5dfd4829d51c337eb4856110e7a7cef5afcdb0dd523919f9ca66292b584332",
+        "seed": 1,
+        "selection": "tests (full; no keyword or marker filter)",
+        "tests": {
+          "PASS": 234,
+          "FAIL": 0,
+          "ERROR": 0,
+          "UNCERTAIN": 0,
+          "deselected": 0
+        },
+        "source_hashes": {
+          "coverage.py": "044c10b4fd7d42a06a280e43adcd9064d1b1aad3bc77a6306c04961a1ba1003b",
+          "tests/test_native_pinned_register_path.py": "daa3a2d41fe79b36cb028898b1f92a97b761e7b0471d5acf3ab298176ecfc611"
+        },
+        "native_coverage": {
+          "line": {
+            "hit": 104,
+            "found": 106,
+            "coverage": 98.11320754716981
+          },
+          "branch": {
+            "hit": 32,
+            "found": 32,
+            "coverage": 100
+          },
+          "toggle": {
+            "hit": 825,
+            "found": 861,
+            "coverage": 95.81881533101046
+          }
+        },
+        "functional_coverage": {
+          "coverage": 67.28835978835978,
+          "covered": false,
+          "new_positive_selectors": 25,
+          "previous_positive_selectors_lost": 0,
+          "groups": {
+            "COV-LINK": 100,
+            "COV-WAIT": 75,
+            "COV-DECODE": 87.5,
+            "COV-RECORD": 43.51851851851852,
+            "COV-CAPTURE": 40,
+            "COV-IRQ": 75,
+            "COV-RESET": 50
+          }
+        },
+        "workflow_status": "paused at Stage 32/39 awaiting external BUS, POLICY, RESET/boot contract evidence",
+        "stage_verdict": "UT_FUNCTIONAL_COVERAGE_INCOMPLETE; Stage 32 remains open"
+      },
+      "repository_acceptance": {
+        "path": "results/l2-bus-error-unit-order115-full-20261205",
+        "collect_only_path": "results/l2-bus-error-unit-order115-collect-20261205",
+        "git_commit_at_run": "8f0fde61cde2541c0e9005ef7c36905bfebd10a6",
+        "baseline": "public-292ba8ef6",
+        "config": "DefaultConfig",
+        "uc_toffee": "2.4.0",
+        "uc_xcomm": "2.0.2",
+        "seed": 1,
+        "collected": 234,
+        "tests": {
+          "PASS": 234,
+          "FAIL": 0,
+          "ERROR": 0,
+          "UNCERTAIN": 0,
+          "deselected": 0
+        },
+        "native_build_id": "2ba9b1c27aa39a69fc70a66af8db24717fc8d54f289fd9e1a59d10d93ce1a44c",
+        "rtl_sha256": "450859d5eb72ba84827ba2775061fe0413ae9c58878b73c55dcc911f85b739ff",
+        "repository_source_hashes": {
+          "testbenches/bus_error_unit/transactions.py": "4479499fdaa0f65a23d26b1d5d61f2ab26cc67bb08d1a509318434bc500e52d2",
+          "testbenches/bus_error_unit/coverage.py": "0a3d6f4aa224887e4aefcf1b4ce0999a0742bf1bcd5c063f35549c47be3a93fd",
+          "testbenches/bus_error_unit/env/register_path.py": "1a93f252631a9e555d8759fb806a77a60e97d8ec434236d4183539525741928b",
+          "testbenches/bus_error_unit/tests/test_native_pinned_register_path.py": "5672f3a41a20df7e904c5f71d3dee9fbcc703125252969bce60621479abaa0c1"
+        },
+        "coverage_dat_sha256": "e425d5f3aa2c4ee3e38bbdd21f5192663e76391ae248af48488e468610dc0b14",
+        "coverage_dat_verilator_summary": {
+          "line": {
+            "hit": 97,
+            "found": 99,
+            "coverage": 97.97979797979798,
+            "threshold": 60,
+            "met": true
+          },
+          "branch": {
+            "hit": 50,
+            "found": 50,
+            "coverage": 100
+          },
+          "toggle": {
+            "hit": 1538,
+            "found": 1722,
+            "coverage": 89.31475029036005
+          }
+        },
+        "functional_coverage": {
+          "coverage": 67.28835978835978,
+          "covered": false,
+          "groups": {
+            "COV-LINK": 100,
+            "COV-WAIT": 75,
+            "COV-DECODE": 87.5,
+            "COV-RECORD": 43.51851851851852,
+            "COV-CAPTURE": 40,
+            "COV-IRQ": 75,
+            "COV-RESET": 50
+          }
+        },
+        "integration_verdict": "PASS",
+        "product_verdict": "INCOMPLETE",
+        "hashes": {
+          "run.json": "1475e94535904df3ce119f5f0b602ce6ccc3105ed8248b2d3226c84477a9f6bb",
+          "summary.json": "d29ef700d49bb81ed4225a316f0c95df9d04936086ee6c6e03b78df5280c3471",
+          "cases/l2/cases.json": "0299e8932a384b162928e3c4ffa7e62a62ee4682e121d2bfd32072e570215ee3",
+          "l2/manifest.json": "dcdadbab56775bd1627abfb05d37b99172995abd065cb824e4d4e9d6e78d54fb",
+          "l2/coverage.html": "865c8cc21fee496f8e31597ae8519723725a7d73d90054e916e625da32974425"
+        }
+      }
+    },
+    "order_119": {
+      "run": "results/20261205T043409Z-1decb000",
+      "receipt_sha256": "6bbcb87128315ed02727530a9085eed6809bda5f8e2bd7b6aeb6a35b197291c8",
+      "tests": {
+        "PASS": 241,
+        "FAIL": 0,
+        "ERROR": 0,
+        "UNCERTAIN": 0
+      },
+      "functional_coverage": {
+        "coverage": 67.28835978835978,
+        "covered": false
+      }
+    },
+    "order_133": {
+      "run": "results/20261205T075257Z-3b6c7a30",
+      "receipt_sha256": "4e5942b49da5fd91da7528452fe9ce31d4d4742443489a2ac68ec20204e4c54a",
+      "tests": {
+        "PASS": 300,
+        "FAIL": 0,
+        "ERROR": 0,
+        "UNCERTAIN": 0
+      },
+      "functional_coverage": {
+        "coverage": 86.7063492063492,
+        "covered": false
+      }
+    },
+    "order_139": {
+      "task_result": {
+        "run": "results/20261205T101438Z-cae46999",
+        "receipt_sha256": "751a84610fda89d463e902a4cedf9f3350953fb63a114a665080b170667990f8",
+        "receipt_signature": "c354535e61ea68830cd9aebc65dff9927d05e08ebc2a50e16764b3addaa7553a",
+        "manifest_sha256": "f031bd4640f99761b7c3bf52fd2784221c272ac7d5bac540b2154c7558db41c1",
+        "selection": "tests (full; no keyword or marker filter)",
+        "seed": 1,
+        "tests": {
+          "PASS": 302,
+          "FAIL": 0,
+          "ERROR": 0,
+          "UNCERTAIN": 0,
+          "deselected": 0
+        },
+        "functional_coverage": {
+          "coverage": 86.7063492063492,
+          "covered": false
+        },
+        "new_cases": [
+          "quiet reset: no-reset",
+          "quiet reset: async-reset"
+        ],
+        "stage_verdict": "Stage 32 remains unaccepted; no new functional bins from the quiet reset cases"
+      },
+      "repository_acceptance": {
+        "path": "results/l2-bus-error-unit-order139-final-20261206",
+        "collect_only_path": "results/l2-bus-error-unit-order139-collect-20261206",
+        "waveform_archive": "results/l2-bus-error-unit-gate-artifacts-20261206",
+        "git_commit_at_run": "8f0fde61cde2541c0e9005ef7c36905bfebd10a6",
+        "source_state": "local schema2 integration changes; source hashes below, not the pristine Git commit",
+        "baseline": "public-292ba8ef6",
+        "config": "DefaultConfig",
+        "uc_toffee": "2.4.0",
+        "uc_xcomm": "2.0.2",
+        "seed": 1,
+        "collected": 302,
+        "tests": {
+          "PASS": 302,
+          "FAIL": 0,
+          "ERROR": 0,
+          "UNCERTAIN": 0,
+          "deselected": 0
+        },
+        "native_build_id": "2ba9b1c27aa39a69fc70a66af8db24717fc8d54f289fd9e1a59d10d93ce1a44c",
+        "rtl_sha256": "450859d5eb72ba84827ba2775061fe0413ae9c58878b73c55dcc911f85b739ff",
+        "repository_source_hashes": {
+          "testbenches/bus_error_unit/env/register_path.py": "536b2e82c71b2efa303ca0faa21132e8e93e611140c53782052583f8b9cd8bbd",
+          "testbenches/bus_error_unit/tests/fixtures.py": "9bbdc429c2a085598ddac6a31907bfdc46bfee6453f39e4388d42d97eba2fed1",
+          "testbenches/bus_error_unit/tests/test_native_quiet_reset.py": "ba1086936cbafee278f986fdc4a2ae6831b4cb0ae2fb3c6348d0bfd66111e74f",
+          "testbenches/bus_error_unit/tests/test_native_pinned_register_path.py": "c01e365c56f33220b0122a1f1297af86e724fdb8e542f71811c96b0d50e4dd91"
+        },
+        "coverage_complete": true,
+        "coverage_dat_sha256": "a451a73b31dc9a47b202b19e77af69cb582e2fc86f5341d38763ffd007836435",
+        "coverage_dat_verilator_summary": {
+          "line": {
+            "hit": 97,
+            "found": 99,
+            "coverage": 97.97979797979798,
+            "threshold": 60,
+            "met": true
+          },
+          "branch": {
+            "hit": 50,
+            "found": 50,
+            "coverage": 100,
+            "threshold": 99,
+            "met": true
+          },
+          "toggle": {
+            "hit": 1554,
+            "found": 1722,
+            "coverage": 90.2439024390244,
+            "threshold": 90,
+            "met": true
+          }
+        },
+        "native_coverage_delta": {
+          "previous_run": "results/l2-bus-error-unit-order139-full-20261206",
+          "same_dat_selector_set": true,
+          "new_positive_toggle_selectors": 16,
+          "previous_positive_selectors_lost": 0
+        },
+        "functional_coverage": {
+          "coverage": 86.7063492063492,
+          "covered": false,
+          "illegal_hits": 0,
+          "groups": {
+            "COV-LINK": 100,
+            "COV-WAIT": 75,
+            "COV-DECODE": 87.5,
+            "COV-RECORD": 94.44444444444444,
+            "COV-CAPTURE": 100,
+            "COV-IRQ": 100,
+            "COV-RESET": 50
+          }
+        },
+        "integration_verdict": "PASS",
+        "product_verdict": "INCOMPLETE",
+        "hashes": {
+          "run.json": "e3847517216350c8881068bd7f003bc8f19f9b6a0b6848e8ec3b12ef81e48837",
+          "summary.json": "ed2bb346fab20bbccfa5a9c9aa35d03ded74c32cbafb5ec49684955dd2d66332",
+          "cases/l2/cases.json": "687aaa23cd9a00e7f931408df22bc472365d297c32bec792887e3dcbf6332a5d",
+          "l2/manifest.json": "81d512e15fbc403fec7719aef3b7416dded1eb0c05160f546e858d5b07691b9d",
+          "l2/coverage.html": "5f81e58dea230b6ede30ec8811c710f0fb4a89f727e54932b177c9bcb6b64586"
+        }
+      }
+    }
+  },
+  "evidence_locator": {
+    "logical_root": "ucagent-master/public-292ba8ef6",
+    "local_root_env": "UCV_UCAGENT_MASTER_ROOT",
+    "root_expression": "$UCV_UCAGENT_MASTER_ROOT",
+    "policy": "Local filesystem ownership is not part of evidence identity; resolve the root externally and verify signed artifact hashes before replay."
+  },
+  "consolidation": {
+    "canonical_dut": "bus_error_unit",
+    "canonical_spec": "docs/spec/design/bus_error_unit.md",
+    "canonical_testbench": "testbenches/bus_error_unit",
+    "merged_tasks": [
+      "task-000059",
+      "task-000060",
+      "task-000074",
+      "task-000084"
+    ],
+    "retired_publishable_files": [
+      {
+        "path": "docs/spec/design/beu-leaf-acceptance-v1.md",
+        "sha256": "817cf2302765b1ba0e3716a1b41fa347a258d9b3a72dff570f23ce783942dda9",
+        "merged_into": "docs/spec/design/bus_error_unit.md#leaf-contract"
+      }
+    ],
+    "node_preservation": {
+      "signed_final": 303,
+      "schema2": 303,
+      "status": "complete"
+    },
+    "excluded_from_git": [
+      "task-private reviews",
+      "generated RTL and native libraries",
+      "waveforms",
+      "full result directories"
+    ]
+  },
+  "repository_recheck_20261211": {
+    "output": "results/merge-ut-20261211T073948Z-l2-bus_error_unit",
+    "seed": 1,
+    "workers": 1,
+    "run_status": "PASS",
+    "case_counts": {
+      "PASS": 303
+    },
+    "hashes": {
+      "run.json": "0b51695729b891b41169a7eaca03b1221f3590d8b77363460799a2035d4f2e12",
+      "summary.json": "fada1475a8e947278b0d5095768c1dc90f0483ad871b107d53f2e394b233f991",
+      "cases/l2/cases.json": "5d27ce843d7636559edf1f53bb01bd477ca16bfd3291e1c97b364c58fb3f1bdc",
+      "l2-builds.json": "057616c049d0535f8866094087a2207c18d35ee84ad7f602c7d3708375e7af4c",
+      "logs/l2.log": "f5a12fd75b1f39b620bebb6671e526a860f39cc246b1c2bf069a7013d2c60ada"
+    },
+    "native_build": "ae5adad84c828dae6497f1a83317fca30a58596ce830b6c8b9b50afd74fd20cb",
+    "scope": "Current consolidated testbench; not a rerun of retired task-000060 code or a new semantic decision."
+  }
+}

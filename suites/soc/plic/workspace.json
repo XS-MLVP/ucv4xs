@@ -459,18 +459,18 @@
       "testbench": "int_buffer",
       "design_spec": "docs/spec/design/int_buffer.md",
       "verification_spec": "docs/spec/verification/int_buffer.md",
-      "environment": "testbenches/int_buffer/env.py",
+      "environment": "testbenches/int_buffer/env/__init__.py",
       "chisel": [
         "utility/src/main/scala/utility/IntBuffer.scala"
       ],
       "tests": [
         "testbenches/int_buffer/tests"
       ],
-      "smoke": "testbenches/int_buffer/tests/test_int_buffer_smoke.py::test_smoke",
+      "smoke": "testbenches/int_buffer/tests/test_int_buffer_api.py::test_adjacent_rising_edges_sample_binary_input",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "IntBuffer",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.intBuffer",
         "direct_parents": [
@@ -495,7 +495,8 @@
           "line": 13
         }
       },
-      "module_id": "M-16ca140ffe10"
+      "module_id": "M-16ca140ffe10",
+      "source_manifest": "manifest/int_buffer-ucagent.json"
     }
   }
 }

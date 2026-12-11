@@ -160,6 +160,10 @@ DUT；shared 实现不得反向导入具体 DUT 或工程 tools，shared/tests �
    必须改变历史场景时说明合同依据和逐项差分。
 5. 合并时带上真实检查结果、适用源码/RTL基线、待办和证据边界；不只给“全部通过”。
    本机 `results/` 不随 Git 发布，必要日志/收据按维护约定单独留存。
+6. DUT 标记完成前，把同 DUT 的所有增量归并为一套 `testbenches/<dut>/` schema2 实现、
+   `docs/spec/design/<dut>.md`、`docs/spec/verification/<dut>.md` 和 `workspace.json` 登记的
+   唯一 `source_manifest`。执行 `./scripts/ucv accept <suite> --dut <dut>`，将其输出的四类
+   产物路径和 SHA-256 随合并记录保存；门检 PASS 只证明组织、完整性和来源一致。
 
 **协作检查点不是事务适配完工或硬件全绿发布。** 接手人可以从未完成项继续工作，
 不要继承旧文档中超过其证据范围的完成结论。
@@ -171,6 +175,7 @@ DUT；shared 实现不得反向导入具体 DUT 或工程 tools，shared/tests �
 ```sh
 python3.12 scripts/audit-assets.py
 ./scripts/ucv check all
+./scripts/ucv accept <suite> --dut <completed-dut>
 .venv/bin/python scripts/audit-suite-layout.py --strict
 .venv/bin/python scripts/audit-skills.py --strict --check-framework
 .venv/bin/python -m pytest -q tests

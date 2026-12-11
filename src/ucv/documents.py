@@ -27,6 +27,7 @@ def binding_observation(entry, baseline, top):
     if binding.get('availability')=='absent':
         return '当前 top 缺失；历史资产待重新定界'
     return {'scaffold':'骨架；合同与环境待实现',
+            'implemented':'验证资产已接入；查合同与运行证据',
             'existing-unrevalidated':'已有资产；本基线待复验'}.get(
                 binding.get('verification_state'),'接入状态未登记；查合同与运行证据')
 

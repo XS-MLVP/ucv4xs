@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "mbist",
+    "dut": "l2_cache_pipeline",
+    "module_id": "M-9f6e1f00cf8c",
+    "top": "L2Cache",
+    "baseline": {
+      "name": "public-292ba8ef6",
+      "commit": "292ba8ef6aa8095595a480d08030cbfbd1947259",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/l2_cache_pipeline",
+      "design_spec": "docs/spec/design/l2_cache_pipeline.md",
+      "verification_spec": "docs/spec/verification/l2_cache_pipeline.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_path": "source.history",
+    "lineage_complete": true,
+    "node_mapping_path": "schema2.node_mapping",
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "Canonical L2Cache MBIST pipeline package and provenance accepted; production handshake, response, reset, binding and system sign-off remain open."
+  },
+  "work_item": "mbist/l2_cache_pipeline",
+  "module_id": "M-9f6e1f00cf8c",
+  "rtl_top": "L2Cache",
+  "destination": "suites/soc/mbist/testbenches/l2_cache_pipeline",
+  "baseline": {
+    "name": "public-292ba8ef6",
+    "configuration": "DefaultConfig",
+    "commit": "292ba8ef6aa8095595a480d08030cbfbd1947259",
+    "rtl_sha256": "b8e44697e5446755b607f019e3f4a5ea2a178a5d4ce3e13aa2f7f9db5655b237"
+  },
+  "source": {
+    "master_root": "$UCV_UCAGENT_MASTER_ROOT",
+    "task": "task-000064",
+    "client_id": "ad762b6573d1444a809a2f5cd74ec49c",
+    "workflow": "toffee-ut:ut",
+    "backend": "codex",
+    "master_execution": "completed",
+    "master_evidence_status": "accepted",
+    "master_exit_code": 0,
+    "signed_full": {
+      "path": "results/20261206T104029Z-e86aeb8c",
+      "order": 119,
+      "seed": 1,
+      "counts": {
+        "PASS": 45
+      },
+      "hashes": {
+        "receipt.json": "2bad9112aee0068075124958c76b1a4184deb79f6d1e1b3fb9ae69bfd28004ba",
+        "cases.json": "6d962c3a82fc765cdd5b6fb65561ff6abbc4c791c8f7dc1c727b640e4a294956",
+        "manifest.json": "1e631a023e077eed4c79d2438f4ba9e259c88434b92c63aaf884c5d2f969d41c"
+      }
+    },
+    "delivery_summary_sha256": "17d43a79f5b00127839a333538620796c7d66671af80e01f73e6a63127383254",
+    "original_delivery_status": "INCOMPLETE",
+    "history": [
+      {
+        "task": "task-000064",
+        "role": "accepted ToffeeUT delivery",
+        "outcome": "succeeded"
+      }
+    ]
+  },
+  "schema2": {
+    "integration_verdict": "PASS",
+    "date": "2026-12-06",
+    "full": "results/mbist-l2-cache-task64-acceptance-20261206",
+    "targeted": "results/mbist-l2-cache-feedback-delta-20261206",
+    "seed": 1,
+    "selection": "testbenches/l2_cache_pipeline/tests",
+    "counts": {
+      "PASS": 47
+    },
+    "node_mapping": {
+      "preserved": 45,
+      "original_verdicts_preserved": true,
+      "additional": [
+        "testbenches/l2_cache_pipeline/tests/test_feedback_transitions.py::test_feedback_all_bits_return_to_zero",
+        "testbenches/l2_cache_pipeline/tests/test_l2_cache_smoke.py::test_smoke"
+      ]
+    },
+    "native_build_id": "433b0ebb2701e3686b3f761fc8f4afd42f08e2afabb4888a6f24cffca5e6c7fd",
+    "raw_native_coverage": {
+      "line": {
+        "status": "measured",
+        "basis": "verilator.dat: distinct source lines from line and branch spans; any hit",
+        "covered": 56,
+        "total": 58,
+        "unit": "source line"
+      },
+      "branch": {
+        "status": "measured",
+        "basis": "verilator.dat: point counter > 0",
+        "covered": 40,
+        "total": 40,
+        "unit": "branch point"
+      },
+      "toggle": {
+        "status": "measured",
+        "basis": "verilator.dat: point counter > 0",
+        "covered": 11592,
+        "total": 11592,
+        "unit": "toggle point"
+      }
+    },
+    "reviewed_native_coverage": {
+      "line": {
+        "hit": 56,
+        "found": 58,
+        "justified": 2,
+        "eligible": 56,
+        "coverage": 100,
+        "threshold": 99
+      },
+      "branch": {
+        "hit": 40,
+        "found": 40,
+        "coverage": 100,
+        "threshold": 99
+      },
+      "toggle": {
+        "hit": 11592,
+        "found": 11592,
+        "coverage": 100,
+        "threshold": 90
+      }
+    },
+    "zero_dispositions": [
+      {
+        "metric": "line",
+        "source": "L2CacheDut_top.sv",
+        "lines": [
+          157,
+          158
+        ],
+        "status": "justified",
+        "source_sha256": "9df8c3a9c5f6c926bd4fca7196ac77c721ac9dc68b6611f9e8d8c4e672bd92a3",
+        "reason": "Generated exported DPI finish function is not invoked by the host Finish lifecycle; both lines contain only simulator termination. Native owner cleanup runs after Execution and backend teardown. No DUT behavior line is excluded."
+      }
+    ],
+    "functional_coverage": {
+      "coverage": 100,
+      "covered": true,
+      "groups": 8
+    },
+    "artifact_hashes": {
+      "summary.json": "8c7ee2323f3fe5eff648f565761ea6b06b8cef383f854da9c134439c005a932c",
+      "cases/mbist/cases.json": "29b3900bf5469f56fcb579e5445f2f18efe25270456d265bc0c9d0aa12a1e06c",
+      "mbist/manifest.json": "363e34cdfb453e9e7b843e02b4d577bf4c3f595e667eb9772b167f327f6ae008"
+    },
+    "additional_probe": "Twenty predeclared high/zero/high/zero feedback samples compare both native toggle directions through the public agent and original inferred return relation.",
+    "source_files": [
+      {
+        "source": "coverage.py",
+        "destination": "suites/soc/mbist/testbenches/l2_cache_pipeline/coverage.py",
+        "source_sha256": "e48c556d52cd846edb06d2267ae651d4dc9ef4fae24e55819a49bafe8e8d2f48",
+        "migrated_sha256": "e48c556d52cd846edb06d2267ae651d4dc9ef4fae24e55819a49bafe8e8d2f48"
+      },
+      {
+        "source": "env/transactions.py",
+        "destination": "suites/soc/mbist/testbenches/l2_cache_pipeline/transactions.py",
+        "source_sha256": "f716282fae1a235640650c059128613e5dd82b77767f08ff8bca4db1783cedc6",
+        "migrated_sha256": "182a3a2f20d422173227a4dd55f718c016e7f429fa002bc5087211a1a30f90bf"
+      },
+      {
+        "source": "env/__init__.py",
+        "destination": "suites/soc/mbist/testbenches/l2_cache_pipeline/env/__init__.py",
+        "source_sha256": "a0408a1e7bd3c84155e68b08e45003069454a0b5f17df8208874c98870030885",
+        "migrated_sha256": "a0408a1e7bd3c84155e68b08e45003069454a0b5f17df8208874c98870030885"
+      },
+      {
+        "source": "env/checker.py",
+        "destination": "suites/soc/mbist/testbenches/l2_cache_pipeline/checker.py",
+        "source_sha256": "609d26a92e1defc5a6cf83fba5847e903fb914c365b75dea285db6f8ba9e78a8",
+        "migrated_sha256": "609d26a92e1defc5a6cf83fba5847e903fb914c365b75dea285db6f8ba9e78a8"
+      },
+      {
+        "source": "env/runtime.py",
+        "destination": "suites/soc/mbist/testbenches/l2_cache_pipeline/env/runtime.py",
+        "source_sha256": "0d3b96f72dbc125abc4b1174690dab55341f4509cf00df5c77d8f4564c920166",
+        "migrated_sha256": "c7e5f154aa611a91e72633a03e067d89cbbabec209cccff8d45d597a58826d2c"
+      },
+      {
+        "source": "model.py",
+        "destination": "suites/soc/mbist/testbenches/l2_cache_pipeline/model.py",
+        "source_sha256": "dfc220a4349192895e8ef0400071c818ffe9e5942ebe102577289bdd0ea5ff4d",
+        "migrated_sha256": "c56a9e11a15440e7d87e1a6beba2b34920bf5139e064edd682ea3dca18ae0f3f"
+      },
+      {
+        "source": "conftest.py",
+        "destination": "suites/soc/mbist/testbenches/l2_cache_pipeline/tests/fixtures.py",
+        "source_sha256": "a9d54fc7ac7a6e793b008124ee9ff956a06710e9de1a910d5d6d7cd026eed9d5",
+        "migrated_sha256": "0104de81d7aa7ce054041bfe835e027d98bbc5d0b30534237e39d7b29d86d1dc"
+      },
+      {
+        "source": "tests/_fixture_lifecycle_6_2.py",
+        "destination": "suites/soc/mbist/testbenches/l2_cache_pipeline/tests/_fixture_lifecycle_6_2.py",
+        "source_sha256": "eefbb0076f57be8d511170ae34b731424cf2b5e2615cdca4445f045b1e50adf8",
+        "migrated_sha256": "e960fde897a57ecd6bd60e193ae627fe23523b77b19e669d463ce1a6e5ceeb60"
+      },
+      {
+        "source": "tests/test_api_single_request.py",
+        "destination": "suites/soc/mbist/testbenches/l2_cache_pipeline/tests/test_api_single_request.py",
+        "source_sha256": "868bde2f25cc56b7179f6ad30e5642352e6634f13ab95a6d444da1fa0debb7f4",
+        "migrated_sha256": "58f35924f5e4e64b94b195f811d25a308670d7ac35f65386c98b38cbb3db526b"
+      },
+      {
+        "source": "tests/test_env_selfcheck.py",
+        "destination": "suites/soc/mbist/testbenches/l2_cache_pipeline/tests/test_env_selfcheck.py",
+        "source_sha256": "82c2b99ffdc9d10b97ce7888694c2fc40364127721dbbf7bf43e5d1427705ace",
+        "migrated_sha256": "d97d5ba2a80e1e9e30068541ff748751704071797568789e77bef402ee1c2f93"
+      },
+      {
+        "source": "tests/test_mbist_random.py",
+        "destination": "suites/soc/mbist/testbenches/l2_cache_pipeline/tests/test_mbist_random.py",
+        "source_sha256": "eb3f84cde7f02ead5dda1959a2607b8f7cbe08e08347ae25aedd1754b8466588",
+        "migrated_sha256": "e5f66cb16ca266f58aa697f8757f0e1815f5069b7eba29c71da118b8af1847a7"
+      },
+      {
+        "source": "tests/test_mbist_scenarios.py",
+        "destination": "suites/soc/mbist/testbenches/l2_cache_pipeline/tests/test_mbist_scenarios.py",
+        "source_sha256": "49fa46557e545aaa3c65e6fa6bb154a38c0f08417e8db7a55d1847a608874f88",
+        "migrated_sha256": "82a75118339287aed136425d32312b76c76c627d9e0119212569cb3b81802232"
+      },
+      {
+        "source": "tests/test_mbist_startup.py",
+        "destination": "suites/soc/mbist/testbenches/l2_cache_pipeline/tests/test_mbist_startup.py",
+        "source_sha256": "72269ee49fe23ab405536a32074eadab3e4c3c996e13848b8fbe06837d411d28",
+        "migrated_sha256": "70533cf38e9b30c6b8261f6d1fccd314f41ce55962d379dc5ba53bd7f052f174"
+      },
+      {
+        "source": "tests/test_model_selfcheck.py",
+        "destination": "suites/soc/mbist/testbenches/l2_cache_pipeline/tests/test_model_selfcheck.py",
+        "source_sha256": "d8d9bb96adf5aeb9c271b08367187d1a4cdefc68b724e7ce3a22d53e004f98cb",
+        "migrated_sha256": "89da709283b7b6b1605766624c1c9e341804651cf6597ff8738f065b5ee57be6"
+      }
+    ]
+  },
+  "acceptance": {
+    "leaf_execution": "PASS",
+    "structure": "PASS: ucv check mbist and strict transaction-boundary audit",
+    "native": "PASS after two reviewed wrapper termination lines",
+    "functional": "PASS",
+    "system_hardware": "INCOMPLETE",
+    "requirement_basis": "inferred",
+    "open": [
+      "OPEN-DOMAIN-01",
+      "OPEN-HANDSHAKE-01",
+      "OPEN-RESPONSE-01",
+      "OPEN-RESET-01",
+      "OPEN-BINDING-01",
+      "OPEN-VERIFY-01"
+    ],
+    "report_boundary": "ucv summary hardware_verdict=PASS reflects selected nodes and registered issue snapshots. It does not close the six explicit contract OPENs or certify migration by itself."
+  },
+  "evidence_locator": {
+    "logical_root": "ucagent-master/public-292ba8ef6",
+    "local_root_env": "UCV_UCAGENT_MASTER_ROOT",
+    "root_expression": "$UCV_UCAGENT_MASTER_ROOT",
+    "policy": "Local filesystem ownership is not part of evidence identity; resolve the root externally and verify signed artifact hashes before replay."
+  }
+}

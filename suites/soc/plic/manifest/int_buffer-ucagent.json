@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "plic",
+    "dut": "int_buffer",
+    "module_id": "M-16ca140ffe10",
+    "top": "IntBuffer",
+    "baseline": {
+      "name": "public-292ba8ef6",
+      "commit": "292ba8ef6aa8095595a480d08030cbfbd1947259",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/int_buffer",
+      "design_spec": "docs/spec/design/int_buffer.md",
+      "verification_spec": "docs/spec/verification/int_buffer.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_path": "task_lineage",
+    "lineage_complete": true,
+    "node_mapping_path": "node_mapping",
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "Artifact and provenance acceptance. Open leaf requirements and integration contracts are not signed off; repository regression is separate from the signed run."
+  },
+  "task_lineage": [
+    {
+      "task": "task-000057",
+      "master": "loopback:8800",
+      "role": "retired separate RTL2Spec route; no signed spec consumed",
+      "input_mode": "derive"
+    },
+    {
+      "task": "task-000005",
+      "master": "loopback:8801",
+      "client_id": "034be535d278491e906f4ea1873c7bc6",
+      "archive": "$UCV_UCAGENT_MASTER_ROOT/.ucagent/master_db/task_history/task-000005/034be535d278491e906f4ea1873c7bc6/accepted",
+      "master_receipt_sha256": "0b52045ffaa50df3e53b50a55fcca5f9c287eda04994d826a9ba58d5cbd42ae5",
+      "delivery_sha256": "9eb4de04ddab89f286b1428e1461fe66e77575e81d914f9eb287bf3bd2fbe1b6",
+      "master_outcome": "succeeded",
+      "master_evidence": "accepted",
+      "receipt_artifacts_verified": 123,
+      "stages_resolved": 39
+    }
+  ],
+  "locked_inputs": {
+    "document_mode": "derive",
+    "documents": {},
+    "rtl": {
+      "inputs/rtl/IntBuffer.sv": "63ce888d484db0d8ce154d084c376fcfa1b592178e7ff62da3d6aea21009a850"
+    },
+    "input_provenance_sha256": "31cfc4f9a2a326ad880f75b8aeb0a272a0c92d5b6c6bcd375dd48213611390ca"
+  },
+  "signed_delivery": {
+    "run": "results/20261210T050433Z-b4df0b18",
+    "seed": 1,
+    "signed_receipt": "15a1f94ac5da7b0c249574eba3dc7206212b778c93a24e8de3ab3aaf02788bac",
+    "source_identity": {
+      "files": 43,
+      "sha256": "9343fee082792c1ee54300a84dafae5e7f7a4f6169730581c48aecc4f236d998"
+    },
+    "native_build_ids": [
+      "711d5073d22551f1bfd04de3f66f5fecf0397f2ed8a7bce669b9f47144882363"
+    ],
+    "case_counts": {
+      "all": {
+        "outcomes": {
+          "PASS": 20
+        },
+        "total": 20
+      },
+      "functional": {
+        "outcomes": {
+          "PASS": 6
+        },
+        "total": 6
+      },
+      "selftest": {
+        "outcomes": {
+          "PASS": 14
+        },
+        "total": 14
+      }
+    },
+    "semantic_verdict": "INCOMPLETE",
+    "functional_coverage": 100.0,
+    "native_coverage": {
+      "line": {
+        "raw": {
+          "coverage": 83.33333333333333,
+          "hit": 10,
+          "found": 12,
+          "state": "collected"
+        },
+        "judged": {
+          "effective_coverage": 100.0,
+          "eligible_points": 10,
+          "justified_points": 2,
+          "optional_points": 0,
+          "state": "met",
+          "threshold": 99
+        }
+      },
+      "branch": {
+        "raw": {
+          "coverage": 100.0,
+          "hit": 4,
+          "found": 4,
+          "state": "collected"
+        },
+        "judged": {
+          "effective_coverage": 100.0,
+          "eligible_points": 4,
+          "justified_points": 0,
+          "optional_points": 0,
+          "state": "met",
+          "threshold": 99
+        }
+      },
+      "toggle": {
+        "raw": {
+          "coverage": 100.0,
+          "hit": 18,
+          "found": 18,
+          "state": "collected"
+        },
+        "judged": {
+          "effective_coverage": 100.0,
+          "eligible_points": 18,
+          "justified_points": 0,
+          "optional_points": 0,
+          "state": "met",
+          "threshold": 90
+        }
+      }
+    },
+    "open_requirements": [
+      "IB-SAMPLE",
+      "IB-HOLD",
+      "IB-RESET-ASSERT",
+      "IB-RESET-PRIORITY",
+      "IB-RESET-RELEASE",
+      "IB-RESET-FIRST-SAMPLE",
+      "IB-OPEN-INPUT-DOMAIN",
+      "IB-OPEN-RESET-TIMING",
+      "IB-OPEN-STARTUP",
+      "IB-OPEN-INTEGRATION"
+    ],
+    "scope_exclusions": [
+      "IB-SC-INPUT-DOMAIN",
+      "IB-SC-RESET-TIMING",
+      "IB-SC-STARTUP",
+      "IB-SC-INTEGRATION"
+    ],
+    "issues": [],
+    "order": 47,
+    "signed_waveforms": 6
+  },
+  "archived_sha256": {
+    "docs/README.md": "9d2bf53fd4b009ca8b01f6478f52e911af4c92abf45bc2f148416e03db2f0fe1",
+    "docs/bugs/issue_template.md": "a21465e8c96a95d7489e915c820aa54320d3dc4e9ffd44288f4eec1f06787f92",
+    "docs/delivery-summary.json": "9eb4de04ddab89f286b1428e1461fe66e77575e81d914f9eb287bf3bd2fbe1b6",
+    "docs/reviews/8801-operator-run-evidence.md": "3b4b593593765d730a4eacc0bbe07ccf62cfdf9bf0675fab5ac838b648707c52",
+    "docs/reviews/int_buffer-stage-evidence.md": "9704c1acefb12387351dfab53309b02ef32a0dfd8444bd618468eb863a99e89a",
+    "docs/reviews/int_buffer-static-review.md": "7fcd8079df12b0f0a646488c7d4406fc4a50c1742aaab70d7190906fcde4b69e",
+    "docs/spec/design/int_buffer.md": "cb7bc91ce1f442bfd6159f072171b5763413f8618b3edca223f9fe6b553d2d95",
+    "docs/spec/verification/int_buffer.md": "26e8bc30a4ccd72ac62869e01f5620508193a0932310285bef214b953b57a29c",
+    "pytest.ini": "452ceabbf897ace01de10699e2930457c8023b4b1280b268d53ee527433144aa",
+    "results/20261210T050433Z-b4df0b18/cases.json": "e39d97e15b63fc72d294ba63bc2c26ccc52abe7747462f051b14727677184a46",
+    "results/20261210T050433Z-b4df0b18/receipt.json": "f70881240fec46257f21e048d72bc7fe9a495b3ceb4c01331f7957afcde3a688",
+    "results/input_inventory.json": "2d0bf3b850a5a30bdb380c7fb2c1e0a051be4da4b9c888b2df9b2d0d842fae79",
+    "toffee.toml": "83d6922dd74ed1659963e6bdc6249e149af14af43d405dc5d3f1f25348ef0753",
+    "workspace.json": "8434df844476e16c74fa9603823ae6590630b62552ead12c1901f7af97ac9b85",
+    "checker.py": "83036930616502405737bad09877ecb311ef6d3a4125d4c94cc2f419acdcb4ae",
+    "coverage.py": "23e3c04b0f926d27f110d5e742708b09b4a2c9598df4ea20bdb5e0869f0f4a5e",
+    "env/__init__.py": "b5e8d21758f220d66d4bfbedab8687abe857bdfec1d6866724db566d9cd3aa41",
+    "env/agent.py": "733e9776bd15792de16d289fdeb2aa8de2e427669d9e0089aa34c00531c30fba",
+    "env/backend.py": "cc606510152c3b3815890fb0c0949f7e571dabd27fbe94e6a9b2c88bc717b996",
+    "env/bundle.py": "931a61ba31b015aaf739291c3a3464cea719be9204e9cf1c79780e2258413648",
+    "env/driver.py": "067dc4512e041e4a739fd94450c5b8aa6b4115369b0f29afd93ce7a9f510aade",
+    "env/monitor.py": "1c9e7021920ebde8a4ba31be3fb351c04be9a7b89f43bdf23014c2e6a3594742",
+    "model.py": "92a04039cbb826414523d7d772ee372bdf6fa13a44ecfa9c4a5f32cdfa74f496",
+    "tests/test_env_selfcheck.py": "3ee9aa9be5e2a08c6cd64403e148a72bb0ce5a182846191b34e0211a55734f68",
+    "tests/test_int_buffer_api.py": "0353f40aa2edbd63a75a471e087549a9192afd5695064c47daca4ddc1484530b",
+    "tests/test_int_buffer_modelcheck.py": "cfb016653fdfa89cb1393bf60c2173cbc8a1a68debb4fd747e23e43b6b99ee46",
+    "transactions.py": "1e241a03f36ba9a1b511327b71c495031dbab288c710f1384c5969035c26f5b2",
+    "conftest.py": "b28736bc52392208ad0ab5c764d664d54ad6116b3dd25242588807866ef38a92"
+  },
+  "node_mapping": {
+    "tests/test_env_selfcheck.py::test_bundle_ownership": {
+      "node": "testbenches/int_buffer/tests/test_env_selfcheck.py::test_bundle_ownership",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_selfcheck.py::test_environment_phase_delivery": {
+      "node": "testbenches/int_buffer/tests/test_env_selfcheck.py::test_environment_phase_delivery",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_selfcheck.py::test_environment_rejects_invalid_event_operations": {
+      "node": "testbenches/int_buffer/tests/test_env_selfcheck.py::test_environment_rejects_invalid_event_operations",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_selfcheck.py::test_environment_rejects_malformed_delivery": {
+      "node": "testbenches/int_buffer/tests/test_env_selfcheck.py::test_environment_rejects_malformed_delivery",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_selfcheck.py::test_environment_rejects_wrong_expected_output": {
+      "node": "testbenches/int_buffer/tests/test_env_selfcheck.py::test_environment_rejects_wrong_expected_output",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_selfcheck.py::test_reset_asserted_at_first_evaluation": {
+      "node": "testbenches/int_buffer/tests/test_env_selfcheck.py::test_reset_asserted_at_first_evaluation",
+      "signed_status": "PASS"
+    },
+    "tests/test_env_selfcheck.py::test_transaction_contract_rejects_malformed_values": {
+      "node": "testbenches/int_buffer/tests/test_env_selfcheck.py::test_transaction_contract_rejects_malformed_values",
+      "signed_status": "PASS"
+    },
+    "tests/test_int_buffer_api.py::test_adjacent_rising_edges_sample_binary_input": {
+      "node": "testbenches/int_buffer/tests/test_int_buffer_api.py::test_adjacent_rising_edges_sample_binary_input",
+      "signed_status": "PASS"
+    },
+    "tests/test_int_buffer_api.py::test_asserted_reset_wins_across_rising_edges": {
+      "node": "testbenches/int_buffer/tests/test_int_buffer_api.py::test_asserted_reset_wins_across_rising_edges",
+      "signed_status": "PASS"
+    },
+    "tests/test_int_buffer_api.py::test_first_rising_edge_after_release_samples_current_input": {
+      "node": "testbenches/int_buffer/tests/test_int_buffer_api.py::test_first_rising_edge_after_release_samples_current_input",
+      "signed_status": "PASS"
+    },
+    "tests/test_int_buffer_api.py::test_reset_assertion_clears_without_clock_edge": {
+      "node": "testbenches/int_buffer/tests/test_int_buffer_api.py::test_reset_assertion_clears_without_clock_edge",
+      "signed_status": "PASS"
+    },
+    "tests/test_int_buffer_api.py::test_reset_release_preserves_cleared_output_in_both_phases": {
+      "node": "testbenches/int_buffer/tests/test_int_buffer_api.py::test_reset_release_preserves_cleared_output_in_both_phases",
+      "signed_status": "PASS"
+    },
+    "tests/test_int_buffer_api.py::test_static_and_falling_edge_windows_hold_last_sample": {
+      "node": "testbenches/int_buffer/tests/test_int_buffer_api.py::test_static_and_falling_edge_windows_hold_last_sample",
+      "signed_status": "PASS"
+    },
+    "tests/test_int_buffer_modelcheck.py::test_data_changes_and_falling_edge_hold_last_rising_sample": {
+      "node": "testbenches/int_buffer/tests/test_int_buffer_modelcheck.py::test_data_changes_and_falling_edge_hold_last_rising_sample",
+      "signed_status": "PASS"
+    },
+    "tests/test_int_buffer_modelcheck.py::test_first_rising_edge_after_separate_release_samples_current_input": {
+      "node": "testbenches/int_buffer/tests/test_int_buffer_modelcheck.py::test_first_rising_edge_after_separate_release_samples_current_input",
+      "signed_status": "PASS"
+    },
+    "tests/test_int_buffer_modelcheck.py::test_model_requires_explicit_reset_and_separate_clock_phases": {
+      "node": "testbenches/int_buffer/tests/test_int_buffer_modelcheck.py::test_model_requires_explicit_reset_and_separate_clock_phases",
+      "signed_status": "PASS"
+    },
+    "tests/test_int_buffer_modelcheck.py::test_reset_release_does_not_sample_or_restore_output": {
+      "node": "testbenches/int_buffer/tests/test_int_buffer_modelcheck.py::test_reset_release_does_not_sample_or_restore_output",
+      "signed_status": "PASS"
+    },
+    "tests/test_int_buffer_modelcheck.py::test_sampling_is_visible_after_rising_edge_not_data_change": {
+      "node": "testbenches/int_buffer/tests/test_int_buffer_modelcheck.py::test_sampling_is_visible_after_rising_edge_not_data_change",
+      "signed_status": "PASS"
+    },
+    "tests/test_int_buffer_modelcheck.py::test_separate_reset_assertion_clears_without_clock_edge": {
+      "node": "testbenches/int_buffer/tests/test_int_buffer_modelcheck.py::test_separate_reset_assertion_clears_without_clock_edge",
+      "signed_status": "PASS"
+    },
+    "tests/test_int_buffer_modelcheck.py::test_stable_asserted_reset_has_priority_over_high_input_on_rising_edge": {
+      "node": "testbenches/int_buffer/tests/test_int_buffer_modelcheck.py::test_stable_asserted_reset_has_priority_over_high_input_on_rising_edge",
+      "signed_status": "PASS"
+    }
+  },
+  "schema2_migration": {
+    "replaced_scaffold": "testbenches/int_buffer/tests/test_int_buffer_smoke.py::test_smoke",
+    "smoke": "testbenches/int_buffer/tests/test_int_buffer_api.py::test_adjacent_rising_edges_sample_binary_input",
+    "fixture_names": {
+      "_registered_native_dut": "int_buffer_registered_native_dut",
+      "native_dut": "int_buffer_native_dut",
+      "first_reset_observation": "int_buffer_first_reset_observation",
+      "env": "int_buffer_env"
+    },
+    "changes": [
+      "Move the task-specific fixture plugin under tests; keep one suite pytest root and DUT-scoped fixture names.",
+      "Use the repository Picker export and UCV_SEED. Keep the managed Toffee native registration and case lifecycle.",
+      "Route simulator waveforms to the case temporary directory; do not treat them as signed task artifacts.",
+      "Validate exact pins using the generated package's XData type."
+    ],
+    "current_source_sha256": {
+      "testbenches/int_buffer/README.md": "9f1bb3b6051cb508461c945022bfdd52d3d1db70cad0fdb0f72e50966eb64039",
+      "testbenches/int_buffer/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "testbenches/int_buffer/checker.py": "3d9b59377c334d92497da1c8be871cebdbe848a729ddcc680c93f8bb7467aae7",
+      "testbenches/int_buffer/coverage.py": "23e3c04b0f926d27f110d5e742708b09b4a2c9598df4ea20bdb5e0869f0f4a5e",
+      "testbenches/int_buffer/env/__init__.py": "b5e8d21758f220d66d4bfbedab8687abe857bdfec1d6866724db566d9cd3aa41",
+      "testbenches/int_buffer/env/agent.py": "d6003c1aa700b38a82646ae62552e58a053590519b6dfaaa10db2f0a29545d58",
+      "testbenches/int_buffer/env/backend.py": "cc606510152c3b3815890fb0c0949f7e571dabd27fbe94e6a9b2c88bc717b996",
+      "testbenches/int_buffer/env/bundle.py": "1c4dd3c2b2d803e4da53d6343938a219690f1accf17bbd2964ea702b9e727120",
+      "testbenches/int_buffer/env/driver.py": "eb6ce51bb3142ec7a453bf57c50c9958f8bc709634d9f9121071e29147d829dc",
+      "testbenches/int_buffer/env/monitor.py": "eeab7d36bcc5f163bd3d3c4a2aea50fe4be2f25e14a1e778619977e6ab873539",
+      "testbenches/int_buffer/model.py": "743c0a604af6a5c20cf57366069cc9d0cbdbf7ee4126f5dd03e4fc8452c75f92",
+      "testbenches/int_buffer/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "testbenches/int_buffer/tests/fixtures.py": "383f9c3b72c2c3a418de837319cccff5ef8fac3853b47fdedd5e5df4c941f4f9",
+      "testbenches/int_buffer/tests/test_env_selfcheck.py": "743e8abf3c9bc32894e7301c612bbb1787a04a24ace75e25b71923b5c9d5c72d",
+      "testbenches/int_buffer/tests/test_int_buffer_api.py": "7055789a3b091a79ccbd76d80ef3e85cac1dd6b3abb3ae675e383f8e8cd8a29d",
+      "testbenches/int_buffer/tests/test_int_buffer_modelcheck.py": "01aa90e7bcbbecc3dd3ad9267fdf9415f5aa3e99447a0004d844b997ce7ca379",
+      "testbenches/int_buffer/transactions.py": "1e241a03f36ba9a1b511327b71c495031dbab288c710f1384c5969035c26f5b2"
+    },
+    "current_main_spec_sha256": {
+      "design_spec": "12bdabd03f4e380910de9f22b7f8babe2791fde76bb027b8fef003f74c2a36e2",
+      "verification_spec": "c7fc957f2786fa346c2d59d900ac7c1c0f3a06423e60c2e6365361c6b1020ce4"
+    }
+  },
+  "repository_regression": {
+    "output": "results/merge-ut-20261211T073717Z-plic-int_buffer",
+    "seed": 1,
+    "workers": 1,
+    "run_status": "PASS",
+    "case_counts": {
+      "PASS": 20
+    },
+    "hashes": {
+      "run.json": "450b6603609e41091bd6097f5e272c0101be486a6b56c1168c1542e94f900a97",
+      "summary.json": "8891b357bb96fda905126750c0da303b585287730aac9c903acff93707864696",
+      "cases/plic/cases.json": "776c60d107b89fff3238211618038ba53ddaf003926b0f41a2f85269230ff8fc",
+      "plic-builds.json": "330e4ded26c4f8cdf87b347ebab597ee0d95615b98d139c267cbaee098456c28",
+      "logs/plic.log": "e810d70b34825480c10a0c8798c0f7f57a0d31cc4567da092e80727f584e7471"
+    },
+    "native_build": "154a21f723f4d4568d1ab1d3ae5d000faed99ae04fea90c545f38e2e86f52740",
+    "rtl_matches_locked_inputs": true,
+    "all_signed_nodes_and_verdicts_preserved": true,
+    "semantic_scope": "Repository case results only; signed product verdict remains INCOMPLETE."
+  },
+  "supplemental_evidence_sha256": {
+    "master:leaf-contract-research-2026-12-10.md": "c4ca58603cdd43fd3aab6bfd673c55ecd116ab699d172679ac8778619aa0aac2",
+    "master:native-toolchain-recovery.md": "d6f8d2ef82a4ca1261d15f32efceb4ea1b14217e321dbb7078e4d765512b6fd9",
+    "master:8801-ucv-handoff-evidence.json": "2065dc2b2f0287daf3e5f92fea6b3cc8be13fd168fb10a369726103def79d53c",
+    "master:8801-supervision-review-2026-12-11.md": "20e67f722a9e7dd97a53654809bf62db0505c2a12ec18e00f68846b19d452a5e",
+    "workspace:native-coverage-boundary-reference.md": "bbf0069a450046bf39ffed5ff611d4f0c186f9c7e97ef8b32a49ff1ccfdf2291",
+    "workspace:leaf-contract-research-2026-12-10.md": "67233250166b05f80e7a3f2a7eafbd5589a59d34812c0a81e6158b51a9f34f8e"
+  }
+}

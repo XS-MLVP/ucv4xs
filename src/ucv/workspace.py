@@ -35,6 +35,8 @@ def metadata(suite):
             if isinstance(paths,str) and role not in {'chisel','tests'}:paths=[paths]
             if not isinstance(paths,list) or any(not isinstance(p,str) or not p for p in paths):
                 raise UcvError(f'{suite.name}/{key}: invalid {role} paths')
+        if 'source_manifest' in row and (not isinstance(row['source_manifest'],str) or not row['source_manifest']):
+            raise UcvError(f'{suite.name}/{key}: invalid source_manifest path')
         if 'smoke' in row and (not isinstance(row['smoke'],str) or not row['smoke']):
             raise UcvError(f'{suite.name}/{key}: invalid smoke nodeid')
     if value['schema']==2:
@@ -125,6 +127,10 @@ def info(project, suite, duts=None):
             values = values if isinstance(values, list) else [values]
             resources[role] = [{'path': str(contained(suite.path, value)),
                                 'exists': contained(suite.path, value).exists()} for value in values]
+        resources['source_manifest'] = []
+        if entry.get('source_manifest'):
+            path=contained(suite.path,entry['source_manifest'])
+            resources['source_manifest']=[{'path':str(path),'exists':path.is_file()}]
         chisel = []
         for value in entry.get('chisel', []):
             local = contained(source, value)
@@ -229,6 +235,9 @@ def check(project, suites):
                     if not resource['exists']:
                         destination = errors if role in declared.get(row['dut'],{}) else notices
                         destination.append(f"{suite.name}/{row['dut']}: missing {role}: {resource['path']}")
+            for resource in row['resources']['source_manifest']:
+                if not resource['exists']:
+                    errors.append(f"{suite.name}/{row['dut']}: missing source_manifest: {resource['path']}")
             if not row['resources']['chisel']:
                 notices.append(f"{suite.name}/{row['dut']}: chisel 未登记")
             elif source_available:

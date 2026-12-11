@@ -15,7 +15,7 @@
       ],
       "smoke": "testbenches/request_arb/tests/test_request_arb_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "RequestArb",
         "verification_state": "scaffold",
         "availability": "present",
@@ -62,7 +62,7 @@
       ],
       "smoke": "testbenches/mshr_ctl/tests/test_mshr_ctl_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "MSHRCtl",
         "verification_state": "scaffold",
         "availability": "present",
@@ -99,7 +99,7 @@
       ],
       "smoke": "testbenches/directory/tests/test_directory_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "Directory",
         "verification_state": "scaffold",
         "availability": "present",
@@ -131,7 +131,7 @@
       ],
       "smoke": "testbenches/rxsnp/tests/test_rxsnp_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "RXSNP",
         "verification_state": "scaffold",
         "availability": "present",
@@ -178,7 +178,7 @@
       ],
       "smoke": "testbenches/request_buffer/tests/test_request_buffer_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "RequestBuffer",
         "verification_state": "scaffold",
         "availability": "present",
@@ -216,7 +216,8 @@
       "testbench": "arbiter",
       "design_spec": "docs/spec/design/arbiter.md",
       "verification_spec": "docs/spec/verification/arbiter.md",
-      "environment": "testbenches/arbiter/env.py",
+      "source_manifest": "manifest/arbiter-ucagent-v2.json",
+      "environment": "testbenches/arbiter/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/MMIOBridge.scala"
       ],
@@ -225,9 +226,9 @@
       ],
       "smoke": "testbenches/arbiter/tests/test_arbiter_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "Arbiter16_CHIDAT",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.mmioBridge.mmio_txdat_arb",
         "direct_parents": [
@@ -249,18 +250,19 @@
       "testbench": "sink_c",
       "design_spec": "docs/spec/design/sink_c.md",
       "verification_spec": "docs/spec/verification/sink_c.md",
-      "environment": "testbenches/sink_c/env.py",
+      "source_manifest": "manifest/sink-c-ucagent-v2.json",
+      "environment": "testbenches/sink_c/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/SinkC.scala"
       ],
       "tests": [
         "testbenches/sink_c/tests"
       ],
-      "smoke": "testbenches/sink_c/tests/test_sink_c_smoke.py::test_smoke",
+      "smoke": "testbenches/sink_c/tests/test_api.py::test_release_one",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "SinkC",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.slices_0.sinkC",
         "direct_parents": [
@@ -305,7 +307,7 @@
       ],
       "smoke": "testbenches/grant_buffer/tests/test_grant_buffer_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "GrantBuffer",
         "verification_state": "scaffold",
         "availability": "present",
@@ -352,7 +354,7 @@
       ],
       "smoke": "testbenches/p_best_offset_prefetch/tests/test_p_best_offset_prefetch_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "PBestOffsetPrefetch",
         "verification_state": "scaffold",
         "availability": "present",
@@ -375,7 +377,8 @@
       "testbench": "txdat",
       "design_spec": "docs/spec/design/txdat.md",
       "verification_spec": "docs/spec/verification/txdat.md",
-      "environment": "testbenches/txdat/env.py",
+      "source_manifest": "manifest/txdat-ucagent-v2.json",
+      "environment": "testbenches/txdat/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/TXDAT.scala"
       ],
@@ -384,9 +387,9 @@
       ],
       "smoke": "testbenches/txdat/tests/test_txdat_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "TXDAT",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.slices_0.txdat",
         "direct_parents": [
@@ -431,7 +434,7 @@
       ],
       "smoke": "testbenches/cdp_prefetcher/tests/test_cdp_prefetcher_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "CDPPrefetcher",
         "verification_state": "scaffold",
         "availability": "present",
@@ -463,7 +466,7 @@
       ],
       "smoke": "testbenches/v_best_offset_prefetch/tests/test_v_best_offset_prefetch_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "VBestOffsetPrefetch",
         "verification_state": "scaffold",
         "availability": "present",
@@ -495,7 +498,7 @@
       ],
       "smoke": "testbenches/data_storage/tests/test_data_storage_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "DataStorage",
         "verification_state": "scaffold",
         "availability": "present",
@@ -527,7 +530,7 @@
       ],
       "smoke": "testbenches/txreq/tests/test_txreq_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "TXREQ",
         "verification_state": "scaffold",
         "availability": "present",
@@ -565,7 +568,8 @@
       "testbench": "mmio_bridge_entry",
       "design_spec": "docs/spec/design/mmio_bridge_entry.md",
       "verification_spec": "docs/spec/verification/mmio_bridge_entry.md",
-      "environment": "testbenches/mmio_bridge_entry/env.py",
+      "source_manifest": "manifest/mmio-bridge-entry-ucagent-v2.json",
+      "environment": "testbenches/mmio_bridge_entry/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/MMIOBridge.scala"
       ],
@@ -574,9 +578,9 @@
       ],
       "smoke": "testbenches/mmio_bridge_entry/tests/test_mmio_bridge_entry_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "MMIOBridgeEntry",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.mmioBridge.entries_0",
         "direct_parents": [
@@ -611,7 +615,7 @@
       ],
       "smoke": "testbenches/txrsp/tests/test_txrsp_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "TXRSP",
         "verification_state": "scaffold",
         "availability": "present",
@@ -658,7 +662,7 @@
       ],
       "smoke": "testbenches/spec_miss_a_buffer/tests/test_spec_miss_a_buffer_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "SpecMissABuffer",
         "verification_state": "scaffold",
         "availability": "present",
@@ -696,18 +700,18 @@
       "testbench": "decoupled2_l_credit",
       "design_spec": "docs/spec/design/decoupled2_l_credit.md",
       "verification_spec": "docs/spec/verification/decoupled2_l_credit.md",
-      "environment": "testbenches/decoupled2_l_credit/env.py",
+      "environment": "testbenches/decoupled2_l_credit/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/xscache/chi/LinkLayer.scala"
       ],
       "tests": [
         "testbenches/decoupled2_l_credit/tests"
       ],
-      "smoke": "testbenches/decoupled2_l_credit/tests/test_decoupled2_l_credit_smoke.py::test_smoke",
+      "smoke": "testbenches/decoupled2_l_credit/tests/test_api.py::test_public_api_one_credit_transaction",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "Decoupled2LCredit",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.linkMonitor_1.Decoupled2LCredit_txreq",
         "direct_parents": [
@@ -732,7 +736,8 @@
           "line": 256
         }
       },
-      "module_id": "M-34fd83a68963"
+      "module_id": "M-34fd83a68963",
+      "source_manifest": "manifest/decoupled2_l_credit-ucagent.json"
     },
     "sink_a": {
       "testbench": "sink_a",
@@ -747,7 +752,7 @@
       ],
       "smoke": "testbenches/sink_a/tests/test_sink_a_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "SinkA",
         "verification_state": "scaffold",
         "availability": "present",
@@ -785,7 +790,8 @@
       "testbench": "bus_error_unit",
       "design_spec": "docs/spec/design/bus_error_unit.md",
       "verification_spec": "docs/spec/verification/bus_error_unit.md",
-      "environment": "testbenches/bus_error_unit/env.py",
+      "source_manifest": "manifest/bus-error-unit-ucagent-v2.json",
+      "environment": "testbenches/bus_error_unit/env/__init__.py",
       "chisel": [
         "rocket-chip/src/main/scala/tile/BusErrorUnit.scala"
       ],
@@ -794,9 +800,9 @@
       ],
       "smoke": "testbenches/bus_error_unit/tests/test_bus_error_unit_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "BusErrorUnit",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_beu",
         "direct_parents": [
@@ -826,7 +832,7 @@
       ],
       "smoke": "testbenches/rxdat/tests/test_rxdat_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "RXDAT",
         "verification_state": "scaffold",
         "availability": "present",
@@ -864,18 +870,18 @@
       "testbench": "stash_prefetcher",
       "design_spec": "docs/spec/design/stash_prefetcher.md",
       "verification_spec": "docs/spec/verification/stash_prefetcher.md",
-      "environment": "testbenches/stash_prefetcher/env.py",
+      "environment": "testbenches/stash_prefetcher/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/prefetch/StashPrefetcher.scala"
       ],
       "tests": [
         "testbenches/stash_prefetcher/tests"
       ],
-      "smoke": "testbenches/stash_prefetcher/tests/test_stash_prefetcher_smoke.py::test_smoke",
+      "smoke": "testbenches/stash_prefetcher/tests/test_api.py::test_isolated_hint_request_response",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "StashPrefetcher",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.prefetcher.stashPrefetcher",
         "direct_parents": [
@@ -890,13 +896,15 @@
           "line": 98
         }
       },
-      "module_id": "M-6b67f0e62d76"
+      "module_id": "M-6b67f0e62d76",
+      "source_manifest": "manifest/stash_prefetcher-ucagent.json"
     },
     "queue": {
       "testbench": "queue",
       "design_spec": "docs/spec/design/queue.md",
       "verification_spec": "docs/spec/verification/queue.md",
-      "environment": "testbenches/queue/env.py",
+      "source_manifest": "manifest/queue-ucagent-v2.json",
+      "environment": "testbenches/queue/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/prefetch/Prefetcher.scala"
       ],
@@ -905,9 +913,9 @@
       ],
       "smoke": "testbenches/queue/tests/test_queue_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "Queue4_PrefetchTrain",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.prefetcher.vbop_train_buf",
         "direct_parents": [
@@ -934,18 +942,18 @@
       "testbench": "l_credit2_decoupled",
       "design_spec": "docs/spec/design/l_credit2_decoupled.md",
       "verification_spec": "docs/spec/verification/l_credit2_decoupled.md",
-      "environment": "testbenches/l_credit2_decoupled/env.py",
+      "environment": "testbenches/l_credit2_decoupled/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/xscache/chi/LinkLayer.scala"
       ],
       "tests": [
         "testbenches/l_credit2_decoupled/tests"
       ],
-      "smoke": "testbenches/l_credit2_decoupled/tests/test_l_credit2_decoupled_smoke.py::test_smoke",
+      "smoke": "testbenches/l_credit2_decoupled/tests/test_rxsnp_steady_run_api.py::test_snp_shared_uses_prior_credit_in_steady_run",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "LCredit2Decoupled",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.linkMonitor.LCredit2Decoupled_rxsnp",
         "direct_parents": [
@@ -960,24 +968,25 @@
           "line": 131
         }
       },
-      "module_id": "M-ba5f0b952b70"
+      "module_id": "M-ba5f0b952b70",
+      "source_manifest": "manifest/l_credit2_decoupled-ucagent.json"
     },
     "rxrsp": {
       "testbench": "rxrsp",
       "design_spec": "docs/spec/design/rxrsp.md",
       "verification_spec": "docs/spec/verification/rxrsp.md",
-      "environment": "testbenches/rxrsp/env.py",
+      "environment": "testbenches/rxrsp/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/RXRSP.scala"
       ],
       "tests": [
         "testbenches/rxrsp/tests"
       ],
-      "smoke": "testbenches/rxrsp/tests/test_rxrsp_smoke.py::test_smoke",
+      "smoke": "testbenches/rxrsp/tests/test_api.py::test_first_stable_response_for_fixed_history[H1-valid-transitions]",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "RXRSP",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.slices_0.rxrsp",
         "direct_parents": [
@@ -1007,7 +1016,8 @@
           "line": 27
         }
       },
-      "module_id": "M-e71f932aaf22"
+      "module_id": "M-e71f932aaf22",
+      "source_manifest": "manifest/rxrsp-ucagent.json"
     },
     "prefetch_controller": {
       "testbench": "prefetch_controller",
@@ -1022,7 +1032,7 @@
       ],
       "smoke": "testbenches/prefetch_controller/tests/test_prefetch_controller_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "PrefetchController",
         "verification_state": "scaffold",
         "availability": "present",
@@ -1054,7 +1064,7 @@
       ],
       "smoke": "testbenches/mshr_buffer/tests/test_mshr_buffer_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "MSHRBuffer",
         "verification_state": "scaffold",
         "availability": "present",
@@ -1101,7 +1111,7 @@
       ],
       "smoke": "testbenches/prefetch_receiver/tests/test_prefetch_receiver_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "PrefetchReceiver",
         "verification_state": "scaffold",
         "availability": "present",
@@ -1133,7 +1143,7 @@
       ],
       "smoke": "testbenches/coupled_l2/tests/test_coupled_l2_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "CoupledL2",
         "verification_state": "scaffold",
         "availability": "present",
@@ -1165,7 +1175,7 @@
       ],
       "smoke": "testbenches/l2top/tests/test_l2top_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "L2Top",
         "verification_state": "scaffold",
         "availability": "present",
@@ -1197,7 +1207,7 @@
       ],
       "smoke": "testbenches/slice0/tests/test_slice0_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "Slice",
         "verification_state": "scaffold",
         "availability": "present",
@@ -1229,7 +1239,7 @@
       ],
       "smoke": "testbenches/slice1/tests/test_slice1_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "Slice_1",
         "verification_state": "scaffold",
         "availability": "present",
@@ -1261,7 +1271,7 @@
       ],
       "smoke": "testbenches/slice2/tests/test_slice2_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "Slice_2",
         "verification_state": "scaffold",
         "availability": "present",
@@ -1293,7 +1303,7 @@
       ],
       "smoke": "testbenches/slice3/tests/test_slice3_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-292ba8ef6",
         "observed_top": "Slice_3",
         "verification_state": "scaffold",
         "availability": "present",

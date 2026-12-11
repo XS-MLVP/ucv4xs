@@ -1,0 +1,392 @@
+{
+  "schema_version": 1,
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "mbist",
+    "dut": "l2_slice2_pipeline",
+    "module_id": "M-d4e79a1206d1",
+    "top": "L2Slice_2",
+    "baseline": {
+      "name": "public-292ba8ef6",
+      "commit": "292ba8ef6aa8095595a480d08030cbfbd1947259",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/l2_slice2_pipeline",
+      "design_spec": "docs/spec/design/l2_slice2_pipeline.md",
+      "verification_spec": "docs/spec/verification/l2_slice2_pipeline.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_path": "task_lineage",
+    "lineage_complete": true,
+    "node_mapping_path": "node_mapping",
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "Artifact and provenance acceptance. Open leaf requirements and integration contracts are not signed off; repository regression is separate from the signed run."
+  },
+  "task_lineage": [
+    {
+      "task": "task-000026",
+      "master": "loopback:8800",
+      "client_id": "335cebf75b954b46a553d79a7a446675",
+      "role": "accepted RTL2Spec input",
+      "validation_sha256": "5c0b64c06fc1fb29d546fc6c986378091cdd5ab07951252df8bea387a80d37d8",
+      "validation_signature": "3cd728bae5398bcfd5c6c074ade6f2289b50ff85bf89cff9921abe2474acdce9",
+      "path": "$UCV_UCAGENT_MASTER_ROOT/task-000026/workspace/output-master-20261208/validation.json"
+    },
+    {
+      "task": "task-000099",
+      "master": "loopback:8800",
+      "client_id": "fff34109257044dea92c3ce7b0e0d781",
+      "role": "previous UT assignment, superseded by 8801",
+      "master_outcome": "cancelled",
+      "master_evidence": "missing",
+      "transferred_credit": false
+    },
+    {
+      "task": "task-000001",
+      "master": "loopback:8801",
+      "client_id": "28c67ca6ca3546fabb0c281cc13a8808",
+      "archive": "$UCV_UCAGENT_MASTER_ROOT/.ucagent/master_db/task_history/task-000001/28c67ca6ca3546fabb0c281cc13a8808/accepted",
+      "master_receipt_sha256": "f46ccb68d3f22d725951c9531f9b95692aa6bfd80ca4d59beaa6f832bc4af6b8",
+      "delivery_sha256": "ee81dce8311590e124bfd93587af2d569e74f68e355572ff20126cb53e2bbf0e",
+      "master_outcome": "succeeded",
+      "master_evidence": "accepted",
+      "receipt_artifacts_verified": 169,
+      "stages_resolved": 39
+    }
+  ],
+  "locked_inputs": {
+    "document_mode": "provided",
+    "documents": {
+      "inputs/rtl2spec/L2Slice_2_design_document_zh.md": "cab0e4ce870adaf1aecdd2a1cca628c743c0c660e9882ca8d5a29b22ea18e794",
+      "inputs/rtl2spec/L2Slice_2_document_quality_review.md": "59921c3f928ca4d50234302a7eeeba78cd42d9f4e7b8aa363c68f567a0883e1d"
+    },
+    "rtl": {
+      "inputs/rtl/L2Slice_2.sv": "e2b282733ea4f72a78d422c7ca3884570699a25970d71bfc4880500008220260"
+    },
+    "input_provenance_sha256": "9cba3b06cffacb449bf1dda629e65b1f6279aead43a3c35d71e176eae3ebd54e"
+  },
+  "signed_delivery": {
+    "run": "results/20261210T044635Z-9768633b",
+    "seed": 1,
+    "signed_receipt": "b62434ad9df7ee2931a4aa3a51102cc211141f1803c8407f4fc1a1db5cc2b0d3",
+    "source_identity": {
+      "files": 47,
+      "sha256": "abe7d2e897bf9d4e117e70aeb7bd63df4bb4b594ed001d1408c548e8686da9b0"
+    },
+    "native_build_ids": [
+      "ba5263c1969defb8c213077291f8412d6a3705acc43122be245910af20d6df98"
+    ],
+    "case_counts": {
+      "all": {
+        "outcomes": {
+          "PASS": 25
+        },
+        "total": 25
+      },
+      "functional": {
+        "outcomes": {
+          "PASS": 14
+        },
+        "total": 14
+      },
+      "selftest": {
+        "outcomes": {
+          "PASS": 11
+        },
+        "total": 11
+      }
+    },
+    "semantic_verdict": "INCOMPLETE",
+    "functional_coverage": 100.0,
+    "native_coverage": {
+      "line": {
+        "raw": {
+          "coverage": 95.91836734693878,
+          "hit": 47,
+          "found": 49,
+          "state": "collected"
+        },
+        "judged": {
+          "effective_coverage": 100.0,
+          "eligible_points": 47,
+          "justified_points": 2,
+          "optional_points": 0,
+          "state": "met",
+          "threshold": 99
+        }
+      },
+      "branch": {
+        "raw": {
+          "coverage": 100.0,
+          "hit": 22,
+          "found": 22,
+          "state": "collected"
+        },
+        "judged": {
+          "effective_coverage": 100.0,
+          "eligible_points": 22,
+          "justified_points": 0,
+          "optional_points": 0,
+          "state": "met",
+          "threshold": 99
+        }
+      },
+      "toggle": {
+        "raw": {
+          "coverage": 100.0,
+          "hit": 4660,
+          "found": 4660,
+          "state": "collected"
+        },
+        "judged": {
+          "effective_coverage": 100.0,
+          "eligible_points": 4660,
+          "justified_points": 0,
+          "optional_points": 0,
+          "state": "met",
+          "threshold": 90
+        }
+      }
+    },
+    "open_requirements": [
+      "P-SELECT",
+      "P-PAYLOAD",
+      "P-ACK",
+      "P-RETURN",
+      "P-RESET",
+      "OPEN-CTRL-01",
+      "OPEN-ACK-01",
+      "OPEN-DATA-01",
+      "OPEN-RESET-01",
+      "OPEN-X-01",
+      "OPEN-EXEC-01"
+    ],
+    "scope_exclusions": [
+      "SC-CTRL-OPEN",
+      "SC-ACK-OPEN",
+      "SC-DATA-OPEN",
+      "SC-RESET-OPEN",
+      "SC-X-OPEN",
+      "SC-EXEC-OPEN",
+      "SC-ENCODING-WIDTH",
+      "static:S-RETAINED-CMD",
+      "static:S-LANE0-ADDR",
+      "static:S-LANE1-PAYLOAD",
+      "static:S-OTHER-ACK",
+      "static:S-RETURN-PHASE",
+      "static:S-RESET-RETURN"
+    ],
+    "issues": [],
+    "order": 91,
+    "signed_waveforms": 14
+  },
+  "archived_sha256": {
+    "docs/README.md": "7d915b06e6dc594ab33bd5141908632e42b87942d139a205904f27b3ea9ef316",
+    "docs/bugs/issue_template.md": "988e3915be4f4579b89a4655f95bf2f77a2ad68ff11ed3de4a3b59c0507a0783",
+    "docs/delivery-summary.json": "ee81dce8311590e124bfd93587af2d569e74f68e355572ff20126cb53e2bbf0e",
+    "docs/reviews/8801-operator-run-evidence.md": "7ed961f875136621ab9c8ca0f527f2b1c9083eb522bb3bbc5fd41a2fdf3f999f",
+    "docs/reviews/l2_slice2_pipeline-handoff-inventory.md": "fee05a0e2012b909b317e7ac804be23d40378802d269766fce4a6abddb5aa484",
+    "docs/reviews/l2_slice2_pipeline-stage-evidence.md": "3cea92352fd520ca8ef0b2b1fd9d62ceb55bdfb703d2c14f8e588eeaf0bd4e2b",
+    "docs/reviews/l2_slice2_pipeline-static-review.md": "6f340f7fdf3e44dc7cd61c34aa4765ffa41b2e134ef6c34c608dedb96804d99e",
+    "docs/spec/design/l2_slice2_pipeline.md": "b9dd8c35736d13b81670fd77a70e508284985743793103e6cb54216cde3b74df",
+    "docs/spec/verification/l2_slice2_pipeline-line-map.md": "c34eabcca65ee3f3819a0868fba1467e1e219d3eee1df53b2a49dc78b56868ce",
+    "docs/spec/verification/l2_slice2_pipeline.md": "47f86d2eae97e9e8b98feb567635be3568af3d8004d93ed1494ec1ffb917cb0c",
+    "pytest.ini": "e3ccb283b52129a417bc6fdcbd2180cc85d94913e224afd14832a0e3f10542c6",
+    "results/20261210T044635Z-9768633b/cases.json": "9e12ca2549b9c98b9ef2f259c4fe11238222efae21f95b1a38b5173caef59200",
+    "results/20261210T044635Z-9768633b/receipt.json": "9cd3f5fb2b624e157da6e07ce4f434d57f90b4800ad2bcac4e0c0e5faae0154f",
+    "results/input_inventory.json": "91c427ba0c1681da9b421ea44656614bdd3933154e8c0e7220b003098f33bb1f",
+    "toffee.toml": "83d6922dd74ed1659963e6bdc6249e149af14af43d405dc5d3f1f25348ef0753",
+    "workspace.json": "d2f8d46d237d57c699ceda1e4151d86a56110e0d0483f0a585ab5a5665c02965",
+    "checker.py": "f9564e1b92e9283ea045f641edf1894fc7181a8f2823b8080fac3bb6686f6cd6",
+    "coverage/l2_slice2_pipeline.py": "9294e6a8575242bcefe86485c52d143e2e94957ac8d7757aaf6e5d50dc4f7951",
+    "env/__init__.py": "a2d870800422172e8572456681a07343be81c0f2c725ff0b5e0d65b8747679f4",
+    "env/agent.py": "7c4764a676b07904061c6ee64b4909f55ad394a84bdbbe638c64e5a4ea230d7d",
+    "env/backend.py": "34fb85d53a8008abc94c8e98d2a678b6b58a6fd5a734dc8fb5d9e61211769306",
+    "env/bundle.py": "e979a52b92748034781a9fcda61b040cc119a1eb2222bec3f737fefd284ef98a",
+    "env/driver.py": "01a7733be92e0b7363d215a4c2758d55b98054168f65ab2dab6d8d2225379964",
+    "env/monitor.py": "872d8b999a1c771ea30f03459a4b58c0e0c179db2848e1d4de3e583b2076d1ec",
+    "model.py": "ffc465b9dd26f4e8d971f339fe38abf2c2f54b53d84d144444e982757edbdf4a",
+    "tests/test_environment.py": "8da98e4a4d94acf0375a1a027e9fbcc6ef440f8ba3d268199cc56ad0e233cd9b",
+    "tests/test_l2_slice2_pipeline_api.py": "97c1a008c7b495d6f5f4d72618ca8162cd8f2bb8afffa6ec91ccd21aa1e60d66",
+    "tests/test_l2_slice2_pipeline_scenarios.py": "5a23a3787f6bbdb0fafc18ddc1d7f7088d272143d4e6b720131e1503bf095c62",
+    "tests/test_reference_model.py": "ee0a70b54c72490864ac735cd3df3434bd341be0bad9e55b44240264ec059b53",
+    "transactions.py": "643ec4227c4a5e87b4421f992b22bc4b69dae04d7d0ef0f385d917f5457c9710",
+    "conftest.py": "5afda256ed62ae23b92bbdd1c0e21c0632fc9ea2eaf26ad3a72a5386381fe051"
+  },
+  "node_mapping": {
+    "tests/test_environment.py::test_failed_setup_releases_execution_claim": {
+      "node": "testbenches/l2_slice2_pipeline/tests/test_environment.py::test_failed_setup_releases_execution_claim",
+      "signed_status": "PASS"
+    },
+    "tests/test_environment.py::test_idle_windows": {
+      "node": "testbenches/l2_slice2_pipeline/tests/test_environment.py::test_idle_windows",
+      "signed_status": "PASS"
+    },
+    "tests/test_environment.py::test_missing_post_fails_finish": {
+      "node": "testbenches/l2_slice2_pipeline/tests/test_environment.py::test_missing_post_fails_finish",
+      "signed_status": "PASS"
+    },
+    "tests/test_environment.py::test_native_comb_stable_runtime": {
+      "node": "testbenches/l2_slice2_pipeline/tests/test_environment.py::test_native_comb_stable_runtime",
+      "signed_status": "PASS"
+    },
+    "tests/test_environment.py::test_post_ack_mismatch": {
+      "node": "testbenches/l2_slice2_pipeline/tests/test_environment.py::test_post_ack_mismatch",
+      "signed_status": "PASS"
+    },
+    "tests/test_environment.py::test_registered_native_fixture": {
+      "node": "testbenches/l2_slice2_pipeline/tests/test_environment.py::test_registered_native_fixture",
+      "signed_status": "PASS"
+    },
+    "tests/test_environment.py::test_reset_at_first_evaluation[reset-high]": {
+      "node": "testbenches/l2_slice2_pipeline/tests/test_environment.py::test_reset_at_first_evaluation[reset-high]",
+      "signed_status": "PASS"
+    },
+    "tests/test_environment.py::test_reset_at_first_evaluation[reset-low]": {
+      "node": "testbenches/l2_slice2_pipeline/tests/test_environment.py::test_reset_at_first_evaluation[reset-low]",
+      "signed_status": "PASS"
+    },
+    "tests/test_l2_slice2_pipeline_api.py::test_cycle_samples_new_command_and_old_return_path": {
+      "node": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_api.py::test_cycle_samples_new_command_and_old_return_path",
+      "signed_status": "PASS"
+    },
+    "tests/test_l2_slice2_pipeline_api.py::test_inter_edge_ack_uses_sampled_request": {
+      "node": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_api.py::test_inter_edge_ack_uses_sampled_request",
+      "signed_status": "PASS"
+    },
+    "tests/test_l2_slice2_pipeline_api.py::test_random_ack_wait_and_request_history": {
+      "node": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_api.py::test_random_ack_wait_and_request_history",
+      "signed_status": "PASS"
+    },
+    "tests/test_l2_slice2_pipeline_api.py::test_random_reset_retained_word_and_recovery": {
+      "node": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_api.py::test_random_reset_retained_word_and_recovery",
+      "signed_status": "PASS"
+    },
+    "tests/test_l2_slice2_pipeline_api.py::test_random_route_history_and_wide_words": {
+      "node": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_api.py::test_random_route_history_and_wide_words",
+      "signed_status": "PASS"
+    },
+    "tests/test_l2_slice2_pipeline_api.py::test_set_reset_clears_commands_and_preserves_return_until_edge[active-edge-updates-return]": {
+      "node": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_api.py::test_set_reset_clears_commands_and_preserves_return_until_edge[active-edge-updates-return]",
+      "signed_status": "PASS"
+    },
+    "tests/test_l2_slice2_pipeline_api.py::test_set_reset_clears_commands_and_preserves_return_until_edge[inactive-edge-holds-return]": {
+      "node": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_api.py::test_set_reset_clears_commands_and_preserves_return_until_edge[inactive-edge-holds-return]",
+      "signed_status": "PASS"
+    },
+    "tests/test_l2_slice2_pipeline_scenarios.py::test_ack_sampled_request_across_command_histories": {
+      "node": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_scenarios.py::test_ack_sampled_request_across_command_histories",
+      "signed_status": "PASS"
+    },
+    "tests/test_l2_slice2_pipeline_scenarios.py::test_native_feedback_word_rails_by_selected_lane": {
+      "node": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_scenarios.py::test_native_feedback_word_rails_by_selected_lane",
+      "signed_status": "PASS"
+    },
+    "tests/test_l2_slice2_pipeline_scenarios.py::test_payload_activity_enables_and_lane_widths": {
+      "node": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_scenarios.py::test_payload_activity_enables_and_lane_widths",
+      "signed_status": "PASS"
+    },
+    "tests/test_l2_slice2_pipeline_scenarios.py::test_reset_from_known_zero_return[active-edge]": {
+      "node": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_scenarios.py::test_reset_from_known_zero_return[active-edge]",
+      "signed_status": "PASS"
+    },
+    "tests/test_l2_slice2_pipeline_scenarios.py::test_reset_from_known_zero_return[inactive-edge]": {
+      "node": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_scenarios.py::test_reset_from_known_zero_return[inactive-edge]",
+      "signed_status": "PASS"
+    },
+    "tests/test_l2_slice2_pipeline_scenarios.py::test_return_old_selection_and_new_command_cross": {
+      "node": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_scenarios.py::test_return_old_selection_and_new_command_cross",
+      "signed_status": "PASS"
+    },
+    "tests/test_l2_slice2_pipeline_scenarios.py::test_select_array_domain_and_command_history": {
+      "node": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_scenarios.py::test_select_array_domain_and_command_history",
+      "signed_status": "PASS"
+    },
+    "tests/test_reference_model.py::test_reference_model_known_windows": {
+      "node": "testbenches/l2_slice2_pipeline/tests/test_reference_model.py::test_reference_model_known_windows",
+      "signed_status": "PASS"
+    },
+    "tests/test_reference_model.py::test_reference_model_rejects_completed_edge_for_pre": {
+      "node": "testbenches/l2_slice2_pipeline/tests/test_reference_model.py::test_reference_model_rejects_completed_edge_for_pre",
+      "signed_status": "PASS"
+    },
+    "tests/test_reference_model.py::test_reference_model_rejects_post_on_low_half_tick": {
+      "node": "testbenches/l2_slice2_pipeline/tests/test_reference_model.py::test_reference_model_rejects_post_on_low_half_tick",
+      "signed_status": "PASS"
+    }
+  },
+  "schema2_migration": {
+    "replaced_scaffold": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_smoke.py::test_smoke",
+    "smoke": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_api.py::test_cycle_samples_new_command_and_old_return_path",
+    "fixture_names": {
+      "reference_model": "l2_slice2_pipeline_reference_model",
+      "toffee_seed": "l2_slice2_pipeline_toffee_seed",
+      "native_dut": "l2_slice2_pipeline_native_dut",
+      "env": "l2_slice2_pipeline_env"
+    },
+    "changes": [
+      "Move the task-specific fixture plugin under tests; keep one suite pytest root and DUT-scoped fixture names.",
+      "Use the repository Picker export and UCV_SEED. Keep the managed Toffee native registration and case lifecycle.",
+      "Route simulator waveforms to the case temporary directory; do not treat them as signed task artifacts."
+    ],
+    "current_source_sha256": {
+      "testbenches/l2_slice2_pipeline/README.md": "bd0dd6c04cf546a6dde84c855833414304a8f118ad9282647245abb8d1abf1d1",
+      "testbenches/l2_slice2_pipeline/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "testbenches/l2_slice2_pipeline/checker.py": "f9564e1b92e9283ea045f641edf1894fc7181a8f2823b8080fac3bb6686f6cd6",
+      "testbenches/l2_slice2_pipeline/coverage/l2_slice2_pipeline.py": "9294e6a8575242bcefe86485c52d143e2e94957ac8d7757aaf6e5d50dc4f7951",
+      "testbenches/l2_slice2_pipeline/env/__init__.py": "7e461d9c2dbc2b235a545f498528737924002fe30eb4a3288efb53f90ed9c6de",
+      "testbenches/l2_slice2_pipeline/env/agent.py": "d1a3f60800877216be8b4bc30deb5f9f9c4228aa385d6aaba000006130606614",
+      "testbenches/l2_slice2_pipeline/env/backend.py": "34fb85d53a8008abc94c8e98d2a678b6b58a6fd5a734dc8fb5d9e61211769306",
+      "testbenches/l2_slice2_pipeline/env/bundle.py": "16eb48d76a94722d092d799addca70519653309ba82c181db5fd4a55877cb72b",
+      "testbenches/l2_slice2_pipeline/env/driver.py": "01a7733be92e0b7363d215a4c2758d55b98054168f65ab2dab6d8d2225379964",
+      "testbenches/l2_slice2_pipeline/env/monitor.py": "440e3eda9f6a749e0594a68a0904653bcac6894b8f306ee70c9c2c135d99b091",
+      "testbenches/l2_slice2_pipeline/model.py": "ffc465b9dd26f4e8d971f339fe38abf2c2f54b53d84d144444e982757edbdf4a",
+      "testbenches/l2_slice2_pipeline/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "testbenches/l2_slice2_pipeline/tests/fixtures.py": "7991e73ef828543e2871dd3f0559a7de57109c1eb1168055511e9b409565484b",
+      "testbenches/l2_slice2_pipeline/tests/test_environment.py": "e5c053886d032283655165a6dac5718350bc7b204553375d10298f28188c00b4",
+      "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_api.py": "32b193940444bebab7bff7d0b8f8b246528806bbd7ccd9b845705bcc8030688e",
+      "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_scenarios.py": "d4dd1be04787c3f2374f5fbfb5540f87bff10137bc7e33f78b6de4e0d83ac922",
+      "testbenches/l2_slice2_pipeline/tests/test_reference_model.py": "2978bb7fbb9f2f0910d3f59e484d640cb8b81f52ba2245b598679f75f4167a91",
+      "testbenches/l2_slice2_pipeline/transactions.py": "643ec4227c4a5e87b4421f992b22bc4b69dae04d7d0ef0f385d917f5457c9710"
+    },
+    "current_main_spec_sha256": {
+      "design_spec": "c5542f9f1d38e4b6bff4840a466233900952bd2a3d0134588990a45cc43fddae",
+      "verification_spec": "440c3b8a8941ae7dcd5224725cbd4c7207a690ac355c77a809a3fc2393f67d50"
+    }
+  },
+  "repository_regression": {
+    "output": "results/merge-ut-20261211T073717Z-mbist-l2_slice2_pipeline",
+    "seed": 1,
+    "workers": 1,
+    "run_status": "PASS",
+    "case_counts": {
+      "PASS": 25
+    },
+    "hashes": {
+      "run.json": "b2a2b6603c139db24b116c8ca1176fd4057e53949cef83b249060a1ecddb490b",
+      "summary.json": "22bed91717270c793b296541b8c706ef8545ec8c49481d021d9cb90db8a5e1aa",
+      "cases/mbist/cases.json": "1053ea61ecf38b70b26fee74d323239c4e97a71dc5d3dcdc5a920bda6e6686bd",
+      "mbist-builds.json": "508c9c76b636b2baa73df28ba921ad7538905042c093e41446511b78a3e64278",
+      "logs/mbist.log": "5525cdf587ac9a4f96a988039c0c3ba3a221534fc0e19ba644605a32532458aa"
+    },
+    "native_build": "df89e9ba71f59a3382393bd9729b6e1681bf9f75d97826d0ad5e09569b160928",
+    "rtl_matches_locked_inputs": true,
+    "all_signed_nodes_and_verdicts_preserved": true,
+    "semantic_scope": "Repository case results only; signed product verdict remains INCOMPLETE."
+  },
+  "supplemental_evidence_sha256": {
+    "master:leaf-contract-research-2026-12-10.md": "c4ca58603cdd43fd3aab6bfd673c55ecd116ab699d172679ac8778619aa0aac2",
+    "master:native-toolchain-recovery.md": "d6f8d2ef82a4ca1261d15f32efceb4ea1b14217e321dbb7078e4d765512b6fd9",
+    "master:8801-ucv-handoff-evidence.json": "2065dc2b2f0287daf3e5f92fea6b3cc8be13fd168fb10a369726103def79d53c",
+    "master:8801-supervision-review-2026-12-11.md": "20e67f722a9e7dd97a53654809bf62db0505c2a12ec18e00f68846b19d452a5e",
+    "workspace:mbist-native-coverage-reference.md": "90d7e4b0f6572d431edae94a5bfdd17b748012e516f5c1aba86f22f29af28491",
+    "workspace:slice2-first-evaluation-reset-reference.md": "3df9c18d012edadb0b030e739a7a9b15bf56fc70caf365be63fe90c0ce4265f0",
+    "workspace:leaf-contract-research-2026-12-10.md": "ea6cc3814253a4e8180ad85e85864c0709d9bb90b5eefee735a7ae271922ce87"
+  }
+}

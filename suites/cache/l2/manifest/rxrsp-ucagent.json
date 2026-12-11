@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "l2",
+    "dut": "rxrsp",
+    "module_id": "M-e71f932aaf22",
+    "top": "RXRSP",
+    "baseline": {
+      "name": "public-292ba8ef6",
+      "commit": "292ba8ef6aa8095595a480d08030cbfbd1947259",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/rxrsp",
+      "design_spec": "docs/spec/design/rxrsp.md",
+      "verification_spec": "docs/spec/verification/rxrsp.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_path": "task_lineage",
+    "lineage_complete": true,
+    "node_mapping_path": "node_mapping",
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "Artifact and provenance acceptance. Open leaf requirements and integration contracts are not signed off; repository regression is separate from the signed run."
+  },
+  "task_lineage": [
+    {
+      "task": "task-000034",
+      "master": "loopback:8800",
+      "role": "retired separate RTL2Spec route; no signed spec consumed",
+      "input_mode": "derive"
+    },
+    {
+      "task": "task-000003",
+      "master": "loopback:8801",
+      "client_id": "e8cc170725e34b58936dd721c3c4d5f1",
+      "archive": "$UCV_UCAGENT_MASTER_ROOT/.ucagent/master_db/task_history/task-000003/e8cc170725e34b58936dd721c3c4d5f1/accepted",
+      "master_receipt_sha256": "5ab03be0bdf793f53b3b6b2046cca3cc895728999673c0b7af70b03066ab1ede",
+      "delivery_sha256": "bb53fd6c10703243562954195345dd1242313fc5ef8fa6125744225677810117",
+      "master_outcome": "succeeded",
+      "master_evidence": "accepted",
+      "receipt_artifacts_verified": 152,
+      "stages_resolved": 39
+    }
+  ],
+  "locked_inputs": {
+    "document_mode": "derive",
+    "documents": {},
+    "rtl": {
+      "inputs/rtl/RXRSP.sv": "561d7cbd98fc8a15edb7a0db8d0104e8096f8317edf2d163ce9903054a8f137e"
+    },
+    "input_provenance_sha256": "895be0f54a15f559d75f29f758b1f1db6bc6b5c803295e4f94aa34dc31d97981"
+  },
+  "signed_delivery": {
+    "run": "results/20261210T052522Z-1a6600af",
+    "seed": 1,
+    "signed_receipt": "7f44aae1b4bc4df1e081abaea76edc2e4f5c14d05afdbdd68bd55cfc6a7fb1b5",
+    "source_identity": {
+      "files": 44,
+      "sha256": "1393939b20e30f0e5a5ee81e6ca272384db94efa81a17965b4dec99a3413bf48"
+    },
+    "native_build_ids": [
+      "a196f150d781b583c16cdd2ccd71fdc57701dd3da62a56e4678785a865d579eb"
+    ],
+    "case_counts": {
+      "all": {
+        "outcomes": {
+          "PASS": 24
+        },
+        "total": 24
+      },
+      "functional": {
+        "outcomes": {
+          "PASS": 15
+        },
+        "total": 15
+      },
+      "selftest": {
+        "outcomes": {
+          "PASS": 9
+        },
+        "total": 9
+      }
+    },
+    "semantic_verdict": "INCOMPLETE",
+    "functional_coverage": 100.0,
+    "native_coverage": {
+      "line": {
+        "raw": {
+          "coverage": 60.0,
+          "hit": 3,
+          "found": 5,
+          "state": "collected"
+        },
+        "judged": {
+          "effective_coverage": 100.0,
+          "eligible_points": 3,
+          "justified_points": 2,
+          "optional_points": 0,
+          "state": "met",
+          "threshold": 99
+        }
+      },
+      "branch": {
+        "raw": {
+          "coverage": null,
+          "hit": 0,
+          "found": 0,
+          "state": "not_collected"
+        },
+        "judged": {
+          "effective_coverage": null,
+          "eligible_points": 0,
+          "justified_points": 0,
+          "optional_points": 0,
+          "state": "not_collected",
+          "threshold": null
+        }
+      },
+      "toggle": {
+        "raw": {
+          "coverage": 98.0,
+          "hit": 392,
+          "found": 400,
+          "state": "collected"
+        },
+        "judged": {
+          "effective_coverage": 100.0,
+          "eligible_points": 392,
+          "justified_points": 8,
+          "optional_points": 0,
+          "state": "met",
+          "threshold": 90
+        }
+      }
+    },
+    "open_requirements": [
+      "RXRSP-VALID",
+      "RXRSP-MSHR-PROJECTION",
+      "RXRSP-OPCODE-EXTENSION",
+      "RXRSP-SRCID",
+      "RXRSP-DBID",
+      "RXRSP-RESP",
+      "RXRSP-PCRDTYPE",
+      "RXRSP-RESPERR",
+      "RXRSP-TRACETAG",
+      "RXRSP-PROTOCOL-LEGALITY",
+      "RXRSP-IDENTITY-CONTRACT",
+      "RXRSP-FIELD-SEMANTICS",
+      "RXRSP-PRODUCER-VALID",
+      "RXRSP-CONSUMER-COMPLETION"
+    ],
+    "scope_exclusions": [
+      "RXRSP-S-PRODUCER-ENCODING",
+      "RXRSP-S-PRODUCER-HISTORY",
+      "RXRSP-S-INFLIGHT-IDENTITY",
+      "RXRSP-S-FIELD-CONSUMPTION",
+      "RXRSP-S-CONSUMER-TERMINAL",
+      "static:S-RXRSP-TXNID-ALIAS"
+    ],
+    "issues": [],
+    "order": 41,
+    "signed_waveforms": 15
+  },
+  "archived_sha256": {
+    "docs/README.md": "764af9f72886faed4d5468a2f709da04f3a5c3037cdb360b3141eb1650321d50",
+    "docs/bugs/issue_template.md": "06ef905db06bd62b7adaef45634b92e576ebcae4e9f476d400d6cbc79d15b4a0",
+    "docs/delivery-summary.json": "bb53fd6c10703243562954195345dd1242313fc5ef8fa6125744225677810117",
+    "docs/reviews/8801-operator-run-evidence.md": "b02566c24d578ae4597e4608db3d1855dadbf6086394c460e56a0cde8cbfe389",
+    "docs/reviews/8801-picker-teardown-evidence.md": "923e254e367d3f549d4fb511dd3a16e2355ec5c074dd65055ecaaa82bd83bd8c",
+    "docs/reviews/rxrsp-stage-evidence.md": "17f16ed8352263b5288f6f8d5fcab3cc6a4dd2f73d41e68e5ad1707d1c08b0ad",
+    "docs/reviews/rxrsp-static-review.md": "c7b4da88754624c77eb6ad6a21a64f7b4bfb66a4f8736beb80f349b5e073684a",
+    "docs/spec/design/rxrsp.md": "22fb996de0dd218ac301039c1ed0b103b56289ec97d88a84262bdeba0738d3fd",
+    "docs/spec/verification/rxrsp.md": "b7ecbf5dc40135e4b334ffde68f6e5a37a55b6bcdd84c9ba6ffad398179bc52a",
+    "pytest.ini": "fe4c9454d9a920a5abf167f44b3b1c10886b4e58517b816ebbf78e2e1295ace5",
+    "results/20261210T052522Z-1a6600af/cases.json": "75af247ac87c833c67bde80d4b5a4c34245c9e59832db08308dd992c8acd6612",
+    "results/20261210T052522Z-1a6600af/receipt.json": "3682e0cf83b53b4cc9440e6c2ae9750dadf28302141e9304dfc50ebc8dfeb5cb",
+    "results/input_inventory.json": "17d4a24153e523a55a8b29c50c5430b932c834b265905502922c99250471d15a",
+    "toffee.toml": "83d6922dd74ed1659963e6bdc6249e149af14af43d405dc5d3f1f25348ef0753",
+    "workspace.json": "ab183ed11201d9587225041d303cd36ef796fe86911192aa4908f6cbe5d4092e",
+    "checker.py": "b67438f1cae3ed134abc73813cf2eb093c9abb8ce58da92e67b65b35ed3f2af5",
+    "coverage.py": "b410efff55dea70b52e3b4457a66bc380dc7877520e9272fd0120b3cae2ffb24",
+    "env/__init__.py": "880c29ad68aee269c4536fb887ad95e56a13c34e679f9b05368d92d86527cf0c",
+    "env/agent.py": "be9d0a6e6d4367ace90448114cde545071823f51d0ade30a35c6e067a0ad3678",
+    "env/backend.py": "e76c760a6809376a15027ed176bc034882e11d949bcc7e016e7c6f7dd868ae5a",
+    "env/bundle.py": "cc23a52c9994b5ce3fbac1520fcbc93f6a7af7bb9a18e9fd843420210bdbb8a7",
+    "env/driver.py": "f4db803c25fba81b43291422adb816b73b9f63169464e2ee23ab752bd52e443e",
+    "env/monitor.py": "102e59974a80ecd0165dcc50ddb7e58ec531b9dd79861f0f64ff32890f462969",
+    "model.py": "e7f048ea125bbb53606487d74286c36f2869fee223ab014422b651492f32eee7",
+    "tests/test_api.py": "2a580f5d5f17222fb09e668b2bc0c621a41b552ab0076282f1c9c4a7ba82ffba",
+    "tests/test_env.py": "4fd347eb069ce9f387821aa9eba140a27b0bc306b84c2dbf6b39e196e55333e1",
+    "tests/test_model.py": "4d258e7a71b07f83cd9ba54d5a3ae08fcf8e85e8380255604641c5a39296c033",
+    "tests/test_scenarios.py": "1867f80d070b18390d5d6652063b43270e2056e6d63e8457b53d8ade0f19ec7c",
+    "transactions.py": "9da77190ca0bd7a9b1e91b7b04555b6f0500e4ee9465afce42c017ecf956c1b1",
+    "conftest.py": "40ba0482144747e060cc53d9b7880a14eab35f89e6ab101c9cfde148cee470d3"
+  },
+  "node_mapping": {
+    "tests/test_api.py::test_first_stable_response_for_fixed_history[H1-valid-transitions]": {
+      "node": "testbenches/rxrsp/tests/test_api.py::test_first_stable_response_for_fixed_history[H1-valid-transitions]",
+      "signed_status": "PASS"
+    },
+    "tests/test_api.py::test_first_stable_response_for_fixed_history[H2-valid-low]": {
+      "node": "testbenches/rxrsp/tests/test_api.py::test_first_stable_response_for_fixed_history[H2-valid-low]",
+      "signed_status": "PASS"
+    },
+    "tests/test_api.py::test_first_stable_response_for_fixed_history[H3-valid-high]": {
+      "node": "testbenches/rxrsp/tests/test_api.py::test_first_stable_response_for_fixed_history[H3-valid-high]",
+      "signed_status": "PASS"
+    },
+    "tests/test_api.py::test_txnid_high_bit_preserves_the_visible_response": {
+      "node": "testbenches/rxrsp/tests/test_api.py::test_txnid_high_bit_preserves_the_visible_response",
+      "signed_status": "PASS"
+    },
+    "tests/test_env.py::test_missing_observation_rejected": {
+      "node": "testbenches/rxrsp/tests/test_env.py::test_missing_observation_rejected",
+      "signed_status": "PASS"
+    },
+    "tests/test_env.py::test_second_driver_rejected": {
+      "node": "testbenches/rxrsp/tests/test_env.py::test_second_driver_rejected",
+      "signed_status": "PASS"
+    },
+    "tests/test_env.py::test_stable_observation_and_completion": {
+      "node": "testbenches/rxrsp/tests/test_env.py::test_stable_observation_and_completion",
+      "signed_status": "PASS"
+    },
+    "tests/test_env.py::test_wrong_response_field_rejected": {
+      "node": "testbenches/rxrsp/tests/test_env.py::test_wrong_response_field_rejected",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_fixed_h1_h3_answers_cover_valid_levels_and_distinct_fields": {
+      "node": "testbenches/rxrsp/tests/test_model.py::test_fixed_h1_h3_answers_cover_valid_levels_and_distinct_fields",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_fixed_i2_answers_do_not_alias_full_identity": {
+      "node": "testbenches/rxrsp/tests/test_model.py::test_fixed_i2_answers_do_not_alias_full_identity",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_missing_observation_is_rejected": {
+      "node": "testbenches/rxrsp/tests/test_model.py::test_missing_observation_is_rejected",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_stale_response_is_rejected": {
+      "node": "testbenches/rxrsp/tests/test_model.py::test_stale_response_is_rejected",
+      "signed_status": "PASS"
+    },
+    "tests/test_model.py::test_wrong_visible_bit_is_rejected": {
+      "node": "testbenches/rxrsp/tests/test_model.py::test_wrong_visible_bit_is_rejected",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_dbid_width_and_field_isolation": {
+      "node": "testbenches/rxrsp/tests/test_scenarios.py::test_dbid_width_and_field_isolation",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_opcode_width_patterns_and_boundary_history": {
+      "node": "testbenches/rxrsp/tests/test_scenarios.py::test_opcode_width_patterns_and_boundary_history",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_pcrdtype_values_and_return_history": {
+      "node": "testbenches/rxrsp/tests/test_scenarios.py::test_pcrdtype_values_and_return_history",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_random_mixed_witness_histories": {
+      "node": "testbenches/rxrsp/tests/test_scenarios.py::test_random_mixed_witness_histories",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_random_txnid_high_and_low_histories": {
+      "node": "testbenches/rxrsp/tests/test_scenarios.py::test_random_txnid_high_and_low_histories",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_resp_values_and_resp_error_pairing": {
+      "node": "testbenches/rxrsp/tests/test_scenarios.py::test_resp_values_and_resp_error_pairing",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_resperr_values_and_field_isolation": {
+      "node": "testbenches/rxrsp/tests/test_scenarios.py::test_resperr_values_and_field_isolation",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_srcid_width_and_field_isolation": {
+      "node": "testbenches/rxrsp/tests/test_scenarios.py::test_srcid_width_and_field_isolation",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_tracetag_valid_cross_and_return": {
+      "node": "testbenches/rxrsp/tests/test_scenarios.py::test_tracetag_valid_cross_and_return",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_txnid_view_boundaries_and_high_bit_histories": {
+      "node": "testbenches/rxrsp/tests/test_scenarios.py::test_txnid_view_boundaries_and_high_bit_histories",
+      "signed_status": "PASS"
+    },
+    "tests/test_scenarios.py::test_valid_low_rails_and_mixed_history": {
+      "node": "testbenches/rxrsp/tests/test_scenarios.py::test_valid_low_rails_and_mixed_history",
+      "signed_status": "PASS"
+    }
+  },
+  "schema2_migration": {
+    "replaced_scaffold": "testbenches/rxrsp/tests/test_rxrsp_smoke.py::test_smoke",
+    "smoke": "testbenches/rxrsp/tests/test_api.py::test_first_stable_response_for_fixed_history[H1-valid-transitions]",
+    "fixture_names": {
+      "rxrsp_model": "rxrsp_rxrsp_model",
+      "native_dut": "rxrsp_native_dut",
+      "env": "rxrsp_env"
+    },
+    "changes": [
+      "Move the task-specific fixture plugin under tests; keep one suite pytest root and DUT-scoped fixture names.",
+      "Use the repository Picker export and UCV_SEED. Keep the managed Toffee native registration and case lifecycle.",
+      "Route simulator waveforms to the case temporary directory; do not treat them as signed task artifacts.",
+      "Validate exact pins using the generated package's XData type; branch is not applicable in the Master receipt."
+    ],
+    "current_source_sha256": {
+      "testbenches/rxrsp/README.md": "8421388da391acd94872e1f84c7ee2bcc03398c275111b79b095c61402ffc3c1",
+      "testbenches/rxrsp/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "testbenches/rxrsp/checker.py": "4beb484a32ec5f9430f859598ceb8f139d4ecb4ebe053fcaf9f26d2aa6edb556",
+      "testbenches/rxrsp/coverage.py": "b410efff55dea70b52e3b4457a66bc380dc7877520e9272fd0120b3cae2ffb24",
+      "testbenches/rxrsp/env/__init__.py": "6836d3c06972808f6ed07676928b6f00ca07279dd29dda48d2ed4ab864f82a28",
+      "testbenches/rxrsp/env/agent.py": "81347a8f81cd50852cfb6a013755bc4ee05425bacbf8f77a45b535f584c64ad2",
+      "testbenches/rxrsp/env/backend.py": "e76c760a6809376a15027ed176bc034882e11d949bcc7e016e7c6f7dd868ae5a",
+      "testbenches/rxrsp/env/bundle.py": "447a0903bdf2c4137f7f835f14027e2caf3329cbba28462ce6132425b05bc8a0",
+      "testbenches/rxrsp/env/driver.py": "b4e24800723abbe10512307ffff2a000ec9ea6cb6942685784127219bc5345de",
+      "testbenches/rxrsp/env/monitor.py": "15e007084f696f530c8bad281c7fed18e3206f7b9d2813a72e5d117808c457ab",
+      "testbenches/rxrsp/model.py": "0c3420622da8d5301f82eac45596b52ae7f4496f2a61887ceab863f7aa37b3fd",
+      "testbenches/rxrsp/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "testbenches/rxrsp/tests/fixtures.py": "7ba5f543e6855a3e581b27025011f4b8e975580e376798e22866683da0fe0c75",
+      "testbenches/rxrsp/tests/test_api.py": "a433a0676e264e33d6df48e1178304e61e49019e7133fa50fdc49eeed9b206e3",
+      "testbenches/rxrsp/tests/test_env.py": "fdff414fe7aea2e8655c2900c9c7bde07e3ebb7eb62317e622da53d0d0ed9e38",
+      "testbenches/rxrsp/tests/test_model.py": "d1b0ed9accf9a8a2cd6d72071ca369c03aaa0a8ec33f51787f0fa311e2d37454",
+      "testbenches/rxrsp/tests/test_scenarios.py": "d627d83bcf116c436db288684f578c641ae7d8f05ef6767e2d2c1e62633f7691",
+      "testbenches/rxrsp/transactions.py": "9da77190ca0bd7a9b1e91b7b04555b6f0500e4ee9465afce42c017ecf956c1b1"
+    },
+    "current_main_spec_sha256": {
+      "design_spec": "1ce2ad5eaa42652ac0115fdc194e10208924aedac81f612d967ec517b4fea7f1",
+      "verification_spec": "fc38092c0b4deef13a65e3e545509ae283653aa210d3b267567a3dd2f6a7ae40"
+    }
+  },
+  "repository_regression": {
+    "output": "results/merge-ut-20261211T073717Z-l2-rxrsp",
+    "seed": 1,
+    "workers": 1,
+    "run_status": "PASS",
+    "case_counts": {
+      "PASS": 24
+    },
+    "hashes": {
+      "run.json": "7ba621aa12a3d03cfe91548b596e688e1127e3609a6660b449d9512539610452",
+      "summary.json": "bf3a9d255d57ba9ca1ff088a1eb6762badc4295f5939f4a4ed9e863dce0e1a73",
+      "cases/l2/cases.json": "d99193f7c4374dfb54940a4a8dbc26ccddfdb681a037551c6b7f5b3cabd319f0",
+      "l2-builds.json": "b13233bdbacccf8ff86c20851000bfcd5fd5f8a3ca19742a7c74e150e7e401e7",
+      "logs/l2.log": "19cb35ea293ffd57f9d1a1af86d96582ddb162c0031f54c2ff1a15e69345f543"
+    },
+    "native_build": "9dab02c4f0ea1edc3da2105d72be452e3bd68e4a6f7977ef8be0a347daabb3cf",
+    "rtl_matches_locked_inputs": true,
+    "all_signed_nodes_and_verdicts_preserved": true,
+    "semantic_scope": "Repository case results only; signed product verdict remains INCOMPLETE."
+  },
+  "supplemental_evidence_sha256": {
+    "master:leaf-contract-research-2026-12-10.md": "c4ca58603cdd43fd3aab6bfd673c55ecd116ab699d172679ac8778619aa0aac2",
+    "master:native-toolchain-recovery.md": "d6f8d2ef82a4ca1261d15f32efceb4ea1b14217e321dbb7078e4d765512b6fd9",
+    "master:8801-ucv-handoff-evidence.json": "2065dc2b2f0287daf3e5f92fea6b3cc8be13fd168fb10a369726103def79d53c",
+    "master:8801-supervision-review-2026-12-11.md": "20e67f722a9e7dd97a53654809bf62db0505c2a12ec18e00f68846b19d452a5e",
+    "workspace:native-coverage-boundary-reference.md": "a86c92a59d2ed3078b0e18896702cb545a9d4651e867d88559d8a7253b90e658",
+    "workspace:leaf-contract-research-2026-12-10.md": "f791b074d4961be3931f7cc0120f9bec30fbbaa9fef24c119b4f3437681dd723",
+    "master:native-recovery/branch-applicability/rxrsp-ut-branch-not-applicable.yaml": "45b191abac3bdc986963d296215e1961c7764a2def01ae898bc793d076c12408"
+  }
+}

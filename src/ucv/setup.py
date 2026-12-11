@@ -45,6 +45,12 @@ def reusable_verilator(project, previous):
         and previous.get('binaries',{}).get('verilator/bin/verilator_bin')
             == file_hash(verilator/'bin/verilator_bin'))
 
+def reset_xcomm_build_if_lock_changed(prefix, previous, current):
+    """Discard staged native files when the xcomm source identity changes."""
+    build = prefix/'build/xcomm'
+    if previous.get('tools',{}).get('xcomm') != current and build.exists():
+        shutil.rmtree(build)
+
 def setup(project, jobs=16, profile='runtime'):
     host.require()
     if sys.version_info[:2]!=(3,12):
@@ -91,6 +97,7 @@ def setup(project, jobs=16, profile='runtime'):
         execute([python,'-m','pip','install','--no-build-isolation','--no-deps',sources['xcomm']],env=env,log=log)
         # Picker needs headers/native libraries beside its installed templates.
         xbuild = prefix/'build/xcomm'
+        reset_xcomm_build_if_lock_changed(prefix, previous, xcomm_pin)
         execute(['cmake','-S',sources['xcomm'],'-B',xbuild,'-DCMAKE_BUILD_TYPE=Release',
                  f'-DCMAKE_INSTALL_PREFIX={prefix}','-DBUILD_TESTING=OFF',
                  '-DSKBUILD_PROJECT_VERSION='+xcomm_version,

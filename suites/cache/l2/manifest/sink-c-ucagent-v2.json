@@ -1,0 +1,516 @@
+{
+  "schema_version": 1,
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "l2",
+    "dut": "sink_c",
+    "module_id": "M-ea8e9bd30415",
+    "top": "SinkC",
+    "baseline": {
+      "name": "public-292ba8ef6",
+      "commit": "292ba8ef6aa8095595a480d08030cbfbd1947259",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/sink_c",
+      "design_spec": "docs/spec/design/sink_c.md",
+      "verification_spec": "docs/spec/verification/sink_c.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_path": "source.history",
+    "lineage_complete": true,
+    "node_mapping_path": "schema2.incremental_leaf.node_mapping",
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "Canonical SinkC package and provenance accepted; the specifications retain their explicit production and parent-integration boundaries."
+  },
+  "work_item": "l2/sink_c",
+  "module_id": "M-ea8e9bd30415",
+  "rtl_top": "SinkC",
+  "destination": "suites/cache/l2/testbenches/sink_c",
+  "baseline": {
+    "name": "public-292ba8ef6",
+    "configuration": "DefaultConfig",
+    "commit": "292ba8ef6aa8095595a480d08030cbfbd1947259",
+    "source_origin": "xiangshan-292ba8ef6 locked release",
+    "rtl_sha256": {
+      "SinkC.sv": "f7f37584e04e3a4c7a18523935c3067fff78566c4b5e1ed2b56b2ecd3b64f033",
+      "FastArbiter_37.sv": "0b2b049b15996ee58e5e437955366dc8493f68e8f1579dbc9df26dc2875cdd59",
+      "TwoLevelRRArbiter_17.sv": "dc3534df5b9d46bb40dcbd3c022a67a4d28febc923f50cc7b4ed121525cb9d86"
+    }
+  },
+  "source": {
+    "master_root": "$UCV_UCAGENT_MASTER_ROOT",
+    "history": [
+      {
+        "task": "task-000039",
+        "role": "accepted RTL2Spec",
+        "validation": "workspace/output/validation.json",
+        "validation_sha256": "40dc9db33395a9e6d7ec22691f70234887694690eb00e4baf4c41ca8a970119c"
+      },
+      {
+        "task": "task-000061",
+        "role": "earlier ToffeeUT attempt",
+        "outcome": "cancelled"
+      },
+      {
+        "task": "task-000069",
+        "role": "earlier ToffeeUT submission",
+        "outcome": "cancelled"
+      },
+      {
+        "task": "task-000081",
+        "role": "accepted ToffeeUT delivery",
+        "outcome": "succeeded"
+      },
+      {
+        "task": "task-000085",
+        "role": "scoped Slice parent evidence",
+        "outcome": "succeeded",
+        "validation": "workspace/output/validation.json",
+        "validation_sha256": "af404fbb1ca64fd344b6f03a17ebc44a164041628dd98842f6edccb0a02ce579",
+        "scope": "RTL2Spec static review; simulation, formal and parent product acceptance unrun"
+      },
+      {
+        "task": "task-000086",
+        "role": "approved SinkC leaf acceptance delta",
+        "predecessor": "task-000081"
+      }
+    ],
+    "task": "task-000081",
+    "client_id": "801a457afd874ed18985f4157c9bb7e8",
+    "workspace_relative_to_task": "workspace/ut_project",
+    "workflow": "toffee-ut:ut",
+    "ucagent": "2.0.3",
+    "backend": "codex",
+    "master_execution": "completed",
+    "master_evidence_status": "accepted",
+    "master_exit_code": 0,
+    "master_run_result_sha256": "95766ffe1021a6cc2b846a1b5544e39c7acc9369198d30b0169065cfbcd93d99",
+    "final_checker": {
+      "event_id": 5579,
+      "ok": true,
+      "verification_status": "INCOMPLETE"
+    },
+    "delivery_summary_sha256": "ac3f3adb9061f7e612bb9bbf030d7d62cda01d1f36fb8e0e36f675b06d3e5948",
+    "signed_full": {
+      "path": "results/20261206T072819Z-8567077b",
+      "order": 105,
+      "seed": 1,
+      "counts": {
+        "PASS": 189,
+        "FAIL": 0,
+        "ERROR": 0,
+        "UNCERTAIN": 0
+      },
+      "functional_candidates": 140,
+      "selftests": 49,
+      "functional_coverage": {
+        "coverage": 100,
+        "groups": 7,
+        "points": 22,
+        "bins": 145
+      },
+      "native_build_id": "179b13ff0cc22541a783d9edadc21afd2f1bc6eeaffd0c19ce72b701315b0117",
+      "raw_native_coverage": {
+        "line": {
+          "hit": 1532,
+          "found": 1534
+        },
+        "branch": {
+          "hit": 68,
+          "found": 68
+        },
+        "toggle": {
+          "hit": 10709,
+          "found": 11016
+        }
+      },
+      "hashes": {
+        "receipt.json": "68fe675d09ec2895792b2e0a79ccb85ba6205ac457f60138395bd9b3a0cc8a48",
+        "cases.json": "9c42cc3b9b9116de68ee7d4f8195586bfb6bf1ebd0916b6485b909e2fc14c79d",
+        "manifest.json": "3f14d37ce805f1b632178cc022a26f335fe7ffb9908aadba1578209b045968db",
+        "functional-coverage.json": "d2f4a5c1ebd14f178a7863cf19bcd47e7217b2e3f4655eb7d936f86a8830d4dc"
+      }
+    },
+    "historical_reset_control": {
+      "failure": "results/20261206T052301Z-df84c5ac",
+      "retest": "results/20261206T052414Z-804b5108",
+      "disposition": "Six fixture coverage-window failures were retained; the same six nodes passed after the reset pre-edge sample was included."
+    }
+  },
+  "schema2": {
+    "integration_verdict": "PASS",
+    "date": "2026-12-06",
+    "full": "results/l2-sink-c-schema2-full-20261206T102551Z",
+    "collect_only": "results/l2-sink-c-collect-20261206T102248Z",
+    "smoke": "results/l2-sink-c-smoke-20261206T102315Z",
+    "selection": "testbenches/sink_c/tests",
+    "seed": 1,
+    "runtime": {
+      "uc_toffee": "2.4.0",
+      "uc_xcomm": "2.0.2",
+      "backend": "toffee.XCommClockBackend"
+    },
+    "native_cache_key": "c262a5f1b6470533a5f82e0eceed950cdb69adeb23fa6321df1abeec3e63d798",
+    "native_build_id": "4dc5c74a95227b348313b642c77d808357e194473e775bcb701122a6d457f88e",
+    "collected": 189,
+    "node_mapping": "All 189 signed ToffeeUT nodeids match after stripping testbenches/sink_c/ from repository nodeids.",
+    "counts": {
+      "PASS": 189,
+      "FAIL": 0,
+      "ERROR": 0,
+      "UNCERTAIN": 0
+    },
+    "functional_coverage": {
+      "coverage": 100,
+      "covered": true,
+      "groups": 7,
+      "points": 22,
+      "bins": 145
+    },
+    "raw_native_coverage": {
+      "source_lines": {
+        "hit": 1427,
+        "found": 1429,
+        "threshold_percent": 60,
+        "met": true
+      },
+      "blocks": {
+        "hit": 10,
+        "found": 11
+      },
+      "branch": {
+        "hit": 664,
+        "found": 664
+      },
+      "toggle": {
+        "hit": 15717,
+        "found": 22032
+      }
+    },
+    "changes_at_integration": [
+      "Moved the signed implementations into their schema2 responsibilities and registered prefixed SinkC fixtures in the suite fixture root.",
+      "Used the repository-built DUTSinkCDut with UCV_SEED and the standard Toffee backend instead of the source task's generated package and SWIG adapter.",
+      "Replaced feature-test pin names with typed observations from the same checked samples and ran the native coverage probe through the transaction environment.",
+      "Kept the 49 original selftests, their controls, and all functional coverage goals."
+    ],
+    "gates": {
+      "ucv_check_unified_baseline": "PASS",
+      "module_bindings": "PASS",
+      "strict_transaction_boundary": "PASS",
+      "doctor_unified_baseline": "PASS",
+      "build_and_smoke": "PASS",
+      "collection": "PASS",
+      "asset_audit": "PASS"
+    },
+    "incremental_leaf": {
+      "source_task": "task-000086",
+      "source_order": 9,
+      "source_receipt_sha256": "5565d61c751fa409a718e7fc16806c5cab685ea1d5426da07a845eba44c1aaa1",
+      "integration_verdict": "PASS",
+      "full": "results/l2-sink-c-leaf-schema2-20261206T123721Z-full",
+      "collect_only": "results/l2-sink-c-leaf-schema2-20261206T123721Z-collect",
+      "targeted": "results/l2-sink-c-leaf-schema2-20261206T123721Z-targeted",
+      "targeted_counts": {
+        "PASS": 4
+      },
+      "counts": {
+        "PASS": 224,
+        "FAIL": 0,
+        "ERROR": 0,
+        "UNCERTAIN": 0
+      },
+      "node_mapping": {
+        "matched": 224,
+        "only_source": 0,
+        "only_schema2": 0,
+        "different_outcome": 0
+      },
+      "functional_coverage": {
+        "coverage": 100,
+        "groups": 7,
+        "points": 22,
+        "bins": 145,
+        "illegal_hits": 0,
+        "collection_complete": true
+      },
+      "raw_native_coverage": {
+        "source_lines": {
+          "hit": 1427,
+          "found": 1429,
+          "threshold_percent": 60,
+          "met": true
+        },
+        "blocks": {
+          "hit": 10,
+          "found": 11
+        },
+        "branch": {
+          "hit": 664,
+          "found": 664
+        },
+        "toggle": {
+          "hit": 15717,
+          "found": 22032
+        }
+      },
+      "hashes": {
+        "run.json": "3e61405b1e50eec7cf963bcde3a6148a2baf810b19efd47de81ddbdcf096ec54",
+        "summary.json": "1e021a8a5c2c04c4d8e5dd041f8986b492b73a7581eced49c1cd12e40452d266",
+        "l2-builds.json": "5d951bdf7e5576d5aed9851331e1e58ecf89e5ec3dacf4a9906a46545f0c1d52",
+        "l2/manifest.json": "417efc34c99a2f7d816a9f52b5f69ea960f67f261258dd431be91963e8dd17fc",
+        "cases/l2/cases.json": "800df8077422a9dc148746ee26621145eca2439d6d2f51e10f2ae2e4a787b151",
+        "l2/coverage.html": "8635b096846f7419fd359b87a4bea6f4adc8caf1f5dfe648227d1e1b3d3f84ea",
+        "l2/native/4dc5c74a95227b348313b642c77d808357e194473e775bcb701122a6d457f88e/coverage.dat": "f3898cd238c1a2d0d11df6e483721b7cc5014df26f68ed86aeef612c782beb96"
+      },
+      "prior_integrity_error": "results/l2-sink-c-leaf-schema2-20261206T123149Z-full"
+    },
+    "order23_independent_replay": {
+      "source_task": "task-000086",
+      "source_order": 23,
+      "integration_regression": "PASS",
+      "suite_structure_check": "Blocked on two unrelated, missing MMIOBridgeEntry manifest links; this is not a SinkC regression failure.",
+      "full": "results/l2-sink-c-schema2-order23-20261207-full",
+      "collect_only": "results/l2-sink-c-schema2-order23-20261207-collect",
+      "targeted": "results/l2-sink-c-schema2-order23-20261207-targeted",
+      "targeted_counts": {
+        "PASS": 1
+      },
+      "counts": {
+        "PASS": 225,
+        "FAIL": 0,
+        "ERROR": 0,
+        "UNCERTAIN": 0
+      },
+      "node_mapping": {
+        "matched": 225,
+        "only_source": 0,
+        "only_schema2": 0,
+        "different_outcome": 0
+      },
+      "functional_coverage": {
+        "coverage": 100,
+        "groups": 7,
+        "points": 22,
+        "bins": 145,
+        "illegal_hits": 0
+      },
+      "raw_native_coverage": {
+        "source_lines": {
+          "hit": 1427,
+          "found": 1429,
+          "threshold_percent": 60,
+          "met": true
+        },
+        "blocks": {
+          "hit": 10,
+          "found": 11
+        },
+        "branch": {
+          "hit": 664,
+          "found": 664
+        },
+        "toggle": {
+          "hit": 15717,
+          "found": 22032
+        }
+      },
+      "hashes": {
+        "run.json": "3f5968d04a7a896f274ace79ab820250f49f3bdcbbd1d26c93e455d93dc59835",
+        "summary.json": "610552bdeb6f016abd2e7932ed1ba32ec458004c7a938086fbbe66ab6c4e7a70",
+        "l2-builds.json": "5d951bdf7e5576d5aed9851331e1e58ecf89e5ec3dacf4a9906a46545f0c1d52",
+        "l2/manifest.json": "96a994a7560a84be0c08d66894ce3a6c23e612ecff8f9391be585788b0241eee",
+        "cases/l2/cases.json": "fee3a6e4c65d71e14ad527d085fbef30dce2073dc145ffc5bf43b2a5ea7354c1",
+        "l2/coverage.html": "ad12d909bd5fb1112c96c2e4a6c6be36f335ede9a3b11cc9f3f6bbc53261a5f7",
+        "l2/native/4dc5c74a95227b348313b642c77d808357e194473e775bcb701122a6d457f88e/coverage.dat": "c1ef689b25c0a1cfce618fc634cfc4a1a096d88daef9ec30758f068adf937b7b"
+      }
+    },
+    "hashes": {
+      "run.json": "21910a85a0ed3c810183f61561e9c9fdf737d6fb629fb937dd166afc27c3f2d8",
+      "summary.json": "96c47492623f1299813982e11bc0c00f18d023e7360600b7e777f2a1ea713fa0",
+      "l2-builds.json": "5d951bdf7e5576d5aed9851331e1e58ecf89e5ec3dacf4a9906a46545f0c1d52",
+      "l2/manifest.json": "817ec543596f8da7fac8ca44f64ded0b5b515652cef30fd2b53b823a80d27fad",
+      "cases/l2/cases.json": "f24007b5f626a977873f59fa85fdd5a4085d41f88686dc95a7ba7aaaca07c8ad",
+      "l2/coverage.html": "493b478d23fb7ff2101f5c64ace035bd04e56c33dea8754eca6d0ff217b4c063",
+      "l2/native/4dc5c74a95227b348313b642c77d808357e194473e775bcb701122a6d457f88e/coverage.dat": "8ae0aed82e144503434c83e905a2ca6f71d91092c42ed8ee7ff6587e1dfc2092"
+    }
+  },
+  "product_acceptance": {
+    "verdict": "PASS",
+    "current_evidence_task": "task-000086",
+    "incremental_acceptance": {
+      "scope": "SinkC leaf, public-292ba8ef6 / DefaultConfig",
+      "contract": "docs/spec/design/sink_c.md#leaf-acceptance-contract",
+      "task": "task-000086",
+      "client_id": "d088735ce8ea442c8e977988950cb0b8",
+      "master_execution": "completed",
+      "master_evidence_status": "accepted",
+      "master_exit_code": 0,
+      "master_accepted_receipt_sha256": "54cc50570407d92fc888f283aff863d01a677f76bc0ff41a2c0be17dc0942abd",
+      "accepted_delivery_summary_sha256": "2f9e2730ffce3d95a1821c5b90031591a940154b881e2bb377e86521279c09ad",
+      "final_checker": {
+        "stage_index": 37,
+        "stage_state": "workspace/.ucagent/ucagent_info.json",
+        "check_pass": true,
+        "ok": true,
+        "phase": "final",
+        "verification_status": "PASS"
+      },
+      "parent_evidence_task": "task-000085",
+      "parent_handoff": [
+        "docs/spec/verification/slice0.md",
+        "docs/spec/verification/l2top.md"
+      ],
+      "static_origin_check": {
+        "artifact": "operator-evidence/static-origin-check.jsonl",
+        "sha256": "b431c72354b0c2d1503d178c85a3ef72a1cf2b296f7187f18b57d8351ac81e3b",
+        "source_file_count": 3,
+        "verdict": "PASS",
+        "disposition": "The scoped launch omitted static_bug_analysis. The stock origin Checker revalidated unchanged inventoried RTL and inherited review rows before the live workflow advanced."
+      },
+      "functional_refinement": {
+        "run": "workspace/ut_project/results/20261206T123046Z-2449ba0c",
+        "archived_copy": "operator-evidence/20261206T123046Z-2449ba0c",
+        "order": 9,
+        "seed": 1,
+        "counts": {
+          "PASS": 224
+        },
+        "retained_nodes": 189,
+        "additional_nodes": 35,
+        "functional_coverage": {
+          "coverage": 100,
+          "groups": 7,
+          "points": 22,
+          "bins": 145
+        },
+        "native_build_id": "7acf0f1011b24ca78aff6dd72b4e29c65be53c6154028396e389097046c6efea",
+        "raw_native_coverage": {
+          "line": {
+            "hit": 1532,
+            "found": 1534
+          },
+          "branch": {
+            "hit": 68,
+            "found": 68
+          },
+          "toggle": {
+            "hit": 10709,
+            "found": 11016
+          }
+        },
+        "hashes": {
+          "receipt.json": "5565d61c751fa409a718e7fc16806c5cab685ea1d5426da07a845eba44c1aaa1",
+          "cases.json": "91259adfe0ba35abe7af0ae67b679168c153bdbca2f2f8fb7fcadbfef244a693",
+          "manifest.json": "0e5464e02b6741bcc3723f063bbadc81eea4318dfb41eef6161eda8d96a23f06",
+          "functional-coverage.json": "1fc5792924a7183a88ade4b666dc4066cf296eeb35225f433f8cb12e819d755f",
+          "native/7acf0f1011b24ca78aff6dd72b4e29c65be53c6154028396e389097046c6efea/coverage.dat": "81eb11d9283389d86315122712bbc165db71a908440d7ad966acf1308b5c959d"
+        }
+      },
+      "current_signed_full": {
+        "run": "workspace/ut_project/results/20261207T023626Z-13d9b807",
+        "order": 23,
+        "seed": 1,
+        "counts": {
+          "PASS": 225
+        },
+        "functional_coverage": {
+          "coverage": 100,
+          "groups": 7,
+          "points": 22,
+          "bins": 145
+        },
+        "native_review": "complete; all 99/99/90 thresholds met",
+        "history": {
+          "order_17": "workspace/ut_project/results/sink_c-stage35-history/order-17",
+          "order_17_counts": {
+            "PASS": 218,
+            "FAIL": 1
+          },
+          "failed_selftest": "tests/test_coverage_model.py::test_coverage_traceability",
+          "order_19_counts": {
+            "PASS": 1
+          },
+          "disposition": "Rebound the traceability check to disjoint accepted leaf and preserved parent-handoff rows."
+        },
+        "hashes": {
+          "receipt.json": "c6b5febce4291cb597d3ad1c986b08e236ac519fd79812b45983128be3a2f953",
+          "cases.json": "8b54638a4ec4085dcec13422e85d1b199b31245d84f94b3b2eb1a187831a9a74",
+          "manifest.json": "4b82df07c0f359c5de292a33b4fbab51b4e3e256a33cfd4b65122cf99794fc58",
+          "functional-coverage.json": "6731c40c74eb04c3256631b7f449b5789d8a6eee910349caf44a16a62040c5a5",
+          "native/7acf0f1011b24ca78aff6dd72b4e29c65be53c6154028396e389097046c6efea/coverage.dat": "7c44d4bd9b1c1326757174aa002f0b5e15fdc6800771b549a92b8d2ae3549843"
+        }
+      },
+      "schema2_directed_diagnostic": {
+        "path": "results/l2-sink-c-acceptance-probe-pCs6fi",
+        "scope": "standalone native observation of adjacent and delayed same-slot reuse with an idle beat",
+        "seed": 1,
+        "cases_passed": 2,
+        "observations_sha256": "731e7e43c7a8b57399ac7583ef1f6af05f8c59247c4b3bda5a1ed87a0b809a32"
+      },
+      "contract_canonical_sha256": "9a1a3357f15b4b99271d1bbd3f778425e297c0270df1a13957cbc8a24fcecff1",
+      "historical_contract_input": {
+        "path": "inputs/acceptance/sink-c-leaf-acceptance-v1.md",
+        "sha256": "84aa9d6fbdb41249ca8a1bd4d7fbd9707f2b784d617593256eb8872aee780477"
+      }
+    },
+    "leaf_unconfirmed_requirements": 0,
+    "leaf_missing_scenarios": 0,
+    "parent_acceptance": "OPEN",
+    "historical_task_000081": {
+      "unconfirmed_requirements": 20,
+      "deferred_or_out_of_domain_scenarios": 15,
+      "unconfirmed_static_candidates": 5
+    },
+    "open_contracts": [
+      "OPEN-SINKC-CONTRACT",
+      "SC-OPEN-TASK",
+      "SC-OPEN-ADDR",
+      "SC-OPEN-META",
+      "OPEN-SINKC-OBSERVE",
+      "SC-OPEN-MSHR",
+      "SC-OPEN-DELIVERY",
+      "SC-OPEN-RESET"
+    ]
+  },
+  "evidence_locator": {
+    "logical_root": "ucagent-master/public-292ba8ef6",
+    "local_root_env": "UCV_UCAGENT_MASTER_ROOT",
+    "root_expression": "$UCV_UCAGENT_MASTER_ROOT",
+    "policy": "Local filesystem ownership is not part of evidence identity; resolve the root externally and verify signed artifact hashes before replay."
+  },
+  "consolidation": {
+    "canonical_dut": "sink_c",
+    "canonical_spec": "docs/spec/design/sink_c.md",
+    "canonical_testbench": "testbenches/sink_c",
+    "merged_tasks": [
+      "task-000061",
+      "task-000069",
+      "task-000081",
+      "task-000086"
+    ],
+    "retired_publishable_files": [
+      {
+        "path": "docs/spec/design/sink-c-leaf-acceptance-v1.md",
+        "sha256": "84aa9d6fbdb41249ca8a1bd4d7fbd9707f2b784d617593256eb8872aee780477",
+        "merged_into": "docs/spec/design/sink_c.md#leaf-acceptance-contract"
+      }
+    ],
+    "node_preservation": {
+      "signed_final": 225,
+      "schema2": 225,
+      "status": "complete"
+    },
+    "excluded_from_git": [
+      "task-private reviews",
+      "generated RTL and native libraries",
+      "waveforms",
+      "full result directories"
+    ]
+  }
+}
