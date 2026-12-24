@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "kind": "public-default-baseline-upgrade-and-structural-adaptations",
+  "request": "Upgrade the public default baseline to the latest release (xiangshan-9b0eeb0a5), compact docs/modules.json, reconcile module identities with new IDs for replaced blocks, and adapt the 4 structurally changed/role-swapped suites.",
+  "release": {
+    "tag": "xiangshan-9b0eeb0a5",
+    "release_url": "https://github.com/XS-MLVP/ucv4xs/releases/tag/xiangshan-9b0eeb0a5",
+    "published_at": "2026-12-22T02:22:32Z",
+    "asset_url": "https://github.com/XS-MLVP/ucv4xs/releases/download/xiangshan-9b0eeb0a5/xiangshan-9b0eeb0a5-rtl.tar.gz",
+    "asset_sha256": "48dfe274188bcdb3514c2414f66d5283027ea881e1cd056f61e3ceb0b2e953b2",
+    "asset_bytes": 11918493,
+    "package": "xiangshan-9b0eeb0a5-rtl",
+    "intermediate_skipped_release": "xiangshan-292ba8ef6"
+  },
+  "baseline": {
+    "name": "public-9b0eeb0a5",
+    "previous_default": "public-e716c7658",
+    "manifest": "baselines/public-9b0eeb0a5.json",
+    "commit": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+    "baseline_sha256": "4bc9e78f2e4fd7c446c282fdf8b5a0ff11a5c0d2197958db1cb54dcb625ea432",
+    "baseline_key": "d5eed9835c5afe16807e086edb05eb30affa037fb56bb4a4d337d9f30941d00c",
+    "recursive_submodules": 80,
+    "added_submodules": ["TraceRTL", "YuQuan", "YuQuan/MCSim", "YuQuan/MemoryTools"],
+    "changed_submodules": 20,
+    "floating_branch_field_omitted": true,
+    "design": {
+      "config": "DefaultConfig",
+      "num_cores": 1,
+      "top": "top.TopMain",
+      "mill_target": "xiangshan[].runMain"
+    },
+    "tools": {
+      "mill": "0.12.17",
+      "chisel": "7.16.0-xiangshan-2",
+      "firtool": "1.162.0-param",
+      "java": "17"
+    },
+    "vagq_override": "internal-d4566d58a"
+  },
+  "module_catalog": {
+    "path": "docs/modules.json",
+    "modules_total": 360,
+    "public": 347,
+    "internal": 13,
+    "duts_total": 338,
+    "suites_total": 29,
+    "replaced_ids": {
+      "M-a21be63fad68": ["M-4820a0a98d60", "M-529994eb56c9"],
+      "M-74c5502fcebf": ["M-c9f8768d5518"],
+      "M-2f4b7cb0807c": ["M-d334deac2642"],
+      "M-ced33ed739ce": ["M-58e09c3763d4"]
+    },
+    "newly_registered_candidates": ["M-dc184373cf76", "M-1b894d53968d"],
+    "absent_retained": ["M-db19f556e6e1", "M-eeb716740ed3", "M-bd13e2d68016"],
+    "note": "docs/modules.json was compacted (single current observation per module except unobserved, no embedded history.before snapshots, and one sample actual_parent_edge per variant). Prior baseline observations remain in Git history; local audit evidence lives under ignored results/modules-9b0eeb0a5-20261224*."
+  },
+  "suite_adaptations": [
+    "l2: replaced scaffold bus_error_unit (BusErrorUnit) with reri_error_adapter (TLRERIErrorAdapter / M-d334deac2642).",
+    "dcache: removed ctrl_unit (CtrlUnit deleted in 3f9319c6c; historical docs retained) and added dcache_ecc_detect, dcache_ecc_detect_tag, dcache_ecc_correct skeletons.",
+    "lsq: replaced legacy FIFO FreeList implementations in freelist_{rar,raw,replay,uncache} with BitMapFreeList{,_1,_2,_3} (M-c9f8768d5518) scaffolds and dropped obsolete fixture imports in conftest.py (shared/model/freelist.py retained for remaining queues).",
+    "mmu: rebound ptwfilter_entry from PTWFilterEntry (now ITLB) to PTWFilterEntry_1 (DTLB Load).",
+    "docs/path-migrations.json: recorded relocations for removed ctrl_unit/README.md and bus_error_unit/README.md."
+  ],
+  "not_executed_or_pending": [
+    "74 existing-implementation DUTs with port changes on public-9b0eeb0a5 have not yet been adapted or run.",
+    "No public-9b0eeb0a5 hardware build, smoke, or functional regression was executed.",
+    "dcache_ecc_*, lsq/freelist_* (BitMapFreeList), and l2/reri_error_adapter are explicit failing smoke scaffolds.",
+    "Local .tools/bin/firtool remains 1.149.0 for legacy/internal baselines; source generation for 9b0eeb0a5 requires custom firtool 1.162.0-param via local.json.",
+    "Prior unrelated uncommitted edits in /home/xyl/ucv4xs (e.g., BPU read-write boundary, module_map, spec_site) were intentionally excluded from this branch."
+  ]
+}

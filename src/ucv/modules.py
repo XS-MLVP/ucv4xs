@@ -431,17 +431,27 @@ def reconcile(project, catalog, observations, decisions=None):
         if observed != previous:
             kinds.append('baseline-changed' if observed['baseline_sha256'] != previous['baseline_sha256']
                          else 'binding-changed')
+            if observed.get('availability') != previous.get('availability'):
+                kinds.append('availability-changed')
             if observed.get('source') != previous.get('source'):
                 kinds.append('source-changed')
             if observed['rtl_tops'] != previous['rtl_tops']:
                 kinds.append('variants-changed')
-            row['observations'].append(observed)
+            # Retain the prior observation only when the new one is unobserved;
+            # full historical snapshots live in Git history.
+            if observed['availability'] == 'unobserved':
+                row['observations'].append(observed)
+            else:
+                row['observations'] = [observed]
         refs = list(dict.fromkeys([*row['references'], *value.get('references', [])]))
         if row['references'] != refs:
             kinds.append('references-added')
             row['references'] = refs
         if kinds:
-            event(row, 'observed', reasons[key], before=before)
+            # Skip noisy history entries for routine baseline/line shifts and
+            # avoid duplicating full before snapshots already stored in Git.
+            if set(kinds) - {'baseline-changed', 'source-changed'}:
+                event(row, 'observed', reasons[key])
             report['changes'].append({'module_id': mid, 'kinds': kinds, 'before': before,
                                       'after': identity_view(row), 'reason': reasons[key]})
     # Old IDs absent from a new snapshot remain visible. Never infer retirement,

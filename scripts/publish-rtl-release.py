@@ -285,7 +285,7 @@ def pack(root, archive):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('baseline', help='named baseline, e.g. public-e716c7658')
+    parser.add_argument('baseline', help='named baseline, e.g. public-9b0eeb0a5')
     parser.add_argument('--output', default=None, help='directory for the staging tree and archive')
     parser.add_argument('--package', default=None, help='package name inside the archive')
     args = parser.parse_args()

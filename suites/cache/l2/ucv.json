@@ -80,10 +80,6 @@
       "top": "SinkA",
       "export_name": "SinkADut"
     },
-    "bus_error_unit": {
-      "top": "BusErrorUnit",
-      "export_name": "BusErrorUnitDut"
-    },
     "rxdat": {
       "top": "RXDAT",
       "export_name": "RxdatDut"
@@ -139,6 +135,10 @@
     "slice3": {
       "top": "Slice_3",
       "export_name": "Slice_3Dut"
+    },
+    "reri_error_adapter": {
+      "top": "TLRERIErrorAdapter",
+      "export_name": "TLRERIErrorAdapterDut"
     }
   },
   "pytest_root": ".",

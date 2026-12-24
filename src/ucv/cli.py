@@ -155,6 +155,22 @@ def main(argv=None):
                     if suite.baseline['visibility']=='internal':
                         path=project.local.get('source_mirrors',{}).get(suite.baseline['name'])
                         if not path or not Path(path).is_dir():errors.append('Missing external source: '+suite.name)
+                if args.stage=='generate':
+                    firtool=project.root/'.tools/bin/firtool'
+                    if firtool.is_file():
+                        firtool_out=execute([firtool,'--version'],check=False).stdout
+                        for suite in suites:
+                            expected=suite.baseline['tools']['firtool']
+                            if expected not in firtool_out:
+                                errors.append(f"{suite.name}: installed firtool does not match {suite.baseline['name']} ({expected}); "
+                                              'supply local.json firtool or use a released RTL package')
+                    else:
+                        for suite in suites:
+                            expected=suite.baseline['tools']['firtool']
+                            if expected!=host_platform.FIRTOOL_VERSION and host_platform.rtl_generation_available():
+                                errors.append(f"{suite.name}: {suite.baseline['name']} needs firtool {expected} "
+                                              f'(setup --profile full pins CIRCT {host_platform.FIRTOOL_VERSION}); '
+                                              'supply local.json firtool or use a released RTL package')
                 if args.stage=='rtl':
                     from .releases import release_spec
                     for suite in suites:

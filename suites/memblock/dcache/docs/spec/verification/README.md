@@ -5,27 +5,29 @@
 ## DUT 工作索引
 
 由 `ucv docs --write` 从配方与 workspace 生成；每行是一个 DUT 的合同入口。
-当前工程基线：`public-e716c7658`。接入观察不代表验证进度或验收结果。
+当前工程基线：`public-9b0eeb0a5`。接入观察不代表验证进度或验收结果。
 
 负责人、当前工作、下一步、阻塞与验收证据维护在对应合同正文或关联任务中；
 未认领不推断负责人；各 DUT 独立实现、选跑与验收。
 
 | DUT / RTL top | 接入观察 | 验证合同 | 工作入口 |
 |---|---|---|---|
-| `duplicated_tag_array` / `DuplicatedTagArray` | 已有资产；本基线待复验 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/duplicated_tag_array/README.md) |
-| `ctrl_unit` / `CtrlUnit` | 已有资产；本基线待复验 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/ctrl_unit/README.md) |
-| `miss_ready_gen` / `MissReadyGen` | 已有资产；本基线待复验 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/miss_ready_gen/README.md) |
-| `counter_filter` / `CounterFilter` | 已有资产；本基线待复验 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/counter_filter/README.md) |
-| `miss_track` / `MissTrack` | 已有资产；本基线待复验 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/miss_track/README.md) |
-| `load_pipe` / `LoadPipe` | 已有资产；本基线待复验 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/load_pipe/README.md) |
-| `banked_data_array` / `BankedDataArray` | 已有资产；本基线待复验 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/banked_data_array/README.md) |
-| `main_pipe` / `MainPipe` | 已有资产；本基线待复验 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/main_pipe/README.md) |
-| `miss_queue` / `MissQueue` | 已有资产；本基线待复验 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/miss_queue/README.md) |
-| `probe_queue` / `ProbeQueue` | 已有资产；本基线待复验 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/probe_queue/README.md) |
-| `writeback_queue` / `WritebackQueue` | 已有资产；本基线待复验 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/writeback_queue/README.md) |
-| `dcache` / `DCache` | 已有资产；本基线待复验 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/dcache/README.md) |
-| `dcache_wrapper` / `DCacheWrapper` | 已有资产；本基线待复验 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/dcache_wrapper/README.md) |
-| `uncache` / `Uncache` | 骨架；合同与环境待实现 | [范围、工作与完成条件](uncache.md) | [实现、用例与命令](../../../testbenches/uncache/README.md) |
+| `duplicated_tag_array` / `DuplicatedTagArray` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/duplicated_tag_array/README.md) |
+| `miss_ready_gen` / `MissReadyGen` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/miss_ready_gen/README.md) |
+| `counter_filter` / `CounterFilter` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/counter_filter/README.md) |
+| `miss_track` / `MissTrack` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/miss_track/README.md) |
+| `load_pipe` / `LoadPipe` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/load_pipe/README.md) |
+| `banked_data_array` / `BankedDataArray` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/banked_data_array/README.md) |
+| `main_pipe` / `MainPipe` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/main_pipe/README.md) |
+| `miss_queue` / `MissQueue` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/miss_queue/README.md) |
+| `probe_queue` / `ProbeQueue` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/probe_queue/README.md) |
+| `writeback_queue` / `WritebackQueue` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/writeback_queue/README.md) |
+| `dcache` / `DCache` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/dcache/README.md) |
+| `dcache_wrapper` / `DCacheWrapper` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/dcache_wrapper/README.md) |
+| `uncache` / `Uncache` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](uncache.md) | [实现、用例与命令](../../../testbenches/uncache/README.md) |
+| `dcache_ecc_detect` / `DCacheEccDetect` | 骨架；合同与环境待实现 | [范围、工作与完成条件](dcache_ecc_detect.md) | [实现、用例与命令](../../../testbenches/dcache_ecc_detect/README.md) |
+| `dcache_ecc_detect_tag` / `DCacheEccDetect_160` | 骨架；合同与环境待实现 | [范围、工作与完成条件](dcache_ecc_detect_tag.md) | [实现、用例与命令](../../../testbenches/dcache_ecc_detect_tag/README.md) |
+| `dcache_ecc_correct` / `DCacheEccCorrect` | 骨架；合同与环境待实现 | [范围、工作与完成条件](dcache_ecc_correct.md) | [实现、用例与命令](../../../testbenches/dcache_ecc_correct/README.md) |
 
 <!-- ucv:work-index:end -->
 
@@ -66,7 +68,7 @@ mixed-native 的 **233 PASS / 3 XFAIL**（`after-full.xml`）不是全工程当�
 | DUT | 测试入口 | 模型/检查器 | 功能点 | 主要证据 |
 |---|---|---|---|---|
 | DuplicatedTagArray | [testbenches/duplicated_tag_array](../../../testbenches/duplicated_tag_array/tests) | `testbenches/duplicated_tag_array/model.py`、`coverage.py` | [DTA-FP-001..008](../design/functional-points-duplicated-tag-array.md) | [报告](evidence/duplicated-tag-array-20261024.md) |
-| CtrlUnit | [testbenches/ctrl_unit](../../../testbenches/ctrl_unit/tests) | `testbenches/ctrl_unit/env/__init__.py`、`coverage.py` | [CU-FP-001..009](../design/functional-points-ctrl-unit.md) | [报告](evidence/ctrl-unit-20261024.md) |
+| CtrlUnit（`public-9b0eeb0a5` 已移除，由 `DCacheEccDetect`/`DCacheEccCorrect` 替代） | 已移除（旧 `testbenches/ctrl_unit`） | 已移除（历史实现） | [CU-FP-001..009（历史）](../design/functional-points-ctrl-unit.md) | [报告（历史）](evidence/ctrl-unit-20261024.md) |
 | MissReadyGen | [testbenches/miss_ready_gen](../../../testbenches/miss_ready_gen/tests) | `testbenches/miss_ready_gen/env/__init__.py`、`coverage.py` | [MRG-FP-001..005](../design/functional-points-miss-ready-gen.md) | [报告](evidence/miss-ready-gen-20261024.md) |
 | CounterFilter | [testbenches/counter_filter](../../../testbenches/counter_filter/tests) | `testbenches/counter_filter/model.py`、`coverage.py` | [CF-FP-001..006](../design/functional-points-counter-filter.md) | [报告](evidence/counter-filter-20261024.md) |
 | MissTrack | [testbenches/miss_track](../../../testbenches/miss_track/tests) | `testbenches/miss_track/model.py`、`coverage.py` | [MT-FP-001..009](../design/functional-points-miss-track.md) | [报告](evidence/miss-track-20261024.md) |

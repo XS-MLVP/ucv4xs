@@ -8,10 +8,6 @@
       "top": "DuplicatedTagArray",
       "export_name": "DuplicatedTagArrayDut"
     },
-    "ctrl_unit": {
-      "top": "CtrlUnit",
-      "export_name": "CtrlUnitDut"
-    },
     "miss_ready_gen": {
       "top": "MissReadyGen",
       "export_name": "MissReadyGenDut"
@@ -59,6 +55,18 @@
     "uncache": {
       "top": "Uncache",
       "export_name": "UncacheDut"
+    },
+    "dcache_ecc_detect": {
+      "top": "DCacheEccDetect",
+      "export_name": "DCacheEccDetectDut"
+    },
+    "dcache_ecc_detect_tag": {
+      "top": "DCacheEccDetect_160",
+      "export_name": "DCacheEccDetectTagDut"
+    },
+    "dcache_ecc_correct": {
+      "top": "DCacheEccCorrect",
+      "export_name": "DCacheEccCorrectDut"
     }
   },
   "pytest_root": ".",

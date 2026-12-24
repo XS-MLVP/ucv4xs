@@ -92,3 +92,63 @@ def test_cross_check_runs_only_when_both_providers_exist(tmp_path, monkeypatch):
                         lambda left, right: checked.append((left, right)))
     sources.obtain_rtl(SimpleNamespace(root=suite.root), suite, 'release')
     assert checked == [(generated, rtl)]
+
+
+def test_repo_default_baseline_has_matching_rtl_release():
+    from ucv.config import Project
+    from ucv.releases import release_spec
+
+    project = Project()
+    baseline = project.baseline(project.config['baseline'])
+    entry = release_spec(project, baseline)
+    assert entry['package'] == f"xiangshan-{baseline['commit'][:9]}-rtl"
+
+
+def test_generate_reports_baseline_firtool_version(tmp_path, monkeypatch):
+    from ucv import host
+
+    suite = suite_for(tmp_path, name='public-custom')
+    suite.baseline['tools'] = {
+        'mill': '0.12.17', 'chisel': '7.16.0-xiangshan-2',
+        'firtool': '1.162.0-param', 'java': '17',
+    }
+    monkeypatch.setattr(sources, 'source', lambda *args: tmp_path / 'src')
+    monkeypatch.setattr(host, 'rtl_generation_available', lambda: True)
+    with pytest.raises(UcvError, match=r'firtool 1\.162\.0-param'):
+        sources.generate(SimpleNamespace(root=suite.root, environment=lambda: {}), suite)
+    monkeypatch.setattr(host, 'rtl_generation_available', lambda: False)
+    with pytest.raises(UcvError, match=r'firtool 1\.162\.0-param'):
+        sources.generate(SimpleNamespace(root=suite.root, environment=lambda: {}), suite)
+
+
+def test_doctor_generate_rejects_mismatched_firtool(tmp_path, monkeypatch):
+    from subprocess import CompletedProcess
+    from ucv import cli
+    from ucv.common import write
+
+    write(tmp_path / 'ucv.json', {
+        'baseline': 'b',
+        'suites': {'demo': 'suites/demo'},
+        'profiles': {'public': ['demo']},
+    })
+    write(tmp_path / 'dependencies/versions.json', {})
+    write(tmp_path / 'baselines/b.json', {
+        'name': 'b', 'repository': 'https://example.test/source.git',
+        'commit': 'b' * 40, 'recursive_submodules': [],
+        'design': {'config': 'DefaultConfig', 'num_cores': 1, 'top': 'top.TopMain'},
+        'patches': [],
+        'tools': {'mill': '0.12.17', 'chisel': '7.16.0-xiangshan-2',
+                  'firtool': '1.162.0-param', 'java': '17'},
+        'firtool_options': [], 'visibility': 'public',
+    })
+    write(tmp_path / 'suites/demo/ucv.json', {
+        'suite': 'demo', 'generation': 'soc',
+        'duts': {'unit': {'top': 'Unit', 'export_name': 'UnitDut'}},
+    })
+    tools = tmp_path / '.tools/bin'
+    tools.mkdir(parents=True)
+    (tools / 'mill').touch()
+    (tools / 'firtool').touch()
+    monkeypatch.setattr(cli, 'execute', lambda *args, **kwargs:
+                        CompletedProcess(args[0], 0, stdout='CIRCT firtool-1.149.0\n'))
+    assert cli.main(['--root', str(tmp_path), 'doctor', 'demo', '--stage', 'generate']) == 1

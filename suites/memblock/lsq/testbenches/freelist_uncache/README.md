@@ -6,15 +6,15 @@
 
 | DUT 键 | RTL top | Python 导出名 |
 |---|---|---|
-| `freelist_uncache` | `FreeList_3` | `FreeListUncacheDut` |
+| `freelist_uncache` | `BitMapFreeList_3` | `FreeListUncacheDut` |
 
 ## 工作入口
 
 - 设计规格：[docs/spec/design/contracts/freelist.md](../../docs/spec/design/contracts/freelist.md) · [docs/spec/design/README.md](../../docs/spec/design/README.md)
-- 验证合同与计划：[docs/spec/verification/README.md](../../docs/spec/verification/README.md) · [docs/spec/verification/plan.md](../../docs/spec/verification/plan.md) · [testbenches/lsq_wrapper/coverage/function_points.py](../lsq_wrapper/coverage/function_points.py)
-- 公开环境：[testbenches/freelist_uncache/env/__init__.py](env/__init__.py)
-- 用例与自检：[testbenches/freelist_uncache/tests](tests) · [testbenches/freelist_uncache/tests/test_basic.py](tests/test_basic.py) · [testbenches/freelist_uncache/tests/test_returns.py](tests/test_returns.py)
-- 实现职责：[testbenches/freelist_uncache/transactions.py](transactions.py) · [testbenches/freelist_uncache/model.py](model.py) · [testbenches/freelist_uncache/checker.py](checker.py) · [testbenches/freelist_uncache/coverage.py](coverage.py)
+- 验证合同与计划：[docs/spec/verification/README.md](../../docs/spec/verification/README.md) · [docs/spec/verification/plan.md](../../docs/spec/verification/plan.md)
+- 公开环境：[testbenches/freelist_uncache/env.py](env.py)
+- 用例与自检：[testbenches/freelist_uncache/tests](tests)
+- 实现职责：[testbenches/freelist_uncache/transactions.py](transactions.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info lsq --dut freelist_uncache
 ./scripts/ucv run lsq --dut freelist_uncache --collect-only --workers 1
-./scripts/ucv run lsq --dut freelist_uncache --workers 1 -- 'testbenches/freelist_uncache/tests/test_basic.py::test_initial_pool_and_single_allocations[freelist_uncache]'
+./scripts/ucv run lsq --dut freelist_uncache --workers 1 -- testbenches/freelist_uncache/tests/test_freelist_uncache_smoke.py::test_smoke
 ./scripts/ucv report
 ```
 

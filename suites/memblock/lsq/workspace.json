@@ -4,172 +4,156 @@
   "loader": "testbenches/shared/env/dut.py",
   "duts": {
     "freelist_rar": {
+      "testbench": "freelist_rar",
+      "module_id": "M-c9f8768d5518",
       "design_spec": [
         "docs/spec/design/contracts/freelist.md",
         "docs/spec/design/README.md"
       ],
       "verification_spec": [
         "docs/spec/verification/README.md",
-        "docs/spec/verification/plan.md",
-        "testbenches/lsq_wrapper/coverage/function_points.py"
+        "docs/spec/verification/plan.md"
       ],
-      "environment": "testbenches/freelist_rar/env/__init__.py",
+      "environment": "testbenches/freelist_rar/env.py",
       "chisel": [
         "src/main/scala/xiangshan/mem/lsqueue/FreeList.scala",
         "src/main/scala/xiangshan/mem/lsqueue/LoadQueueRAR.scala"
       ],
       "tests": [
-        "testbenches/freelist_rar/tests",
-        "testbenches/freelist_rar/tests/test_basic.py",
-        "testbenches/freelist_rar/tests/test_returns.py"
+        "testbenches/freelist_rar/tests"
       ],
-      "testbench": "freelist_rar",
+      "smoke": "testbenches/freelist_rar/tests/test_freelist_rar_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
-        "observed_top": "FreeList",
-        "verification_state": "existing-unrevalidated",
+        "observed_baseline": "public-9b0eeb0a5",
+        "observed_top": "BitMapFreeList",
+        "verification_state": "scaffold",
         "availability": "present",
-        "sample_instance": "XSTop.core_with_l2.core.memBlock.inner_lsq.loadQueue.loadQueueRAR.freeList",
+        "sample_instance": "XSTop.core_with_l2.core.memBlock.inner_lsq.loadQueue.loadQueueRAR.LoadQueueRARFreelist",
         "direct_parents": [
           {
             "parent": "LoadQueueRAR",
-            "instance": "freeList",
-            "line": 12757
+            "instance": "LoadQueueRARFreelist"
           }
         ],
         "declaration": {
           "path": "src/main/scala/xiangshan/mem/lsqueue/FreeList.scala",
-          "line": 25
+          "line": 24
         }
-      },
-      "module_id": "M-74c5502fcebf",
-      "smoke": "testbenches/freelist_rar/tests/test_basic.py::test_initial_pool_and_single_allocations[freelist_rar]"
+      }
     },
     "freelist_raw": {
+      "testbench": "freelist_raw",
+      "module_id": "M-c9f8768d5518",
       "design_spec": [
         "docs/spec/design/contracts/freelist.md",
         "docs/spec/design/README.md"
       ],
       "verification_spec": [
         "docs/spec/verification/README.md",
-        "docs/spec/verification/plan.md",
-        "testbenches/lsq_wrapper/coverage/function_points.py"
+        "docs/spec/verification/plan.md"
       ],
-      "environment": "testbenches/freelist_raw/env/__init__.py",
+      "environment": "testbenches/freelist_raw/env.py",
       "chisel": [
         "src/main/scala/xiangshan/mem/lsqueue/FreeList.scala",
         "src/main/scala/xiangshan/mem/lsqueue/LoadQueueRAW.scala"
       ],
       "tests": [
-        "testbenches/freelist_raw/tests",
-        "testbenches/freelist_raw/tests/test_basic.py",
-        "testbenches/freelist_raw/tests/test_returns.py"
+        "testbenches/freelist_raw/tests"
       ],
-      "testbench": "freelist_raw",
+      "smoke": "testbenches/freelist_raw/tests/test_freelist_raw_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
-        "observed_top": "FreeList_1",
-        "verification_state": "existing-unrevalidated",
+        "observed_baseline": "public-9b0eeb0a5",
+        "observed_top": "BitMapFreeList_1",
+        "verification_state": "scaffold",
         "availability": "present",
-        "sample_instance": "XSTop.core_with_l2.core.memBlock.inner_lsq.loadQueue.loadQueueRAW.freeList",
+        "sample_instance": "XSTop.core_with_l2.core.memBlock.inner_lsq.loadQueue.loadQueueRAW.LoadQueueRAWFreelist",
         "direct_parents": [
           {
             "parent": "LoadQueueRAW",
-            "instance": "freeList",
-            "line": 20796
+            "instance": "LoadQueueRAWFreelist"
           }
         ],
         "declaration": {
           "path": "src/main/scala/xiangshan/mem/lsqueue/FreeList.scala",
-          "line": 25
+          "line": 24
         }
-      },
-      "module_id": "M-74c5502fcebf",
-      "smoke": "testbenches/freelist_raw/tests/test_basic.py::test_initial_pool_and_single_allocations[freelist_raw]"
+      }
     },
     "freelist_replay": {
+      "testbench": "freelist_replay",
+      "module_id": "M-c9f8768d5518",
       "design_spec": [
         "docs/spec/design/contracts/freelist.md",
         "docs/spec/design/README.md"
       ],
       "verification_spec": [
         "docs/spec/verification/README.md",
-        "docs/spec/verification/plan.md",
-        "testbenches/lsq_wrapper/coverage/function_points.py"
+        "docs/spec/verification/plan.md"
       ],
-      "environment": "testbenches/freelist_replay/env/__init__.py",
+      "environment": "testbenches/freelist_replay/env.py",
       "chisel": [
         "src/main/scala/xiangshan/mem/lsqueue/FreeList.scala",
         "src/main/scala/xiangshan/mem/lsqueue/LoadQueueReplay.scala"
       ],
       "tests": [
-        "testbenches/freelist_replay/tests",
-        "testbenches/freelist_replay/tests/test_basic.py",
-        "testbenches/freelist_replay/tests/test_returns.py"
+        "testbenches/freelist_replay/tests"
       ],
-      "testbench": "freelist_replay",
+      "smoke": "testbenches/freelist_replay/tests/test_freelist_replay_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
-        "observed_top": "FreeList_2",
-        "verification_state": "existing-unrevalidated",
+        "observed_baseline": "public-9b0eeb0a5",
+        "observed_top": "BitMapFreeList_2",
+        "verification_state": "scaffold",
         "availability": "present",
-        "sample_instance": "XSTop.core_with_l2.core.memBlock.inner_lsq.loadQueue.loadQueueReplay.freeList",
+        "sample_instance": "XSTop.core_with_l2.core.memBlock.inner_lsq.loadQueue.loadQueueReplay.LoadQueueReplayFreelist",
         "direct_parents": [
           {
             "parent": "LoadQueueReplay",
-            "instance": "freeList",
-            "line": 66897
+            "instance": "LoadQueueReplayFreelist"
           }
         ],
         "declaration": {
           "path": "src/main/scala/xiangshan/mem/lsqueue/FreeList.scala",
-          "line": 25
+          "line": 24
         }
-      },
-      "module_id": "M-74c5502fcebf",
-      "smoke": "testbenches/freelist_replay/tests/test_basic.py::test_initial_pool_and_single_allocations[freelist_replay]"
+      }
     },
     "freelist_uncache": {
+      "testbench": "freelist_uncache",
+      "module_id": "M-c9f8768d5518",
       "design_spec": [
         "docs/spec/design/contracts/freelist.md",
         "docs/spec/design/README.md"
       ],
       "verification_spec": [
         "docs/spec/verification/README.md",
-        "docs/spec/verification/plan.md",
-        "testbenches/lsq_wrapper/coverage/function_points.py"
+        "docs/spec/verification/plan.md"
       ],
-      "environment": "testbenches/freelist_uncache/env/__init__.py",
+      "environment": "testbenches/freelist_uncache/env.py",
       "chisel": [
         "src/main/scala/xiangshan/mem/lsqueue/FreeList.scala",
         "src/main/scala/xiangshan/mem/lsqueue/LoadQueueUncache.scala"
       ],
       "tests": [
-        "testbenches/freelist_uncache/tests",
-        "testbenches/freelist_uncache/tests/test_basic.py",
-        "testbenches/freelist_uncache/tests/test_returns.py"
+        "testbenches/freelist_uncache/tests"
       ],
-      "testbench": "freelist_uncache",
+      "smoke": "testbenches/freelist_uncache/tests/test_freelist_uncache_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
-        "observed_top": "FreeList_3",
-        "verification_state": "existing-unrevalidated",
+        "observed_baseline": "public-9b0eeb0a5",
+        "observed_top": "BitMapFreeList_3",
+        "verification_state": "scaffold",
         "availability": "present",
-        "sample_instance": "XSTop.core_with_l2.core.memBlock.inner_lsq.loadQueue.uncacheBuffer.freeList",
+        "sample_instance": "XSTop.core_with_l2.core.memBlock.inner_lsq.loadQueue.uncacheBuffer.LoadQueueUncacheFreelist",
         "direct_parents": [
           {
             "parent": "LoadQueueUncache",
-            "instance": "freeList",
-            "line": 6646
+            "instance": "LoadQueueUncacheFreelist"
           }
         ],
         "declaration": {
           "path": "src/main/scala/xiangshan/mem/lsqueue/FreeList.scala",
-          "line": 25
+          "line": 24
         }
-      },
-      "module_id": "M-74c5502fcebf",
-      "smoke": "testbenches/freelist_uncache/tests/test_basic.py::test_initial_pool_and_single_allocations[freelist_uncache]"
+      }
     },
     "cam_rar": {
       "design_spec": [

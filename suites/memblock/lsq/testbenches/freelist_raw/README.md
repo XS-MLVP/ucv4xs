@@ -6,15 +6,15 @@
 
 | DUT 键 | RTL top | Python 导出名 |
 |---|---|---|
-| `freelist_raw` | `FreeList_1` | `FreeListRawDut` |
+| `freelist_raw` | `BitMapFreeList_1` | `FreeListRawDut` |
 
 ## 工作入口
 
 - 设计规格：[docs/spec/design/contracts/freelist.md](../../docs/spec/design/contracts/freelist.md) · [docs/spec/design/README.md](../../docs/spec/design/README.md)
-- 验证合同与计划：[docs/spec/verification/README.md](../../docs/spec/verification/README.md) · [docs/spec/verification/plan.md](../../docs/spec/verification/plan.md) · [testbenches/lsq_wrapper/coverage/function_points.py](../lsq_wrapper/coverage/function_points.py)
-- 公开环境：[testbenches/freelist_raw/env/__init__.py](env/__init__.py)
-- 用例与自检：[testbenches/freelist_raw/tests](tests) · [testbenches/freelist_raw/tests/test_basic.py](tests/test_basic.py) · [testbenches/freelist_raw/tests/test_returns.py](tests/test_returns.py)
-- 实现职责：[testbenches/freelist_raw/transactions.py](transactions.py) · [testbenches/freelist_raw/model.py](model.py) · [testbenches/freelist_raw/checker.py](checker.py) · [testbenches/freelist_raw/coverage.py](coverage.py)
+- 验证合同与计划：[docs/spec/verification/README.md](../../docs/spec/verification/README.md) · [docs/spec/verification/plan.md](../../docs/spec/verification/plan.md)
+- 公开环境：[testbenches/freelist_raw/env.py](env.py)
+- 用例与自检：[testbenches/freelist_raw/tests](tests)
+- 实现职责：[testbenches/freelist_raw/transactions.py](transactions.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info lsq --dut freelist_raw
 ./scripts/ucv run lsq --dut freelist_raw --collect-only --workers 1
-./scripts/ucv run lsq --dut freelist_raw --workers 1 -- 'testbenches/freelist_raw/tests/test_basic.py::test_initial_pool_and_single_allocations[freelist_raw]'
+./scripts/ucv run lsq --dut freelist_raw --workers 1 -- testbenches/freelist_raw/tests/test_freelist_raw_smoke.py::test_smoke
 ./scripts/ucv report
 ```
 

@@ -17,7 +17,9 @@
 | DUT 键 | 顶层 | 层次 | 设计要求入口 |
 |---|---|---|---|
 | `duplicated_tag_array` | DuplicatedTagArray | 叶（标签） | [DTA 功能点](functional-points-duplicated-tag-array.md) |
-| `ctrl_unit` | CtrlUnit | 叶（控制寄存器/伪错误注入） | [CU 功能点](functional-points-ctrl-unit.md) |
+| `dcache_ecc_detect` | DCacheEccDetect | 叶（数据 ECC 检测） | [骨架设计说明](dcache_ecc_detect.md)（替代已删 `CtrlUnit`） |
+| `dcache_ecc_detect_tag` | DCacheEccDetect_160 | 叶（标签 ECC 检测） | [骨架设计说明](dcache_ecc_detect_tag.md)（替代已删 `CtrlUnit`） |
+| `dcache_ecc_correct` | DCacheEccCorrect | 叶（ECC 纠错器） | [骨架设计说明](dcache_ecc_correct.md)（替代已删 `CtrlUnit`） |
 | `miss_ready_gen` | MissReadyGen | 叶（miss 请求直通） | [MRG 功能点](functional-points-miss-ready-gen.md) |
 | `counter_filter` | CounterFilter | 叶（预取过滤 FIFO） | [CF 功能点](functional-points-counter-filter.md) |
 | `miss_track` | MissTrack | 中（推测 miss 历史） | [MT 功能点](functional-points-miss-track.md) |

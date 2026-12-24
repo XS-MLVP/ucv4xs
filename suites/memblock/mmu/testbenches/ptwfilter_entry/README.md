@@ -6,7 +6,7 @@
 
 | DUT 键 | RTL top | Python 导出名 |
 |---|---|---|
-| `ptwfilter_entry` | `PTWFilterEntry` | `PtwfilterEntryDut` |
+| `ptwfilter_entry` | `PTWFilterEntry_1` | `PtwfilterEntryDut` |
 
 ## 工作入口
 

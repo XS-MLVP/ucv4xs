@@ -63,14 +63,16 @@ native缓存身份自动与旧版分离，已有旧链接不手工切换；执�
 
 基线完整定义包含源码 URL、40 位 commit、递归子模块 gitlink、设计配置、Chisel 参数、firtool 参数、Mill/Chisel/firtool/Java 版本和带 SHA-256 的补丁列表。设计补丁必须列入命名基线。生成参数以该完整清单为准；通用工具不为某个 DUT 隐式增加生成入口或私有参数。
 
-**配置示例：本仓库公开基线。** 使用原 Makefile 的发布参数：DefaultConfig、单核、`--fpga-platform --reset-gen --issue E.b --llc OpenLLC`、firtool 1.149.0 的发布优化、关闭 layer specialization。直接调用 `top.TopMain`；生成 RTL 的硬件逻辑保持原样。BPU 等工程从完整整芯片产物提取闭包，UT 绑定以优化后的实际端口为准；旧用例的接口差异在验证侧处理。历史 BPU 独立入口保存在 `docs/history/bpu/BpuVerifyMain.original.scala`，原工作区修改及补丁记录也在该历史目录，均不参与默认构建。
+**配置示例：本仓库公开基线。** 使用原 Makefile 的发布参数：DefaultConfig、单核、`--fpga-platform --reset-gen --issue E.b --llc OpenLLC`、关闭 layer specialization 的 release 优化（当前 `public-9b0eeb0a5` 使用 upstream `chisel 7.16.0-xiangshan-2`、`firtool 1.162.0-param`、`mill_target=xiangshan[].runMain`；早期 `public-e716c7658` 等基线使用 `chisel 7.13.0`、`firtool 1.149.0`）。直接调用 `top.TopMain`；生成 RTL 的硬件逻辑保持原样。BPU 等工程从完整整芯片产物提取闭包，UT 绑定以优化后的实际端口为准；旧用例的接口差异在验证侧处理。历史 BPU 独立入口保存在 `docs/history/bpu/BpuVerifyMain.original.scala`，原工作区修改及补丁记录也在该历史目录，均不参与默认构建。
 
 **配置示例：本仓库 internal 基线。** 按原 `build/time.log` 中的命令使用 `xiangshan.test.runMain top.XiangShanSim`、DefaultConfig、单核、`--enable-difftest` 和启用的 layer specialization。此配置保留 VAGQ 的断言层输入与 difftest 元数据端口，独立记录在 internal 命名基线中。
 
 `prepare` 默认复用核验过的完整本机生成，否则获取 `baselines/rtl-releases.json` 锁定的
-release；无匹配附件时明确报错。当前 `public-e716c7658` 与 `public-a0c2a26cb` 都已登记
-release，因此默认路线不依赖 Java 17。`--rtl-source source` 才校验完整递归源码并启动
-本机生成；两种来源同时存在时会交叉核对实际 RTL 字节。
+release；无匹配附件时明确报错。当前 `public-9b0eeb0a5`、`public-e716c7658` 与
+`public-a0c2a26cb` 都已登记 release，因此默认路线不依赖 Java 17。`--rtl-source source`
+才校验完整递归源码并启动本机生成（`public-9b0eeb0a5` 要求的 `firtool 1.162.0-param`
+不由 `setup --profile full` 自动下载，需通过 `.ucv/local.json` 的 `firtool` 提供）；
+两种来源同时存在时会交叉核对实际 RTL 字节。
 `--source-only` 单独准备源码。两种 RTL 来源均按实例关系提取最小闭包，遇到缺失或重名模块
 即报错，复制前后字节保持一致。真实 top 与导出名记录在工程 `ucv.json`。
 导入收据、完整基线绑定及缓存版本见[工作空间参考](reference/workspace.md)。

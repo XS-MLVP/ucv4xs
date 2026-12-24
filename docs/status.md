@@ -1,8 +1,13 @@
 # 验证工作组织与当前状态
 
-更新于 **2026-11-20**。当前登记 **29 suite / 336 DUT / 336 独立 testbench 实现包**。
-公开工程继承 `public-e716c7658 / DefaultConfig`；VAGQ 使用外部
-`internal-d4566d58a / DefaultConfig`。有效基线、数量与选择范围以 `ucv list/info` 为准。
+更新于 **2026-12-24**。当前登记 **29 suite / 338 DUT / 338 独立 testbench 实现包**，
+[模块目录](modules.json)共 **360 条身份记录**（347 公开、13 internal；4 个旧记录标 `replaced`
+保留历史，新增 6 个 ID）。公开根默认基线已切换为 `public-9b0eeb0a5 / DefaultConfig`（对应最新
+RTL release `xiangshan-9b0eeb0a5`）；VAGQ 仍使用外部 `internal-d4566d58a / DefaultConfig`。
+有效基线、数量与选择范围以 `ucv list/info` 为准。已处理 `dcache/ctrl_unit` →
+`dcache_ecc_{detect,detect_tag,correct}`、`lsq/freelist_*` → `BitMapFreeList*`、
+`l2/bus_error_unit` → `reri_error_adapter` 与 `mmu/ptwfilter_entry` → `PTWFilterEntry_1`
+的绑定与骨架替换；其余在场 DUT 的接口/语义适配与硬件回归尚未执行，以下各节保留各自基线和日期。
 
 ## 当前结构与入口
 
