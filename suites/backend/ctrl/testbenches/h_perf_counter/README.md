@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info ctrl --dut h_perf_counter
 ./scripts/ucv run ctrl --dut h_perf_counter --collect-only --workers 1
-./scripts/ucv run ctrl --dut h_perf_counter --workers 1 -- testbenches/h_perf_counter/tests/test_h_perf_counter_smoke.py::test_smoke
+./scripts/ucv run ctrl --dut h_perf_counter --workers 1 -- testbenches/h_perf_counter/tests/test_h_perf_counter_smoke.py
 ./scripts/ucv report
 ```
 

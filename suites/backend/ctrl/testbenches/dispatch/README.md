@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/dispatch.md](../../docs/spec/design/dispatch.md)
 - 验证合同与计划：[docs/spec/verification/dispatch.md](../../docs/spec/verification/dispatch.md)
-- 公开环境：[testbenches/dispatch/env.py](env.py)
+- 公开环境：[testbenches/dispatch/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/dispatch/tests](tests)
-- 实现职责：[testbenches/dispatch/transactions.py](transactions.py)
+- 实现职责：[testbenches/dispatch/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info ctrl --dut dispatch
 ./scripts/ucv run ctrl --dut dispatch --collect-only --workers 1
-./scripts/ucv run ctrl --dut dispatch --workers 1 -- testbenches/dispatch/tests/test_dispatch_smoke.py::test_smoke
+./scripts/ucv run ctrl --dut dispatch --workers 1 -- testbenches/dispatch/tests/test_dispatch_fixture_smoke.py
 ./scripts/ucv report
 ```
 

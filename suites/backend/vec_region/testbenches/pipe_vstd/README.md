@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/pipe_vstd.md](../../docs/spec/design/pipe_vstd.md)
 - 验证合同与计划：[docs/spec/verification/pipe_vstd.md](../../docs/spec/verification/pipe_vstd.md)
-- 公开环境：[testbenches/pipe_vstd/env.py](env.py)
+- 公开环境：[testbenches/pipe_vstd/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/pipe_vstd/tests](tests)
-- 实现职责：[testbenches/pipe_vstd/transactions.py](transactions.py)
+- 实现职责：[testbenches/pipe_vstd/transactions.py](transactions.py) · [testbenches/pipe_vstd/model.py](model.py) · [testbenches/pipe_vstd/checker.py](checker.py) · [testbenches/pipe_vstd/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info vec_region --dut pipe_vstd
 ./scripts/ucv run vec_region --dut pipe_vstd --collect-only --workers 1
-./scripts/ucv run vec_region --dut pipe_vstd --workers 1 -- testbenches/pipe_vstd/tests/test_pipe_vstd_smoke.py::test_smoke
+./scripts/ucv run vec_region --dut pipe_vstd --workers 1 -- testbenches/pipe_vstd/tests/test_pipe_vstd_api_contract.py
 ./scripts/ucv report
 ```
 

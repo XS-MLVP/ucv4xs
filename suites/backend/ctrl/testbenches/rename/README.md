@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/rename.md](../../docs/spec/design/rename.md)
 - 验证合同与计划：[docs/spec/verification/rename.md](../../docs/spec/verification/rename.md)
-- 公开环境：[testbenches/rename/env.py](env.py)
+- 公开环境：[testbenches/rename/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/rename/tests](tests)
-- 实现职责：[testbenches/rename/transactions.py](transactions.py)
+- 实现职责：[testbenches/rename/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info ctrl --dut rename
 ./scripts/ucv run ctrl --dut rename --collect-only --workers 1
-./scripts/ucv run ctrl --dut rename --workers 1 -- testbenches/rename/tests/test_rename_smoke.py::test_smoke
+./scripts/ucv run ctrl --dut rename --workers 1 -- testbenches/rename/tests/test_rename_basic_api_functional.py
 ./scripts/ucv report
 ```
 

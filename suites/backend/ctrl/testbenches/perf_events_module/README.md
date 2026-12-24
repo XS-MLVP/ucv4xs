@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info ctrl --dut perf_events_module
 ./scripts/ucv run ctrl --dut perf_events_module --collect-only --workers 1
-./scripts/ucv run ctrl --dut perf_events_module --workers 1 -- testbenches/perf_events_module/tests/test_perf_events_module_smoke.py::test_smoke
+./scripts/ucv run ctrl --dut perf_events_module --workers 1 -- testbenches/perf_events_module/tests/test_perf_events_module_smoke.py
 ./scripts/ucv report
 ```
 

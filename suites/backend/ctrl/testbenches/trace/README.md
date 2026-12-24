@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/trace.md](../../docs/spec/design/trace.md)
 - 验证合同与计划：[docs/spec/verification/trace.md](../../docs/spec/verification/trace.md)
-- 公开环境：[testbenches/trace/env.py](env.py)
+- 公开环境：[testbenches/trace/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/trace/tests](tests)
-- 实现职责：[testbenches/trace/transactions.py](transactions.py)
+- 实现职责：[testbenches/trace/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info ctrl --dut trace
 ./scripts/ucv run ctrl --dut trace --collect-only --workers 1
-./scripts/ucv run ctrl --dut trace --workers 1 -- testbenches/trace/tests/test_trace_smoke.py::test_smoke
+./scripts/ucv run ctrl --dut trace --workers 1 -- testbenches/trace/tests/test_trace_native_dut_smoke.py
 ./scripts/ucv report
 ```
 

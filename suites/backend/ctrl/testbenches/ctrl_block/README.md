@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info ctrl --dut ctrl_block
 ./scripts/ucv run ctrl --dut ctrl_block --collect-only --workers 1
-./scripts/ucv run ctrl --dut ctrl_block --workers 1 -- testbenches/ctrl_block/tests/test_ctrl_block_smoke.py::test_smoke
+./scripts/ucv run ctrl --dut ctrl_block --workers 1 -- testbenches/ctrl_block/tests/test_ctrl_block_smoke.py
 ./scripts/ucv report
 ```
 

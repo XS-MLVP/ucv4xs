@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info vec_region --dut pipe_vialu_vimac_vmove_vfcvt_vfmac
 ./scripts/ucv run vec_region --dut pipe_vialu_vimac_vmove_vfcvt_vfmac --collect-only --workers 1
-./scripts/ucv run vec_region --dut pipe_vialu_vimac_vmove_vfcvt_vfmac --workers 1 -- testbenches/pipe_vialu_vimac_vmove_vfcvt_vfmac/tests/test_pipe_vialu_vimac_vmove_vfcvt_vfmac_smoke.py::test_smoke
+./scripts/ucv run vec_region --dut pipe_vialu_vimac_vmove_vfcvt_vfmac --workers 1 -- testbenches/pipe_vialu_vimac_vmove_vfcvt_vfmac/tests/test_pipe_vialu_vimac_vmove_vfcvt_vfmac_smoke.py
 ./scripts/ucv report
 ```
 

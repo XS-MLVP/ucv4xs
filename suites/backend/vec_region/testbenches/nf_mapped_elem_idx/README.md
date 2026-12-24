@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info vec_region --dut nf_mapped_elem_idx
 ./scripts/ucv run vec_region --dut nf_mapped_elem_idx --collect-only --workers 1
-./scripts/ucv run vec_region --dut nf_mapped_elem_idx --workers 1 -- testbenches/nf_mapped_elem_idx/tests/test_nf_mapped_elem_idx_smoke.py::test_smoke
+./scripts/ucv run vec_region --dut nf_mapped_elem_idx --workers 1 -- testbenches/nf_mapped_elem_idx/tests/test_nf_mapped_elem_idx_smoke.py
 ./scripts/ucv report
 ```
 

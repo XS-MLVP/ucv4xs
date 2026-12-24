@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info ctrl --dut backend
 ./scripts/ucv run ctrl --dut backend --collect-only --workers 1
-./scripts/ucv run ctrl --dut backend --workers 1 -- testbenches/backend/tests/test_backend_smoke.py::test_smoke
+./scripts/ucv run ctrl --dut backend --workers 1 -- testbenches/backend/tests/test_backend_smoke.py
 ./scripts/ucv report
 ```
 

@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info ctrl --dut top_down_gen
 ./scripts/ucv run ctrl --dut top_down_gen --collect-only --workers 1
-./scripts/ucv run ctrl --dut top_down_gen --workers 1 -- testbenches/top_down_gen/tests/test_top_down_gen_smoke.py::test_smoke
+./scripts/ucv run ctrl --dut top_down_gen --workers 1 -- testbenches/top_down_gen/tests/test_top_down_gen_smoke.py
 ./scripts/ucv report
 ```
 

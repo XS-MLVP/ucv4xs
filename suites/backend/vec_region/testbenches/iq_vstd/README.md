@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/iq_vstd.md](../../docs/spec/design/iq_vstd.md)
 - 验证合同与计划：[docs/spec/verification/iq_vstd.md](../../docs/spec/verification/iq_vstd.md)
-- 公开环境：[testbenches/iq_vstd/env.py](env.py)
+- 公开环境：[testbenches/iq_vstd/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/iq_vstd/tests](tests)
-- 实现职责：[testbenches/iq_vstd/transactions.py](transactions.py)
+- 实现职责：[testbenches/iq_vstd/transactions.py](transactions.py) · [testbenches/iq_vstd/checker.py](checker.py) · [testbenches/iq_vstd/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info vec_region --dut iq_vstd
 ./scripts/ucv run vec_region --dut iq_vstd --collect-only --workers 1
-./scripts/ucv run vec_region --dut iq_vstd --workers 1 -- testbenches/iq_vstd/tests/test_iq_vstd_smoke.py::test_smoke
+./scripts/ucv run vec_region --dut iq_vstd --workers 1 -- testbenches/iq_vstd/tests/test_iq_vstd_basic_api_functional.py
 ./scripts/ucv report
 ```
 

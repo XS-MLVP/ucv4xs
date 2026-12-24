@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/wb_data_path.md](../../docs/spec/design/wb_data_path.md)
 - 验证合同与计划：[docs/spec/verification/wb_data_path.md](../../docs/spec/verification/wb_data_path.md)
-- 公开环境：[testbenches/wb_data_path/env.py](env.py)
+- 公开环境：[testbenches/wb_data_path/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/wb_data_path/tests](tests)
-- 实现职责：[testbenches/wb_data_path/transactions.py](transactions.py)
+- 实现职责：[testbenches/wb_data_path/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info vec_region --dut wb_data_path
 ./scripts/ucv run vec_region --dut wb_data_path --collect-only --workers 1
-./scripts/ucv run vec_region --dut wb_data_path --workers 1 -- testbenches/wb_data_path/tests/test_wb_data_path_smoke.py::test_smoke
+./scripts/ucv run vec_region --dut wb_data_path --workers 1 -- testbenches/wb_data_path/tests/test_wb_data_path_basic_api.py
 ./scripts/ucv report
 ```
 
