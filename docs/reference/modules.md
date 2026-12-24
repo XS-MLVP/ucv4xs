@@ -123,8 +123,8 @@ transition 的 kind 为 `inlined / split / merged / replaced / retired / active`
 |---|---|
 | `module_id / scope / name / parent_id` | 持久身份与当前管理树；名称、父级可变化 |
 | `aliases` | 改名前的历史名称，更新时保留 |
-| `lifecycle / history` | 管理生命周期及有原因/证据/基线的变化；旧 ID 不删除或复用 |
-| `observations` | 按更新顺序追加的版本绑定，最后一条为本次观察；旧版本原样保留 |
+| `lifecycle / history` | 管理生命周期及有原因/证据/基线的结构或身份变化（不内嵌重复 `before` 快照，常规基线/行号切换不刷屏）；旧 ID 不删除或复用 |
+| `observations` | 保存当前基线观察（仅在 `unobserved` 时保留上一条已知绑定，完整历史观察由 Git 追溯） |
 | `references` | 规格/资料入口；详细进展仍维护在其所属正文 |
 | `tracking` | 可选人工关联信息，例如外部 recordId、任务链接；工具增量更新原样保留 |
 

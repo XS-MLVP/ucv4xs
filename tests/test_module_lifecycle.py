@@ -126,7 +126,8 @@ def test_rename_and_source_move_keep_identity_history_and_manual_tracking(projec
     assert new['aliases'] == ['QueueV0', 'CommitQueue']
     assert new['tracking'] == old['tracking']
     assert new['history'][:len(old['history'])] == old['history']
-    assert new['observations'][:-1] == old['observations']
+    assert 'before' not in new['history'][-1]
+    assert len(new['observations']) == 1
     latest = new['observations'][-1]
     assert latest['baseline'] == 'new'
     assert latest['baseline_sha256'] == digest(project.baseline('new'))
@@ -559,3 +560,22 @@ def test_baseline_manifest_change_after_diff_is_rejected_without_writing(project
     with pytest.raises(UcvError, match='observation baseline hash mismatch'):
         modules.apply(project, observations, None, report['plan_sha256'])
     assert path.read_bytes() == before
+
+
+def test_routine_baseline_bump_replaces_observation_without_history_bloat(project, catalog):
+    queue = observed_module('queue', 'CommitQueue', mid='M-queue', parent='front')
+    queue['source'] = {'path': 'src/CommitQueue.scala', 'line': 43}
+    observations = snapshot(
+        project,
+        observed_module('front', 'Frontend', mid='M-front'),
+        queue,
+        observed_module('back', 'Backend', mid='M-back'),
+    )
+    report, updated = modules.reconcile(project, catalog, observations)
+    assert report['status'] == 'READY'
+    old, new = by_id(catalog)['M-queue'], by_id(updated)['M-queue']
+    assert len(new['observations']) == 1
+    assert new['observations'][-1]['baseline'] == 'new'
+    assert new['observations'][-1]['source'] == {'path': 'src/CommitQueue.scala', 'line': 43}
+    assert new['history'] == old['history']
+    assert new['tracking'] == old['tracking']
