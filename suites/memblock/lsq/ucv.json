@@ -5,19 +5,19 @@
   "closure": "module-dependencies",
   "duts": {
     "freelist_rar": {
-      "top": "FreeList",
+      "top": "BitMapFreeList",
       "export_name": "FreeListRarDut"
     },
     "freelist_raw": {
-      "top": "FreeList_1",
+      "top": "BitMapFreeList_1",
       "export_name": "FreeListRawDut"
     },
     "freelist_replay": {
-      "top": "FreeList_2",
+      "top": "BitMapFreeList_2",
       "export_name": "FreeListReplayDut"
     },
     "freelist_uncache": {
-      "top": "FreeList_3",
+      "top": "BitMapFreeList_3",
       "export_name": "FreeListUncacheDut"
     },
     "cam_rar": {

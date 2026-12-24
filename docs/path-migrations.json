@@ -1761,6 +1761,12 @@
     "suites/vector/vagq/pipeline/driver.py": "suites/vector/vagq/testbenches/pipeline/env/driver.py",
     "suites/vector/vagq/pipeline/specs.py": "suites/vector/vagq/testbenches/pipeline/env/specs.py",
     "suites/vector/vagq/tests/pipeline": "suites/vector/vagq/testbenches/pipeline/tests",
-    "suites/vector/vagq/modules/pipeline": "suites/vector/vagq/testbenches/pipeline"
+    "suites/vector/vagq/modules/pipeline": "suites/vector/vagq/testbenches/pipeline",
+    "suites/cache/l2/testbenches/bus_error_unit/README.md": "suites/cache/l2/testbenches/reri_error_adapter/README.md",
+    "suites/memblock/dcache/testbenches/ctrl_unit/README.md": [
+      "suites/memblock/dcache/testbenches/dcache_ecc_detect/README.md",
+      "suites/memblock/dcache/testbenches/dcache_ecc_detect_tag/README.md",
+      "suites/memblock/dcache/testbenches/dcache_ecc_correct/README.md"
+    ]
   }
 }

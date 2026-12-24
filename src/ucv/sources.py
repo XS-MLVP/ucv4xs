@@ -3,7 +3,6 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from . import host
 from .common import UcvError, digest, execute, file_hash, lock, now, read, write
-from .host import FIRTOOL_VERSION
 
 def git(path, *args):
     return execute(['git','-C',path,*args]).stdout.strip()
@@ -138,12 +137,18 @@ def generate(project, suite):
         mill = project.root/'.tools/bin/mill'
         firtool = project.root/'.tools/bin/firtool'
         if not mill.is_file() or not firtool.is_file():
+            expected_firtool = baseline['tools']['firtool']
             if not host.rtl_generation_available():
                 raise UcvError(
-                    f'RTL generation needs firtool {FIRTOOL_VERSION}, which CIRCT does not '
+                    f'RTL generation needs firtool {expected_firtool}, which CIRCT does not '
                     f'publish for {host.describe()}; take RTL from a released package '
                     f'(.cache/releases via baselines/rtl-releases.json) or supply one '
                     f'through local.json firtool')
+            if expected_firtool != host.FIRTOOL_VERSION and not firtool.is_file():
+                raise UcvError(
+                    f'RTL generation needs firtool {expected_firtool}, which setup --profile full '
+                    f'does not download (pinned CIRCT version is {host.FIRTOOL_VERSION}); '
+                    f'take RTL from a released package or supply one through local.json firtool')
             raise UcvError('Generation tools missing; run ucv setup --profile full')
         if baseline['tools']['firtool'] not in execute([firtool,'--version']).stdout:
             raise UcvError('firtool version differs from the baseline')

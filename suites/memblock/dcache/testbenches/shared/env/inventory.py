@@ -17,9 +17,17 @@ DUTS = {
         "DuplicatedTagArray", "leaf-control",
         "four duplicated tag read ports over a shared 256-set x 4-way tag SRAM",
     ),
-    "ctrl_unit": (
-        "CtrlUnit", "leaf-control",
-        "TL register file that injects pseudo tag/data errors",
+    "dcache_ecc_detect": (
+        "DCacheEccDetect", "leaf-control",
+        "data-array ECC detector replacing deleted CtrlUnit error paths (dataBits=16)",
+    ),
+    "dcache_ecc_detect_tag": (
+        "DCacheEccDetect_160", "leaf-control",
+        "tag-array ECC detector replacing deleted CtrlUnit error paths (dataBits=36)",
+    ),
+    "dcache_ecc_correct": (
+        "DCacheEccCorrect", "leaf-control",
+        "MainPipe ECC corrector replacing deleted CtrlUnit error paths",
     ),
     "miss_ready_gen": (
         "MissReadyGen", "leaf-control",

@@ -73,7 +73,7 @@
       "export_name": "HptwDut"
     },
     "ptwfilter_entry": {
-      "top": "PTWFilterEntry",
+      "top": "PTWFilterEntry_1",
       "export_name": "PtwfilterEntryDut"
     },
     "pmp_checker": {

@@ -5,21 +5,21 @@
 ## DUT 工作索引
 
 由 `ucv docs --write` 从配方与 workspace 生成；每行是一个 DUT 的合同入口。
-当前工程基线：`public-e716c7658`。接入观察不代表验证进度或验收结果。
+当前工程基线：`public-9b0eeb0a5`。接入观察不代表验证进度或验收结果。
 
 负责人、当前工作、下一步、阻塞与验收证据维护在对应合同正文或关联任务中；
 未认领不推断负责人；各 DUT 独立实现、选跑与验收。
 
 | DUT / RTL top | 接入观察 | 验证合同 | 工作入口 |
 |---|---|---|---|
-| `axi4_aplic` / `AXI4APLIC` | 骨架；合同与环境待实现 | [范围、工作与完成条件](axi4_aplic.md) | [实现、用例与命令](../../../testbenches/axi4_aplic/README.md) |
-| `aplic` / `APLIC` | 骨架；合同与环境待实现 | [范围、工作与完成条件](aplic.md) | [实现、用例与命令](../../../testbenches/aplic/README.md) |
-| `axi_reg_imsic` / `AXIRegIMSIC` | 骨架；合同与环境待实现 | [范围、工作与完成条件](axi_reg_imsic.md) | [实现、用例与命令](../../../testbenches/axi_reg_imsic/README.md) |
-| `axi4_map` / `AXI4Map` | 骨架；合同与环境待实现 | [范围、工作与完成条件](axi4_map.md) | [实现、用例与命令](../../../testbenches/axi4_map/README.md) |
-| `imsic_bus` / `imsic_bus_top` | 骨架；合同与环境待实现 | [范围、工作与完成条件](imsic_bus.md) | [实现、用例与命令](../../../testbenches/imsic_bus/README.md) |
-| `axi_reg_imsic_wrap` / `AXIRegIMSIC_WRAP` | 骨架；合同与环境待实现 | [范围、工作与完成条件](axi_reg_imsic_wrap.md) | [实现、用例与命令](../../../testbenches/axi_reg_imsic_wrap/README.md) |
-| `imsic_wrap` / `IMSIC_WRAP` | 骨架；合同与环境待实现 | [范围、工作与完成条件](imsic_wrap.md) | [实现、用例与命令](../../../testbenches/imsic_wrap/README.md) |
-| `imsic` / `IMSIC` | 骨架；合同与环境待实现 | [范围、工作与完成条件](imsic.md) | [实现、用例与命令](../../../testbenches/imsic/README.md) |
+| `axi4_aplic` / `AXI4APLIC` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](axi4_aplic.md) | [实现、用例与命令](../../../testbenches/axi4_aplic/README.md) |
+| `aplic` / `APLIC` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](aplic.md) | [实现、用例与命令](../../../testbenches/aplic/README.md) |
+| `axi_reg_imsic` / `AXIRegIMSIC` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](axi_reg_imsic.md) | [实现、用例与命令](../../../testbenches/axi_reg_imsic/README.md) |
+| `axi4_map` / `AXI4Map` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](axi4_map.md) | [实现、用例与命令](../../../testbenches/axi4_map/README.md) |
+| `imsic_bus` / `imsic_bus_top` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](imsic_bus.md) | [实现、用例与命令](../../../testbenches/imsic_bus/README.md) |
+| `axi_reg_imsic_wrap` / `AXIRegIMSIC_WRAP` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](axi_reg_imsic_wrap.md) | [实现、用例与命令](../../../testbenches/axi_reg_imsic_wrap/README.md) |
+| `imsic_wrap` / `IMSIC_WRAP` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](imsic_wrap.md) | [实现、用例与命令](../../../testbenches/imsic_wrap/README.md) |
+| `imsic` / `IMSIC` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](imsic.md) | [实现、用例与命令](../../../testbenches/imsic/README.md) |
 
 <!-- ucv:work-index:end -->
 

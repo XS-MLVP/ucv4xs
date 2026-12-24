@@ -781,38 +781,6 @@
       },
       "module_id": "M-afa00c8416fe"
     },
-    "bus_error_unit": {
-      "testbench": "bus_error_unit",
-      "design_spec": "docs/spec/design/bus_error_unit.md",
-      "verification_spec": "docs/spec/verification/bus_error_unit.md",
-      "environment": "testbenches/bus_error_unit/env.py",
-      "chisel": [
-        "rocket-chip/src/main/scala/tile/BusErrorUnit.scala"
-      ],
-      "tests": [
-        "testbenches/bus_error_unit/tests"
-      ],
-      "smoke": "testbenches/bus_error_unit/tests/test_bus_error_unit_smoke.py::test_smoke",
-      "binding": {
-        "observed_baseline": "public-e716c7658",
-        "observed_top": "BusErrorUnit",
-        "verification_state": "scaffold",
-        "availability": "present",
-        "sample_instance": "XSTop.core_with_l2.l2top.inner_beu",
-        "direct_parents": [
-          {
-            "parent": "L2Top",
-            "instance": "inner_beu",
-            "line": 1743
-          }
-        ],
-        "declaration": {
-          "path": "rocket-chip/src/main/scala/tile/BusErrorUnit.scala",
-          "line": 49
-        }
-      },
-      "module_id": "M-2f4b7cb0807c"
-    },
     "rxdat": {
       "testbench": "rxdat",
       "design_spec": "docs/spec/design/rxdat.md",
@@ -1311,6 +1279,38 @@
         }
       },
       "module_id": "M-a6982f38929b"
+    },
+    "reri_error_adapter": {
+      "testbench": "reri_error_adapter",
+      "design_spec": "docs/spec/design/reri_error_adapter.md",
+      "verification_spec": "docs/spec/verification/reri_error_adapter.md",
+      "environment": "testbenches/reri_error_adapter/env.py",
+      "chisel": [
+        "src/main/scala/device/reri/RERIErrorAdapter.scala",
+        "src/main/scala/xiangshan/L2Top.scala"
+      ],
+      "tests": [
+        "testbenches/reri_error_adapter/tests"
+      ],
+      "smoke": "testbenches/reri_error_adapter/tests/test_reri_error_adapter_smoke.py::test_smoke",
+      "module_id": "M-d334deac2642",
+      "binding": {
+        "observed_baseline": "public-9b0eeb0a5",
+        "observed_top": "TLRERIErrorAdapter",
+        "verification_state": "scaffold",
+        "availability": "present",
+        "sample_instance": "XSTop.core_with_l2.l2top.inner_reri",
+        "direct_parents": [
+          {
+            "parent": "L2TopInlined",
+            "instance": "inner_reri"
+          }
+        ],
+        "declaration": {
+          "path": "src/main/scala/device/reri/RERIErrorAdapter.scala",
+          "line": 112
+        }
+      }
     }
   }
 }

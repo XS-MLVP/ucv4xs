@@ -63,9 +63,6 @@
     "docs/spec/design/sink_a.md",
     "docs/spec/verification/sink_a.md",
     "testbenches/sink_a/README.md",
-    "docs/spec/design/bus_error_unit.md",
-    "docs/spec/verification/bus_error_unit.md",
-    "testbenches/bus_error_unit/README.md",
     "docs/spec/design/rxdat.md",
     "docs/spec/verification/rxdat.md",
     "testbenches/rxdat/README.md",
@@ -107,6 +104,9 @@
     "testbenches/slice2/README.md",
     "docs/spec/design/slice3.md",
     "docs/spec/verification/slice3.md",
-    "testbenches/slice3/README.md"
+    "testbenches/slice3/README.md",
+    "docs/spec/design/reri_error_adapter.md",
+    "docs/spec/verification/reri_error_adapter.md",
+    "testbenches/reri_error_adapter/README.md"
   ]
 }

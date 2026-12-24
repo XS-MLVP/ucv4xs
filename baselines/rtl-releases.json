@@ -12,6 +12,12 @@
       "url": "https://github.com/XS-MLVP/ucv4xs/releases/download/xiangshan-e716c7658/xiangshan-e716c7658-rtl.tar.gz",
       "sha256": "2e3cf9647f172a865fdfcab03f1697ca34403f88ba7eef4ab233201d45da1bd9",
       "package": "xiangshan-e716c7658-rtl"
+    },
+    "public-9b0eeb0a5": {
+      "baseline_sha256": "4bc9e78f2e4fd7c446c282fdf8b5a0ff11a5c0d2197958db1cb54dcb625ea432",
+      "url": "https://github.com/XS-MLVP/ucv4xs/releases/download/xiangshan-9b0eeb0a5/xiangshan-9b0eeb0a5-rtl.tar.gz",
+      "sha256": "48dfe274188bcdb3514c2414f66d5283027ea881e1cd056f61e3ceb0b2e953b2",
+      "package": "xiangshan-9b0eeb0a5-rtl"
     }
   }
 }

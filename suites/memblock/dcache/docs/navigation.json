@@ -25,6 +25,15 @@
     "docs/bugs/README.md",
     "docs/spec/design/uncache.md",
     "docs/spec/verification/uncache.md",
-    "testbenches/uncache/README.md"
+    "testbenches/uncache/README.md",
+    "docs/spec/design/dcache_ecc_detect.md",
+    "docs/spec/verification/dcache_ecc_detect.md",
+    "testbenches/dcache_ecc_detect/README.md",
+    "docs/spec/design/dcache_ecc_detect_tag.md",
+    "docs/spec/verification/dcache_ecc_detect_tag.md",
+    "testbenches/dcache_ecc_detect_tag/README.md",
+    "docs/spec/design/dcache_ecc_correct.md",
+    "docs/spec/verification/dcache_ecc_correct.md",
+    "testbenches/dcache_ecc_correct/README.md"
   ]
 }

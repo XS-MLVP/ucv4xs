@@ -41,44 +41,6 @@
       },
       "module_id": "M-612885eced0d"
     },
-    "ctrl_unit": {
-      "design_spec": [
-        "docs/spec/design/functional-points-ctrl-unit.md",
-        "docs/spec/design/README.md"
-      ],
-      "verification_spec": [
-        "docs/spec/verification/README.md",
-        "docs/spec/verification/evidence/ctrl-unit-20261024.md"
-      ],
-      "chisel": [
-        "src/main/scala/xiangshan/cache/dcache/CtrlUnit.scala",
-        "src/main/scala/xiangshan/cache/dcache/DCacheWrapper.scala"
-      ],
-      "testbench": "ctrl_unit",
-      "tests": [
-        "testbenches/ctrl_unit/tests"
-      ],
-      "environment": "testbenches/ctrl_unit/env/__init__.py",
-      "binding": {
-        "observed_baseline": "public-e716c7658",
-        "observed_top": "CtrlUnit",
-        "verification_state": "existing-unrevalidated",
-        "availability": "present",
-        "sample_instance": "XSTop.core_with_l2.core.memBlock.inner_dcache.dcache.cacheCtrlOpt",
-        "direct_parents": [
-          {
-            "parent": "DCache",
-            "instance": "cacheCtrlOpt",
-            "line": 22425
-          }
-        ],
-        "declaration": {
-          "path": "src/main/scala/xiangshan/cache/dcache/CtrlUnit.scala",
-          "line": 82
-        }
-      },
-      "module_id": "M-a21be63fad68"
-    },
     "miss_ready_gen": {
       "design_spec": [
         "docs/spec/design/functional-points-miss-ready-gen.md",
@@ -540,6 +502,102 @@
         }
       },
       "module_id": "M-d7aefc469829"
+    },
+    "dcache_ecc_detect": {
+      "testbench": "dcache_ecc_detect",
+      "design_spec": "docs/spec/design/dcache_ecc_detect.md",
+      "verification_spec": "docs/spec/verification/dcache_ecc_detect.md",
+      "environment": "testbenches/dcache_ecc_detect/env.py",
+      "chisel": [
+        "src/main/scala/xiangshan/cache/dcache/DCacheEcc.scala",
+        "src/main/scala/xiangshan/cache/dcache/data/BankedDataArray.scala"
+      ],
+      "tests": [
+        "testbenches/dcache_ecc_detect/tests"
+      ],
+      "smoke": "testbenches/dcache_ecc_detect/tests/test_dcache_ecc_detect_smoke.py::test_smoke",
+      "module_id": "M-4820a0a98d60",
+      "binding": {
+        "observed_baseline": "public-9b0eeb0a5",
+        "observed_top": "DCacheEccDetect",
+        "verification_state": "scaffold",
+        "availability": "present",
+        "sample_instance": "XSTop.core_with_l2.core.memBlock.inner_dcache.dcache.bankedDataArray.dataEccDetect_0_0_0",
+        "direct_parents": [
+          {
+            "parent": "BankedDataArray",
+            "instance": "dataEccDetect_0_0_0"
+          }
+        ],
+        "declaration": {
+          "path": "src/main/scala/xiangshan/cache/dcache/DCacheEcc.scala",
+          "line": 27
+        }
+      }
+    },
+    "dcache_ecc_detect_tag": {
+      "testbench": "dcache_ecc_detect_tag",
+      "design_spec": "docs/spec/design/dcache_ecc_detect_tag.md",
+      "verification_spec": "docs/spec/verification/dcache_ecc_detect_tag.md",
+      "environment": "testbenches/dcache_ecc_detect_tag/env.py",
+      "chisel": [
+        "src/main/scala/xiangshan/cache/dcache/DCacheEcc.scala",
+        "src/main/scala/xiangshan/cache/dcache/loadpipe/LoadPipe.scala"
+      ],
+      "tests": [
+        "testbenches/dcache_ecc_detect_tag/tests"
+      ],
+      "smoke": "testbenches/dcache_ecc_detect_tag/tests/test_dcache_ecc_detect_tag_smoke.py::test_smoke",
+      "module_id": "M-4820a0a98d60",
+      "binding": {
+        "observed_baseline": "public-9b0eeb0a5",
+        "observed_top": "DCacheEccDetect_160",
+        "verification_state": "scaffold",
+        "availability": "present",
+        "sample_instance": "XSTop.core_with_l2.core.memBlock.inner_dcache.dcache.ldu_0.tagEccDetect_0",
+        "direct_parents": [
+          {
+            "parent": "LoadPipe",
+            "instance": "tagEccDetect_0"
+          }
+        ],
+        "declaration": {
+          "path": "src/main/scala/xiangshan/cache/dcache/DCacheEcc.scala",
+          "line": 27
+        }
+      }
+    },
+    "dcache_ecc_correct": {
+      "testbench": "dcache_ecc_correct",
+      "design_spec": "docs/spec/design/dcache_ecc_correct.md",
+      "verification_spec": "docs/spec/verification/dcache_ecc_correct.md",
+      "environment": "testbenches/dcache_ecc_correct/env.py",
+      "chisel": [
+        "src/main/scala/xiangshan/cache/dcache/DCacheEcc.scala",
+        "src/main/scala/xiangshan/cache/dcache/mainpipe/MainPipe.scala"
+      ],
+      "tests": [
+        "testbenches/dcache_ecc_correct/tests"
+      ],
+      "smoke": "testbenches/dcache_ecc_correct/tests/test_dcache_ecc_correct_smoke.py::test_smoke",
+      "module_id": "M-529994eb56c9",
+      "binding": {
+        "observed_baseline": "public-9b0eeb0a5",
+        "observed_top": "DCacheEccCorrect",
+        "verification_state": "scaffold",
+        "availability": "present",
+        "sample_instance": "XSTop.core_with_l2.core.memBlock.inner_dcache.dcache.mainPipe.eccCorrector",
+        "direct_parents": [
+          {
+            "parent": "MainPipe",
+            "instance": "eccCorrector"
+          }
+        ],
+        "declaration": {
+          "path": "src/main/scala/xiangshan/cache/dcache/DCacheEcc.scala",
+          "line": 43
+        }
+      }
     }
   }
 }

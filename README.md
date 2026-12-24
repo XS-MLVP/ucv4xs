@@ -36,9 +36,10 @@
 | soc | [aia](suites/soc/aia/README.md)、[plic](suites/soc/plic/README.md)、[debug](suites/soc/debug/README.md)、[timer](suites/soc/timer/README.md)、[clock_reset](suites/soc/clock_reset/README.md)、[mbist](suites/soc/mbist/README.md) |
 | vector | [vagq](suites/vector/vagq/README.md)，独立 internal 基线 |
 
-公开根基线为 `public-e716c7658`（`e716c765824900ff78816b92ac827fd4aa2cab35`）；
+公开根基线为 `public-9b0eeb0a5`（`9b0eeb0a578200b0cff50e0f03f10d459adef1ab`）；
 VAGQ 显式使用 `internal-d4566d58a`。各工程设计规格索引登记 Chisel / RTL / 实例映射。
-`ftq/commit_queue` 和 `mmu/tlbn` 的历史 top 在新基线缺失，保留实现并明确待适配。
+`ftq/commit_queue`、`mmu/tlbn` 与 `ifu/perf_analysis`（DCE 消除）在 `public-9b0eeb0a5`
+无独立 top，保留历史记录并明确待适配；其余 74 个端口变化的在场已有实现 DUT 仍待逐工程适配。
 
 - `public`：13 个 suite；保留调整前相同的 140 个 DUT，含骨架，不能视为全绿回归集合。
 - `full`：`public` 加 VAGQ，共 14 个 suite / 152 DUT。
@@ -87,9 +88,9 @@ VAGQ 显式使用 `internal-d4566d58a`。各工程设计规格索引登记 Chise
 
 ## 快速开始：BPU/MainBTB 示例
 
-资源导航只需要 Python 3.12；源码获取需要 Git。当前 `public-e716c7658` 已有锁定的
-RTL release（`xiangshan-e716c7658`），默认直接取用；只有显式 `--rtl-source source`
-才需要 Java 17 生成。
+资源导航只需要 Python 3.12；源码获取需要 Git。当前 `public-9b0eeb0a5` 已有锁定的
+RTL release（`xiangshan-9b0eeb0a5`），默认直接取用；只有显式 `--rtl-source source`
+才需要 Java 17 生成（该基线要求定制 `firtool 1.162.0-param`，需通过 `.ucv/local.json` 提供）。
 仿真支持 Linux 与 macOS（x86_64 / aarch64），宿主需提供 Make、CMake、C++20 编译器、
 SWIG ≥ 4.2、Autoconf/Flex/Bison/help2man 及 zlib/lz4 开发文件。工具和 Python 环境安装在 `.tools/` 与 `.venv/`。
 平台依赖和生成工具的差异见 [macOS 主机准备](docs/how-to/macos-host.md)与

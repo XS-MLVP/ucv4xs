@@ -46,10 +46,6 @@ from suites.memblock.lsq.testbenches.unalign.env import UnalignEnv
 from suites.memblock.lsq.testbenches.unalign.model import UnalignModel
 from suites.memblock.lsq.testbenches.unalign.env.ports import Ports as UnalignPorts
 
-from suites.memblock.lsq.testbenches.freelist_rar.tests.fixtures import freelist_rar
-from suites.memblock.lsq.testbenches.freelist_raw.tests.fixtures import freelist_raw
-from suites.memblock.lsq.testbenches.freelist_replay.tests.fixtures import freelist_replay
-from suites.memblock.lsq.testbenches.freelist_uncache.tests.fixtures import freelist_uncache
 from suites.memblock.lsq.testbenches.cam_rar.tests.fixtures import cam_rar
 from suites.memblock.lsq.testbenches.cam_raw.tests.fixtures import cam_raw
 from suites.memblock.lsq.testbenches.cam_mask.tests.fixtures import cam_mask

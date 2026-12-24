@@ -32,7 +32,7 @@ description: 维护 ucv4xs 香山单元测试仓库的基线、构建编排和�
 ## 构建和回归
 
 从根目录使用以下入口，按当前任务选择需要的阶段和集合。下面是 **BPU/MainBTB 示例**；
-当前默认基线 `public-e716c7658` 已登记锁定 release（`xiangshan-e716c7658`），
+当前默认基线 `public-9b0eeb0a5` 已登记锁定 release（`xiangshan-9b0eeb0a5`），
 默认走 release 路线，不需要 Java 17：
 
 ```sh
@@ -46,8 +46,9 @@ description: 维护 ucv4xs 香山单元测试仓库的基线、构建编排和�
 ```
 
 需要从 Chisel 生成时改用 `setup --profile full`、`doctor --stage generate` 和
-`prepare --rtl-source source`（需 Java 17）；Linux aarch64 与 macOS x86_64 没有该版本发布的 firtool，
-需用 release 或自备 firtool。macOS aarch64 自动获取原生 firtool。见
+`prepare --rtl-source source`（需 Java 17；`public-9b0eeb0a5` 要求定制 `firtool 1.162.0-param`，
+`setup --profile full` 只下载 CIRCT `1.149.0`，需通过 `.ucv/local.json` 的 `firtool` 提供）。
+Linux aarch64 与 macOS x86_64 没有该版本发布的 firtool，需用 release 或自备 firtool。macOS aarch64 自动获取原生 firtool。见
 [Linux ARM 主机准备](../../docs/how-to/linux-arm-host.md)和 [macOS 主机准备](../../docs/how-to/macos-host.md)。
 
 `--jobs` 和 `--workers` 按宿主资源及任务范围选择；`run` 的 `--` 后传 pytest 选择条件。每次回归使用新结果目录。公开集合统一验收启用严格基线检查；当前 `full` 含 internal VAGQ，混合基线会被该检查拒绝。
@@ -206,7 +207,7 @@ python3.12 scripts/audit-assets.py
 6. 验证后再发布：解压副本执行 `sha256sum -c`，并用
    `verilator --lint-only -Wno-fatal -f filelist.f --top-module XSTop -I.` 确认可编译；
    发布后重新下载，比对压缩包 SHA-256 与逐文件校验和。
-7. tag 与 release 以香山 commit 命名（如 `xiangshan-a0c2a26cb`、`xiangshan-e716c7658`，
+7. tag 与 release 以香山 commit 命名（如 `xiangshan-a0c2a26cb`、`xiangshan-e716c7658`、`xiangshan-9b0eeb0a5`，
    取 commit 前 9 位，与基线名后缀一致），不要用 ucv4xs 自身版本号，避免与仓库版本混淆。
    正文说明包是什么即可；模块级 PASS/FAIL 留在 `docs/status.md` 和对应工程文档，
    不写成这份 RTL 的属性。上传时同时提供 `<package>.tar.gz.sha256`。

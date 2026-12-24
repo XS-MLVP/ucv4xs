@@ -32,7 +32,7 @@ CoupledL2、四个 L2 slice、请求/一致性/填充与内部预取；L2Top 补
 | `spec_miss_a_buffer` | `SpecMissABuffer` | `src/main/scala/xiangshan/SpecMissABuffer.scala:14` | `XSTop.core_with_l2.l2top.inner_l1_l2_fabric.buffer` | 骨架；待实现 |
 | `decoupled2_l_credit` | `Decoupled2LCredit` | `XSCache/src/main/scala/xscache/chi/LinkLayer.scala:256` | `XSTop.linkMonitor_1.Decoupled2LCredit_txreq` | 骨架；待实现 |
 | `sink_a` | `SinkA` | `XSCache/src/main/scala/coupledL2/SinkA.scala:30` | `XSTop.core_with_l2.l2top.inner_l2cache.slices_0.sinkA` | 骨架；待实现 |
-| `bus_error_unit` | `BusErrorUnit` | `rocket-chip/src/main/scala/tile/BusErrorUnit.scala:49` | `XSTop.core_with_l2.l2top.inner_beu` | 骨架；待实现 |
+| `reri_error_adapter` | `TLRERIErrorAdapter` | `src/main/scala/device/reri/RERIErrorAdapter.scala:112` | `XSTop.core_with_l2.l2top.inner_reri` | 骨架；待实现（替代已移除的 `BusErrorUnit`） |
 | `rxdat` | `RXDAT` | `XSCache/src/main/scala/coupledL2/RXDAT.scala:27` | `XSTop.core_with_l2.l2top.inner_l2cache.slices_0.rxdat` | 骨架；待实现 |
 | `stash_prefetcher` | `StashPrefetcher` | `XSCache/src/main/scala/coupledL2/prefetch/StashPrefetcher.scala:98` | `XSTop.core_with_l2.l2top.inner_l2cache.prefetcher.stashPrefetcher` | 骨架；待实现 |
 | `queue` | `Queue4_PrefetchTrain` | 依赖库 `src/main/scala/chisel3/util/Queue.scala`；实例化位置见 workspace | `XSTop.core_with_l2.l2top.inner_l2cache.prefetcher.vbop_train_buf` | 骨架；待实现 |

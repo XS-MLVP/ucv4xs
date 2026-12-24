@@ -13,7 +13,7 @@
 
 由 `ucv docs --write` 生成；目录表示当前处理状态，版本结论见各记录。
 
-当前工程基线：`public-e716c7658`。未复验项不继承历史通过结论。
+当前工程基线：`public-9b0eeb0a5`。未复验项不继承历史通过结论。
 
 ## 未解决（15）
 
@@ -39,8 +39,8 @@
 
 | ID | 问题 | 类型 | 本基线结论 | 关闭原因 |
 |---|---|---|---|---|
-| [FWD-ALIAS-001](closed/FWD-ALIAS-001.md) | 年轻store经VA别名跨16B覆盖load字节时，VA相对重叠域漏掉其PA命中，返回更老store值且全部重放/依赖标志为0 | rtl | 已处置 | fixed |
-| [FWD-RANGE-001](closed/FWD-RANGE-001.md) | 跨16B store的mask旋转在单候选时把另一段字节折回本段未写地址，未要求重放或等待 | rtl | 已处置 | fixed |
+| [FWD-ALIAS-001](closed/FWD-ALIAS-001.md) | 年轻store经VA别名跨16B覆盖load字节时，VA相对重叠域漏掉其PA命中，返回更老store值且全部重放/依赖标志为0 | rtl | 未登记复验 | fixed |
+| [FWD-RANGE-001](closed/FWD-RANGE-001.md) | 跨16B store的mask旋转在单候选时把另一段字节折回本段未写地址，未要求重放或等待 | rtl | 未登记复验 | fixed |
 | [FWD-SQID-001](closed/FWD-SQID-001.md) | load越过physicalUpper且跨到新SQ generation时，低年龄段缺数据依赖错误沿用load flags，返回错误store epoch | rtl | 未登记复验 | fixed |
 | [LRQ-STRICT-001](closed/LRQ-STRICT-001.md) | 没有真实入队的lane仍可能按schedIndex或不可用allocateSlot清除活动strict，导致地址ready位使严格依赖提前重放 | rtl | 未登记复验 | fixed |
 

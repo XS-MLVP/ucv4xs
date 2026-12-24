@@ -64,7 +64,10 @@ macOS 上仿真动态库是 `libUT<export_name>.dylib`，Python 扩展仍为 `_U
 
 ## 可选：从 Chisel 生成 RTL
 
-Apple Silicon 可自动下载锁定的 `firtool-1.149.0` macOS arm64 包：
+Apple Silicon 可自动下载锁定的 `firtool-1.149.0` macOS arm64 包（适用于
+`public-e716c7658` / `public-a0c2a26cb` / `internal-d4566d58a` 等基线；当前默认
+`public-9b0eeb0a5` 要求定制 `firtool 1.162.0-param`，需使用默认 RTL release 路线，或通过
+`.ucv/local.json` 的 `firtool` 字段自行提供）：
 
 ```sh
 brew install openjdk@17
