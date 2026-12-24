@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info fp_region --dut region
 ./scripts/ucv run fp_region --dut region --collect-only --workers 1
-./scripts/ucv run fp_region --dut region --workers 1 -- testbenches/region/tests/test_region_smoke.py::test_smoke
+./scripts/ucv run fp_region --dut region --workers 1 -- testbenches/region/tests/test_region_smoke.py
 ./scripts/ucv report
 ```
 

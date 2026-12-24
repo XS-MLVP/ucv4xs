@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/decode_stage.md](../../docs/spec/design/decode_stage.md)
 - 验证合同与计划：[docs/spec/verification/decode_stage.md](../../docs/spec/verification/decode_stage.md)
-- 公开环境：[testbenches/decode_stage/env.py](env.py)
+- 公开环境：[testbenches/decode_stage/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/decode_stage/tests](tests)
-- 实现职责：[testbenches/decode_stage/transactions.py](transactions.py)
+- 实现职责：[testbenches/decode_stage/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info ctrl --dut decode_stage
 ./scripts/ucv run ctrl --dut decode_stage --collect-only --workers 1
-./scripts/ucv run ctrl --dut decode_stage --workers 1 -- testbenches/decode_stage/tests/test_decode_stage_smoke.py::test_smoke
+./scripts/ucv run ctrl --dut decode_stage --workers 1 -- testbenches/decode_stage/tests/test_decode_stage_basic_api.py
 ./scripts/ucv report
 ```
 

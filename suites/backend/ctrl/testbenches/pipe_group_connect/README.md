@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/pipe_group_connect.md](../../docs/spec/design/pipe_group_connect.md)
 - 验证合同与计划：[docs/spec/verification/pipe_group_connect.md](../../docs/spec/verification/pipe_group_connect.md)
-- 公开环境：[testbenches/pipe_group_connect/env.py](env.py)
+- 公开环境：[testbenches/pipe_group_connect/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/pipe_group_connect/tests](tests)
-- 实现职责：[testbenches/pipe_group_connect/transactions.py](transactions.py)
+- 实现职责：[testbenches/pipe_group_connect/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info ctrl --dut pipe_group_connect
 ./scripts/ucv run ctrl --dut pipe_group_connect --collect-only --workers 1
-./scripts/ucv run ctrl --dut pipe_group_connect --workers 1 -- testbenches/pipe_group_connect/tests/test_pipe_group_connect_smoke.py::test_smoke
+./scripts/ucv run ctrl --dut pipe_group_connect --workers 1 -- testbenches/pipe_group_connect/tests/test_pipe_group_connect_basic_api.py
 ./scripts/ucv report
 ```
 

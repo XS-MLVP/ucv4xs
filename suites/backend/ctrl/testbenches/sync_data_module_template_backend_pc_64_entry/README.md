@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/sync_data_module_template_backend_pc_64_entry.md](../../docs/spec/design/sync_data_module_template_backend_pc_64_entry.md)
 - 验证合同与计划：[docs/spec/verification/sync_data_module_template_backend_pc_64_entry.md](../../docs/spec/verification/sync_data_module_template_backend_pc_64_entry.md)
-- 公开环境：[testbenches/sync_data_module_template_backend_pc_64_entry/env.py](env.py)
+- 公开环境：[testbenches/sync_data_module_template_backend_pc_64_entry/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/sync_data_module_template_backend_pc_64_entry/tests](tests)
-- 实现职责：[testbenches/sync_data_module_template_backend_pc_64_entry/transactions.py](transactions.py)
+- 实现职责：[testbenches/sync_data_module_template_backend_pc_64_entry/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info ctrl --dut sync_data_module_template_backend_pc_64_entry
 ./scripts/ucv run ctrl --dut sync_data_module_template_backend_pc_64_entry --collect-only --workers 1
-./scripts/ucv run ctrl --dut sync_data_module_template_backend_pc_64_entry --workers 1 -- testbenches/sync_data_module_template_backend_pc_64_entry/tests/test_sync_data_module_template_backend_pc_64_entry_smoke.py::test_smoke
+./scripts/ucv run ctrl --dut sync_data_module_template_backend_pc_64_entry --workers 1 -- testbenches/sync_data_module_template_backend_pc_64_entry/tests/test_sync_data_module_template_backend_pc_64_entry_basic_api.py
 ./scripts/ucv report
 ```
 

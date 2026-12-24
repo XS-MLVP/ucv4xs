@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info vec_region --dut get_e8_offset_in_vreg
 ./scripts/ucv run vec_region --dut get_e8_offset_in_vreg --collect-only --workers 1
-./scripts/ucv run vec_region --dut get_e8_offset_in_vreg --workers 1 -- testbenches/get_e8_offset_in_vreg/tests/test_get_e8_offset_in_vreg_smoke.py::test_smoke
+./scripts/ucv run vec_region --dut get_e8_offset_in_vreg --workers 1 -- testbenches/get_e8_offset_in_vreg/tests/test_get_e8_offset_in_vreg_smoke.py
 ./scripts/ucv report
 ```
 

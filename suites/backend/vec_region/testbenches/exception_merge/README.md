@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info vec_region --dut exception_merge
 ./scripts/ucv run vec_region --dut exception_merge --collect-only --workers 1
-./scripts/ucv run vec_region --dut exception_merge --workers 1 -- testbenches/exception_merge/tests/test_exception_merge_smoke.py::test_smoke
+./scripts/ucv run vec_region --dut exception_merge --workers 1 -- testbenches/exception_merge/tests/test_exception_merge_smoke.py
 ./scripts/ucv report
 ```
 

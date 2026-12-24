@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/wb_fu_busy_table.md](../../docs/spec/design/wb_fu_busy_table.md)
 - 验证合同与计划：[docs/spec/verification/wb_fu_busy_table.md](../../docs/spec/verification/wb_fu_busy_table.md)
-- 公开环境：[testbenches/wb_fu_busy_table/env.py](env.py)
+- 公开环境：[testbenches/wb_fu_busy_table/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/wb_fu_busy_table/tests](tests)
-- 实现职责：[testbenches/wb_fu_busy_table/transactions.py](transactions.py)
+- 实现职责：[testbenches/wb_fu_busy_table/checker.py](checker.py) · [testbenches/wb_fu_busy_table/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info vec_region --dut wb_fu_busy_table
 ./scripts/ucv run vec_region --dut wb_fu_busy_table --collect-only --workers 1
-./scripts/ucv run vec_region --dut wb_fu_busy_table --workers 1 -- testbenches/wb_fu_busy_table/tests/test_wb_fu_busy_table_smoke.py::test_smoke
+./scripts/ucv run vec_region --dut wb_fu_busy_table --workers 1 -- testbenches/wb_fu_busy_table/tests/test_wb_fu_busy_table_env_smoke.py
 ./scripts/ucv report
 ```
 

@@ -13,7 +13,7 @@
       "tests": [
         "testbenches/region/tests"
       ],
-      "smoke": "testbenches/region/tests/test_region_smoke.py::test_smoke",
+      "smoke": "testbenches/region/tests/test_region_smoke.py",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "FltRegionModule",
@@ -38,14 +38,14 @@
       "testbench": "fp_reg_file",
       "design_spec": "docs/spec/design/fp_reg_file.md",
       "verification_spec": "docs/spec/verification/fp_reg_file.md",
-      "environment": "testbenches/fp_reg_file/env.py",
+      "environment": "testbenches/fp_reg_file/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/regfile/Regfile.scala"
       ],
       "tests": [
         "testbenches/fp_reg_file/tests"
       ],
-      "smoke": "testbenches/fp_reg_file/tests/test_fp_reg_file_smoke.py::test_smoke",
+      "smoke": "testbenches/fp_reg_file/tests/test_fp_reg_file_dut_smoke.py",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "FpRegFile",
@@ -70,14 +70,14 @@
       "testbench": "dummy_dpic_wrapper",
       "design_spec": "docs/spec/design/dummy_dpic_wrapper.md",
       "verification_spec": "docs/spec/verification/dummy_dpic_wrapper.md",
-      "environment": "testbenches/dummy_dpic_wrapper/env.py",
+      "environment": "testbenches/dummy_dpic_wrapper/env/__init__.py",
       "chisel": [
         "difftest/src/main/scala/DPIC.scala"
       ],
       "tests": [
         "testbenches/dummy_dpic_wrapper/tests"
       ],
-      "smoke": "testbenches/dummy_dpic_wrapper/tests/test_dummy_dpic_wrapper_smoke.py::test_smoke",
+      "smoke": "testbenches/dummy_dpic_wrapper/tests/test_dummy_dpic_wrapper_basic_api_functional.py",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "DummyDPICWrapper_PhyFpRegState",
@@ -102,14 +102,14 @@
       "testbench": "iq_falu_fmul_fcvt_fcmp",
       "design_spec": "docs/spec/design/iq_falu_fmul_fcvt_fcmp.md",
       "verification_spec": "docs/spec/verification/iq_falu_fmul_fcvt_fcmp.md",
-      "environment": "testbenches/iq_falu_fmul_fcvt_fcmp/env.py",
+      "environment": "testbenches/iq_falu_fmul_fcvt_fcmp/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/float/FltIssueQueue.scala"
       ],
       "tests": [
         "testbenches/iq_falu_fmul_fcvt_fcmp/tests"
       ],
-      "smoke": "testbenches/iq_falu_fmul_fcvt_fcmp/tests/test_issue_queue_smoke.py::test_smoke",
+      "smoke": "testbenches/iq_falu_fmul_fcvt_fcmp/tests/test_iq_falu_fmul_fcvt_fcmp_basic_api.py",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "IssueQueueFaluFmulFcvtFcmp",
@@ -134,14 +134,14 @@
       "testbench": "pipe_falu_fmul_fcvt_fcmp",
       "design_spec": "docs/spec/design/pipe_falu_fmul_fcvt_fcmp.md",
       "verification_spec": "docs/spec/verification/pipe_falu_fmul_fcvt_fcmp.md",
-      "environment": "testbenches/pipe_falu_fmul_fcvt_fcmp/env.py",
+      "environment": "testbenches/pipe_falu_fmul_fcvt_fcmp/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/float/FltIssuePipe.scala"
       ],
       "tests": [
         "testbenches/pipe_falu_fmul_fcvt_fcmp/tests"
       ],
-      "smoke": "testbenches/pipe_falu_fmul_fcvt_fcmp/tests/test_issue_pipe_smoke.py::test_smoke",
+      "smoke": "testbenches/pipe_falu_fmul_fcvt_fcmp/tests/test_pipe_falu_fmul_fcvt_fcmp_basic_api.py",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "IssuePipeFaluFmulFcvtFcmp",
@@ -166,14 +166,14 @@
       "testbench": "flt_wb_data_path",
       "design_spec": "docs/spec/design/flt_wb_data_path.md",
       "verification_spec": "docs/spec/verification/flt_wb_data_path.md",
-      "environment": "testbenches/flt_wb_data_path/env.py",
+      "environment": "testbenches/flt_wb_data_path/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/float/FltWbDataPath.scala"
       ],
       "tests": [
         "testbenches/flt_wb_data_path/tests"
       ],
-      "smoke": "testbenches/flt_wb_data_path/tests/test_flt_wb_data_path_smoke.py::test_smoke",
+      "smoke": "testbenches/flt_wb_data_path/tests/test_flt_wb_data_path_api_contract.py",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "FltWbDataPath",
@@ -198,14 +198,14 @@
       "testbench": "fp_rf_read_arbiter",
       "design_spec": "docs/spec/design/fp_rf_read_arbiter.md",
       "verification_spec": "docs/spec/verification/fp_rf_read_arbiter.md",
-      "environment": "testbenches/fp_rf_read_arbiter/env.py",
+      "environment": "testbenches/fp_rf_read_arbiter/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/datapath/RFReadArbiter.scala"
       ],
       "tests": [
         "testbenches/fp_rf_read_arbiter/tests"
       ],
-      "smoke": "testbenches/fp_rf_read_arbiter/tests/test_fp_rf_read_arbiter_smoke.py::test_smoke",
+      "smoke": "testbenches/fp_rf_read_arbiter/tests/test_fp_rf_read_arbiter_api_functional.py",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "FpRFReadArbiter",
@@ -235,14 +235,14 @@
       "testbench": "iq_falu_fmul_fdiv",
       "design_spec": "docs/spec/design/iq_falu_fmul_fdiv.md",
       "verification_spec": "docs/spec/verification/iq_falu_fmul_fdiv.md",
-      "environment": "testbenches/iq_falu_fmul_fdiv/env.py",
+      "environment": "testbenches/iq_falu_fmul_fdiv/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/float/FltIssueQueue.scala"
       ],
       "tests": [
         "testbenches/iq_falu_fmul_fdiv/tests"
       ],
-      "smoke": "testbenches/iq_falu_fmul_fdiv/tests/test_iq_falu_fmul_fdiv_smoke.py::test_smoke",
+      "smoke": "testbenches/iq_falu_fmul_fdiv/tests/test_iq_falu_fmul_fdiv_fixture_smoke.py",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "IssueQueueFaluFmulFdiv",
@@ -267,14 +267,14 @@
       "testbench": "iq_falu_fmul_fdiv_1",
       "design_spec": "docs/spec/design/iq_falu_fmul_fdiv_1.md",
       "verification_spec": "docs/spec/verification/iq_falu_fmul_fdiv_1.md",
-      "environment": "testbenches/iq_falu_fmul_fdiv_1/env.py",
+      "environment": "testbenches/iq_falu_fmul_fdiv_1/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/float/FltIssueQueue.scala"
       ],
       "tests": [
         "testbenches/iq_falu_fmul_fdiv_1/tests"
       ],
-      "smoke": "testbenches/iq_falu_fmul_fdiv_1/tests/test_iq_falu_fmul_fdiv_1_smoke.py::test_smoke",
+      "smoke": "testbenches/iq_falu_fmul_fdiv_1/tests/test_iq_falu_fmul_fdiv_1_native_dut_smoke.py",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "IssueQueueFaluFmulFdiv_1",
@@ -299,14 +299,14 @@
       "testbench": "iq_falu_fmul",
       "design_spec": "docs/spec/design/iq_falu_fmul.md",
       "verification_spec": "docs/spec/verification/iq_falu_fmul.md",
-      "environment": "testbenches/iq_falu_fmul/env.py",
+      "environment": "testbenches/iq_falu_fmul/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/float/FltIssueQueue.scala"
       ],
       "tests": [
         "testbenches/iq_falu_fmul/tests"
       ],
-      "smoke": "testbenches/iq_falu_fmul/tests/test_iq_falu_fmul_smoke.py::test_smoke",
+      "smoke": "testbenches/iq_falu_fmul/tests/test_iq_falu_fmul_dut_smoke.py",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "IssueQueueFaluFmul",
@@ -331,14 +331,14 @@
       "testbench": "pipe_falu_fmul_fdiv",
       "design_spec": "docs/spec/design/pipe_falu_fmul_fdiv.md",
       "verification_spec": "docs/spec/verification/pipe_falu_fmul_fdiv.md",
-      "environment": "testbenches/pipe_falu_fmul_fdiv/env.py",
+      "environment": "testbenches/pipe_falu_fmul_fdiv/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/float/FltIssuePipe.scala"
       ],
       "tests": [
         "testbenches/pipe_falu_fmul_fdiv/tests"
       ],
-      "smoke": "testbenches/pipe_falu_fmul_fdiv/tests/test_pipe_falu_fmul_fdiv_smoke.py::test_smoke",
+      "smoke": "testbenches/pipe_falu_fmul_fdiv/tests/test_pipe_falu_fmul_fdiv_dut_fixture_smoke.py",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "IssuePipeFaluFmulFdiv",
@@ -363,14 +363,14 @@
       "testbench": "pipe_falu_fmul_fdiv_1",
       "design_spec": "docs/spec/design/pipe_falu_fmul_fdiv_1.md",
       "verification_spec": "docs/spec/verification/pipe_falu_fmul_fdiv_1.md",
-      "environment": "testbenches/pipe_falu_fmul_fdiv_1/env.py",
+      "environment": "testbenches/pipe_falu_fmul_fdiv_1/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/float/FltIssuePipe.scala"
       ],
       "tests": [
         "testbenches/pipe_falu_fmul_fdiv_1/tests"
       ],
-      "smoke": "testbenches/pipe_falu_fmul_fdiv_1/tests/test_pipe_falu_fmul_fdiv_1_smoke.py::test_smoke",
+      "smoke": "testbenches/pipe_falu_fmul_fdiv_1/tests/test_pipe_falu_fmul_fdiv_1_api_basic.py",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "IssuePipeFaluFmulFdiv_1",
@@ -395,14 +395,14 @@
       "testbench": "pipe_falu_fmul",
       "design_spec": "docs/spec/design/pipe_falu_fmul.md",
       "verification_spec": "docs/spec/verification/pipe_falu_fmul.md",
-      "environment": "testbenches/pipe_falu_fmul/env.py",
+      "environment": "testbenches/pipe_falu_fmul/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/float/FltIssuePipe.scala"
       ],
       "tests": [
         "testbenches/pipe_falu_fmul/tests"
       ],
-      "smoke": "testbenches/pipe_falu_fmul/tests/test_pipe_falu_fmul_smoke.py::test_smoke",
+      "smoke": "testbenches/pipe_falu_fmul/tests/test_pipe_falu_fmul_api_contract.py",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "IssuePipeFaluFmul",
@@ -423,5 +423,6 @@
       },
       "module_id": "M-4d0d54e1aeba"
     }
-  }
+  },
+  "loader": "testbenches/shared/env/native.py"
 }

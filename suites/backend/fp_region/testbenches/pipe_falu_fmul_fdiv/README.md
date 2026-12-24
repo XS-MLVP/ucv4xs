@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/pipe_falu_fmul_fdiv.md](../../docs/spec/design/pipe_falu_fmul_fdiv.md)
 - 验证合同与计划：[docs/spec/verification/pipe_falu_fmul_fdiv.md](../../docs/spec/verification/pipe_falu_fmul_fdiv.md)
-- 公开环境：[testbenches/pipe_falu_fmul_fdiv/env.py](env.py)
+- 公开环境：[testbenches/pipe_falu_fmul_fdiv/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/pipe_falu_fmul_fdiv/tests](tests)
-- 实现职责：[testbenches/pipe_falu_fmul_fdiv/transactions.py](transactions.py)
+- 实现职责：[testbenches/pipe_falu_fmul_fdiv/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info fp_region --dut pipe_falu_fmul_fdiv
 ./scripts/ucv run fp_region --dut pipe_falu_fmul_fdiv --collect-only --workers 1
-./scripts/ucv run fp_region --dut pipe_falu_fmul_fdiv --workers 1 -- testbenches/pipe_falu_fmul_fdiv/tests/test_pipe_falu_fmul_fdiv_smoke.py::test_smoke
+./scripts/ucv run fp_region --dut pipe_falu_fmul_fdiv --workers 1 -- testbenches/pipe_falu_fmul_fdiv/tests/test_pipe_falu_fmul_fdiv_dut_fixture_smoke.py
 ./scripts/ucv report
 ```
 

@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/iq_vialu_1.md](../../docs/spec/design/iq_vialu_1.md)
 - 验证合同与计划：[docs/spec/verification/iq_vialu_1.md](../../docs/spec/verification/iq_vialu_1.md)
-- 公开环境：[testbenches/iq_vialu_1/env.py](env.py)
+- 公开环境：[testbenches/iq_vialu_1/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/iq_vialu_1/tests](tests)
-- 实现职责：[testbenches/iq_vialu_1/transactions.py](transactions.py)
+- 实现职责：[testbenches/iq_vialu_1/transactions.py](transactions.py) · [testbenches/iq_vialu_1/checker.py](checker.py) · [testbenches/iq_vialu_1/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info vec_region --dut iq_vialu_1
 ./scripts/ucv run vec_region --dut iq_vialu_1 --collect-only --workers 1
-./scripts/ucv run vec_region --dut iq_vialu_1 --workers 1 -- testbenches/iq_vialu_1/tests/test_iq_vialu_1_smoke.py::test_smoke
+./scripts/ucv run vec_region --dut iq_vialu_1 --workers 1 -- testbenches/iq_vialu_1/tests/test_iq_vialu_1_api_functional.py
 ./scripts/ucv report
 ```
 
