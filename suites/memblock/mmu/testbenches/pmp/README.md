@@ -14,6 +14,7 @@
 - 验证合同与计划：[docs/spec/verification/README.md](../../docs/spec/verification/README.md) · [docs/spec/verification/evidence/reports/l2-midblocks-20261024.md](../../docs/spec/verification/evidence/reports/l2-midblocks-20261024.md)
 - 公开环境：[testbenches/pmp/env/pmp.py](env/pmp.py)
 - 用例与自检：[testbenches/pmp/tests](tests) · [testbenches/pmp/tests/test_pmp.py](tests/test_pmp.py)
+- 实现职责：[testbenches/pmp/transactions.py](transactions.py) · [testbenches/pmp/model.py](model.py) · [testbenches/pmp/checker.py](checker.py) · [testbenches/pmp/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -21,7 +22,7 @@
 ```sh
 ./scripts/ucv info mmu --dut pmp
 ./scripts/ucv run mmu --dut pmp --collect-only --workers 1
-./scripts/ucv run mmu --dut pmp --workers 1
+./scripts/ucv run mmu --dut pmp --workers 1 -- testbenches/pmp/tests/test_pmp.py::test_reset_defaults
 ./scripts/ucv report
 ```
 

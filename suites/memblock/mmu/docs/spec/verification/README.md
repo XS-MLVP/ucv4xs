@@ -20,7 +20,7 @@
 | `ptwrepeater` / `PTWRepeaterNB` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/ptwrepeater/README.md) |
 | `ptwfilter` / `PTWFilter` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/ptwfilter/README.md) |
 | `ptw` / `PTW` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/ptw/README.md) |
-| `pmp` / `PMP` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/pmp/README.md) |
+| `pmp` / `PMP` | 已有资产；本基线待复验 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/pmp/README.md) |
 | `bitmap` / `Bitmap` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/bitmap/README.md) |
 | `bitmapcache` / `BitmapCache` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/bitmapcache/README.md) |
 | `ptwcache` / `PtwCache` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](README.md) | [实现、用例与命令](../../../testbenches/ptwcache/README.md) |

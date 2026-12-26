@@ -51,6 +51,28 @@ DUT：`PMP`（`rtl/pmp`），最终 run `pmp-final-02`，11 用例 PASS。
 | PMP-09 | mask 参考扫描 | 0/1/边界/高位 paddr 的 mask 与参考模型一致 |
 | PMP-10 | 位扫描 | 全 0/全 1 配置与地址，最后锁 entry |
 
+### PMP 当前基线合同（2026-12-26 UTC）
+
+负责人：吴天择，`M-943c432defd5`。`public-9b0eeb0a5` / DefaultConfig 的 `PMP.scala:345`
+使用 12 位分发 CSR 地址与 64 位写数据。按 `PMP.scala:89`、`:119` 及 `:301` 的配置写、
+锁与映射规则，检查 32 项 PMP 和 32 项 PMA。地址寄存器以四字节为单位，掩码从 4 KiB 起，
+依次检查更高的地址位决定是否翻倍，最多 48 位。这里检查寄存器输出，不测试访问许可判定。
+
+`system/SoC.scala:59` 的 PMAConfigs 结合 `backend/fu/PMA.scala:148` 的补零、逆序及编码，
+给出 20 个关闭项、11 个 TOR 上界和覆盖整个地址空间的 NAPOT 项。当前模型独立记录地址、
+权限和属性，不读取 DUT 或旧 `manifest/pma-reset-reference.json`；历史表和旧结论保留。
+自检注入旧版第 19 项、漏项和锁失效，并拒绝溢出后别名写。新增 `test_pma_tor_lock_across_cfg_boundary`
+通过第 8 项锁定前一组的第 7 项，检查第 9 项仍可写及复位解锁；PMA 的 L 位虽不导出，仍应约束后续写入。
+
+首次复验因旧 `distribute_csr` 端口名 12 ERROR，适配为 `distributeCsr` 后因旧复位表 12 FAIL，
+两者均为环境问题。改用独立配置模型并补全表锁后覆写，UCAgent 执行
+`ucv build mmu --dut pmp --rtl-source release --require-unified-baseline`，独立构建和原生冒烟通过。
+`ucv run mmu --dut pmp --seed 1 --workers 1 --require-unified-baseline` 的
+`run-20261226T011716916727Z`：13 个功能、3 个专用及 12 个共享自检通过，Toffee 功能覆盖 100%；
+`PMP.sv` 行 2117/2117、分支 469/470（未命中第 3673 行 else）、翻转 36332/38382。
+`ucv report` 为 `run_status=PASS`、`hardware_verdict=INCOMPLETE`，MMU 八条开放项保留，
+UCAgent 严格验收未通过。下一步由 L2TLB 合同继续核查 PMA/PMP 交互，不用配置检查代替。
+
 ## 3. BitmapCache
 
 当前实现入口：[BitmapCache 独立 testbench](../../../../testbenches/bitmapcache/README.md)。

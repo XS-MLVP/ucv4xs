@@ -5,7 +5,7 @@ import pytest
 
 from suites.memblock.mmu.testbenches.shared.env.native import initialize_inputs
 from suites.memblock.mmu.testbenches.shared.env.native import load_pmp_dut
-from suites.memblock.mmu.testbenches.l2tlb.coverage import PmpCoverage
+from suites.memblock.mmu.testbenches.pmp.coverage import PmpCoverage
 from suites.memblock.mmu.testbenches.pmp.env.pmp import PmpEnv
 
 

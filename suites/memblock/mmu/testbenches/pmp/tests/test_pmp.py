@@ -2,8 +2,8 @@
 from __future__ import annotations
 
 from suites.memblock.mmu.testbenches.shared.env.execution import execution
-from suites.memblock.mmu.testbenches.pmp.env.pmp import Cfg
-from suites.memblock.mmu.testbenches.pmp.env.pmp import PmpModel
+from suites.memblock.mmu.testbenches.pmp.checker import check_entries
+from suites.memblock.mmu.testbenches.pmp.model import PmpModel
 
 
 PMP_CFG = [0x3A0, 0x3A2, 0x3A4, 0x3A6]
@@ -20,22 +20,20 @@ def _bytes(values: list[int]) -> int:
 
 
 def _compare(env, model: PmpModel, table: str, note: str = "") -> None:
-    got = env.snapshot(table)
-    expected = model.snapshot(table)
-    keys = expected[0].keys()
-    for index, (actual, want) in enumerate(zip(got, expected)):
-        for key in keys:
-            assert actual[key] == want[key], (note, table, index, key, actual[key], want[key])
+    check_entries(table, env.snapshot(table), model.snapshot(table), note)
 
 
 async def test_reset_defaults(env_pmp):
     env = env_pmp
     async with execution(env):
         await env.reset()
-        model = PmpModel(env.pma_default)
+        model = PmpModel()
         _compare(env, model, "pmp", "reset")
         _compare(env, model, "pma", "reset")
-        assert all(entry["mask"] == 0xFFF for entry in env.snapshot("pma")[:19])
+        assert all(entry["mask"] == 0xFFF for entry in env.snapshot("pma")[:31])
+        assert env.read_entry("pma", 19)["addr"] == 0
+        assert env.read_entry("pma", 20)["addr"] == 0x4000000
+        assert env.read_entry("pma", 31)["mask"] == (1 << 48) - 1
         assert all(not any(v for k, v in entry.items() if k != "mask")
                    for entry in env.snapshot("pmp"))
 
@@ -44,7 +42,7 @@ async def test_cfg_coarsening_and_wr_mask(env_pmp):
     env = env_pmp
     async with execution(env):
         await env.reset()
-        model = PmpModel(env.pma_default)
+        model = PmpModel()
         data = _bytes([0x1E, 0x00, 0x0F, 0x1F, 0x9F, 0x0B, 0x12, 0x07])
         await env.write(PMP_CFG[0], data)
         model.write_cfg("pmp", 0, data)
@@ -62,7 +60,7 @@ async def test_addr_modes_and_masks(env_pmp):
     env = env_pmp
     async with execution(env):
         await env.reset()
-        model = PmpModel(env.pma_default)
+        model = PmpModel()
         # Entry 0 OFF, 1 TOR, 2 NAPOT, 3 NAPOT (raw NA4 coarsens to NAPOT).
         data = _bytes([0x00, 0x0F, 0x1F, 0x17])
         await env.write(PMP_CFG[0], data)
@@ -82,13 +80,12 @@ async def test_napot_cfg_write_recomputes_mask(env_pmp):
     env = env_pmp
     async with execution(env):
         await env.reset()
-        model = PmpModel(env.pma_default)
+        model = PmpModel()
         await env.write(PMP_ADDR, 0x400)
         model.write_addr("pmp", 0, 0x400)
         await env.write(PMP_CFG[0], _bytes([0x1F]))
         model.write_cfg("pmp", 0, _bytes([0x1F]))
         _compare(env, model, "pmp", "napot cfg")
-        first_mask = env.read_entry("pmp", 0)["mask"]
         await env.write(PMP_ADDR, 0x800)
         model.write_addr("pmp", 0, 0x800)
         _compare(env, model, "pmp", "napot addr")
@@ -99,7 +96,7 @@ async def test_cfg_lock(env_pmp):
     env = env_pmp
     async with execution(env):
         await env.reset()
-        model = PmpModel(env.pma_default)
+        model = PmpModel()
         data = _bytes([0x9F, 0x1F])  # entry 0 locked NAPOT, entry 1 NAPOT
         await env.write(PMP_CFG[0], data)
         model.write_cfg("pmp", 0, data)
@@ -116,7 +113,7 @@ async def test_addr_lock_and_tor_next_lock(env_pmp):
     env = env_pmp
     async with execution(env):
         await env.reset()
-        model = PmpModel(env.pma_default)
+        model = PmpModel()
         data = _bytes([0x9F, 0x0F, 0x8F])  # 0 locked, 1 TOR, 2 locked TOR
         await env.write(PMP_CFG[0], data)
         model.write_cfg("pmp", 0, data)
@@ -137,7 +134,7 @@ async def test_all_pmp_entries(env_pmp):
     env = env_pmp
     async with execution(env):
         await env.reset()
-        model = PmpModel(env.pma_default)
+        model = PmpModel()
         for group in range(4):
             values = []
             for offset in range(8):
@@ -160,7 +157,7 @@ async def test_all_pma_entries(env_pmp):
     env = env_pmp
     async with execution(env):
         await env.reset()
-        model = PmpModel(env.pma_default)
+        model = PmpModel()
         for group in range(4):
             values = []
             for offset in range(8):
@@ -186,7 +183,7 @@ async def test_invalid_csr_ignored(env_pmp):
     env = env_pmp
     async with execution(env):
         await env.reset()
-        model = PmpModel(env.pma_default)
+        model = PmpModel()
         before = env.snapshot("pmp")
         for addr in (0x3A1, 0x3A3, 0x3AF, 0x7C1, 0x7C7, 0x7FF):
             await env.write(addr, 0xFFFFFFFFFFFFFFFF)
@@ -201,7 +198,7 @@ async def test_mask_reference_sweep(env_pmp):
     env = env_pmp
     async with execution(env):
         await env.reset()
-        model = PmpModel(env.pma_default)
+        model = PmpModel()
         await env.write(PMP_CFG[0], _bytes([0x1F]))
         model.write_cfg("pmp", 0, _bytes([0x1F]))
         for value in (0, 1, 0x3FF, 0x400, 0x7FF, 0x800, 0x1000, 0x12345,
@@ -217,7 +214,7 @@ async def test_all_bits_sweep(env_pmp):
     env = env_pmp
     async with execution(env):
         await env.reset()
-        model = PmpModel(env.pma_default)
+        model = PmpModel()
         for table, cfg_bases, addr_base in (
             ("pmp", PMP_CFG, PMP_ADDR), ("pma", PMA_CFG, PMA_ADDR)
         ):
@@ -245,6 +242,12 @@ async def test_all_bits_sweep(env_pmp):
                 await env.write(base, data)
                 model.write_cfg(table, group * 8, data)
             _compare(env, model, table, "sweep locked")
+            for index in range(32):
+                await env.write(addr_base + index, 0x3FF)
+                model.write_addr(table, index, 0x3FF)
+            _compare(env, model, table, "all locked address writes rejected")
+        await env.reset()
+        _compare(env, PmpModel(), "pmp", "reset after lock")
 
 
 # PMP-13: exhaustive PMA cfg byte semantics across 0x7C0..0x7C6.  Every cfg
@@ -255,7 +258,7 @@ async def test_pma_cfg_byte_semantics(env_pmp):
     env = env_pmp
     async with execution(env):
         await env.reset()
-        model = PmpModel(env.pma_default)
+        model = PmpModel()
         for group, base in enumerate(PMA_CFG):
             values = [((group * 8 + offset) * 37 + 0x40) & 0x7F
                       for offset in range(8)]
@@ -272,7 +275,6 @@ async def test_pma_cfg_byte_semantics(env_pmp):
         _compare(env, model, "pma", "pma addr mask")
         # Explicit field mapping for byte 0x5F: A=NAPOT, X=1, W=1, R=1,
         # ATOMIC=0, C=1; the coarsening keeps NAPOT.
-        index = 16
         data = _bytes([0x5F] + [0] * 7)
         await env.write(PMA_CFG[2], data)
         model.write_cfg("pma", 16, data)
@@ -282,3 +284,27 @@ async def test_pma_cfg_byte_semantics(env_pmp):
         assert entry["w"] == 1 and entry["r"] == 1, entry
         if env.coverage:
             env.coverage.sample("pma", "napot", "pma")
+
+
+async def test_pma_tor_lock_across_cfg_boundary(env_pmp):
+    env = env_pmp
+    async with execution(env):
+        await env.reset()
+        model = PmpModel()
+        for index in (7, 8, 9):
+            await env.write(PMA_ADDR + index, index << 12)
+            model.write_addr("pma", index, index << 12)
+        await env.write(PMA_CFG[1], 0x8F)
+        model.write_cfg("pma", 8, 0x8F)
+        await env.write(PMA_CFG[1], 0)
+        model.write_cfg("pma", 8, 0)
+        for index in (7, 8, 9):
+            await env.write(PMA_ADDR + index, 0x3FF)
+            model.write_addr("pma", index, 0x3FF)
+        _compare(env, model, "pma", "hidden lock")
+        assert [env.read_entry("pma", index)["addr"] for index in (7, 8, 9)] == [0x7000, 0x8000, 0x3FF]
+        assert env.read_entry("pma", 8)["a"] == 1
+        env.coverage.sample("tor_lock", "tor", "pma")
+        await env.reset()
+        await env.write(PMA_ADDR + 7, 0x3FF)
+        assert env.read_entry("pma", 7)["addr"] == 0x3FF

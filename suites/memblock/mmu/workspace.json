@@ -347,7 +347,7 @@
       ],
       "testbench": "pmp",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "PMP",
         "verification_state": "existing-unrevalidated",
         "availability": "present",
@@ -356,17 +356,17 @@
           {
             "parent": "MemBlock",
             "instance": "inner_pmp",
-            "line": 18509
+            "line": 13877
           },
           {
             "parent": "Frontend",
             "instance": "inner_pmp",
-            "line": 12691
+            "line": 7741
           },
           {
             "parent": "L2TLB",
             "instance": "pmp",
-            "line": 9291
+            "line": 9323
           }
         ],
         "declaration": {
@@ -374,7 +374,8 @@
           "line": 345
         }
       },
-      "module_id": "M-943c432defd5"
+      "module_id": "M-943c432defd5",
+      "smoke": "testbenches/pmp/tests/test_pmp.py::test_reset_defaults"
     },
     "bitmap": {
       "design_spec": [
