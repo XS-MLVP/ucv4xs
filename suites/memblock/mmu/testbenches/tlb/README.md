@@ -12,7 +12,7 @@
 
 - 设计规格：[docs/spec/verification/functional-points/functional-points-tlb.md](../../docs/spec/verification/functional-points/functional-points-tlb.md) · [docs/spec/design/README.md](../../docs/spec/design/README.md)
 - 验证合同与计划：[docs/spec/verification/README.md](../../docs/spec/verification/README.md) · [docs/spec/verification/evidence/reports/tlb-20261024.md](../../docs/spec/verification/evidence/reports/tlb-20261024.md)
-- 公开环境：[testbenches/tlb/env/__init__.py](env/__init__.py)
+- 公开环境：[testbenches/tlb/env/__init__.py](env/__init__.py) · [testbenches/tlb/env/ucagent/__init__.py](env/ucagent/__init__.py)
 - 用例与自检：[testbenches/tlb/tests](tests) · [testbenches/tlb/tests/test_tlb.py](tests/test_tlb.py)
 - 实现职责：[testbenches/tlb/model.py](model.py) · [testbenches/tlb/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)

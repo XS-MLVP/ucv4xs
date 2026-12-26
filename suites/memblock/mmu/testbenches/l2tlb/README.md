@@ -15,7 +15,7 @@
 
 - 设计规格：[docs/spec/verification/functional-points/functional-points-l2tlb.md](../../docs/spec/verification/functional-points/functional-points-l2tlb.md) · [docs/spec/design/contracts/ptw-completion-contract.md](../../docs/spec/design/contracts/ptw-completion-contract.md) · [docs/spec/design/README.md](../../docs/spec/design/README.md)
 - 验证合同与计划：[docs/spec/verification/README.md](../../docs/spec/verification/README.md) · [docs/spec/verification/evidence/reports/l2tlb-20261024.md](../../docs/spec/verification/evidence/reports/l2tlb-20261024.md)
-- 公开环境：[testbenches/l2tlb/env/l2tlb.py](env/l2tlb.py)
+- 公开环境：[testbenches/l2tlb/env/l2tlb.py](env/l2tlb.py) · [testbenches/l2tlb/env/ucagent/__init__.py](env/ucagent/__init__.py)
 - 用例与自检：[testbenches/l2tlb/tests](tests) · [testbenches/l2tlb/tests/test_l2tlb.py](tests/test_l2tlb.py)
 - 实现职责：[testbenches/l2tlb/checker.py](checker.py) · [testbenches/l2tlb/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)

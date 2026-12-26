@@ -11,9 +11,10 @@
 ## 工作入口
 
 - 设计规格：[docs/spec/verification/functional-points/functional-points-l2-midblocks.md](../../docs/spec/verification/functional-points/functional-points-l2-midblocks.md) · [docs/spec/design/contracts/ptw-completion-contract.md](../../docs/spec/design/contracts/ptw-completion-contract.md) · [docs/spec/design/contracts/implicit-gstage-mxr-contract.md](../../docs/spec/design/contracts/implicit-gstage-mxr-contract.md) · [docs/spec/design/README.md](../../docs/spec/design/README.md)
-- 验证合同与计划：[docs/spec/verification/README.md](../../docs/spec/verification/README.md) · [docs/spec/verification/evidence/reports/llptw-20261025.md](../../docs/spec/verification/evidence/reports/llptw-20261025.md)
-- 公开环境：[testbenches/llptw/env/llptw.py](env/llptw.py)
+- 验证合同与计划：[docs/spec/verification/README.md](../../docs/spec/verification/README.md) · [docs/spec/verification/evidence/reports/llptw-20261025.md](../../docs/spec/verification/evidence/reports/llptw-20261025.md) · [docs/spec/verification/llptw-ucagent.md](../../docs/spec/verification/llptw-ucagent.md)
+- 公开环境：[testbenches/llptw/env/llptw.py](env/llptw.py) · [testbenches/llptw/env/ucagent/__init__.py](env/ucagent/__init__.py)
 - 用例与自检：[testbenches/llptw/tests](tests) · [testbenches/llptw/tests/test_llptw.py](tests/test_llptw.py)
+- 实现职责：[testbenches/llptw/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作

@@ -162,12 +162,6 @@ def load_hptw_dut(seed: int | None = None):
     return module.DUTHptwDut, _argv(seed)
 
 
-def load_tlbn_dut(seed: int | None = None):
-    directory = Path(os.environ.get("MMU_TLBN_DUT_DIR", ROOT / "dut/tlbn"))
-    module = _load_package(directory, "_tlbn_picker_dut")
-    return module.DUTTlbNonBlockDut, _argv(seed)
-
-
 def load_l2tlbwrapper_dut(seed: int | None = None):
     directory = Path(os.environ.get("MMU_L2TLBWRAPPER_DUT_DIR", ROOT / "dut/l2tlbwrapper"))
     module = _load_package(directory, "_l2tlbwrapper_picker_dut")

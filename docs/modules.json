@@ -22812,8 +22812,7 @@
         "suites/memblock/mmu/docs/spec/design/README.md",
         "suites/memblock/mmu/docs/spec/verification/README.md",
         "suites/memblock/mmu/docs/spec/verification/evidence/reports/tlbn-20261025.md",
-        "suites/memblock/mmu/docs/spec/verification/functional-points/functional-points-tlbn.md",
-        "suites/memblock/mmu/testbenches/tlbn/README.md"
+        "suites/memblock/mmu/docs/spec/verification/functional-points/functional-points-tlbn.md"
       ],
       "tracking": {},
       "observations": [

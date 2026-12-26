@@ -22,7 +22,6 @@ from suites.memblock.mmu.testbenches.llptw.env.llptw import LlptwEnv
 from suites.memblock.mmu.testbenches.ptw.env.ptw_walker import PtwEnv
 from suites.memblock.mmu.testbenches.ptwcache.env.ptwcache import CacheReq, PtwCacheEnv
 from suites.memblock.mmu.testbenches.tlb.env import TlbEnv
-from suites.memblock.mmu.testbenches.tlbn.env import TlbNonBlockEnv
 
 from suites.memblock.mmu.testbenches.shared.tests.transaction_helpers import READY_CASES, Signal, _dut
 
@@ -128,35 +127,6 @@ async def test_issue_ports_rejects_bad_input_before_any_write():
         assert fires == [], requests
         for req in (env.req, env.req1):
             assert req["valid"].value == 0
-
-
-def _tlbn_fake():
-    env = TlbNonBlockEnv.__new__(TlbNonBlockEnv)
-    env.ports = [
-        {"req": {"valid": Signal(), "vaddr": Signal(), "fullva": Signal()}}
-        for _ in range(4)
-    ]
-    env.dut = _dut()
-    env._set = lambda signal, value: signal.Set(value)
-    return env
-
-
-async def test_tlbn_issue_ports_rejects_bad_lists_before_any_write():
-    for vaddrs in ([1, 2, 3, 4, 5], [], [True], "not-a-list"):
-        env = _tlbn_fake()
-        with pytest.raises((TypeError, ValueError)):
-            await env.issue_ports(vaddrs)
-        for entry in env.ports:
-            assert entry["req"]["valid"].value == 0
-
-
-async def test_tlbn_issue_rejects_bad_port_before_any_write():
-    for port in (-1, 99, True, "0"):
-        env = _tlbn_fake()
-        with pytest.raises((TypeError, ValueError)):
-            await env.issue(port, 0x1000)
-        for entry in env.ports:
-            assert entry["req"]["valid"].value == 0
 
 
 def test_nested_response_snapshot_copies_inner_dicts_and_lists():

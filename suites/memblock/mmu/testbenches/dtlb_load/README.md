@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/dtlb_load.md](../../docs/spec/design/dtlb_load.md)
 - 验证合同与计划：[docs/spec/verification/dtlb_load.md](../../docs/spec/verification/dtlb_load.md)
-- 公开环境：[testbenches/dtlb_load/env.py](env.py)
+- 公开环境：[testbenches/dtlb_load/env/ucagent/__init__.py](env/ucagent/__init__.py)
 - 用例与自检：[testbenches/dtlb_load/tests](tests)
-- 实现职责：[testbenches/dtlb_load/transactions.py](transactions.py)
+- 实现职责：[testbenches/dtlb_load/transactions.py](transactions.py) · [testbenches/dtlb_load/model.py](model.py) · [testbenches/dtlb_load/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info mmu --dut dtlb_load
 ./scripts/ucv run mmu --dut dtlb_load --collect-only --workers 1
-./scripts/ucv run mmu --dut dtlb_load --workers 1 -- testbenches/dtlb_load/tests/test_dtlb_load_smoke.py::test_smoke
+./scripts/ucv run mmu --dut dtlb_load --workers 1 -- testbenches/dtlb_load/tests/test_dtlb_load_ucagent_api_basic.py::test_basic_query_transaction
 ./scripts/ucv report
 ```
 

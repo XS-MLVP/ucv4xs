@@ -12,8 +12,9 @@
 
 - 设计规格：[docs/spec/verification/functional-points/functional-points-hptw.md](../../docs/spec/verification/functional-points/functional-points-hptw.md) · [docs/spec/design/README.md](../../docs/spec/design/README.md)
 - 验证合同与计划：[docs/spec/verification/README.md](../../docs/spec/verification/README.md) · [docs/spec/verification/evidence/reports/hptw-20261024.md](../../docs/spec/verification/evidence/reports/hptw-20261024.md)
-- 公开环境：[testbenches/hptw/env/hptw.py](env/hptw.py)
+- 公开环境：[testbenches/hptw/env/hptw.py](env/hptw.py) · [testbenches/hptw/env/ucagent/__init__.py](env/ucagent/__init__.py)
 - 用例与自检：[testbenches/hptw/tests](tests) · [testbenches/hptw/tests/test_hptw.py](tests/test_hptw.py)
+- 实现职责：[testbenches/hptw/transactions.py](transactions.py) · [testbenches/hptw/checker.py](checker.py) · [testbenches/hptw/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作

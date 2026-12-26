@@ -56,10 +56,6 @@
       "top": "LLPTW",
       "export_name": "LlptwDut"
     },
-    "tlbn": {
-      "top": "TLBNonBlock",
-      "export_name": "TlbNonBlockDut"
-    },
     "l2tlbwrapper": {
       "top": "L2TLBWrapper",
       "export_name": "L2TlbWrapperDut"
@@ -91,6 +87,50 @@
     "dtlb_prefetch": {
       "top": "TLB_3",
       "export_name": "TLB_3Dut"
+    },
+    "ptwfilter_dtlb": {
+      "top": "PTWFilter_1",
+      "export_name": "PtwFilterDtLbDut"
+    },
+    "ptwfilter_entry_itlb": {
+      "top": "PTWFilterEntry",
+      "export_name": "PtwfilterEntryItlbDut"
+    },
+    "ptwfilter_entry_store": {
+      "top": "PTWFilterEntry_2",
+      "export_name": "PtwfilterEntryStoreDut"
+    },
+    "ptwfilter_entry_prefetch": {
+      "top": "PTWFilterEntry_3",
+      "export_name": "PtwfilterEntryPrefetchDut"
+    },
+    "pmp_checker_memblock": {
+      "top": "PMPChecker_9",
+      "export_name": "PmpCheckerMemblockDut"
+    },
+    "wrapper_dtlb_load": {
+      "top": "TlbStorageWrapper_1",
+      "export_name": "TlbStorageWrapperLoadDut"
+    },
+    "wrapper_dtlb_store": {
+      "top": "TlbStorageWrapper_2",
+      "export_name": "TlbStorageWrapperStoreDut"
+    },
+    "wrapper_dtlb_prefetch": {
+      "top": "TlbStorageWrapper_3",
+      "export_name": "TlbStorageWrapperPrefetchDut"
+    },
+    "tlbfa_dtlb_load": {
+      "top": "TLBFA_1",
+      "export_name": "TlbfaLoadDut"
+    },
+    "tlbfa_dtlb_store": {
+      "top": "TLBFA_2",
+      "export_name": "TlbfaStoreDut"
+    },
+    "tlbfa_dtlb_prefetch": {
+      "top": "TLBFA_3",
+      "export_name": "TlbfaPrefetchDut"
     }
   },
   "pytest_root": ".",

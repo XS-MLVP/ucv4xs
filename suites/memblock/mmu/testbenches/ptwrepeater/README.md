@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/verification/functional-points/functional-points-l2-leaves.md](../../docs/spec/verification/functional-points/functional-points-l2-leaves.md) · [docs/spec/design/README.md](../../docs/spec/design/README.md)
 - 验证合同与计划：[docs/spec/verification/README.md](../../docs/spec/verification/README.md) · [docs/spec/verification/evidence/reports/l2-filter-repeater-20261024.md](../../docs/spec/verification/evidence/reports/l2-filter-repeater-20261024.md)
-- 公开环境：[testbenches/ptwrepeater/env/ptw.py](env/ptw.py)
+- 公开环境：[testbenches/ptwrepeater/env/ptw.py](env/ptw.py) · [testbenches/ptwrepeater/env/ucagent/__init__.py](env/ucagent/__init__.py)
 - 用例与自检：[testbenches/ptwrepeater/tests](tests) · [testbenches/ptwrepeater/tests/test_ptwrepeater.py](tests/test_ptwrepeater.py)
-- 实现职责：[testbenches/ptwrepeater/model.py](model.py) · [testbenches/ptwrepeater/checker.py](checker.py) · [testbenches/ptwrepeater/coverage.py](coverage.py)
+- 实现职责：[testbenches/ptwrepeater/transactions.py](transactions.py) · [testbenches/ptwrepeater/model.py](model.py) · [testbenches/ptwrepeater/checker.py](checker.py) · [testbenches/ptwrepeater/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作

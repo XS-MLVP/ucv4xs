@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/pmp_checker.md](../../docs/spec/design/pmp_checker.md)
 - 验证合同与计划：[docs/spec/verification/pmp_checker.md](../../docs/spec/verification/pmp_checker.md)
-- 公开环境：[testbenches/pmp_checker/env.py](env.py)
+- 公开环境：[testbenches/pmp_checker/env/ucagent/__init__.py](env/ucagent/__init__.py)
 - 用例与自检：[testbenches/pmp_checker/tests](tests)
-- 实现职责：[testbenches/pmp_checker/transactions.py](transactions.py)
+- 实现职责：[testbenches/pmp_checker/transactions.py](transactions.py) · [testbenches/pmp_checker/model.py](model.py) · [testbenches/pmp_checker/checker.py](checker.py) · [testbenches/pmp_checker/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info mmu --dut pmp_checker
 ./scripts/ucv run mmu --dut pmp_checker --collect-only --workers 1
-./scripts/ucv run mmu --dut pmp_checker --workers 1 -- testbenches/pmp_checker/tests/test_pmp_checker_smoke.py::test_smoke
+./scripts/ucv run mmu --dut pmp_checker --workers 1 -- testbenches/pmp_checker/tests/test_pmp_checker_ucagent_basic_api.py::test_minimal_transaction
 ./scripts/ucv report
 ```
 
