@@ -3,12 +3,13 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from toffee import RisingEdge
+from toffee import CombStable, RisingEdge
 
 from suites.memblock.mmu.testbenches.tlbfa.model import MASK
 from suites.memblock.mmu.testbenches.tlbfa.model import Refill
 from suites.memblock.mmu.testbenches.tlb.model import TlbModel
 from suites.memblock.mmu.testbenches.tlb.model import TlbResponse
+from suites.memblock.mmu.testbenches.tlb.checker import check_translation
 
 
 @dataclass
@@ -60,7 +61,6 @@ class TlbEnv:
             vpn=d.io_ptw_req_0_bits_vpn,
             s2xlate=d.io_ptw_req_0_bits_s2xlate,
             get_gpa=d.io_ptw_req_0_bits_getGpa,
-            ready=d.io_ptw_req_0_ready,
         )
         self.sfence_pins = dict(
             valid=d.io_sfence_valid,
@@ -83,7 +83,9 @@ class TlbEnv:
             hgatp_changed=d.io_csr_hgatp_changed,
             imode=d.io_csr_priv_imode,
             virt=d.io_csr_priv_virt,
-            virt_changed=d.io_csr_priv_virt_changed,
+            virt_changed=d.io_csr_priv_virtChanged,
+            fence_virt=d.io_csr_priv_fenceVirt,
+            pf_refresh=d.io_csr_pfRefresh_enable,
             mxr=d.io_csr_priv_mxr,
             sum=d.io_csr_priv_sum,
             bme=d.io_csr_mbmc_BME,
@@ -99,6 +101,7 @@ class TlbEnv:
             "s1_n": d.io_ptw_resp_bits_s1_entry_n,
             "s1_pbmt": d.io_ptw_resp_bits_s1_entry_pbmt,
             "s1_perm_a": d.io_ptw_resp_bits_s1_entry_perm_a,
+            "s1_perm_d": d.io_ptw_resp_bits_s1_entry_perm_d,
             "s1_perm_g": d.io_ptw_resp_bits_s1_entry_perm_g,
             "s1_perm_u": d.io_ptw_resp_bits_s1_entry_perm_u,
             "s1_perm_x": d.io_ptw_resp_bits_s1_entry_perm_x,
@@ -116,6 +119,9 @@ class TlbEnv:
             "s2_pbmt": d.io_ptw_resp_bits_s2_entry_pbmt,
             "s2_ppn": d.io_ptw_resp_bits_s2_entry_ppn,
             "s2_perm_a": d.io_ptw_resp_bits_s2_entry_perm_a,
+            "s2_perm_d": d.io_ptw_resp_bits_s2_entry_perm_d,
+            "s2_perm_w": d.io_ptw_resp_bits_s2_entry_perm_w,
+            "s2_perm_r": d.io_ptw_resp_bits_s2_entry_perm_r,
             "s2_perm_x": d.io_ptw_resp_bits_s2_entry_perm_x,
             "s2_level": d.io_ptw_resp_bits_s2_entry_level,
             "s2_gpf": d.io_ptw_resp_bits_s2_gpf,
@@ -127,6 +133,7 @@ class TlbEnv:
         }
 
     async def edge(self) -> None:
+        await CombStable()
         await RisingEdge(self.dut.clock)
         self.tick += 1
 
@@ -155,6 +162,8 @@ class TlbEnv:
         self._write(c["imode"], m.imode)
         self._write(c["virt"], m.virt)
         self._write(c["virt_changed"], 0)
+        self._write(c["fence_virt"], m.virt)
+        self._write(c["pf_refresh"], 0)
         self._write(c["mxr"], 0)
         self._write(c["sum"], 0)
         self._write(c["bme"], 0)
@@ -163,12 +172,11 @@ class TlbEnv:
     def set_context(self, **values) -> None:
         self.model.set_context(**values)
         self._drive_context()
-        self.dut.RefreshComb()
 
     async def reset(self, context: str = "empty") -> None:
         self._write(self.req_valid, 0)
-        self._write(self.ptw_req["ready"], 1)
-        self._write(self._ptw_pins["valid"], 0)
+        self._drive_ptw(None)
+        self._write(self.sfence_pins["valid"], 0)
         self._write(self.flush_pipe, 0)
         self.dut.reset.Set(1)
         await self.edge()
@@ -248,19 +256,10 @@ class TlbEnv:
         else:
             assert snap.ptw.valid == 0, f"{note}: hit must not request PTW"
             if self.model.translation_enabled():
-                assert snap.paddr == expected.paddr, (
-                    f"{note}: paddr {snap.paddr:#x} != {expected.paddr:#x}"
-                )
-                assert snap.pf == expected.pf, f"{note}: pf {snap.pf} != {expected.pf}"
-                assert snap.af == expected.af, f"{note}: af {snap.af} != {expected.af}"
-                assert snap.gpf == expected.gpf, f"{note}: gpf"
-                # In this no-S2 scope the fake/non-leaf flag is meaningful only
-                # for a hit; the miss path leaks a stale value and is not checked.
-                assert snap.fake_or_nonleaf == expected.is_fake_or_nonleaf, (
-                    f"{note}: fake/nonleaf {snap.fake_or_nonleaf} != {expected.is_fake_or_nonleaf}"
-                )
+                check_translation(snap, expected, note)
             else:
                 assert snap.paddr == vaddr & ((1 << 48) - 1), f"{note}: bare paddr"
+                assert snap.pbmt == 0, f"{note}: bare pbmt"
                 assert snap.pf == 0 and snap.af == 0 and snap.gpf == 0, f"{note}: bare excp"
 
     def _drive_ptw(self, data: Refill | None, addr_low: int = 0,
@@ -279,7 +278,7 @@ class TlbEnv:
         self._write(pins["s1_vmid"], data.s1_vmid & MASK["vmid"])
         self._write(pins["s1_n"], data.s1_n)
         self._write(pins["s1_pbmt"], data.s1_pbmt)
-        for key in ("s1_perm_a", "s1_perm_g", "s1_perm_u", "s1_perm_x", "s1_perm_w", "s1_perm_r"):
+        for key in ("s1_perm_a", "s1_perm_d", "s1_perm_g", "s1_perm_u", "s1_perm_x", "s1_perm_w", "s1_perm_r"):
             self._write(pins[key], getattr(data, key))
         self._write(pins["s1_level"], data.s1_level)
         self._write(pins["s1_v"], data.s1_v)
@@ -296,15 +295,15 @@ class TlbEnv:
         self._write(pins["s2_n"], data.s2_n)
         self._write(pins["s2_pbmt"], data.s2_pbmt)
         self._write(pins["s2_ppn"], data.s2_ppn & ((1 << 38) - 1))
-        self._write(pins["s2_perm_a"], data.s2_perm_a)
-        self._write(pins["s2_perm_x"], data.s2_perm_x)
+        for key in ("s2_perm_a", "s2_perm_d", "s2_perm_r", "s2_perm_w", "s2_perm_x"):
+            self._write(pins[key], getattr(data, key))
         self._write(pins["s2_level"], data.s2_level)
         self._write(pins["s2_gpf"], data.s2_gpf)
         self._write(pins["s2_gaf"], data.s2_gaf)
         self._write(pins["get_gpa"], get_gpa)
 
     async def ptw_respond(self, data: Refill, addr_low: int = 0,
-                          wait: int = 2, get_gpa: int = 0) -> int:
+                          wait: int = 2, get_gpa: int = 0) -> int | None:
         """Deliver one PTW refill and return the oracle-allocated way.
 
         The return value comes from the independent replacement model (an
@@ -313,23 +312,41 @@ class TlbEnv:
         """
         self._drive_ptw(data, addr_low, get_gpa)
         await self.edge()
-        way = self.model.refill(data)
+        way = None if get_gpa else self.model.refill(data)
         self._drive_ptw(None)
         await self.settle(wait)
-        if self.coverage is not None:
+        if self.coverage is not None and not get_gpa:
             self.coverage.sample_ptw_refill(data)
         return way
 
-    async def ptw_respond_observed(self, data: Refill, addr_low: int = 0,
-                                   get_gpa: int = 0, wait: int = 2) -> TlbSnap:
-        """Install a refill and return the same-cycle response snapshot."""
-        self._drive_ptw(data, addr_low, get_gpa)
+    async def ptw_respond_observed(self, vaddr: int, data: Refill, addr_low: int = 0) -> TlbSnap:
+        """Replay an active fetch on the refill edge to exercise the bypass."""
+        self.hold_request(vaddr)
+        self._drive_ptw(data, addr_low)
         await self.edge()
         self.model.refill(data)
         snap = self.read_response()
+        self._check(snap, self.model.translate(vaddr), vaddr, "refill bypass")
+        self.clear_request()
         self._drive_ptw(None)
-        await self.settle(wait)
+        await self.settle(2)
         return snap
+
+    async def cancel_fetch(self, vaddr: int, refresh: bool) -> None:
+        self._write(self.csr["pf_refresh"], int(refresh))
+        await self.settle(3)
+        self.hold_request(vaddr)
+        self._write(self.flush_pipe, 1)
+        await self.edge()
+        assert not self.read_ptw().valid, "cancelled fetch sent a PTW request"
+        if refresh:
+            self.model.clear_faults()
+        self.clear_request()
+        self._write(self.flush_pipe, 0)
+        self._write(self.csr["pf_refresh"], 0)
+        for _ in range(3):
+            await self.edge()
+            assert not self.read_ptw().valid, "cancelled fetch leaked after flushPipe"
 
     def expected_response(self, vaddr: int) -> TlbResponse:
         return self.model.translate(vaddr)
@@ -343,18 +360,16 @@ class TlbEnv:
         return self.read_ptw()
 
     def hold_request(self, vaddr: int, fullva: int | None = None) -> None:
-        """Hold a request valid without consuming it, for replay observation."""
+        """Present the same request on each edge until explicitly cleared."""
         if fullva is None:
             fullva = vaddr
         self._write(self.req_valid, 1)
         self._write(self.req_vaddr, vaddr & ((1 << 50) - 1))
         self._write(self.req_fullva, fullva & ((1 << 64) - 1))
-        self.dut.RefreshComb()
 
     def clear_request(self) -> None:
         self._write(self.req_valid, 0)
         self._write(self._ptw_pins["valid"], 0)
-        self.dut.RefreshComb()
 
     def gpa_observation_snapshot(self) -> tuple[int, int, int]:
         return (self.read(self.resp["gpf"]), self.read(self.resp["gpaddr"]),
@@ -383,8 +398,6 @@ class TlbEnv:
         self._write(self.sfence_pins["valid"], 0)
         await self.edge()
         self.model.sfence(rs1, rs2, addr, sfence_id, hv, hg)
-        if self.coverage is not None:
-            self.coverage.sample_sfence(rs1, rs2, hv, hg)
 
     def sample_fence(self, rs1: int, rs2: int, hv: int, hg: int,
                      effects: tuple[str, ...]) -> None:

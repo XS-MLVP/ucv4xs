@@ -49,6 +49,7 @@ PTW_DEFINITION = CoverGroupDef(
                 "miss_request": Bin.values("miss_request"),
                 "no_request_on_hit": Bin.values("no_request_on_hit"),
                 "s2xlate_request": Bin.values("s2xlate_request"),
+                "not_applicable": Bin.ignore(Bin.values(NA)),
             },
             description="miss 发起 PTW 请求、hit 不请求、以及两阶段上下文请求。",
         ),
@@ -57,6 +58,7 @@ PTW_DEFINITION = CoverGroupDef(
             {
                 "stage1_refill": Bin.values("stage1_refill"),
                 "two_stage_refill": Bin.values("two_stage_refill"),
+                "not_applicable": Bin.ignore(Bin.values(NA)),
             },
             description="PTW 响应回填 stage1 或两阶段翻译。",
         ),
@@ -125,6 +127,14 @@ RESET_DEFINITION = CoverGroupDef(
 )
 
 
+BOUNDARY_DEFINITION = CoverGroupDef(
+    "tlb_checked_boundaries",
+    (CoverPointDef("scenario", {name: Bin.values(name) for name in (
+        "flush_keep", "flush_refresh", "pbmt_0_0", "pbmt_0_1", "pbmt_0_2", "pbmt_1_2", "pbmt_2_1",
+    )}),),
+)
+
+
 class TlbCoverage:
     def __init__(self) -> None:
         self.lookup = LOOKUP_DEFINITION.instantiate("tlb.lookup")
@@ -132,6 +142,10 @@ class TlbCoverage:
         self.exception = EXCEPTION_DEFINITION.instantiate("tlb.exception")
         self.sfence = SFENCE_DEFINITION.instantiate("tlb.sfence")
         self.reset = RESET_DEFINITION.instantiate("tlb.reset")
+        self.boundaries = BOUNDARY_DEFINITION.instantiate("tlb.boundaries")
+
+    def sample_boundary(self, scenario: str) -> None:
+        self.boundaries.sample({"scenario": scenario}, details=False)
 
     def sample_lookup(self, mode: str, hit: bool, exception: str | None) -> None:
         self.lookup.sample(
@@ -146,16 +160,16 @@ class TlbCoverage:
     def sample_ptw_request(self, s2xlate: int) -> None:
         self.ptw.sample(
             {"request": "s2xlate_request" if s2xlate else "miss_request",
-             "refill": "stage1_refill"},
+             "refill": NA},
             details=False,
         )
 
     def sample_no_ptw(self) -> None:
-        self.ptw.sample({"request": "no_request_on_hit", "refill": "stage1_refill"}, details=False)
+        self.ptw.sample({"request": "no_request_on_hit", "refill": NA}, details=False)
 
     def sample_ptw_refill(self, data) -> None:
         self.ptw.sample(
-            {"request": "miss_request",
+            {"request": NA,
              "refill": "two_stage_refill" if data.s2xlate else "stage1_refill"},
             details=False,
         )
@@ -164,7 +178,7 @@ class TlbCoverage:
         self.exception.sample({"fault_type": kind}, details=False)
 
     def sample_sfence(self, rs1: int, rs2: int, hv: int, hg: int,
-                      effects: tuple[str, ...] = ("cleared",)) -> None:
+                      effects: tuple[str, ...]) -> None:
         form = "hfencev" if hv else "hfenceg" if hg else (
             "all_all" if rs1 and rs2 else "all_asid" if rs1 else "addr"
         )

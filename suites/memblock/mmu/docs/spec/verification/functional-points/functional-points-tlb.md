@@ -8,6 +8,30 @@
 子块，并接收 PTW 响应完成 miss 回填。功能点按可观察的翻译行为表述；不把内部
 流水寄存器的每个信号当作功能点。
 
+## `public-9b0eeb0a5` 复核（2026-12-26 UTC）
+
+负责人：吴天择，`M-ae5b9e186177`。本节针对 DefaultConfig `Frontend.sv:9210` 的 `inner_itlb`；
+下方历史阶段的范围和数字不外推。`TLB.scala:46,213,411` 采用非阻塞请求；此变体没有导出
+`io_ptw_req_0_ready` 或取指响应 valid。不能虚构 ready，也不能用撤销请求后的残留数据判定完成。
+以实际发起的取指沿为基准，受管时钟前用 `CombStable` 稳定输入。补接 `virtChanged`、`fenceVirt`、
+S1.D 与 G.D/W/R。PMM、硬件预取来源和未使用的数据侧控制由 fixture 初始化为零。
+
+| 条款 | 本版验收证据与边界 |
+|---|---|
+| TLB-REFILL-02 | 原先只在返回沿读载荷；改为同一沿有效重发取指和 PTW 响应，检查旁路、翻译字段及无重复 PTW。不是用一个空拍证明完成。 |
+| TLB-GPA-01 | 依据 `TLB.scala:167`，getGpa 不分配普通回填；响应后显式重发同一取指，检查 GPA、gpf、无 miss 且不再发 PTW。单例不关闭已有问题。 |
+| TLB-PBMT-01 | `TLB.scala:654`：两阶段非零 S1 优先，否则用 G。五对 0/1/2 组合逐一核对旁路及存储命中，另有 6 个字段污染自检。 |
+| TLB-FLUSH-01 | `TLB.scala:177` 和 `TLBStorage.scala:47`：同沿 flushPipe 抑制冷 miss 发射，连续检查三拍无泄漏；重发恢复，普通映射保留，已缓存 S1 PF 仅在 refresh 启用时清除。 |
+
+PTW 请求与回填按事件分别采样，命中不再虚记回填，fence 效果移至受影响项和保留对照判定之后。
+UCAgent 自定义检查器首次 `run-20261226T010721973539Z` 为 25 ERROR、12 PASS，原环境绑定已消除端口。
+按 `ucv build mmu --dut tlb --rtl-source release --require-unified-baseline` 构建与原生冒烟通过；
+`ucv run mmu --dut tlb --workers 1 --seed 1 --require-unified-baseline` 最终
+`run-20261226T020023190209Z` 为 50 PASS（32 项 DUT，含端点压力；6 项专属和 12 项共享自检）。
+六组功能覆盖 100%，顶层行 152/152、分支 56/62、翻转 1687/2542。`ucv report` 仍有 MMU 八个开放项，
+`hardware_verdict=INCOMPLETE`，UCAgent 严格通过检查未通过。复杂双阶段异常、同时在途的多个 GPA 请求、
+预取与刷新交错及其他 TLB 实例不在本次验收范围。
+
 ## 1. 复位、Bare 与特权模式
 
 | ID | 功能点 | 关键行为 |

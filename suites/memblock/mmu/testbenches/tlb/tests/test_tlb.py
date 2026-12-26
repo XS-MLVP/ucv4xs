@@ -1,6 +1,8 @@
 """TLB (ITLB) parent integration tests."""
 from __future__ import annotations
 
+import pytest
+
 from suites.memblock.mmu.testbenches.shared.env.execution import execution
 from suites.memblock.mmu.testbenches.tlbfa.model import ALL_STAGE
 from suites.memblock.mmu.testbenches.tlbfa.model import NO_S2
@@ -279,13 +281,13 @@ async def test_sfence_all_asid_and_address_forms(tlb_env):
         env.set_context(satp_mode=8, imode=0, satp_asid=1)
         await env.settle(3)
         await env.sfence(1, 0, 0, 1, note="all asid")
-        env.sample_fence(1, 0, 0, 0, ("cleared", "survived"))
         miss_a = await env.issue(a, note="A cleared")
         assert miss_a.miss == 1
         env.set_context(satp_mode=8, imode=0, satp_asid=2)
         await env.settle(3)
         hit_b = await env.issue(b, note="B survives")
         assert hit_b.miss == 0
+        env.sample_fence(1, 0, 0, 0, ("cleared", "survived"))
 
         # Address-specific form on the surviving B and a new C.
         env.set_context(satp_mode=8, imode=0, satp_asid=2)
@@ -293,9 +295,9 @@ async def test_sfence_all_asid_and_address_forms(tlb_env):
         c = 0x50200000
         await _miss_refill_hit(env, c, asid=2)
         await env.sfence(0, 0, (b >> 12) << 12, 2, note="address")
-        env.sample_fence(0, 0, 0, 0, ("cleared", "survived"))
         assert (await env.issue(b, note="B cleared by address")).miss == 1
         assert (await env.issue(c, note="C survives address")).miss == 0
+        env.sample_fence(0, 0, 0, 0, ("cleared", "survived"))
 
 
 # TLB-FENCE-04
@@ -308,11 +310,11 @@ async def test_hfence_forms_do_not_clear_no_s2_entries(tlb_env):
         vaddr = 0x60000000
         await _miss_refill_hit(env, vaddr)
         await env.sfence(0, 1, 0, 0, hv=1, note="hfencev")
-        env.sample_fence(0, 1, 1, 0, ("survived",))
         assert (await env.issue(vaddr, note="no-s2 survives hfencev")).miss == 0
+        env.sample_fence(0, 1, 1, 0, ("survived",))
         await env.sfence(0, 1, 0, 0, hg=1, note="hfenceg")
-        env.sample_fence(0, 1, 0, 1, ("survived",))
         assert (await env.issue(vaddr, note="no-s2 survives hfenceg")).miss == 0
+        env.sample_fence(0, 1, 0, 1, ("survived",))
         await env.reset("with_valid_entries")
 
 
@@ -329,29 +331,29 @@ async def test_sfence_and_hfence_forms(tlb_env):
         # Address-specific and all-ASID forms all target the no-S2 entry.
         for rs1, rs2, form in ((1, 1, "all_all"), (1, 0, "all_asid")):
             await env.sfence(rs1, rs2, 0, 0, note=form)
-            env.sample_fence(rs1, rs2, 0, 0, ("cleared",))
             assert (await env.issue(vaddr, note=form)).miss == 1
+            env.sample_fence(rs1, rs2, 0, 0, ("cleared",))
             await _miss_refill_hit(env, vaddr)
         await env.sfence(0, 0, (vaddr >> 12) << 12, 0, note="addr")
-        env.sample_fence(0, 0, 0, 0, ("cleared",))
         assert (await env.issue(vaddr, note="addr")).miss == 1
+        env.sample_fence(0, 0, 0, 0, ("cleared",))
         await _miss_refill_hit(env, vaddr)
         # Hardware guest fences do not apply to no-S2 entries.
         await env.sfence(0, 1, 0, 0, hv=1, note="hfencev")
-        env.sample_fence(0, 1, 1, 0, ("survived",))
         assert (await env.issue(vaddr, note="hfencev")).miss == 0
+        env.sample_fence(0, 1, 1, 0, ("survived",))
         await env.sfence(0, 0, 0, 0, hv=1, note="hfencev asid")
-        env.sample_fence(0, 0, 1, 0, ("survived",))
         assert (await env.issue(vaddr, note="hfencev asid")).miss == 0
+        env.sample_fence(0, 0, 1, 0, ("survived",))
         await env.sfence(0, 1, 0, 0, hg=1, note="hfenceg")
-        env.sample_fence(0, 1, 0, 1, ("survived",))
         assert (await env.issue(vaddr, note="hfenceg")).miss == 0
+        env.sample_fence(0, 1, 0, 1, ("survived",))
         await env.sfence(0, 0, 0, 0, hg=1, note="hfenceg vmid")
-        env.sample_fence(0, 0, 0, 1, ("survived",))
         assert (await env.issue(vaddr, note="hfenceg vmid")).miss == 0
+        env.sample_fence(0, 0, 0, 1, ("survived",))
         await env.sfence(0, 1, (vaddr >> 12) << 12, 0, note="addr all asid")
-        env.sample_fence(0, 1, 0, 0, ("cleared",))
         assert (await env.issue(vaddr, note="addr all asid")).miss == 1
+        env.sample_fence(0, 1, 0, 0, ("cleared",))
 
 
 # TLB-SWEEP-01: fill enough distinct translations through the real PTW path to
@@ -474,7 +476,7 @@ async def test_ptw_response_completes_outstanding_request(tlb_env):
         assert miss.miss == 1
         vpn = vaddr >> 12
         pte = pte_for(vaddr, ppn=0x45678)
-        snap = await env.ptw_respond_observed(pte, addr_low=vpn & 7)
+        snap = await env.ptw_respond_observed(vaddr, pte, addr_low=vpn & 7)
         expected = env.expected_response(vaddr)
         assert snap.miss == expected.miss
         assert snap.paddr == expected.paddr
@@ -496,7 +498,7 @@ async def test_two_stage_ptw_response_completes_outstanding_request(tlb_env):
             asid=1, vmid=3, s1_perm_r=1, s1_perm_x=1,
             s1_perm_u=1, s2_perm_a=1, s2_perm_x=1,
         )
-        snap = await env.ptw_respond_observed(pte, addr_low=vpn & 7)
+        snap = await env.ptw_respond_observed(vaddr, pte, addr_low=vpn & 7)
         expected = env.expected_response(vaddr)
         assert snap.miss == expected.miss
         assert snap.paddr == expected.paddr
@@ -541,12 +543,52 @@ async def test_gpa_replay_for_all_stage_gpf(tlb_env):
         env.clear_request()
         await env.edge()
         await env.ptw_respond(data, addr_low=lane, get_gpa=1, wait=1)
+        env.hold_request(vaddr)
         expected_gpa = (((0x34567 << 3) | 7) << 12) | (vaddr & 0xFFF)
         gpf, seen_raw = await env.wait_gpa_fault(expected_gpa)
+        env.clear_request()
         seen = [(valid, hex(gpaddr), get_gpa) for valid, gpaddr, get_gpa in seen_raw]
         for _ in range(12):
             await env.edge()
         assert gpf is not None, ("GPA response did not update the faulting gpaddr",
                                  hex(expected_gpa), seen)
         assert gpf.gpf == 1, gpf
+        assert not gpf.miss and not gpf.ptw.valid, gpf
         assert gpf.gpaddr == expected_gpa, (hex(gpf.gpaddr), hex(expected_gpa))
+
+
+@pytest.mark.parametrize("refresh", [False, True])
+async def test_flush_cancels_fetch_and_selectively_refreshes_faults(tlb_env, refresh):
+    env = tlb_env
+    async with execution(env):
+        await env.reset()
+        env.set_context(satp_mode=8)
+        await env.settle(3)
+        clean, fault, cancelled = 0x70000000, 0x71000000, 0x72000000
+        assert not (await _miss_refill_hit(env, clean)).pf
+        assert (await _miss_refill_hit(env, fault, s1_pf=1)).pf
+        await env.cancel_fetch(cancelled, refresh)
+        assert not (await env.issue(clean)).miss
+        result = await env.issue(fault)
+        assert result.miss == int(refresh)
+        if not refresh:
+            assert result.pf
+        assert (await env.issue(cancelled)).ptw.valid
+        env.coverage.sample_boundary("flush_refresh" if refresh else "flush_keep")
+
+
+@pytest.mark.parametrize("first, guest, expected", [(0, 0, 0), (0, 1, 1), (0, 2, 2), (1, 2, 1), (2, 1, 2)])
+async def test_all_stage_pbmt_priority(tlb_env, first, guest, expected):
+    env = tlb_env
+    async with execution(env):
+        await env.reset()
+        env.set_context(virt=1, vsatp_mode=8, hgatp_mode=8)
+        await env.settle(3)
+        address = 0x74000080
+        assert (await env.issue(address)).ptw.s2xlate == ALL_STAGE
+        data = pte_for(address, kind=ALL_STAGE, pbmt=first, g_pbmt=guest, s2_perm_x=1)
+        bypass = await env.ptw_respond_observed(address, data)
+        hit = await env.issue(address)
+        assert not bypass.miss and not hit.miss
+        assert bypass.pbmt == hit.pbmt == expected
+        env.coverage.sample_boundary(f"pbmt_{first}_{guest}")

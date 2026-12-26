@@ -4,6 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from suites.memblock.mmu.testbenches.tlbfa.model import MASK
+from suites.memblock.mmu.testbenches.tlbfa.model import ALL_STAGE, ONLY_S2
 from suites.memblock.mmu.testbenches.tlbfa.model import NO_S2
 from suites.memblock.mmu.testbenches.tlbfa.model import Context
 from suites.memblock.mmu.testbenches.tlbfa.model import Refill
@@ -82,6 +83,16 @@ class TlbModel:
     def refill(self, data: Refill) -> int:
         return self.storage.refill(data)
 
+    def clear_faults(self) -> None:
+        storage = self.storage.tlbfa
+        for way, entry in enumerate(storage.entries):
+            if not storage.valid[way] or entry is None:
+                continue
+            stage_one_fault = entry.s2xlate != ONLY_S2 and entry.perm["pf"]
+            guest_fault = entry.s2xlate in (ONLY_S2, ALL_STAGE) and entry.g_perm["pf"]
+            if stage_one_fault or guest_fault:
+                storage.valid[way] = 0
+
     def sfence(self, rs1: int, rs2: int, addr: int, sfence_id: int,
                hv: int = 0, hg: int = 0) -> None:
         self.storage.tlbfa.apply_sfence(
@@ -101,13 +112,11 @@ class TlbModel:
         entry = self.storage.tlbfa.entries[expected.way]
         assert entry is not None
         ppn = TlbfaModel.gen_ppn(entry, vpn)
-        if stage == 3 or stage == 2:
-            # A clean two-stage leaf returns the merged/G-stage PPN and the
-            # G-stage PBMT; fault composition is covered by the leaf tests.
+        if stage in (ALL_STAGE, ONLY_S2):
             return TlbResponse(
                 paddr=((ppn << 12) | off) & ((1 << 48) - 1),
                 miss=0,
-                pbmt=entry.g_pbmt,
+                pbmt=entry.pbmt if stage == ALL_STAGE and entry.pbmt else entry.g_pbmt,
                 is_fake_or_nonleaf=0,
                 pf=0,
                 af=0,
