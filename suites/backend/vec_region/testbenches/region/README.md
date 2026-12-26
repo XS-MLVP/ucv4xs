@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/region.md](../../docs/spec/design/region.md)
 - 验证合同与计划：[docs/spec/verification/region.md](../../docs/spec/verification/region.md)
-- 公开环境：[testbenches/region/env.py](env.py)
+- 公开环境：[testbenches/region/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/region/tests](tests)
-- 实现职责：[testbenches/region/transactions.py](transactions.py)
+- 实现职责：[testbenches/region/transactions.py](transactions.py) · [testbenches/region/model.py](model.py) · [testbenches/region/checker.py](checker.py) · [testbenches/region/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info vec_region --dut region
 ./scripts/ucv run vec_region --dut region --collect-only --workers 1
-./scripts/ucv run vec_region --dut region --workers 1 -- testbenches/region/tests/test_region_smoke.py
+./scripts/ucv run vec_region --dut region --workers 1 -- testbenches/region/tests/test_region_env_smoke.py
 ./scripts/ucv report
 ```
 

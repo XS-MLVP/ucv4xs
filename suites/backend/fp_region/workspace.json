@@ -6,14 +6,14 @@
       "testbench": "region",
       "design_spec": "docs/spec/design/region.md",
       "verification_spec": "docs/spec/verification/region.md",
-      "environment": "testbenches/region/env.py",
+      "environment": "testbenches/region/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/float/FltRegionModule.scala"
       ],
       "tests": [
         "testbenches/region/tests"
       ],
-      "smoke": "testbenches/region/tests/test_region_smoke.py",
+      "smoke": "testbenches/region/tests/test_region_basic_api.py",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "FltRegionModule",

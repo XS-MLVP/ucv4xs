@@ -6,6 +6,7 @@ import pytest
 pytest_plugins = (
     "ucv.pytest_selftest",
     "toffee._pytest_plugin",
+    "suites.backend.fp_region.testbenches.region.tests.fixtures",
     "suites.backend.fp_region.testbenches.dummy_dpic_wrapper.tests.fixtures",
     "suites.backend.fp_region.testbenches.flt_wb_data_path.tests.fixtures",
     "suites.backend.fp_region.testbenches.fp_reg_file.tests.fixtures",
@@ -38,3 +39,24 @@ def pytest_addoption(parser):
         )
     except ValueError:
         pass
+
+
+@pytest.fixture
+def toffee_ut_sim_args():
+    """Return Picker simulator arguments without requiring UCAgent RunToffee."""
+    def _arguments(_dut_class, *args):
+        return tuple(str(a) for a in args)
+    return _arguments
+
+
+@pytest.fixture
+def ut_check():
+    """Compare one planned matrix cell using Toffee Scoreboard."""
+    from toffee.scoreboard import Scoreboard
+
+    def compare(cell, *, expected, actual):
+        if not isinstance(cell, str) or not cell.strip():
+            raise ValueError("Call ut_check with a non-empty behavior_matrix id")
+        Scoreboard(cell).check(expected=expected, actual=actual)
+
+    return compare
