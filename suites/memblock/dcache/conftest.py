@@ -10,7 +10,23 @@ import tempfile
 
 import pytest
 
-pytest_plugins = ("ucv.pytest_selftest",)
+pytest_plugins = (
+    'ucv.pytest_selftest',
+    'suites.memblock.dcache.testbenches.shared.env.pytest_plugins.ucagent',
+    'suites.memblock.dcache.testbenches.dcache_ecc_detect.tests.ucagent_fixtures',
+    'suites.memblock.dcache.testbenches.dcache_ecc_detect_tag.tests.ucagent_fixtures',
+    'suites.memblock.dcache.testbenches.miss_ready_gen.tests.ucagent_fixtures',
+    'suites.memblock.dcache.testbenches.dcache_ecc_correct.tests.ucagent_fixtures',
+    'suites.memblock.dcache.testbenches.counter_filter.tests.ucagent_fixtures',
+    'suites.memblock.dcache.testbenches.load_pipe.tests.ucagent_fixtures',
+    'suites.memblock.dcache.testbenches.duplicated_tag_array.tests.ucagent_fixtures',
+    'suites.memblock.dcache.testbenches.miss_track.tests.ucagent_fixtures',
+    'suites.memblock.dcache.testbenches.probe_queue.tests.ucagent_fixtures',
+    'suites.memblock.dcache.testbenches.writeback_queue.tests.ucagent_fixtures',
+    'suites.memblock.dcache.testbenches.main_pipe.tests.ucagent_fixtures',
+    'suites.memblock.dcache.testbenches.banked_data_array.tests.ucagent_fixtures',
+    'suites.memblock.dcache.testbenches.miss_queue.tests.ucagent_fixtures',
+)
 
 
 ROOT = __import__('suites.memblock.dcache', fromlist=['ROOT']).ROOT

@@ -10,11 +10,11 @@
 
 ## 工作入口
 
-- 设计规格：[docs/spec/design/dcache_ecc_detect.md](../../docs/spec/design/dcache_ecc_detect.md)
-- 验证合同与计划：[docs/spec/verification/dcache_ecc_detect.md](../../docs/spec/verification/dcache_ecc_detect.md)
-- 公开环境：[testbenches/dcache_ecc_detect/env.py](env.py)
+- 设计规格：[docs/spec/design/dcache_ecc_detect.md](../../docs/spec/design/dcache_ecc_detect.md) · [docs/spec/design/dcache_ecc_detect-ucagent.md](../../docs/spec/design/dcache_ecc_detect-ucagent.md)
+- 验证合同与计划：[docs/spec/verification/dcache_ecc_detect.md](../../docs/spec/verification/dcache_ecc_detect.md) · [docs/spec/verification/dcache_ecc_detect-ucagent.md](../../docs/spec/verification/dcache_ecc_detect-ucagent.md)
+- 公开环境：[testbenches/dcache_ecc_detect/env/__init__.py](env/__init__.py) · [testbenches/dcache_ecc_detect/env/ucagent/__init__.py](env/ucagent/__init__.py)
 - 用例与自检：[testbenches/dcache_ecc_detect/tests](tests)
-- 实现职责：[testbenches/dcache_ecc_detect/transactions.py](transactions.py)
+- 实现职责：[testbenches/dcache_ecc_detect/transactions](transactions) · [testbenches/dcache_ecc_detect/model](model) · [testbenches/dcache_ecc_detect/coverage](coverage)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作

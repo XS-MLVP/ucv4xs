@@ -6,11 +6,13 @@
     "duplicated_tag_array": {
       "design_spec": [
         "docs/spec/design/functional-points-duplicated-tag-array.md",
-        "docs/spec/design/README.md"
+        "docs/spec/design/README.md",
+        "docs/spec/design/duplicated_tag_array-ucagent.md"
       ],
       "verification_spec": [
         "docs/spec/verification/README.md",
-        "docs/spec/verification/evidence/duplicated-tag-array-20261024.md"
+        "docs/spec/verification/evidence/duplicated-tag-array-20261024.md",
+        "docs/spec/verification/duplicated_tag_array-ucagent.md"
       ],
       "chisel": [
         "src/main/scala/xiangshan/cache/dcache/meta/TagArray.scala",
@@ -20,7 +22,10 @@
       "tests": [
         "testbenches/duplicated_tag_array/tests"
       ],
-      "environment": "testbenches/duplicated_tag_array/env/__init__.py",
+      "environment": [
+        "testbenches/duplicated_tag_array/env/__init__.py",
+        "testbenches/duplicated_tag_array/env/ucagent/__init__.py"
+      ],
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "DuplicatedTagArray",
@@ -44,11 +49,13 @@
     "miss_ready_gen": {
       "design_spec": [
         "docs/spec/design/functional-points-miss-ready-gen.md",
-        "docs/spec/design/README.md"
+        "docs/spec/design/README.md",
+        "docs/spec/design/miss_ready_gen-ucagent.md"
       ],
       "verification_spec": [
         "docs/spec/verification/README.md",
-        "docs/spec/verification/evidence/miss-ready-gen-20261024.md"
+        "docs/spec/verification/evidence/miss-ready-gen-20261024.md",
+        "docs/spec/verification/miss_ready_gen-ucagent.md"
       ],
       "chisel": [
         "src/main/scala/xiangshan/cache/dcache/DCacheWrapper.scala"
@@ -57,7 +64,10 @@
       "tests": [
         "testbenches/miss_ready_gen/tests"
       ],
-      "environment": "testbenches/miss_ready_gen/env/__init__.py",
+      "environment": [
+        "testbenches/miss_ready_gen/env/__init__.py",
+        "testbenches/miss_ready_gen/env/ucagent/__init__.py"
+      ],
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "MissReadyGen",
@@ -81,11 +91,13 @@
     "counter_filter": {
       "design_spec": [
         "docs/spec/design/functional-points-counter-filter.md",
-        "docs/spec/design/README.md"
+        "docs/spec/design/README.md",
+        "docs/spec/design/counter_filter-ucagent.md"
       ],
       "verification_spec": [
         "docs/spec/verification/README.md",
-        "docs/spec/verification/evidence/counter-filter-20261024.md"
+        "docs/spec/verification/evidence/counter-filter-20261024.md",
+        "docs/spec/verification/counter_filter-ucagent.md"
       ],
       "chisel": [
         "src/main/scala/xiangshan/mem/prefetch/FDP.scala",
@@ -95,7 +107,10 @@
       "tests": [
         "testbenches/counter_filter/tests"
       ],
-      "environment": "testbenches/counter_filter/env/__init__.py",
+      "environment": [
+        "testbenches/counter_filter/env/__init__.py",
+        "testbenches/counter_filter/env/ucagent/__init__.py"
+      ],
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "CounterFilter",
@@ -119,11 +134,13 @@
     "miss_track": {
       "design_spec": [
         "docs/spec/design/functional-points-miss-track.md",
-        "docs/spec/design/README.md"
+        "docs/spec/design/README.md",
+        "docs/spec/design/miss_track-ucagent.md"
       ],
       "verification_spec": [
         "docs/spec/verification/README.md",
-        "docs/spec/verification/evidence/miss-track-20261024.md"
+        "docs/spec/verification/evidence/miss-track-20261024.md",
+        "docs/spec/verification/miss_track-ucagent.md"
       ],
       "chisel": [
         "src/main/scala/xiangshan/cache/dcache/loadpipe/MissTrack.scala",
@@ -133,7 +150,10 @@
       "tests": [
         "testbenches/miss_track/tests"
       ],
-      "environment": "testbenches/miss_track/env/__init__.py",
+      "environment": [
+        "testbenches/miss_track/env/__init__.py",
+        "testbenches/miss_track/env/ucagent/__init__.py"
+      ],
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "MissTrack",
@@ -157,11 +177,13 @@
     "load_pipe": {
       "design_spec": [
         "docs/spec/design/functional-points-load-pipe.md",
-        "docs/spec/design/README.md"
+        "docs/spec/design/README.md",
+        "docs/spec/design/load_pipe-ucagent.md"
       ],
       "verification_spec": [
         "docs/spec/verification/README.md",
-        "docs/spec/verification/evidence/load-pipe-20261024.md"
+        "docs/spec/verification/evidence/load-pipe-20261024.md",
+        "docs/spec/verification/load_pipe-ucagent.md"
       ],
       "chisel": [
         "src/main/scala/xiangshan/cache/dcache/loadpipe/LoadPipe.scala",
@@ -171,7 +193,10 @@
       "tests": [
         "testbenches/load_pipe/tests"
       ],
-      "environment": "testbenches/load_pipe/env/__init__.py",
+      "environment": [
+        "testbenches/load_pipe/env/__init__.py",
+        "testbenches/load_pipe/env/ucagent/__init__.py"
+      ],
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "LoadPipe",
@@ -205,11 +230,13 @@
     "banked_data_array": {
       "design_spec": [
         "docs/spec/design/functional-points-banked-data-array.md",
-        "docs/spec/design/README.md"
+        "docs/spec/design/README.md",
+        "docs/spec/design/banked_data_array-ucagent.md"
       ],
       "verification_spec": [
         "docs/spec/verification/README.md",
-        "docs/spec/verification/evidence/banked-data-array-20261024.md"
+        "docs/spec/verification/evidence/banked-data-array-20261024.md",
+        "docs/spec/verification/banked_data_array-ucagent.md"
       ],
       "chisel": [
         "src/main/scala/xiangshan/cache/dcache/data/BankedDataArray.scala",
@@ -219,7 +246,10 @@
       "tests": [
         "testbenches/banked_data_array/tests"
       ],
-      "environment": "testbenches/banked_data_array/env/__init__.py",
+      "environment": [
+        "testbenches/banked_data_array/env/__init__.py",
+        "testbenches/banked_data_array/env/ucagent/__init__.py"
+      ],
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "BankedDataArray",
@@ -243,11 +273,13 @@
     "main_pipe": {
       "design_spec": [
         "docs/spec/design/functional-points-main-pipe.md",
-        "docs/spec/design/README.md"
+        "docs/spec/design/README.md",
+        "docs/spec/design/main_pipe-ucagent.md"
       ],
       "verification_spec": [
         "docs/spec/verification/README.md",
-        "docs/spec/verification/evidence/main-pipe-20261025.md"
+        "docs/spec/verification/evidence/main-pipe-20261025.md",
+        "docs/spec/verification/main_pipe-ucagent.md"
       ],
       "chisel": [
         "src/main/scala/xiangshan/cache/dcache/mainpipe/MainPipe.scala",
@@ -257,7 +289,10 @@
       "tests": [
         "testbenches/main_pipe/tests"
       ],
-      "environment": "testbenches/main_pipe/env/__init__.py",
+      "environment": [
+        "testbenches/main_pipe/env/__init__.py",
+        "testbenches/main_pipe/env/ucagent/__init__.py"
+      ],
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "MainPipe",
@@ -281,11 +316,13 @@
     "miss_queue": {
       "design_spec": [
         "docs/spec/design/functional-points-miss-queue.md",
-        "docs/spec/design/README.md"
+        "docs/spec/design/README.md",
+        "docs/spec/design/miss_queue-ucagent.md"
       ],
       "verification_spec": [
         "docs/spec/verification/README.md",
-        "docs/spec/verification/evidence/miss-queue-20261025.md"
+        "docs/spec/verification/evidence/miss-queue-20261025.md",
+        "docs/spec/verification/miss_queue-ucagent.md"
       ],
       "chisel": [
         "src/main/scala/xiangshan/cache/dcache/mainpipe/MissQueue.scala",
@@ -295,7 +332,10 @@
       "tests": [
         "testbenches/miss_queue/tests"
       ],
-      "environment": "testbenches/miss_queue/env/__init__.py",
+      "environment": [
+        "testbenches/miss_queue/env/__init__.py",
+        "testbenches/miss_queue/env/ucagent/__init__.py"
+      ],
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "MissQueue",
@@ -319,11 +359,13 @@
     "probe_queue": {
       "design_spec": [
         "docs/spec/design/functional-points-probe-queue.md",
-        "docs/spec/design/README.md"
+        "docs/spec/design/README.md",
+        "docs/spec/design/probe_queue-ucagent.md"
       ],
       "verification_spec": [
         "docs/spec/verification/README.md",
-        "docs/spec/verification/evidence/writeback-probe-20261024.md"
+        "docs/spec/verification/evidence/writeback-probe-20261024.md",
+        "docs/spec/verification/probe_queue-ucagent.md"
       ],
       "chisel": [
         "src/main/scala/xiangshan/cache/dcache/mainpipe/Probe.scala",
@@ -333,7 +375,10 @@
       "tests": [
         "testbenches/probe_queue/tests"
       ],
-      "environment": "testbenches/probe_queue/env/__init__.py",
+      "environment": [
+        "testbenches/probe_queue/env/__init__.py",
+        "testbenches/probe_queue/env/ucagent/__init__.py"
+      ],
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "ProbeQueue",
@@ -357,11 +402,13 @@
     "writeback_queue": {
       "design_spec": [
         "docs/spec/design/functional-points-writeback-queue.md",
-        "docs/spec/design/README.md"
+        "docs/spec/design/README.md",
+        "docs/spec/design/writeback_queue-ucagent.md"
       ],
       "verification_spec": [
         "docs/spec/verification/README.md",
-        "docs/spec/verification/evidence/writeback-probe-20261024.md"
+        "docs/spec/verification/evidence/writeback-probe-20261024.md",
+        "docs/spec/verification/writeback_queue-ucagent.md"
       ],
       "chisel": [
         "src/main/scala/xiangshan/cache/dcache/mainpipe/WritebackQueue.scala",
@@ -371,7 +418,10 @@
       "tests": [
         "testbenches/writeback_queue/tests"
       ],
-      "environment": "testbenches/writeback_queue/env/__init__.py",
+      "environment": [
+        "testbenches/writeback_queue/env/__init__.py",
+        "testbenches/writeback_queue/env/ucagent/__init__.py"
+      ],
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "WritebackQueue",
@@ -505,9 +555,18 @@
     },
     "dcache_ecc_detect": {
       "testbench": "dcache_ecc_detect",
-      "design_spec": "docs/spec/design/dcache_ecc_detect.md",
-      "verification_spec": "docs/spec/verification/dcache_ecc_detect.md",
-      "environment": "testbenches/dcache_ecc_detect/env.py",
+      "design_spec": [
+        "docs/spec/design/dcache_ecc_detect.md",
+        "docs/spec/design/dcache_ecc_detect-ucagent.md"
+      ],
+      "verification_spec": [
+        "docs/spec/verification/dcache_ecc_detect.md",
+        "docs/spec/verification/dcache_ecc_detect-ucagent.md"
+      ],
+      "environment": [
+        "testbenches/dcache_ecc_detect/env/__init__.py",
+        "testbenches/dcache_ecc_detect/env/ucagent/__init__.py"
+      ],
       "chisel": [
         "src/main/scala/xiangshan/cache/dcache/DCacheEcc.scala",
         "src/main/scala/xiangshan/cache/dcache/data/BankedDataArray.scala"
@@ -537,9 +596,18 @@
     },
     "dcache_ecc_detect_tag": {
       "testbench": "dcache_ecc_detect_tag",
-      "design_spec": "docs/spec/design/dcache_ecc_detect_tag.md",
-      "verification_spec": "docs/spec/verification/dcache_ecc_detect_tag.md",
-      "environment": "testbenches/dcache_ecc_detect_tag/env.py",
+      "design_spec": [
+        "docs/spec/design/dcache_ecc_detect_tag.md",
+        "docs/spec/design/dcache_ecc_detect_tag-ucagent.md"
+      ],
+      "verification_spec": [
+        "docs/spec/verification/dcache_ecc_detect_tag.md",
+        "docs/spec/verification/dcache_ecc_detect_tag-ucagent.md"
+      ],
+      "environment": [
+        "testbenches/dcache_ecc_detect_tag/env/__init__.py",
+        "testbenches/dcache_ecc_detect_tag/env/ucagent/__init__.py"
+      ],
       "chisel": [
         "src/main/scala/xiangshan/cache/dcache/DCacheEcc.scala",
         "src/main/scala/xiangshan/cache/dcache/loadpipe/LoadPipe.scala"
@@ -569,9 +637,18 @@
     },
     "dcache_ecc_correct": {
       "testbench": "dcache_ecc_correct",
-      "design_spec": "docs/spec/design/dcache_ecc_correct.md",
-      "verification_spec": "docs/spec/verification/dcache_ecc_correct.md",
-      "environment": "testbenches/dcache_ecc_correct/env.py",
+      "design_spec": [
+        "docs/spec/design/dcache_ecc_correct.md",
+        "docs/spec/design/dcache_ecc_correct-ucagent.md"
+      ],
+      "verification_spec": [
+        "docs/spec/verification/dcache_ecc_correct.md",
+        "docs/spec/verification/dcache_ecc_correct-ucagent.md"
+      ],
+      "environment": [
+        "testbenches/dcache_ecc_correct/env/__init__.py",
+        "testbenches/dcache_ecc_correct/env/ucagent/__init__.py"
+      ],
       "chisel": [
         "src/main/scala/xiangshan/cache/dcache/DCacheEcc.scala",
         "src/main/scala/xiangshan/cache/dcache/mainpipe/MainPipe.scala"
