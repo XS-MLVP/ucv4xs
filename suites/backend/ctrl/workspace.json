@@ -565,16 +565,16 @@
       ],
       "smoke": "testbenches/perf_events_module/tests/test_perf_events_module_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "perfEventsModule",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.frontend.inner_pfevent.perfEvents_0",
         "direct_parents": [
           {
             "parent": "PFEvent",
             "instance": "perfEvents_0",
-            "line": 33
+            "line": 34
           },
           {
             "parent": "PFEvent",

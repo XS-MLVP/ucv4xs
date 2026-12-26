@@ -14,7 +14,7 @@
 - 验证合同与计划：[docs/spec/verification/perf_events_module.md](../../docs/spec/verification/perf_events_module.md)
 - 公开环境：[testbenches/perf_events_module/env.py](env.py)
 - 用例与自检：[testbenches/perf_events_module/tests](tests)
-- 实现职责：[testbenches/perf_events_module/transactions.py](transactions.py)
+- 实现职责：[testbenches/perf_events_module/transactions.py](transactions.py) · [testbenches/perf_events_module/model.py](model.py) · [testbenches/perf_events_module/checker.py](checker.py) · [testbenches/perf_events_module/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
