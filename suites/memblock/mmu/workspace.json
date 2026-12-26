@@ -220,7 +220,7 @@
       ],
       "testbench": "ptwrepeater",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "PTWRepeaterNB",
         "verification_state": "existing-unrevalidated",
         "availability": "present",
@@ -229,17 +229,17 @@
           {
             "parent": "MemBlock",
             "instance": "inner_itlbRepeater3",
-            "line": 18376
+            "line": 13744
           },
           {
             "parent": "Frontend",
             "instance": "inner_itlbRepeater2",
-            "line": 14591
+            "line": 9498
           }
         ],
         "declaration": {
           "path": "src/main/scala/xiangshan/cache/mmu/Repeater.scala",
-          "line": 90
+          "line": 45
         }
       },
       "module_id": "M-476c05f9fe7c",

@@ -47,9 +47,32 @@ RPT 的环境、透传期望/checker、覆盖与场景均归该 DUT；其真实 
 | RPT-01 | 空闲时接收一条 TLB 请求并向 PTW 发射 | `tlb_req_0_ready=~sent`；请求先锁存，再以 `ptw_req_0_valid=sent` 保持到 PTW ready |
 | RPT-02 | PTW 响应寄存并保持给 TLB | `recv` 置位后 `tlb_resp_valid` 保持，直到 `tlb_resp_ready` |
 | RPT-03 | 翻译阶段/payload 原样透传 | vpn、s2xlate、s1 entry、s2 entry、PPN 等均不改写 |
-| RPT-04 | 单 outstanding：完成前不接受第二条请求 | 请求相位未完成时 `req_ready=0`，第二次 valid 不改变已锁存 VPN |
-| RPT-05 | flush 取消请求和响应两个相位 | sfence 或 satp/vsatp/hgatp/priv-virt changed 经 1 拍延迟后同时清 sent/recv |
+| RPT-04 | 两个方向各自只能缓存一条 | 请求未发出时拒收第二条，已发出后即使响应受阻也能接收新请求 |
+| RPT-05 | flush 取消请求和响应两个相位 | `public-9b0eeb0a5` 上 sfence 或 satp/vsatp/hgatp/virtChanged 在 N 沿采样，N+2 沿后同时清空 |
 | RPT-06 | 全 0/全 1 payload 位保持 | 数据位压力测试下响应的 tag/PPN 与驱动值一致 |
+
+### PTWRepeaterNB 基线复核（2026-12-26 UTC）
+
+负责人：吴天择。`M-476c05f9fe7c`，`public-9b0eeb0a5` / DefaultConfig。
+依据 `cache/mmu/Repeater.scala:45` 的独立请求、响应握手，`MMUConst.scala:31` 的默认
+`fenceDelay=2` 以及 `frontend/Frontend.scala:216` 的 `passReady=false` 实例。
+以往一拍冲刷描述不适用于本次实例。`ready` 只依赖已寄存的本向占用状态，输入由
+`initialize_inputs` 配置为立即写，在推进时钟之前取 fire；不再绕过 Execution 刷新 XClock。
+
+`test_flush_latency_with_both_buffers_full` 从已发出上一笔、响应未被消费且下一笔已入队出发，
+分别触发五种冲刷，逐拍核对双向占用、载荷及释放时间。`test_response_bit_identity_under_backpressure`
+把响应作为 56 字段、268 位不透明传输载荷，逐位验证接收、拒收覆盖与消费；不主张每个图样
+均为合法页表响应。全输入压力用例单列为结构压力；不证明多端口仲裁、其他 FenceDelay 或 passReady。
+后续需由集成级核查冲刷与在途页表遍历的配合。
+
+首轮旧引脚名导致 7 ERROR；换名后直接刷新受管时钟导致 7 FAIL；扩展载荷时将分组端口
+当作信号导致 13 ERROR。分别改用 `virtChanged`、按本向占用采样和只绑定叶子输入后重跑：
+`ucv build mmu --dut ptwrepeater --rtl-source release --require-unified-baseline` 独立构建及原生冒烟通过。
+`ucv run mmu --dut ptwrepeater --workers 1 --seed 1 --require-unified-baseline`，
+`run-20261226T011158119631Z`：12 个合同用例、1 个结构压力、2 个专用和 12 个共享自检通过。
+Toffee 两组功能覆盖 100%，`PTWRepeaterNB.sv` 行 72/72、分支 7/8（初始化第 391 行 else 未命中）、
+翻转 1882/1882。`ucv report` 的 `run_status=PASS`，但 MMU 八项开放问题仍使
+`hardware_verdict=INCOMPLETE`，UCAgent 的严格 PASS 检查未通过，不豁免或关闭这些问题。
 
 ## PTWFilter（Frontend ITLB 的 8 项 PTW 待处理过滤器）
 

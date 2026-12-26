@@ -22,6 +22,12 @@ REPEATER_DEFINITION = CoverGroupDef(
 class RepeaterCoverage:
     def __init__(self) -> None:
         self.group = REPEATER_DEFINITION.instantiate("ptwrepeater")
+        sources = ("sfence", "satp", "vsatp", "hgatp", "virtChanged")
+        point = CoverPointDef("source", {name: Bin.values(name) for name in sources})
+        self.flush = CoverGroupDef("ptwrepeater.dual_flush", (point,)).instantiate("ptwrepeater.flush")
+
+    def sample_flush(self, source: str) -> None:
+        self.flush.sample({"source": source})
 
     def sample(self, event: str, stage: int = 0, hold: str = "released") -> None:
         self.group.sample({"event": event, "stage": stage, "hold": hold}, details=False)

@@ -1,9 +1,12 @@
-"""PTWRepeaterNB UT: single outstanding request, response hold and flush."""
+"""PTWRepeaterNB UT: independent request and response buffers, hold and flush."""
 from __future__ import annotations
 
 
+import pytest
+
 from suites.memblock.mmu.testbenches.shared.env.execution import execution
 from suites.memblock.mmu.testbenches.ptwrepeater.checker import check_response_payload
+from suites.memblock.mmu.testbenches.ptwrepeater.transactions import RESPONSE_BITS, ResponseBits
 
 
 async def _respond(env, tag: int, ppn: int, s2: int = 0) -> None:
@@ -57,7 +60,7 @@ async def test_second_request_is_blocked_until_first_completes(repeater_env):
         assert env.ptw_request_valid() == 1
         assert env.request_ready() == 0
         # A second request must not be accepted while the first is pending.
-        await env.offer_second_request(0x222)
+        assert not await env.offer_second_request(0x222)
         assert env.ptw_request()[0] == 0x111
         assert env.ptw_request_valid() == 1
 
@@ -110,7 +113,7 @@ async def test_payload_extremes(repeater_env):
     env = repeater_env
     async with execution(env):
         await env.reset()
-        for tag, ppn, s2 in (((1 << 35) - 1, 0x1FFFFFFFFF, 3), (0, 0, 0)):
+        for tag, ppn, s2 in (((1 << 35) - 1, (1 << 41) - 1, 3), (0, 0, 0)):
             await env.send_request(0x810 + s2, s2)
             await env.edge()
             await env.accept_ptw()
@@ -133,8 +136,7 @@ async def test_flush_sources(repeater_env):
             assert env.ptw_request_valid() == 0
 
 
-# PTWREP-07: all interface payload bits toggle in both directions through
-# valid transactions. This is interface stress, not a functional bin.
+@pytest.mark.structural_stress
 async def test_all_payload_bits_toggle(repeater_env):
     env = repeater_env
     async with execution(env):
@@ -162,3 +164,41 @@ async def test_all_payload_bits_toggle(repeater_env):
         # Leave the flush sources at zero.
         env.structural_input_sweep(0)
         await env.edge()
+
+
+@pytest.mark.parametrize("source", ["sfence", "satp", "vsatp", "hgatp", "virtChanged"])
+async def test_flush_latency_with_both_buffers_full(repeater_env, source):
+    env = repeater_env
+    async with execution(env):
+        await env.reset()
+        await env.send_request(0x123, 2)
+        await env.accept_ptw()
+        await env.ptw_respond(0x24, 0x456, 2)
+        await env.send_request(0x789, 1)
+        if source == "sfence":
+            await env.pulse_sfence(settle=0)
+        else:
+            await env.pulse_csr_change(("satp", "vsatp", "hgatp", "virtChanged").index(source), settle=0)
+        for _ in range(2):
+            assert (env.request_ready(), env.response_ready()) == (0, 0)
+            assert (env.ptw_request_valid(), env.response_valid()) == (1, 1)
+            assert env.ptw_request() == (0x789, 1)
+            check_response_payload(env, 0x24, 0x456, 2)
+            await env.edge()
+        assert (env.request_ready(), env.response_ready()) == (1, 1)
+        assert (env.ptw_request_valid(), env.response_valid()) == (0, 0)
+        env.coverage.sample_flush(source)
+
+
+async def test_response_bit_identity_under_backpressure(repeater_env):
+    env = repeater_env
+    async with execution(env):
+        await env.reset()
+        for bit in range(RESPONSE_BITS):
+            payload = ResponseBits(1 << bit)
+            assert await env.offer_response(payload)
+            assert env.held_response() == payload
+            assert not await env.offer_response(ResponseBits(0))
+            assert env.held_response() == payload
+            await env.accept_response()
+            assert not env.response_valid()
