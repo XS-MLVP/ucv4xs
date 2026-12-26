@@ -97,81 +97,81 @@
       ],
       "smoke": "testbenches/reset_gen/tests/test_reset_gen_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "ResetGen",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.reset_sync_resetSync",
         "direct_parents": [
           {
             "parent": "MemBlock",
             "instance": "inner_resetGen",
-            "line": 23829
+            "line": 19094
           },
           {
             "parent": "MemBlock",
             "instance": "inner_resetGen_1",
-            "line": 23837
+            "line": 19102
           },
           {
             "parent": "MemBlock",
             "instance": "resetGen",
-            "line": 24159
+            "line": 19422
           },
           {
             "parent": "XSTop",
             "instance": "reset_sync_resetSync",
-            "line": 2051
+            "line": 1859
           },
           {
             "parent": "XSTop",
             "instance": "jtag_reset_sync_resetSync",
-            "line": 2059
+            "line": 1867
           },
           {
             "parent": "XSTop",
             "instance": "ref_reset_sync_resetSync",
-            "line": 2126
+            "line": 1934
           },
           {
             "parent": "XSTop",
             "instance": "resetGen",
-            "line": 3029
+            "line": 2822
           },
           {
             "parent": "XSTop",
             "instance": "resetGen_1",
-            "line": 3037
+            "line": 2830
           },
           {
             "parent": "Frontend",
             "instance": "resetGen",
-            "line": 15219
+            "line": 10087
           },
           {
             "parent": "L2Top",
             "instance": "resetGen",
-            "line": 2759
+            "line": 2336
           },
           {
             "parent": "Backend",
             "instance": "inner_resetGen",
-            "line": 18856
+            "line": 12147
           },
           {
             "parent": "Backend",
             "instance": "inner_resetGen_1",
-            "line": 18864
+            "line": 12155
           },
           {
             "parent": "Backend",
             "instance": "inner_resetGen_2",
-            "line": 18872
+            "line": 12163
           },
           {
             "parent": "Backend",
             "instance": "resetGen",
-            "line": 18987
+            "line": 12278
           }
         ],
         "declaration": {
