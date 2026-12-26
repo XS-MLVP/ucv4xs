@@ -1,0 +1,97 @@
+run: results/20261226T084642Z-a09eb0fc
+nodeid: tests/test_templates_load.py::test_sc_replay_handshake
+seed: 216925
+status: FAIL
+
+[setup] passed
+
+[call] failed
+es(
+                    window, "replay_1_valid"
+                ),
+                "replay_2_valid_pulse_count": count_pulses(
+                    window, "replay_2_valid"
+                ),
+            },
+        )
+        assert slot == 0
+        assert len(handshakes) == 1
+    
+        expected_payload = _expected_replay_payload(
+            rob=7,
+            lq=0,
+            paddr=0x12340,
+            slot=slot,
+            exc=exc_bits,
+        )
+>       env.checker.check_fields(
+            "M-REPLAY-PAYLOAD-MATCH",
+            expected={
+                f"replay_0_bits_{name}": value
+                for name, value in expected_payload.items()
+            },
+            actual=payload_actual,
+        )
+
+tests/test_templates_load.py:1634: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+env/checker.py:74: in check_fields
+    self.ut_check(matrix_id, expected=dict(expected), actual=actual_values)
+/home/piyan/UCAgent-data-api/ucagent/applications/ToffeeUT/src/toffee_ut/pytest_plugin.py:30: in compare
+    Scoreboard(cell).check(expected=expected, actual=actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <toffee.scoreboard.Scoreboard object at 0x7ef600ff27e0>
+
+    def check(
+        self,
+        *,
+        expected: ExpectedT,
+        actual: ActualT,
+        context: CheckContext | None = None,
+    ) -> None:
+        """Compare one pair and raise a contextual pytest-native failure."""
+    
+        if context is None:
+            context = CheckContext(self.name, self._mode)
+        self._checked += 1
+        try:
+            self.compare(expected, actual)
+        except ScoreboardMismatch as error:
+            self._failed += 1
+            record_check(self.name, False, str(error))
+            raise
+        except AssertionError as cause:
+            self._failed += 1
+            differences = (
+                cause.differences
+                if isinstance(cause, _ComparisonFailure)
+                else structural_differences(
+                    expected, actual, limit=self.max_differences
+                )
+            )
+            error = ScoreboardMismatch(
+                name=self.name,
+                expected=expected,
+                actual=actual,
+                context=context,
+                differences=differences,
+                status=self.status,
+            )
+            if self._first_failure is None:
+                self._first_failure = error
+            record_check(self.name, False, str(error))
+>           raise error from cause
+E           toffee.scoreboard.ScoreboardMismatch: M-REPLAY-PAYLOAD-MATCH mismatch
+E             mode: DIRECT
+E             expected: {'replay_0_bits_entrance': 8, 'replay_0_bits_accessType_instrType': 1, 'replay_0_bits_uop_exceptionVec_23': 1, 'replay_0_bits_uop_exceptionVec_19': 0, 'replay_0_bits_uop_exceptionVec_15': 0, 'replay_0_bits_uop_exceptionVec_7': 1, 'replay_0_bits_uop_exceptionVec_6': 0, 'replay_0_bits_uop_isRVC': 1, 'replay_0_bits_uop_ftqPtr_flag': 0, 'replay_0_bits_uop_ftqPtr_value': 4, 'replay_0_bits_uop_ftqOffset': 9, 'replay_0_bits_uop_fuOpType': 22, 'replay_0_bits_uop_rfWen': 1, 'replay_0_bits_uop_fpWen': 0, 'replay_0_bits_uop_vecWen': 0, 'replay_0_bits_uop_v0Wen': 1, 'replay_0_bits_uop_pdest': 42, 'replay_0_bits_uop_robIdx_flag': 0, 'replay_0_bits_uop_robIdx_value': 7, 'replay_0_bits_uop_robIdx_isFormer': 0, 'replay_0_bits_uop_storeSetHit': 1, 'replay_0_bits_uop_waitSqIdx_first_flag': 0, 'replay_0_bits_uop_waitSqIdx_second_flag': 0, 'replay_0_bits_uop_waitSqIdx_value': 1, 'replay_0_bits_uop_loadWaitBit': 1, 'replay_0_bits_uop_loadWaitStrict': 0, 'replay_0_bits_uop_lqIdx_flag': 0, 'replay_0_bits_uop_lqIdx_value': 0, 'replay_0_bits_uop_sqIdx_first_flag': 0, 'replay_0_bits_uop_sqIdx_second_flag': 0, 'replay_0_bits_uop_sqIdx_value': 2, 'replay_0_bits_vaddr': 74560, 'replay_0_bits_fullva': 74560, 'replay_0_bits_size': 3, 'replay_0_bits_mask': 255, 'replay_0_bits_mshrId': 3, 'replay_0_bits_replayQueueIdx': 0, 'replay_0_bits_forwardDChannel': 0, 'replay_0_bits_uncacheReplay': 0, 'replay_0_bits_ncReplay': 0}
+E             actual:   {'replay_0_bits_entrance': 8, 'replay_0_bits_accessType_instrType': 1, 'replay_0_bits_uop_exceptionVec_23': 0, 'replay_0_bits_uop_exceptionVec_19': 0, 'replay_0_bits_uop_exceptionVec_15': 0, 'replay_0_bits_uop_exceptionVec_7': 0, 'replay_0_bits_uop_exceptionVec_6': 0, 'replay_0_bits_uop_isRVC': 1, 'replay_0_bits_uop_ftqPtr_flag': 0, 'replay_0_bits_uop_ftqPtr_value': 4, 'replay_0_bits_uop_ftqOffset': 9, 'replay_0_bits_uop_fuOpType': 22, 'replay_0_bits_uop_rfWen': 1, 'replay_0_bits_uop_fpWen': 0, 'replay_0_bits_uop_vecWen': 0, 'replay_0_bits_uop_v0Wen': 1, 'replay_0_bits_uop_pdest': 42, 'replay_0_bits_uop_robIdx_flag': 0, 'replay_0_bits_uop_robIdx_value': 7, 'replay_0_bits_uop_robIdx_isFormer': 0, 'replay_0_bits_uop_storeSetHit': 1, 'replay_0_bits_uop_waitSqIdx_first_flag': 0, 'replay_0_bits_uop_waitSqIdx_second_flag': 0, 'replay_0_bits_uop_waitSqIdx_value': 1, 'replay_0_bits_uop_loadWaitBit': 1, 'replay_0_bits_uop_loadWaitStrict': 0, 'replay_0_bits_uop_lqIdx_flag': 0, 'replay_0_bits_uop_lqIdx_value': 0, 'replay_0_bits_uop_sqIdx_first_flag': 0, 'replay_0_bits_uop_sqIdx_second_flag': 0, 'replay_0_bits_uop_sqIdx_value': 2, 'replay_0_bits_vaddr': 74560, 'replay_0_bits_fullva': 74560, 'replay_0_bits_size': 3, 'replay_0_bits_mask': 255, 'replay_0_bits_mshrId': 3, 'replay_0_bits_replayQueueIdx': 0, 'replay_0_bits_forwardDChannel': 0, 'replay_0_bits_uncacheReplay': 0, 'replay_0_bits_ncReplay': 0}
+E             differences:
+E               replay_0_bits_uop_exceptionVec_23: expected 1, actual 0
+E               replay_0_bits_uop_exceptionVec_7: expected 1, actual 0
+E             status: checked=1, passed=0, failed=1, pending=0, processing=0
+
+/home/piyan/UCAgent-data-api/.venv/lib/python3.12/site-packages/toffee/scoreboard.py:356: ScoreboardMismatch
+
+[teardown] passed
+

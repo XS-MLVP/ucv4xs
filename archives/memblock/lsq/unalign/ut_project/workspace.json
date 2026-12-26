@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "fixtures": "conftest.py",
+  "duts": {
+    "UnalignQueue": {
+      "testbench": "unalignqueue",
+      "environment": "env/__init__.py",
+      "tests": [
+        "tests"
+      ],
+      "design_spec": "docs/spec/design/UnalignQueue.md",
+      "verification_spec": "docs/spec/verification/UnalignQueue.md"
+    }
+  }
+}

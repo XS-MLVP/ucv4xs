@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "fixtures": "conftest.py",
+  "duts": {
+    "DCacheWrapper": {
+      "testbench": "dcachewrapper",
+      "environment": "env/__init__.py",
+      "tests": [
+        "tests"
+      ],
+      "design_spec": "docs/spec/design/DCacheWrapper.md",
+      "verification_spec": "docs/spec/verification/DCacheWrapper.md"
+    }
+  }
+}

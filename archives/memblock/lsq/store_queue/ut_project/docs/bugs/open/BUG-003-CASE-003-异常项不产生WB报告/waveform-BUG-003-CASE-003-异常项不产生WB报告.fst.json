@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "waveform_file": "waveform-BUG-003-CASE-003-异常项不产生WB报告.fst",
+  "signals": [],
+  "source_files": [],
+  "dut_python_path": null,
+  "test_case": "tests/test_scenarios_batch3.py::test_special_exc_item",
+  "integrity_hmac": "58d91bb1592b0dea3007c55f57766da70484a26e45e95c7252d57a07dad69648"
+}

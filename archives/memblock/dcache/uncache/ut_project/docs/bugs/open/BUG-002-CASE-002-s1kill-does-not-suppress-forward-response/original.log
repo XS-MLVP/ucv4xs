@@ -1,0 +1,63 @@
+run: results/20261225T135011Z-929fa5f5
+nodeid: tests/test_scenarios.py::test_s_forward_s1kill
+seed: 498874
+status: FAIL
+
+[setup] passed
+
+[call] failed
+env = <env.UncacheEnv object at 0x7adf395325d0>
+
+    @pytest.mark.scenario("S-FORWARD-S1KILL")
+    async def test_s_forward_s1kill(env):
+        """S-FORWARD-S1KILL (requirement Q-FORWARD).
+    
+        Stimulus: with a matching valid store entry, inject a forward request
+        with io_forward_0_s1Kill=1 on the s1 beat; pair it with the same
+        vaddr/paddr/store state and s1Kill=0 as control; observe s2Resp_valid,
+        forwardMask/Data and matchInvalid.
+    
+        Expected/independent oracle: s1Kill=1 suppresses the request's valid
+        forward output (no hit mask/valid data), produces no matchInvalid and
+        triggers no drain; the same-condition s1Kill=0 control yields normal hit
+        output; kill does not alter store entry state or data.
+    
+        Completion: kill sample has no valid s2Resp hit output, no matchInvalid and
+        no drain; non-kill control gives one correct output; subsequent entry resp
+        is unaffected and no residual state remains.
+        """
+        await env.reset()
+        data = 0x1122334455667788
+        store = _mk(XWR, 0x170000, 0xFF, 1, data=data)
+        sid = (await _issue_id(env, store)).sid
+        tl_a = await env.next_tl_a(timeout_cycles=8)
+        assert tl_a.source == sid
+        # Paired kill=1 sample.
+        await env.forward(
+            ForwardReq(port=0, vaddr=0x170000, paddr=0x170000, kill=1)
+        )
+        fwd_kill = await env.next_forward(timeout_cycles=8)
+        # Paired kill=0 control under the same store state.
+        await env.forward(
+            ForwardReq(port=0, vaddr=0x170000, paddr=0x170000, kill=0)
+        )
+        fwd_ok = await env.next_forward(timeout_cycles=8)
+        assert fwd_ok.match_invalid == 0
+        assert fwd_ok.forward_mask == 0xFF
+        for byte in range(8):
+            assert fwd_ok.forward_data[byte] == ((data >> (8 * byte)) & 0xFF)
+        resp = await _serve_one(env, sid, data=0x1234)
+        assert resp.id == sid and resp.data == data
+        await env.wait_cycles(2)
+        assert env.flush_empty() == 1
+        assert env.lsq_req_ready() == 1
+        await env.finish(timeout_cycles=16, observe_cycles=2)
+        # Spec expectation: s1Kill suppresses hit mask/data and matchInvalid/drain.
+        assert fwd_kill.match_invalid == 0
+>       assert fwd_kill.forward_mask == 0
+E       assert 255 == 0
+E        +  where 255 = ForwardResp(port=0, forward_mask=255, forward_data=(136, 119, 102, 85, 68, 51, 34, 17, 0, 0, 0, 0, 0, 0, 0, 0), match_invalid=0).forward_mask
+
+tests/test_scenarios.py:1737: AssertionError
+
+[teardown] passed

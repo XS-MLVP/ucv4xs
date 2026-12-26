@@ -1,0 +1,73 @@
+run: results/20261225T135011Z-929fa5f5
+nodeid: tests/test_scenarios.py::test_s_forward_tag_mismatch
+seed: 498874
+status: FAIL
+
+[setup] passed
+
+[call] failed
+env = <env.UncacheEnv object at 0x7adf3950b080>
+
+    @pytest.mark.scenario("S-FORWARD-TAG-MISMATCH")
+    async def test_s_forward_tag_mismatch(env):
+        """S-FORWARD-TAG-MISMATCH (requirement Q-FORWARD).
+    
+        Stimulus: with a valid store entry in the buffer, on the loadunit
+        interface drive s0Req_valid and some block s0Req_vaddr, then s1Req_paddr to
+        a different block with s1Kill=0; observe s2Resp_bits_matchInvalid,
+        forwardMask/Data and subsequent drain state.
+    
+        Expected/independent oracle: s2Resp_bits_matchInvalid=1 and the mismatch
+        beat does not report mismatched store data as a hit; with a non-empty
+        buffer drain is triggered (coupled with S-FLUSH-TAG-MISMATCH); when
+        s1Kill=1 the request output and matchInvalid are suppressed per
+        S-FORWARD-S1KILL.
+    
+        Completion: each mismatch request gets one matchInvalid mark on the s2
+        beat, drain eventually reaches empty, no mismatched data is consumed as a
+        hit, and no residual drain or hang remains.
+        """
+        await env.reset()
+        store = _mk(XWR, 0x190000, 0xFF, 1, data=0x8877665544332211)
+        sid = (await _issue_id(env, store)).sid
+        await env.next_tl_a(timeout_cycles=8)
+        await env.forward(
+            ForwardReq(port=0, vaddr=0x190000, paddr=0x191000, kill=0)
+        )
+        fwd = await env.next_forward(timeout_cycles=8)
+        await env.wait_cycles(2)
+        drained_req_ready = env.lsq_req_ready()
+        await env.send_tl_d(TlDResp(source=sid, denied=0, data=0x55, corrupt=0))
+        await env.next_resp(timeout_cycles=16)
+        await env.wait_cycles(2)
+        empty_after = env.flush_empty()
+        ready_after = env.lsq_req_ready()
+        recovery = _mk(XRD, 0x192000, 0xFF, 2)
+        rsid = (await _issue_id(env, recovery)).sid
+        await env.next_tl_a(timeout_cycles=8)
+        rresp = await _serve_one(env, rsid, data=0xCAFE)
+        assert rresp.data == 0xCAFE
+        # Port 2 tag mismatch: same store vaddr, different paddr on port 2.
+        store2 = _mk(XWR, 0x193000, 0xFF, 3, data=0x0F1E2D3C4B5A6978)
+        sid2 = (await _issue_id(env, store2)).sid
+        await env.next_tl_a(timeout_cycles=8)
+        await env.forward(
+            ForwardReq(port=2, vaddr=0x193000, paddr=0x194000, kill=0)
+        )
+        fwd2 = await env.next_forward(timeout_cycles=8)
+        await env.wait_cycles(2)
+        drained2_req_ready = env.lsq_req_ready()
+        await env.send_tl_d(TlDResp(source=sid2, denied=0, data=0x66, corrupt=0))
+        await env.next_resp(timeout_cycles=16)
+        await env.wait_cycles(2)
+        empty_after2 = env.flush_empty()
+        ready_after2 = env.lsq_req_ready()
+        await env.finish(timeout_cycles=16, observe_cycles=2)
+        assert fwd.match_invalid == 1
+>       assert fwd.forward_mask == 0
+E       assert 255 == 0
+E        +  where 255 = ForwardResp(port=0, forward_mask=255, forward_data=(17, 34, 51, 68, 85, 102, 119, 136, 0, 0, 0, 0, 0, 0, 0, 0), match_invalid=1).forward_mask
+
+tests/test_scenarios.py:1680: AssertionError
+
+[teardown] passed

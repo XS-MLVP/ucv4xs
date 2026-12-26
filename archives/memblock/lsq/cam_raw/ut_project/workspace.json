@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "fixtures": "conftest.py",
+  "duts": {
+    "LqPAddrModule_1": {
+      "testbench": "lqpaddrmodule_1",
+      "environment": "env/__init__.py",
+      "tests": [
+        "tests"
+      ],
+      "design_spec": "docs/spec/design/LqPAddrModule_1.md",
+      "verification_spec": "docs/spec/verification/LqPAddrModule_1.md"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "fixtures": "conftest.py",
+  "duts": {
+    "LoadPipe": {
+      "testbench": "loadpipe",
+      "environment": "env/__init__.py",
+      "tests": [
+        "tests"
+      ],
+      "design_spec": "docs/spec/design/LoadPipe.md",
+      "verification_spec": "docs/spec/verification/LoadPipe.md"
+    }
+  }
+}

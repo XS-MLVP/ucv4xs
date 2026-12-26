@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "fixtures": "conftest.py",
+  "duts": {
+    "UncacheEntry_1": {
+      "testbench": "uncacheentry_1",
+      "environment": "env/__init__.py",
+      "tests": [
+        "tests"
+      ],
+      "design_spec": "docs/spec/design/UncacheEntry_1.md",
+      "verification_spec": "docs/spec/verification/UncacheEntry_1.md"
+    }
+  }
+}

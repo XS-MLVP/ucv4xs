@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "fixtures": "conftest.py",
+  "duts": {
+    "SelectOldest": {
+      "testbench": "selectoldest",
+      "environment": "testbenches/selectoldest/env/__init__.py",
+      "tests": [
+        "testbenches/selectoldest/tests"
+      ],
+      "design_spec": "docs/spec/design/SelectOldest.md",
+      "verification_spec": "docs/spec/verification/SelectOldest.md"
+    }
+  }
+}

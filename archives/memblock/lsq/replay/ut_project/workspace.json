@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "fixtures": "conftest.py",
+  "duts": {
+    "LoadQueueReplay": {
+      "testbench": "loadqueuereplay",
+      "environment": "env/__init__.py",
+      "tests": [
+        "tests"
+      ],
+      "design_spec": "docs/spec/design/LoadQueueReplay.md",
+      "verification_spec": "docs/spec/verification/LoadQueueReplay.md"
+    }
+  }
+}

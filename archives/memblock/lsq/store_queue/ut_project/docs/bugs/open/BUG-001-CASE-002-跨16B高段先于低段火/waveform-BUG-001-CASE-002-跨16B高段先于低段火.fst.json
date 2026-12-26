@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "waveform_file": "waveform-BUG-001-CASE-002-跨16B高段先于低段火.fst",
+  "signals": [],
+  "source_files": [],
+  "dut_python_path": null,
+  "test_case": "tests/test_scenarios_batch3.py::test_retire_once_port_prefix_order",
+  "integrity_hmac": "ca2830240000383a19ddfef5c59afa679b6d3a956de1f84b8344f1555d9c9c18"
+}

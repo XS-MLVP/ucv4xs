@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "fixtures": "conftest.py",
+  "duts": {
+    "LoadQueue": {
+      "testbench": "loadqueue",
+      "environment": "env/__init__.py",
+      "tests": [
+        "tests"
+      ],
+      "design_spec": "docs/spec/design/LoadQueue.md",
+      "verification_spec": "docs/spec/verification/LoadQueue.md"
+    }
+  }
+}

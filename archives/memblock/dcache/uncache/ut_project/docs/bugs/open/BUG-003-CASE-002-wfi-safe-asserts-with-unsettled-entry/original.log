@@ -1,0 +1,67 @@
+run: results/20261225T135011Z-929fa5f5
+nodeid: tests/test_scenarios.py::test_s_wfi_pending
+seed: 498874
+status: FAIL
+
+[setup] passed
+
+[call] failed
+env = <env.UncacheEnv object at 0x7adf38a47800>
+
+    @pytest.mark.scenario("S-WFI-PENDING")
+    async def test_s_wfi_pending(env):
+        """S-WFI-PENDING (requirement Q-WFI).
+    
+        Stimulus: in three phases place one request into an entry before issue
+        (noPending not cleared), issued inflight awaiting D, and D-received
+        waitReturn awaiting LSQ resp; drive io_wfi_wfiReq=1 in each phase, then
+        complete responses via the TL D model and io_lsq_resp_ready while
+        observing io_wfi_wfiSafe and A/D/resp timing.
+    
+        Expected/independent oracle: while any incomplete memory transaction
+        exists (noPending false or unsettled entry), io_wfi_wfiSafe must remain 0;
+        A handshake clears noPending and D response restores it; after all
+        transactions settle while wfiReq stays 1, safe asserts with one-cycle
+        registered latency and never early through a combinational path.
+    
+        Completion: every observation beat with pending work has wfiSafe=0, all
+        settled beats satisfy the one-cycle assertion, all requests complete with
+        inflight zero, and neither early assert nor permanent non-assert occurs.
+        """
+        await env.reset()
+        env.set_tl_a_ready(0)
+        req = _mk(XRD, 0x130000, 0xFF, 1)
+        sid = (await _issue_id(env, req)).sid
+        env.set_wfi_req(1)
+        await env.wait_cycles(2)
+        pre_issue_safe = env.wfi_safe()
+        env.set_wfi_req(0)
+        env.set_tl_a_ready(1)
+        await env.next_tl_a(timeout_cycles=8)
+        env.set_wfi_req(1)
+        await env.wait_cycles(2)
+        inflight_safe = env.wfi_safe()
+        env.set_wfi_req(0)
+        env.set_lsq_resp_ready(0)
+        await env.send_tl_d(TlDResp(source=sid, denied=0, data=0xAA, corrupt=0))
+        await env.wait_cycles(2)
+        env.set_wfi_req(1)
+        await env.wait_cycles(2)
+        waitreturn_safe = env.wfi_safe()
+        env.set_wfi_req(0)
+        env.set_lsq_resp_ready(1)
+        await env.next_resp(timeout_cycles=16)
+        await env.wait_cycles(1)
+        env.set_wfi_req(1)
+        await env.wait_cycles(2)
+        settled_safe = env.wfi_safe()
+        env.set_wfi_req(0)
+        await env.wait_cycles(1)
+        await env.finish(timeout_cycles=16, observe_cycles=2)
+        assert inflight_safe == 0
+>       assert waitreturn_safe == 0
+E       assert 1 == 0
+
+tests/test_scenarios.py:1882: AssertionError
+
+[teardown] passed

@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "fixtures": "conftest.py",
+  "duts": {
+    "AMOALU": {
+      "testbench": "amoalu",
+      "environment": "env/__init__.py",
+      "tests": [
+        "tests"
+      ],
+      "design_spec": "docs/spec/design/AMOALU.md",
+      "verification_spec": "docs/spec/verification/AMOALU.md"
+    }
+  }
+}

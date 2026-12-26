@@ -1,0 +1,118 @@
+run: results/20261226T073149Z-f0b80a79
+nodeid: tests/test_batch2_reset_redirect.py::test_scenario_redirect_exinfo
+seed: 249614
+status: FAIL
+
+[setup] passed
+
+[call] failed
+],
+                **{f"exceptionVec_{b}": case["bits"].get(b, 0)
+                   for b in EXCEPTION_BITS},
+                "stable_while_valid": True,
+            })
+            first = _excinfo_proj(h["excinfo"][0]) if h["excinfo"] else {}
+            stable = bool(h["excinfo"]) and all(
+                _excinfo_proj(e) == first for e in h["excinfo"]
+            )
+            act_bits.append({
+                "case": label,
+                "robIdx_flag": first.get("robIdx_flag"),
+                "robIdx_value": first.get("robIdx_value"),
+                "robIdx_isFormer": first.get("robIdx_isFormer"),
+                "vaddr": first.get("vaddr"),
+                "gpaddr": first.get("gpaddr"),
+                "is_vs_nonleaf": first.get("is_vs_nonleaf"),
+                **{f"exceptionVec_{b}": first.get(f"exceptionVec_{b}")
+                   for b in EXCEPTION_BITS},
+                "stable_while_valid": stable,
+            })
+    
+        # Post-redirect normal transaction must complete with no stale exception.
+        set_controls(env)
+        norm_sta = StaRequest(
+            fu_op_type=encode_fu_op_type(AMO_OPCODE_LR, SIZE_W),
+            src0=0x22004, rob_idx_flag=0, rob_idx_value=0x33,
+            rob_idx_is_former=0, pdest=0x63,
+        )
+        result = await standard_tx(
+            env, norm_sta,
+            dtlb=[dtlb_resp(paddr=0x32004, fullva=0x22004)],
+            dcache=[dcache_resp(data=0x1122334455667788)],
+        )
+        ev = result_events(result)
+        exp_clear.append({
+            "case": "normal_after_redirect",
+            "completed": True, "to_rob": 1, "to_int_rf": 1,
+            "excinfo_count": 0,
+        })
+        act_clear.append({
+            "case": "normal_after_redirect",
+            "completed": ev["completed"],
+            "to_rob": len(ev["to_rob"]),
+            "to_int_rf": len(ev["to_int_rf"]),
+            "excinfo_count": len(ev["excinfo"]),
+        })
+        ut_check("M-REDIRECT-SET", expected=exp_set, actual=act_set)
+        ut_check("M-REDIRECT-CLEAR", expected=exp_clear, actual=act_clear)
+>       ut_check("M-REDIRECT-BITS", expected=exp_bits, actual=act_bits)
+
+tests/test_batch2_reset_redirect.py:189: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/piyan/UCAgent-data-api/ucagent/applications/ToffeeUT/src/toffee_ut/pytest_plugin.py:30: in compare
+    Scoreboard(cell).check(expected=expected, actual=actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <toffee.scoreboard.Scoreboard object at 0x75a655b7da60>
+
+    def check(
+        self,
+        *,
+        expected: ExpectedT,
+        actual: ActualT,
+        context: CheckContext | None = None,
+    ) -> None:
+        """Compare one pair and raise a contextual pytest-native failure."""
+    
+        if context is None:
+            context = CheckContext(self.name, self._mode)
+        self._checked += 1
+        try:
+            self.compare(expected, actual)
+        except ScoreboardMismatch as error:
+            self._failed += 1
+            record_check(self.name, False, str(error))
+            raise
+        except AssertionError as cause:
+            self._failed += 1
+            differences = (
+                cause.differences
+                if isinstance(cause, _ComparisonFailure)
+                else structural_differences(
+                    expected, actual, limit=self.max_differences
+                )
+            )
+            error = ScoreboardMismatch(
+                name=self.name,
+                expected=expected,
+                actual=actual,
+                context=context,
+                differences=differences,
+                status=self.status,
+            )
+            if self._first_failure is None:
+                self._first_failure = error
+            record_check(self.name, False, str(error))
+>           raise error from cause
+E           toffee.scoreboard.ScoreboardMismatch: M-REDIRECT-BITS mismatch
+E             mode: DIRECT
+E             expected: [{'case': 'tlb_pf_lr', 'robIdx_flag': 1, 'robIdx_value': 49, 'robIdx_isFormer': 0, 'vaddr': 131076, 'gpaddr': 1311768467463790320, 'is_vs_nonleaf': 1, 'exceptionVec_23': 0, 'exceptionVec_21': 0, 'exceptionVec_19': 0, 'exceptionVec_15': 0, 'exceptionVec_13': 1, 'exceptionVec_7': 0, 'exceptionVec_6': 0, 'exceptionVec_5': 0, 'exceptionVec_4': 0, 'exceptionVec_3': 0, 'stable_while_valid': True}, {'case': 'align_nonlr', 'robIdx_flag': 0, 'robIdx_value': 50, 'robIdx_isFormer': 1, 'vaddr': 135170, 'gpaddr': 72623859790382856, 'is_vs_nonleaf': 0, 'exceptionVec_23': 0, 'exceptionVec_21': 0, 'exceptionVec_19': 0, 'exceptionVec_15': 0, 'exceptionVec_13': 0, 'exceptionVec_7': 0, 'exceptionVec_6': 1, 'exceptionVec_5': 0, 'exceptionVec_4': 0, 'exceptionVec_3': 0, 'stable_while_valid': True}]
+E             actual:   [{'case': 'tlb_pf_lr', 'robIdx_flag': 1, 'robIdx_value': 49, 'robIdx_isFormer': 0, 'vaddr': 131076, 'gpaddr': 1311768467463790320, 'is_vs_nonleaf': 1, 'exceptionVec_23': 0, 'exceptionVec_21': 0, 'exceptionVec_19': 0, 'exceptionVec_15': 0, 'exceptionVec_13': 1, 'exceptionVec_7': 0, 'exceptionVec_6': 0, 'exceptionVec_5': 0, 'exceptionVec_4': 0, 'exceptionVec_3': 0, 'stable_while_valid': False}, {'case': 'align_nonlr', 'robIdx_flag': 0, 'robIdx_value': 50, 'robIdx_isFormer': 1, 'vaddr': 135170, 'gpaddr': 72623859790382856, 'is_vs_nonleaf': 0, 'exceptionVec_23': 0, 'exceptionVec_21': 0, 'exceptionVec_19': 0, 'exceptionVec_15': 0, 'exceptionVec_13': 0, 'exceptionVec_7': 0, 'exceptionVec_6': 1, 'exceptionVec_5': 0, 'exceptionVec_4': 0, 'exceptionVec_3': 0, 'stable_while_valid': True}]
+E             differences:
+E               [0].stable_while_valid: expected True, actual False
+E             status: checked=1, passed=0, failed=1, pending=0, processing=0
+
+/home/piyan/UCAgent-data-api/.venv/lib/python3.12/site-packages/toffee/scoreboard.py:356: ScoreboardMismatch
+
+[teardown] passed
+

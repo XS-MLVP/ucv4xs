@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "fixtures": "conftest.py",
+  "duts": {
+    "AgeDetector_36": {
+      "testbench": "agedetector_36",
+      "environment": "env/__init__.py",
+      "tests": [
+        "tests"
+      ],
+      "design_spec": "docs/spec/design/AgeDetector_36.md",
+      "verification_spec": "docs/spec/verification/AgeDetector_36.md"
+    }
+  }
+}

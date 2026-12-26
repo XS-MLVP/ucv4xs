@@ -1,0 +1,1792 @@
+"""MainPipe transaction environment: checked Toffee Bundle port layer.
+
+Stage 8.2 (bundle_wrapper_design) implements the checked port mapping between
+the real exported ``DUTMainPipe`` wrapper (1157 flat ports) and a hierarchical
+Toffee ``Bundle``.  It validates field existence, direction and width against
+the actual native wrapper pins, rejects duplicate bindings and conflicting
+drive ownership, and never synthesizes missing fields with default zeros.
+
+Observation-precision notes (sources: ut_project/docs/spec/design/MainPipe.md
+sections 2.5/2.6 and 2.6 OBS-01..OBS-08; ut_project/docs/spec/verification/
+MainPipe.md section 2.3 OBS-V-01..OBS-V-10):
+
+* ``store_req.bits.mask`` is 64-bit (2 bits per 16-bit bank) while
+  ``data_write.bits.wmask`` / ``data_readline.bits.rmask`` are 32-bit bank
+  masks.  The 64->32 mapping is OPEN-05/OBS-02; no default zero mapping is
+  invented here.
+* ``atomic_resp.bits.data`` is a 128-bit 16B window, not the 512-bit line
+  (OBS-01); the word_idx -> 8-bank window mapping stays open.
+* ``probe_resp.bits.id`` is 3-bit while ``probe_req.bits.id`` is 6-bit, and
+  ``probe_resp`` has no coh/data fields (OBS-05/OBS-V-03); no truncation or
+  synthetic completion field is added.
+* ``store_hit_resp`` has only valid/id, no miss bit (OBS-V-04); the miss bit
+  is not synthesized.
+* ``error.bits`` exposes errorPaddr/severity/errorSource only; there is no
+  ``report_to_beu`` port (OBS-03/OBS-V-06) and no synthetic field is added.
+* ``status_dup`` (72 copies x 9 fields) and ``data_write_dup`` (32 copies x 3
+  fields) are duplicated observation exports (OBS-04/OBS-V-09); they are bound
+  for auxiliary observation only and create no new functional requirement.
+* ``prefetch_stat`` exposes only 3 fields and its counting semantics remain
+  open (OBS-07/OBS-V-07).
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from types import MappingProxyType
+from typing import Any, Mapping
+
+from toffee import Bundle, Field
+from toffee.signals import sample_signal, signal_width, write_signal
+
+__all__ = [
+    "BundleBindingError",
+    "PortClaimError",
+    "PortSpec",
+    "PORT_SPECS",
+    "ROLE_PORTS",
+    "OBSERVATION_GAPS",
+    "MainPipeBundle",
+    "bind_mainpipe_bundle",
+]
+
+
+class BundleBindingError(ValueError):
+    """Raised when the declared port manifest disagrees with the real DUT."""
+
+
+class PortClaimError(RuntimeError):
+    """Raised when a port ownership claim or drive violates uniqueness."""
+
+
+@dataclass(frozen=True)
+class PortSpec:
+    name: str
+    width: int
+    direction: str  # "in" or "out"
+
+
+_PORT_MANIFEST_TEXT = """
+clock 1 in
+reset 1 in
+io_probe_req_ready 1 out
+io_probe_req_valid 1 in
+io_probe_req_bits_miss 1 in
+io_probe_req_bits_miss_id 4 in
+io_probe_req_bits_occupy_way 4 in
+io_probe_req_bits_miss_fail_cause_evict_btot 1 in
+io_probe_req_bits_probe 1 in
+io_probe_req_bits_local_evict 1 in
+io_probe_req_bits_local_evict_tag 1 in
+io_probe_req_bits_local_evict_clean_only 1 in
+io_probe_req_bits_local_evict_way_en 4 in
+io_probe_req_bits_probe_param 2 in
+io_probe_req_bits_probe_need_data 1 in
+io_probe_req_bits_source 4 in
+io_probe_req_bits_cmd 5 in
+io_probe_req_bits_vaddr 50 in
+io_probe_req_bits_addr 48 in
+io_probe_req_bits_store_data 512 in
+io_probe_req_bits_store_mask 64 in
+io_probe_req_bits_word_idx 3 in
+io_probe_req_bits_amo_data 128 in
+io_probe_req_bits_amo_mask 16 in
+io_probe_req_bits_amo_cmp 128 in
+io_probe_req_bits_replace 1 in
+io_probe_req_bits_pf_source 3 in
+io_probe_req_bits_access 1 in
+io_probe_req_bits_id 6 in
+io_probe_resp_valid 1 out
+io_probe_resp_bits_id 3 out
+io_probe_resp_bits_replay 1 out
+io_tag_evict_ready 1 in
+io_tag_evict_valid 1 out
+io_tag_evict_bits_addr 48 out
+io_tag_evict_bits_vaddr 50 out
+io_tag_evict_bits_way_en 4 out
+io_tag_evict_bits_probe 1 out
+io_tag_evict_bits_probe_id 3 out
+io_data_evict_ready 1 in
+io_data_evict_valid 1 out
+io_data_evict_bits_addr 48 out
+io_data_evict_bits_vaddr 50 out
+io_data_evict_bits_way_en 4 out
+io_data_evict_bits_probe 1 out
+io_data_evict_bits_probe_id 3 out
+io_miss_req_ready 1 in
+io_miss_req_valid 1 out
+io_miss_req_bits_source 4 out
+io_miss_req_bits_pf_source 3 out
+io_miss_req_bits_cmd 5 out
+io_miss_req_bits_addr 48 out
+io_miss_req_bits_vaddr 50 out
+io_miss_req_bits_vaddrAlias 2 out
+io_miss_req_bits_vaddrSet 8 out
+io_miss_req_bits_full_overwrite 1 out
+io_miss_req_bits_word_idx 3 out
+io_miss_req_bits_amo_data 128 out
+io_miss_req_bits_amo_mask 16 out
+io_miss_req_bits_amo_cmp 128 out
+io_miss_req_bits_req_coh_state 2 out
+io_miss_req_bits_id 6 out
+io_miss_req_bits_isBtoT 1 out
+io_miss_req_bits_occupy_way 4 out
+io_miss_req_bits_cancel 1 out
+io_miss_req_bits_store_data 512 out
+io_miss_req_bits_store_mask 64 out
+io_refill_req_ready 1 out
+io_refill_req_valid 1 in
+io_refill_req_bits_miss_id 4 in
+io_refill_req_bits_occupy_way 4 in
+io_refill_req_bits_miss_fail_cause_evict_btot 1 in
+io_refill_req_bits_source 4 in
+io_refill_req_bits_cmd 5 in
+io_refill_req_bits_vaddr 50 in
+io_refill_req_bits_addr 48 in
+io_refill_req_bits_word_idx 3 in
+io_refill_req_bits_amo_data 128 in
+io_refill_req_bits_amo_mask 16 in
+io_refill_req_bits_amo_cmp 128 in
+io_refill_req_bits_pf_source 3 in
+io_refill_req_bits_access 1 in
+io_refill_req_bits_id 6 in
+io_wbq_conflict_check_valid 1 out
+io_wbq_conflict_check_bits 48 out
+io_wbq_block_miss_req 1 in
+io_store_req_ready 1 out
+io_store_req_valid 1 in
+io_store_req_bits_vaddr 50 in
+io_store_req_bits_addr 48 in
+io_store_req_bits_data 512 in
+io_store_req_bits_mask 64 in
+io_store_req_bits_id 6 in
+io_store_replay_resp_valid 1 out
+io_store_replay_resp_bits_id 6 out
+io_store_hit_resp_valid 1 out
+io_store_hit_resp_bits_id 6 out
+io_atomic_req_ready 1 out
+io_atomic_req_valid 1 in
+io_atomic_req_bits_cmd 5 in
+io_atomic_req_bits_vaddr 50 in
+io_atomic_req_bits_addr 48 in
+io_atomic_req_bits_word_idx 3 in
+io_atomic_req_bits_amo_data 128 in
+io_atomic_req_bits_amo_mask 16 in
+io_atomic_req_bits_amo_cmp 128 in
+io_atomic_resp_valid 1 out
+io_atomic_resp_bits_source 4 out
+io_atomic_resp_bits_data 128 out
+io_atomic_resp_bits_miss 1 out
+io_atomic_resp_bits_miss_id 4 out
+io_atomic_resp_bits_replay 1 out
+io_atomic_resp_bits_error 1 out
+io_atomic_resp_bits_tl_error_tl_denied 1 out
+io_atomic_resp_bits_tl_error_tl_corrupt 1 out
+io_atomic_resp_bits_ack_miss_queue 1 out
+io_atomic_resp_bits_id 6 out
+io_mainpipe_info_s2_valid 1 out
+io_mainpipe_info_s2_miss_id 4 out
+io_mainpipe_info_s2_replay_to_mq 1 out
+io_mainpipe_info_s2_evict_BtoT_way 1 out
+io_mainpipe_info_s2_next_evict_way 4 out
+io_mainpipe_info_s3_valid 1 out
+io_mainpipe_info_s3_miss_id 4 out
+io_mainpipe_info_s3_refill_resp 1 out
+io_mainpipe_info_s3_replay_to_mq 1 out
+io_refill_info_valid 1 in
+io_refill_info_bits_store_data 512 in
+io_refill_info_bits_store_mask 64 in
+io_refill_info_bits_miss_param 2 in
+io_refill_info_bits_error_tl_denied 1 in
+io_refill_info_bits_error_tl_corrupt 1 in
+io_refill_info_bits_refill_latency 16 in
+io_wb_ready 1 in
+io_wb_valid 1 out
+io_wb_bits_param 3 out
+io_wb_bits_voluntary 1 out
+io_wb_bits_hasData 1 out
+io_wb_bits_corrupt 1 out
+io_wb_bits_addr 48 out
+io_wb_bits_data 512 out
+io_evict_done_valid 1 out
+io_evict_done_bits 1 out
+io_prefetch_req_ready 1 out
+io_prefetch_req_valid 1 in
+io_prefetch_req_bits_paddr 48 in
+io_prefetch_req_bits_vaddr 50 in
+io_prefetch_req_bits_pf_source_value 3 in
+io_prefetch_stat_total_prefetch 1 out
+io_prefetch_stat_pf_late_in_cache 1 out
+io_prefetch_stat_pf_source 3 out
+io_data_readline_ready 1 in
+io_data_readline_valid 1 out
+io_data_readline_bits_addr 48 out
+io_data_readline_bits_rmask 32 out
+io_data_readline_bits_way 2 out
+io_data_readline_can_go 1 out
+io_data_readline_stall 1 out
+io_data_readline_can_resp 1 out
+io_data_resp_0_raw_data 16 in
+io_data_resp_1_raw_data 16 in
+io_data_resp_2_raw_data 16 in
+io_data_resp_3_raw_data 16 in
+io_data_resp_4_raw_data 16 in
+io_data_resp_5_raw_data 16 in
+io_data_resp_6_raw_data 16 in
+io_data_resp_7_raw_data 16 in
+io_data_resp_8_raw_data 16 in
+io_data_resp_9_raw_data 16 in
+io_data_resp_10_raw_data 16 in
+io_data_resp_11_raw_data 16 in
+io_data_resp_12_raw_data 16 in
+io_data_resp_13_raw_data 16 in
+io_data_resp_14_raw_data 16 in
+io_data_resp_15_raw_data 16 in
+io_data_resp_16_raw_data 16 in
+io_data_resp_17_raw_data 16 in
+io_data_resp_18_raw_data 16 in
+io_data_resp_19_raw_data 16 in
+io_data_resp_20_raw_data 16 in
+io_data_resp_21_raw_data 16 in
+io_data_resp_22_raw_data 16 in
+io_data_resp_23_raw_data 16 in
+io_data_resp_24_raw_data 16 in
+io_data_resp_25_raw_data 16 in
+io_data_resp_26_raw_data 16 in
+io_data_resp_27_raw_data 16 in
+io_data_resp_28_raw_data 16 in
+io_data_resp_29_raw_data 16 in
+io_data_resp_30_raw_data 16 in
+io_data_resp_31_raw_data 16 in
+io_data_ecc_0_errorMask 16 in
+io_data_ecc_0_correctable 1 in
+io_data_ecc_0_uncorrectable 1 in
+io_data_ecc_1_errorMask 16 in
+io_data_ecc_1_correctable 1 in
+io_data_ecc_1_uncorrectable 1 in
+io_data_ecc_2_errorMask 16 in
+io_data_ecc_2_correctable 1 in
+io_data_ecc_2_uncorrectable 1 in
+io_data_ecc_3_errorMask 16 in
+io_data_ecc_3_correctable 1 in
+io_data_ecc_3_uncorrectable 1 in
+io_data_ecc_4_errorMask 16 in
+io_data_ecc_4_correctable 1 in
+io_data_ecc_4_uncorrectable 1 in
+io_data_ecc_5_errorMask 16 in
+io_data_ecc_5_correctable 1 in
+io_data_ecc_5_uncorrectable 1 in
+io_data_ecc_6_errorMask 16 in
+io_data_ecc_6_correctable 1 in
+io_data_ecc_6_uncorrectable 1 in
+io_data_ecc_7_errorMask 16 in
+io_data_ecc_7_correctable 1 in
+io_data_ecc_7_uncorrectable 1 in
+io_data_ecc_8_errorMask 16 in
+io_data_ecc_8_correctable 1 in
+io_data_ecc_8_uncorrectable 1 in
+io_data_ecc_9_errorMask 16 in
+io_data_ecc_9_correctable 1 in
+io_data_ecc_9_uncorrectable 1 in
+io_data_ecc_10_errorMask 16 in
+io_data_ecc_10_correctable 1 in
+io_data_ecc_10_uncorrectable 1 in
+io_data_ecc_11_errorMask 16 in
+io_data_ecc_11_correctable 1 in
+io_data_ecc_11_uncorrectable 1 in
+io_data_ecc_12_errorMask 16 in
+io_data_ecc_12_correctable 1 in
+io_data_ecc_12_uncorrectable 1 in
+io_data_ecc_13_errorMask 16 in
+io_data_ecc_13_correctable 1 in
+io_data_ecc_13_uncorrectable 1 in
+io_data_ecc_14_errorMask 16 in
+io_data_ecc_14_correctable 1 in
+io_data_ecc_14_uncorrectable 1 in
+io_data_ecc_15_errorMask 16 in
+io_data_ecc_15_correctable 1 in
+io_data_ecc_15_uncorrectable 1 in
+io_data_ecc_16_errorMask 16 in
+io_data_ecc_16_correctable 1 in
+io_data_ecc_16_uncorrectable 1 in
+io_data_ecc_17_errorMask 16 in
+io_data_ecc_17_correctable 1 in
+io_data_ecc_17_uncorrectable 1 in
+io_data_ecc_18_errorMask 16 in
+io_data_ecc_18_correctable 1 in
+io_data_ecc_18_uncorrectable 1 in
+io_data_ecc_19_errorMask 16 in
+io_data_ecc_19_correctable 1 in
+io_data_ecc_19_uncorrectable 1 in
+io_data_ecc_20_errorMask 16 in
+io_data_ecc_20_correctable 1 in
+io_data_ecc_20_uncorrectable 1 in
+io_data_ecc_21_errorMask 16 in
+io_data_ecc_21_correctable 1 in
+io_data_ecc_21_uncorrectable 1 in
+io_data_ecc_22_errorMask 16 in
+io_data_ecc_22_correctable 1 in
+io_data_ecc_22_uncorrectable 1 in
+io_data_ecc_23_errorMask 16 in
+io_data_ecc_23_correctable 1 in
+io_data_ecc_23_uncorrectable 1 in
+io_data_ecc_24_errorMask 16 in
+io_data_ecc_24_correctable 1 in
+io_data_ecc_24_uncorrectable 1 in
+io_data_ecc_25_errorMask 16 in
+io_data_ecc_25_correctable 1 in
+io_data_ecc_25_uncorrectable 1 in
+io_data_ecc_26_errorMask 16 in
+io_data_ecc_26_correctable 1 in
+io_data_ecc_26_uncorrectable 1 in
+io_data_ecc_27_errorMask 16 in
+io_data_ecc_27_correctable 1 in
+io_data_ecc_27_uncorrectable 1 in
+io_data_ecc_28_errorMask 16 in
+io_data_ecc_28_correctable 1 in
+io_data_ecc_28_uncorrectable 1 in
+io_data_ecc_29_errorMask 16 in
+io_data_ecc_29_correctable 1 in
+io_data_ecc_29_uncorrectable 1 in
+io_data_ecc_30_errorMask 16 in
+io_data_ecc_30_correctable 1 in
+io_data_ecc_30_uncorrectable 1 in
+io_data_ecc_31_errorMask 16 in
+io_data_ecc_31_correctable 1 in
+io_data_ecc_31_uncorrectable 1 in
+io_data_write_valid 1 out
+io_data_write_bits_wmask 32 out
+io_data_write_bits_data_0 16 out
+io_data_write_bits_data_1 16 out
+io_data_write_bits_data_2 16 out
+io_data_write_bits_data_3 16 out
+io_data_write_bits_data_4 16 out
+io_data_write_bits_data_5 16 out
+io_data_write_bits_data_6 16 out
+io_data_write_bits_data_7 16 out
+io_data_write_bits_data_8 16 out
+io_data_write_bits_data_9 16 out
+io_data_write_bits_data_10 16 out
+io_data_write_bits_data_11 16 out
+io_data_write_bits_data_12 16 out
+io_data_write_bits_data_13 16 out
+io_data_write_bits_data_14 16 out
+io_data_write_bits_data_15 16 out
+io_data_write_bits_data_16 16 out
+io_data_write_bits_data_17 16 out
+io_data_write_bits_data_18 16 out
+io_data_write_bits_data_19 16 out
+io_data_write_bits_data_20 16 out
+io_data_write_bits_data_21 16 out
+io_data_write_bits_data_22 16 out
+io_data_write_bits_data_23 16 out
+io_data_write_bits_data_24 16 out
+io_data_write_bits_data_25 16 out
+io_data_write_bits_data_26 16 out
+io_data_write_bits_data_27 16 out
+io_data_write_bits_data_28 16 out
+io_data_write_bits_data_29 16 out
+io_data_write_bits_data_30 16 out
+io_data_write_bits_data_31 16 out
+io_data_write_dup_0_valid 1 out
+io_data_write_dup_0_bits_way_en 4 out
+io_data_write_dup_0_bits_addr 48 out
+io_data_write_dup_1_valid 1 out
+io_data_write_dup_1_bits_way_en 4 out
+io_data_write_dup_1_bits_addr 48 out
+io_data_write_dup_2_valid 1 out
+io_data_write_dup_2_bits_way_en 4 out
+io_data_write_dup_2_bits_addr 48 out
+io_data_write_dup_3_valid 1 out
+io_data_write_dup_3_bits_way_en 4 out
+io_data_write_dup_3_bits_addr 48 out
+io_data_write_dup_4_valid 1 out
+io_data_write_dup_4_bits_way_en 4 out
+io_data_write_dup_4_bits_addr 48 out
+io_data_write_dup_5_valid 1 out
+io_data_write_dup_5_bits_way_en 4 out
+io_data_write_dup_5_bits_addr 48 out
+io_data_write_dup_6_valid 1 out
+io_data_write_dup_6_bits_way_en 4 out
+io_data_write_dup_6_bits_addr 48 out
+io_data_write_dup_7_valid 1 out
+io_data_write_dup_7_bits_way_en 4 out
+io_data_write_dup_7_bits_addr 48 out
+io_data_write_dup_8_valid 1 out
+io_data_write_dup_8_bits_way_en 4 out
+io_data_write_dup_8_bits_addr 48 out
+io_data_write_dup_9_valid 1 out
+io_data_write_dup_9_bits_way_en 4 out
+io_data_write_dup_9_bits_addr 48 out
+io_data_write_dup_10_valid 1 out
+io_data_write_dup_10_bits_way_en 4 out
+io_data_write_dup_10_bits_addr 48 out
+io_data_write_dup_11_valid 1 out
+io_data_write_dup_11_bits_way_en 4 out
+io_data_write_dup_11_bits_addr 48 out
+io_data_write_dup_12_valid 1 out
+io_data_write_dup_12_bits_way_en 4 out
+io_data_write_dup_12_bits_addr 48 out
+io_data_write_dup_13_valid 1 out
+io_data_write_dup_13_bits_way_en 4 out
+io_data_write_dup_13_bits_addr 48 out
+io_data_write_dup_14_valid 1 out
+io_data_write_dup_14_bits_way_en 4 out
+io_data_write_dup_14_bits_addr 48 out
+io_data_write_dup_15_valid 1 out
+io_data_write_dup_15_bits_way_en 4 out
+io_data_write_dup_15_bits_addr 48 out
+io_data_write_dup_16_valid 1 out
+io_data_write_dup_16_bits_way_en 4 out
+io_data_write_dup_16_bits_addr 48 out
+io_data_write_dup_17_valid 1 out
+io_data_write_dup_17_bits_way_en 4 out
+io_data_write_dup_17_bits_addr 48 out
+io_data_write_dup_18_valid 1 out
+io_data_write_dup_18_bits_way_en 4 out
+io_data_write_dup_18_bits_addr 48 out
+io_data_write_dup_19_valid 1 out
+io_data_write_dup_19_bits_way_en 4 out
+io_data_write_dup_19_bits_addr 48 out
+io_data_write_dup_20_valid 1 out
+io_data_write_dup_20_bits_way_en 4 out
+io_data_write_dup_20_bits_addr 48 out
+io_data_write_dup_21_valid 1 out
+io_data_write_dup_21_bits_way_en 4 out
+io_data_write_dup_21_bits_addr 48 out
+io_data_write_dup_22_valid 1 out
+io_data_write_dup_22_bits_way_en 4 out
+io_data_write_dup_22_bits_addr 48 out
+io_data_write_dup_23_valid 1 out
+io_data_write_dup_23_bits_way_en 4 out
+io_data_write_dup_23_bits_addr 48 out
+io_data_write_dup_24_valid 1 out
+io_data_write_dup_24_bits_way_en 4 out
+io_data_write_dup_24_bits_addr 48 out
+io_data_write_dup_25_valid 1 out
+io_data_write_dup_25_bits_way_en 4 out
+io_data_write_dup_25_bits_addr 48 out
+io_data_write_dup_26_valid 1 out
+io_data_write_dup_26_bits_way_en 4 out
+io_data_write_dup_26_bits_addr 48 out
+io_data_write_dup_27_valid 1 out
+io_data_write_dup_27_bits_way_en 4 out
+io_data_write_dup_27_bits_addr 48 out
+io_data_write_dup_28_valid 1 out
+io_data_write_dup_28_bits_way_en 4 out
+io_data_write_dup_28_bits_addr 48 out
+io_data_write_dup_29_valid 1 out
+io_data_write_dup_29_bits_way_en 4 out
+io_data_write_dup_29_bits_addr 48 out
+io_data_write_dup_30_valid 1 out
+io_data_write_dup_30_bits_way_en 4 out
+io_data_write_dup_30_bits_addr 48 out
+io_data_write_dup_31_valid 1 out
+io_data_write_dup_31_bits_way_en 4 out
+io_data_write_dup_31_bits_addr 48 out
+io_meta_read_valid 1 out
+io_meta_read_bits_idx 8 out
+io_meta_resp_0_coh_state 2 in
+io_meta_resp_1_coh_state 2 in
+io_meta_resp_2_coh_state 2 in
+io_meta_resp_3_coh_state 2 in
+io_meta_write_valid 1 out
+io_meta_write_bits_idx 8 out
+io_meta_write_bits_way_en 4 out
+io_meta_write_bits_meta_coh_state 2 out
+io_extra_meta_resp_0_error_tl_denied 1 in
+io_extra_meta_resp_0_error_tl_corrupt 1 in
+io_extra_meta_resp_0_prefetch 3 in
+io_extra_meta_resp_0_access 1 in
+io_extra_meta_resp_0_latency 16 in
+io_extra_meta_resp_1_error_tl_denied 1 in
+io_extra_meta_resp_1_error_tl_corrupt 1 in
+io_extra_meta_resp_1_prefetch 3 in
+io_extra_meta_resp_1_access 1 in
+io_extra_meta_resp_1_latency 16 in
+io_extra_meta_resp_2_error_tl_denied 1 in
+io_extra_meta_resp_2_error_tl_corrupt 1 in
+io_extra_meta_resp_2_prefetch 3 in
+io_extra_meta_resp_2_access 1 in
+io_extra_meta_resp_2_latency 16 in
+io_extra_meta_resp_3_error_tl_denied 1 in
+io_extra_meta_resp_3_error_tl_corrupt 1 in
+io_extra_meta_resp_3_prefetch 3 in
+io_extra_meta_resp_3_access 1 in
+io_extra_meta_resp_3_latency 16 in
+io_error_flag_write_valid 1 out
+io_error_flag_write_bits_idx 8 out
+io_error_flag_write_bits_way_en 4 out
+io_error_flag_write_bits_error_tl_denied 1 out
+io_error_flag_write_bits_error_tl_corrupt 1 out
+io_prefetch_flag_write_valid 1 out
+io_prefetch_flag_write_bits_idx 8 out
+io_prefetch_flag_write_bits_way_en 4 out
+io_prefetch_flag_write_bits_source 3 out
+io_access_flag_write_valid 1 out
+io_access_flag_write_bits_idx 8 out
+io_access_flag_write_bits_way_en 4 out
+io_access_flag_write_bits_flag 1 out
+io_latency_flag_write_valid 1 out
+io_latency_flag_write_bits_idx 8 out
+io_latency_flag_write_bits_way_en 4 out
+io_latency_flag_write_bits_latency 16 out
+io_tag_read_ready 1 in
+io_tag_read_valid 1 out
+io_tag_read_bits_idx 8 out
+io_tag_resp_0 43 in
+io_tag_resp_1 43 in
+io_tag_resp_2 43 in
+io_tag_resp_3 43 in
+io_tag_write_valid 1 out
+io_tag_write_bits_idx 8 out
+io_tag_write_bits_way_en 4 out
+io_tag_write_bits_tag 36 out
+io_misstrack_install_valid 1 out
+io_misstrack_install_bits_vaddr 50 out
+io_misstrack_install_bits_way 4 out
+io_tag_write_intend 1 out
+io_replace_access_valid 1 out
+io_replace_access_bits_set 8 out
+io_replace_access_bits_way 2 out
+io_replace_way_set_bits 8 out
+io_replace_way_way 2 in
+io_evict_set 8 out
+io_btot_ways_for_set 4 in
+io_replace_req_bits_addr 48 out
+io_replace_req_bits_vaddr 50 out
+io_replace_block 1 in
+io_store_block_req_valid 1 out
+io_store_block_req_bits_addr 48 out
+io_store_block_block 1 in
+io_sms_agt_evict_req_valid 1 out
+io_sms_agt_evict_req_bits_vaddr 50 out
+io_status_dup_0_s1_valid 1 out
+io_status_dup_0_s1_bits_set 8 out
+io_status_dup_0_s1_bits_way_en 4 out
+io_status_dup_0_s2_valid 1 out
+io_status_dup_0_s2_bits_set 8 out
+io_status_dup_0_s2_bits_way_en 4 out
+io_status_dup_0_s3_valid 1 out
+io_status_dup_0_s3_bits_set 8 out
+io_status_dup_0_s3_bits_way_en 4 out
+io_status_dup_1_s1_valid 1 out
+io_status_dup_1_s1_bits_set 8 out
+io_status_dup_1_s1_bits_way_en 4 out
+io_status_dup_1_s2_valid 1 out
+io_status_dup_1_s2_bits_set 8 out
+io_status_dup_1_s2_bits_way_en 4 out
+io_status_dup_1_s3_valid 1 out
+io_status_dup_1_s3_bits_set 8 out
+io_status_dup_1_s3_bits_way_en 4 out
+io_status_dup_2_s1_valid 1 out
+io_status_dup_2_s1_bits_set 8 out
+io_status_dup_2_s1_bits_way_en 4 out
+io_status_dup_2_s2_valid 1 out
+io_status_dup_2_s2_bits_set 8 out
+io_status_dup_2_s2_bits_way_en 4 out
+io_status_dup_2_s3_valid 1 out
+io_status_dup_2_s3_bits_set 8 out
+io_status_dup_2_s3_bits_way_en 4 out
+io_status_dup_3_s1_valid 1 out
+io_status_dup_3_s1_bits_set 8 out
+io_status_dup_3_s1_bits_way_en 4 out
+io_status_dup_3_s2_valid 1 out
+io_status_dup_3_s2_bits_set 8 out
+io_status_dup_3_s2_bits_way_en 4 out
+io_status_dup_3_s3_valid 1 out
+io_status_dup_3_s3_bits_set 8 out
+io_status_dup_3_s3_bits_way_en 4 out
+io_status_dup_4_s1_valid 1 out
+io_status_dup_4_s1_bits_set 8 out
+io_status_dup_4_s1_bits_way_en 4 out
+io_status_dup_4_s2_valid 1 out
+io_status_dup_4_s2_bits_set 8 out
+io_status_dup_4_s2_bits_way_en 4 out
+io_status_dup_4_s3_valid 1 out
+io_status_dup_4_s3_bits_set 8 out
+io_status_dup_4_s3_bits_way_en 4 out
+io_status_dup_5_s1_valid 1 out
+io_status_dup_5_s1_bits_set 8 out
+io_status_dup_5_s1_bits_way_en 4 out
+io_status_dup_5_s2_valid 1 out
+io_status_dup_5_s2_bits_set 8 out
+io_status_dup_5_s2_bits_way_en 4 out
+io_status_dup_5_s3_valid 1 out
+io_status_dup_5_s3_bits_set 8 out
+io_status_dup_5_s3_bits_way_en 4 out
+io_status_dup_6_s1_valid 1 out
+io_status_dup_6_s1_bits_set 8 out
+io_status_dup_6_s1_bits_way_en 4 out
+io_status_dup_6_s2_valid 1 out
+io_status_dup_6_s2_bits_set 8 out
+io_status_dup_6_s2_bits_way_en 4 out
+io_status_dup_6_s3_valid 1 out
+io_status_dup_6_s3_bits_set 8 out
+io_status_dup_6_s3_bits_way_en 4 out
+io_status_dup_7_s1_valid 1 out
+io_status_dup_7_s1_bits_set 8 out
+io_status_dup_7_s1_bits_way_en 4 out
+io_status_dup_7_s2_valid 1 out
+io_status_dup_7_s2_bits_set 8 out
+io_status_dup_7_s2_bits_way_en 4 out
+io_status_dup_7_s3_valid 1 out
+io_status_dup_7_s3_bits_set 8 out
+io_status_dup_7_s3_bits_way_en 4 out
+io_status_dup_8_s1_valid 1 out
+io_status_dup_8_s1_bits_set 8 out
+io_status_dup_8_s1_bits_way_en 4 out
+io_status_dup_8_s2_valid 1 out
+io_status_dup_8_s2_bits_set 8 out
+io_status_dup_8_s2_bits_way_en 4 out
+io_status_dup_8_s3_valid 1 out
+io_status_dup_8_s3_bits_set 8 out
+io_status_dup_8_s3_bits_way_en 4 out
+io_status_dup_9_s1_valid 1 out
+io_status_dup_9_s1_bits_set 8 out
+io_status_dup_9_s1_bits_way_en 4 out
+io_status_dup_9_s2_valid 1 out
+io_status_dup_9_s2_bits_set 8 out
+io_status_dup_9_s2_bits_way_en 4 out
+io_status_dup_9_s3_valid 1 out
+io_status_dup_9_s3_bits_set 8 out
+io_status_dup_9_s3_bits_way_en 4 out
+io_status_dup_10_s1_valid 1 out
+io_status_dup_10_s1_bits_set 8 out
+io_status_dup_10_s1_bits_way_en 4 out
+io_status_dup_10_s2_valid 1 out
+io_status_dup_10_s2_bits_set 8 out
+io_status_dup_10_s2_bits_way_en 4 out
+io_status_dup_10_s3_valid 1 out
+io_status_dup_10_s3_bits_set 8 out
+io_status_dup_10_s3_bits_way_en 4 out
+io_status_dup_11_s1_valid 1 out
+io_status_dup_11_s1_bits_set 8 out
+io_status_dup_11_s1_bits_way_en 4 out
+io_status_dup_11_s2_valid 1 out
+io_status_dup_11_s2_bits_set 8 out
+io_status_dup_11_s2_bits_way_en 4 out
+io_status_dup_11_s3_valid 1 out
+io_status_dup_11_s3_bits_set 8 out
+io_status_dup_11_s3_bits_way_en 4 out
+io_status_dup_12_s1_valid 1 out
+io_status_dup_12_s1_bits_set 8 out
+io_status_dup_12_s1_bits_way_en 4 out
+io_status_dup_12_s2_valid 1 out
+io_status_dup_12_s2_bits_set 8 out
+io_status_dup_12_s2_bits_way_en 4 out
+io_status_dup_12_s3_valid 1 out
+io_status_dup_12_s3_bits_set 8 out
+io_status_dup_12_s3_bits_way_en 4 out
+io_status_dup_13_s1_valid 1 out
+io_status_dup_13_s1_bits_set 8 out
+io_status_dup_13_s1_bits_way_en 4 out
+io_status_dup_13_s2_valid 1 out
+io_status_dup_13_s2_bits_set 8 out
+io_status_dup_13_s2_bits_way_en 4 out
+io_status_dup_13_s3_valid 1 out
+io_status_dup_13_s3_bits_set 8 out
+io_status_dup_13_s3_bits_way_en 4 out
+io_status_dup_14_s1_valid 1 out
+io_status_dup_14_s1_bits_set 8 out
+io_status_dup_14_s1_bits_way_en 4 out
+io_status_dup_14_s2_valid 1 out
+io_status_dup_14_s2_bits_set 8 out
+io_status_dup_14_s2_bits_way_en 4 out
+io_status_dup_14_s3_valid 1 out
+io_status_dup_14_s3_bits_set 8 out
+io_status_dup_14_s3_bits_way_en 4 out
+io_status_dup_15_s1_valid 1 out
+io_status_dup_15_s1_bits_set 8 out
+io_status_dup_15_s1_bits_way_en 4 out
+io_status_dup_15_s2_valid 1 out
+io_status_dup_15_s2_bits_set 8 out
+io_status_dup_15_s2_bits_way_en 4 out
+io_status_dup_15_s3_valid 1 out
+io_status_dup_15_s3_bits_set 8 out
+io_status_dup_15_s3_bits_way_en 4 out
+io_status_dup_16_s1_valid 1 out
+io_status_dup_16_s1_bits_set 8 out
+io_status_dup_16_s1_bits_way_en 4 out
+io_status_dup_16_s2_valid 1 out
+io_status_dup_16_s2_bits_set 8 out
+io_status_dup_16_s2_bits_way_en 4 out
+io_status_dup_16_s3_valid 1 out
+io_status_dup_16_s3_bits_set 8 out
+io_status_dup_16_s3_bits_way_en 4 out
+io_status_dup_17_s1_valid 1 out
+io_status_dup_17_s1_bits_set 8 out
+io_status_dup_17_s1_bits_way_en 4 out
+io_status_dup_17_s2_valid 1 out
+io_status_dup_17_s2_bits_set 8 out
+io_status_dup_17_s2_bits_way_en 4 out
+io_status_dup_17_s3_valid 1 out
+io_status_dup_17_s3_bits_set 8 out
+io_status_dup_17_s3_bits_way_en 4 out
+io_status_dup_18_s1_valid 1 out
+io_status_dup_18_s1_bits_set 8 out
+io_status_dup_18_s1_bits_way_en 4 out
+io_status_dup_18_s2_valid 1 out
+io_status_dup_18_s2_bits_set 8 out
+io_status_dup_18_s2_bits_way_en 4 out
+io_status_dup_18_s3_valid 1 out
+io_status_dup_18_s3_bits_set 8 out
+io_status_dup_18_s3_bits_way_en 4 out
+io_status_dup_19_s1_valid 1 out
+io_status_dup_19_s1_bits_set 8 out
+io_status_dup_19_s1_bits_way_en 4 out
+io_status_dup_19_s2_valid 1 out
+io_status_dup_19_s2_bits_set 8 out
+io_status_dup_19_s2_bits_way_en 4 out
+io_status_dup_19_s3_valid 1 out
+io_status_dup_19_s3_bits_set 8 out
+io_status_dup_19_s3_bits_way_en 4 out
+io_status_dup_20_s1_valid 1 out
+io_status_dup_20_s1_bits_set 8 out
+io_status_dup_20_s1_bits_way_en 4 out
+io_status_dup_20_s2_valid 1 out
+io_status_dup_20_s2_bits_set 8 out
+io_status_dup_20_s2_bits_way_en 4 out
+io_status_dup_20_s3_valid 1 out
+io_status_dup_20_s3_bits_set 8 out
+io_status_dup_20_s3_bits_way_en 4 out
+io_status_dup_21_s1_valid 1 out
+io_status_dup_21_s1_bits_set 8 out
+io_status_dup_21_s1_bits_way_en 4 out
+io_status_dup_21_s2_valid 1 out
+io_status_dup_21_s2_bits_set 8 out
+io_status_dup_21_s2_bits_way_en 4 out
+io_status_dup_21_s3_valid 1 out
+io_status_dup_21_s3_bits_set 8 out
+io_status_dup_21_s3_bits_way_en 4 out
+io_status_dup_22_s1_valid 1 out
+io_status_dup_22_s1_bits_set 8 out
+io_status_dup_22_s1_bits_way_en 4 out
+io_status_dup_22_s2_valid 1 out
+io_status_dup_22_s2_bits_set 8 out
+io_status_dup_22_s2_bits_way_en 4 out
+io_status_dup_22_s3_valid 1 out
+io_status_dup_22_s3_bits_set 8 out
+io_status_dup_22_s3_bits_way_en 4 out
+io_status_dup_23_s1_valid 1 out
+io_status_dup_23_s1_bits_set 8 out
+io_status_dup_23_s1_bits_way_en 4 out
+io_status_dup_23_s2_valid 1 out
+io_status_dup_23_s2_bits_set 8 out
+io_status_dup_23_s2_bits_way_en 4 out
+io_status_dup_23_s3_valid 1 out
+io_status_dup_23_s3_bits_set 8 out
+io_status_dup_23_s3_bits_way_en 4 out
+io_status_dup_24_s1_valid 1 out
+io_status_dup_24_s1_bits_set 8 out
+io_status_dup_24_s1_bits_way_en 4 out
+io_status_dup_24_s2_valid 1 out
+io_status_dup_24_s2_bits_set 8 out
+io_status_dup_24_s2_bits_way_en 4 out
+io_status_dup_24_s3_valid 1 out
+io_status_dup_24_s3_bits_set 8 out
+io_status_dup_24_s3_bits_way_en 4 out
+io_status_dup_25_s1_valid 1 out
+io_status_dup_25_s1_bits_set 8 out
+io_status_dup_25_s1_bits_way_en 4 out
+io_status_dup_25_s2_valid 1 out
+io_status_dup_25_s2_bits_set 8 out
+io_status_dup_25_s2_bits_way_en 4 out
+io_status_dup_25_s3_valid 1 out
+io_status_dup_25_s3_bits_set 8 out
+io_status_dup_25_s3_bits_way_en 4 out
+io_status_dup_26_s1_valid 1 out
+io_status_dup_26_s1_bits_set 8 out
+io_status_dup_26_s1_bits_way_en 4 out
+io_status_dup_26_s2_valid 1 out
+io_status_dup_26_s2_bits_set 8 out
+io_status_dup_26_s2_bits_way_en 4 out
+io_status_dup_26_s3_valid 1 out
+io_status_dup_26_s3_bits_set 8 out
+io_status_dup_26_s3_bits_way_en 4 out
+io_status_dup_27_s1_valid 1 out
+io_status_dup_27_s1_bits_set 8 out
+io_status_dup_27_s1_bits_way_en 4 out
+io_status_dup_27_s2_valid 1 out
+io_status_dup_27_s2_bits_set 8 out
+io_status_dup_27_s2_bits_way_en 4 out
+io_status_dup_27_s3_valid 1 out
+io_status_dup_27_s3_bits_set 8 out
+io_status_dup_27_s3_bits_way_en 4 out
+io_status_dup_28_s1_valid 1 out
+io_status_dup_28_s1_bits_set 8 out
+io_status_dup_28_s1_bits_way_en 4 out
+io_status_dup_28_s2_valid 1 out
+io_status_dup_28_s2_bits_set 8 out
+io_status_dup_28_s2_bits_way_en 4 out
+io_status_dup_28_s3_valid 1 out
+io_status_dup_28_s3_bits_set 8 out
+io_status_dup_28_s3_bits_way_en 4 out
+io_status_dup_29_s1_valid 1 out
+io_status_dup_29_s1_bits_set 8 out
+io_status_dup_29_s1_bits_way_en 4 out
+io_status_dup_29_s2_valid 1 out
+io_status_dup_29_s2_bits_set 8 out
+io_status_dup_29_s2_bits_way_en 4 out
+io_status_dup_29_s3_valid 1 out
+io_status_dup_29_s3_bits_set 8 out
+io_status_dup_29_s3_bits_way_en 4 out
+io_status_dup_30_s1_valid 1 out
+io_status_dup_30_s1_bits_set 8 out
+io_status_dup_30_s1_bits_way_en 4 out
+io_status_dup_30_s2_valid 1 out
+io_status_dup_30_s2_bits_set 8 out
+io_status_dup_30_s2_bits_way_en 4 out
+io_status_dup_30_s3_valid 1 out
+io_status_dup_30_s3_bits_set 8 out
+io_status_dup_30_s3_bits_way_en 4 out
+io_status_dup_31_s1_valid 1 out
+io_status_dup_31_s1_bits_set 8 out
+io_status_dup_31_s1_bits_way_en 4 out
+io_status_dup_31_s2_valid 1 out
+io_status_dup_31_s2_bits_set 8 out
+io_status_dup_31_s2_bits_way_en 4 out
+io_status_dup_31_s3_valid 1 out
+io_status_dup_31_s3_bits_set 8 out
+io_status_dup_31_s3_bits_way_en 4 out
+io_status_dup_32_s1_valid 1 out
+io_status_dup_32_s1_bits_set 8 out
+io_status_dup_32_s1_bits_way_en 4 out
+io_status_dup_32_s2_valid 1 out
+io_status_dup_32_s2_bits_set 8 out
+io_status_dup_32_s2_bits_way_en 4 out
+io_status_dup_32_s3_valid 1 out
+io_status_dup_32_s3_bits_set 8 out
+io_status_dup_32_s3_bits_way_en 4 out
+io_status_dup_33_s1_valid 1 out
+io_status_dup_33_s1_bits_set 8 out
+io_status_dup_33_s1_bits_way_en 4 out
+io_status_dup_33_s2_valid 1 out
+io_status_dup_33_s2_bits_set 8 out
+io_status_dup_33_s2_bits_way_en 4 out
+io_status_dup_33_s3_valid 1 out
+io_status_dup_33_s3_bits_set 8 out
+io_status_dup_33_s3_bits_way_en 4 out
+io_status_dup_34_s1_valid 1 out
+io_status_dup_34_s1_bits_set 8 out
+io_status_dup_34_s1_bits_way_en 4 out
+io_status_dup_34_s2_valid 1 out
+io_status_dup_34_s2_bits_set 8 out
+io_status_dup_34_s2_bits_way_en 4 out
+io_status_dup_34_s3_valid 1 out
+io_status_dup_34_s3_bits_set 8 out
+io_status_dup_34_s3_bits_way_en 4 out
+io_status_dup_35_s1_valid 1 out
+io_status_dup_35_s1_bits_set 8 out
+io_status_dup_35_s1_bits_way_en 4 out
+io_status_dup_35_s2_valid 1 out
+io_status_dup_35_s2_bits_set 8 out
+io_status_dup_35_s2_bits_way_en 4 out
+io_status_dup_35_s3_valid 1 out
+io_status_dup_35_s3_bits_set 8 out
+io_status_dup_35_s3_bits_way_en 4 out
+io_status_dup_36_s1_valid 1 out
+io_status_dup_36_s1_bits_set 8 out
+io_status_dup_36_s1_bits_way_en 4 out
+io_status_dup_36_s2_valid 1 out
+io_status_dup_36_s2_bits_set 8 out
+io_status_dup_36_s2_bits_way_en 4 out
+io_status_dup_36_s3_valid 1 out
+io_status_dup_36_s3_bits_set 8 out
+io_status_dup_36_s3_bits_way_en 4 out
+io_status_dup_37_s1_valid 1 out
+io_status_dup_37_s1_bits_set 8 out
+io_status_dup_37_s1_bits_way_en 4 out
+io_status_dup_37_s2_valid 1 out
+io_status_dup_37_s2_bits_set 8 out
+io_status_dup_37_s2_bits_way_en 4 out
+io_status_dup_37_s3_valid 1 out
+io_status_dup_37_s3_bits_set 8 out
+io_status_dup_37_s3_bits_way_en 4 out
+io_status_dup_38_s1_valid 1 out
+io_status_dup_38_s1_bits_set 8 out
+io_status_dup_38_s1_bits_way_en 4 out
+io_status_dup_38_s2_valid 1 out
+io_status_dup_38_s2_bits_set 8 out
+io_status_dup_38_s2_bits_way_en 4 out
+io_status_dup_38_s3_valid 1 out
+io_status_dup_38_s3_bits_set 8 out
+io_status_dup_38_s3_bits_way_en 4 out
+io_status_dup_39_s1_valid 1 out
+io_status_dup_39_s1_bits_set 8 out
+io_status_dup_39_s1_bits_way_en 4 out
+io_status_dup_39_s2_valid 1 out
+io_status_dup_39_s2_bits_set 8 out
+io_status_dup_39_s2_bits_way_en 4 out
+io_status_dup_39_s3_valid 1 out
+io_status_dup_39_s3_bits_set 8 out
+io_status_dup_39_s3_bits_way_en 4 out
+io_status_dup_40_s1_valid 1 out
+io_status_dup_40_s1_bits_set 8 out
+io_status_dup_40_s1_bits_way_en 4 out
+io_status_dup_40_s2_valid 1 out
+io_status_dup_40_s2_bits_set 8 out
+io_status_dup_40_s2_bits_way_en 4 out
+io_status_dup_40_s3_valid 1 out
+io_status_dup_40_s3_bits_set 8 out
+io_status_dup_40_s3_bits_way_en 4 out
+io_status_dup_41_s1_valid 1 out
+io_status_dup_41_s1_bits_set 8 out
+io_status_dup_41_s1_bits_way_en 4 out
+io_status_dup_41_s2_valid 1 out
+io_status_dup_41_s2_bits_set 8 out
+io_status_dup_41_s2_bits_way_en 4 out
+io_status_dup_41_s3_valid 1 out
+io_status_dup_41_s3_bits_set 8 out
+io_status_dup_41_s3_bits_way_en 4 out
+io_status_dup_42_s1_valid 1 out
+io_status_dup_42_s1_bits_set 8 out
+io_status_dup_42_s1_bits_way_en 4 out
+io_status_dup_42_s2_valid 1 out
+io_status_dup_42_s2_bits_set 8 out
+io_status_dup_42_s2_bits_way_en 4 out
+io_status_dup_42_s3_valid 1 out
+io_status_dup_42_s3_bits_set 8 out
+io_status_dup_42_s3_bits_way_en 4 out
+io_status_dup_43_s1_valid 1 out
+io_status_dup_43_s1_bits_set 8 out
+io_status_dup_43_s1_bits_way_en 4 out
+io_status_dup_43_s2_valid 1 out
+io_status_dup_43_s2_bits_set 8 out
+io_status_dup_43_s2_bits_way_en 4 out
+io_status_dup_43_s3_valid 1 out
+io_status_dup_43_s3_bits_set 8 out
+io_status_dup_43_s3_bits_way_en 4 out
+io_status_dup_44_s1_valid 1 out
+io_status_dup_44_s1_bits_set 8 out
+io_status_dup_44_s1_bits_way_en 4 out
+io_status_dup_44_s2_valid 1 out
+io_status_dup_44_s2_bits_set 8 out
+io_status_dup_44_s2_bits_way_en 4 out
+io_status_dup_44_s3_valid 1 out
+io_status_dup_44_s3_bits_set 8 out
+io_status_dup_44_s3_bits_way_en 4 out
+io_status_dup_45_s1_valid 1 out
+io_status_dup_45_s1_bits_set 8 out
+io_status_dup_45_s1_bits_way_en 4 out
+io_status_dup_45_s2_valid 1 out
+io_status_dup_45_s2_bits_set 8 out
+io_status_dup_45_s2_bits_way_en 4 out
+io_status_dup_45_s3_valid 1 out
+io_status_dup_45_s3_bits_set 8 out
+io_status_dup_45_s3_bits_way_en 4 out
+io_status_dup_46_s1_valid 1 out
+io_status_dup_46_s1_bits_set 8 out
+io_status_dup_46_s1_bits_way_en 4 out
+io_status_dup_46_s2_valid 1 out
+io_status_dup_46_s2_bits_set 8 out
+io_status_dup_46_s2_bits_way_en 4 out
+io_status_dup_46_s3_valid 1 out
+io_status_dup_46_s3_bits_set 8 out
+io_status_dup_46_s3_bits_way_en 4 out
+io_status_dup_47_s1_valid 1 out
+io_status_dup_47_s1_bits_set 8 out
+io_status_dup_47_s1_bits_way_en 4 out
+io_status_dup_47_s2_valid 1 out
+io_status_dup_47_s2_bits_set 8 out
+io_status_dup_47_s2_bits_way_en 4 out
+io_status_dup_47_s3_valid 1 out
+io_status_dup_47_s3_bits_set 8 out
+io_status_dup_47_s3_bits_way_en 4 out
+io_status_dup_48_s1_valid 1 out
+io_status_dup_48_s1_bits_set 8 out
+io_status_dup_48_s1_bits_way_en 4 out
+io_status_dup_48_s2_valid 1 out
+io_status_dup_48_s2_bits_set 8 out
+io_status_dup_48_s2_bits_way_en 4 out
+io_status_dup_48_s3_valid 1 out
+io_status_dup_48_s3_bits_set 8 out
+io_status_dup_48_s3_bits_way_en 4 out
+io_status_dup_49_s1_valid 1 out
+io_status_dup_49_s1_bits_set 8 out
+io_status_dup_49_s1_bits_way_en 4 out
+io_status_dup_49_s2_valid 1 out
+io_status_dup_49_s2_bits_set 8 out
+io_status_dup_49_s2_bits_way_en 4 out
+io_status_dup_49_s3_valid 1 out
+io_status_dup_49_s3_bits_set 8 out
+io_status_dup_49_s3_bits_way_en 4 out
+io_status_dup_50_s1_valid 1 out
+io_status_dup_50_s1_bits_set 8 out
+io_status_dup_50_s1_bits_way_en 4 out
+io_status_dup_50_s2_valid 1 out
+io_status_dup_50_s2_bits_set 8 out
+io_status_dup_50_s2_bits_way_en 4 out
+io_status_dup_50_s3_valid 1 out
+io_status_dup_50_s3_bits_set 8 out
+io_status_dup_50_s3_bits_way_en 4 out
+io_status_dup_51_s1_valid 1 out
+io_status_dup_51_s1_bits_set 8 out
+io_status_dup_51_s1_bits_way_en 4 out
+io_status_dup_51_s2_valid 1 out
+io_status_dup_51_s2_bits_set 8 out
+io_status_dup_51_s2_bits_way_en 4 out
+io_status_dup_51_s3_valid 1 out
+io_status_dup_51_s3_bits_set 8 out
+io_status_dup_51_s3_bits_way_en 4 out
+io_status_dup_52_s1_valid 1 out
+io_status_dup_52_s1_bits_set 8 out
+io_status_dup_52_s1_bits_way_en 4 out
+io_status_dup_52_s2_valid 1 out
+io_status_dup_52_s2_bits_set 8 out
+io_status_dup_52_s2_bits_way_en 4 out
+io_status_dup_52_s3_valid 1 out
+io_status_dup_52_s3_bits_set 8 out
+io_status_dup_52_s3_bits_way_en 4 out
+io_status_dup_53_s1_valid 1 out
+io_status_dup_53_s1_bits_set 8 out
+io_status_dup_53_s1_bits_way_en 4 out
+io_status_dup_53_s2_valid 1 out
+io_status_dup_53_s2_bits_set 8 out
+io_status_dup_53_s2_bits_way_en 4 out
+io_status_dup_53_s3_valid 1 out
+io_status_dup_53_s3_bits_set 8 out
+io_status_dup_53_s3_bits_way_en 4 out
+io_status_dup_54_s1_valid 1 out
+io_status_dup_54_s1_bits_set 8 out
+io_status_dup_54_s1_bits_way_en 4 out
+io_status_dup_54_s2_valid 1 out
+io_status_dup_54_s2_bits_set 8 out
+io_status_dup_54_s2_bits_way_en 4 out
+io_status_dup_54_s3_valid 1 out
+io_status_dup_54_s3_bits_set 8 out
+io_status_dup_54_s3_bits_way_en 4 out
+io_status_dup_55_s1_valid 1 out
+io_status_dup_55_s1_bits_set 8 out
+io_status_dup_55_s1_bits_way_en 4 out
+io_status_dup_55_s2_valid 1 out
+io_status_dup_55_s2_bits_set 8 out
+io_status_dup_55_s2_bits_way_en 4 out
+io_status_dup_55_s3_valid 1 out
+io_status_dup_55_s3_bits_set 8 out
+io_status_dup_55_s3_bits_way_en 4 out
+io_status_dup_56_s1_valid 1 out
+io_status_dup_56_s1_bits_set 8 out
+io_status_dup_56_s1_bits_way_en 4 out
+io_status_dup_56_s2_valid 1 out
+io_status_dup_56_s2_bits_set 8 out
+io_status_dup_56_s2_bits_way_en 4 out
+io_status_dup_56_s3_valid 1 out
+io_status_dup_56_s3_bits_set 8 out
+io_status_dup_56_s3_bits_way_en 4 out
+io_status_dup_57_s1_valid 1 out
+io_status_dup_57_s1_bits_set 8 out
+io_status_dup_57_s1_bits_way_en 4 out
+io_status_dup_57_s2_valid 1 out
+io_status_dup_57_s2_bits_set 8 out
+io_status_dup_57_s2_bits_way_en 4 out
+io_status_dup_57_s3_valid 1 out
+io_status_dup_57_s3_bits_set 8 out
+io_status_dup_57_s3_bits_way_en 4 out
+io_status_dup_58_s1_valid 1 out
+io_status_dup_58_s1_bits_set 8 out
+io_status_dup_58_s1_bits_way_en 4 out
+io_status_dup_58_s2_valid 1 out
+io_status_dup_58_s2_bits_set 8 out
+io_status_dup_58_s2_bits_way_en 4 out
+io_status_dup_58_s3_valid 1 out
+io_status_dup_58_s3_bits_set 8 out
+io_status_dup_58_s3_bits_way_en 4 out
+io_status_dup_59_s1_valid 1 out
+io_status_dup_59_s1_bits_set 8 out
+io_status_dup_59_s1_bits_way_en 4 out
+io_status_dup_59_s2_valid 1 out
+io_status_dup_59_s2_bits_set 8 out
+io_status_dup_59_s2_bits_way_en 4 out
+io_status_dup_59_s3_valid 1 out
+io_status_dup_59_s3_bits_set 8 out
+io_status_dup_59_s3_bits_way_en 4 out
+io_status_dup_60_s1_valid 1 out
+io_status_dup_60_s1_bits_set 8 out
+io_status_dup_60_s1_bits_way_en 4 out
+io_status_dup_60_s2_valid 1 out
+io_status_dup_60_s2_bits_set 8 out
+io_status_dup_60_s2_bits_way_en 4 out
+io_status_dup_60_s3_valid 1 out
+io_status_dup_60_s3_bits_set 8 out
+io_status_dup_60_s3_bits_way_en 4 out
+io_status_dup_61_s1_valid 1 out
+io_status_dup_61_s1_bits_set 8 out
+io_status_dup_61_s1_bits_way_en 4 out
+io_status_dup_61_s2_valid 1 out
+io_status_dup_61_s2_bits_set 8 out
+io_status_dup_61_s2_bits_way_en 4 out
+io_status_dup_61_s3_valid 1 out
+io_status_dup_61_s3_bits_set 8 out
+io_status_dup_61_s3_bits_way_en 4 out
+io_status_dup_62_s1_valid 1 out
+io_status_dup_62_s1_bits_set 8 out
+io_status_dup_62_s1_bits_way_en 4 out
+io_status_dup_62_s2_valid 1 out
+io_status_dup_62_s2_bits_set 8 out
+io_status_dup_62_s2_bits_way_en 4 out
+io_status_dup_62_s3_valid 1 out
+io_status_dup_62_s3_bits_set 8 out
+io_status_dup_62_s3_bits_way_en 4 out
+io_status_dup_63_s1_valid 1 out
+io_status_dup_63_s1_bits_set 8 out
+io_status_dup_63_s1_bits_way_en 4 out
+io_status_dup_63_s2_valid 1 out
+io_status_dup_63_s2_bits_set 8 out
+io_status_dup_63_s2_bits_way_en 4 out
+io_status_dup_63_s3_valid 1 out
+io_status_dup_63_s3_bits_set 8 out
+io_status_dup_63_s3_bits_way_en 4 out
+io_status_dup_64_s1_valid 1 out
+io_status_dup_64_s1_bits_set 8 out
+io_status_dup_64_s1_bits_way_en 4 out
+io_status_dup_64_s2_valid 1 out
+io_status_dup_64_s2_bits_set 8 out
+io_status_dup_64_s2_bits_way_en 4 out
+io_status_dup_64_s3_valid 1 out
+io_status_dup_64_s3_bits_set 8 out
+io_status_dup_64_s3_bits_way_en 4 out
+io_status_dup_65_s1_valid 1 out
+io_status_dup_65_s1_bits_set 8 out
+io_status_dup_65_s1_bits_way_en 4 out
+io_status_dup_65_s2_valid 1 out
+io_status_dup_65_s2_bits_set 8 out
+io_status_dup_65_s2_bits_way_en 4 out
+io_status_dup_65_s3_valid 1 out
+io_status_dup_65_s3_bits_set 8 out
+io_status_dup_65_s3_bits_way_en 4 out
+io_status_dup_66_s1_valid 1 out
+io_status_dup_66_s1_bits_set 8 out
+io_status_dup_66_s1_bits_way_en 4 out
+io_status_dup_66_s2_valid 1 out
+io_status_dup_66_s2_bits_set 8 out
+io_status_dup_66_s2_bits_way_en 4 out
+io_status_dup_66_s3_valid 1 out
+io_status_dup_66_s3_bits_set 8 out
+io_status_dup_66_s3_bits_way_en 4 out
+io_status_dup_67_s1_valid 1 out
+io_status_dup_67_s1_bits_set 8 out
+io_status_dup_67_s1_bits_way_en 4 out
+io_status_dup_67_s2_valid 1 out
+io_status_dup_67_s2_bits_set 8 out
+io_status_dup_67_s2_bits_way_en 4 out
+io_status_dup_67_s3_valid 1 out
+io_status_dup_67_s3_bits_set 8 out
+io_status_dup_67_s3_bits_way_en 4 out
+io_status_dup_68_s1_valid 1 out
+io_status_dup_68_s1_bits_set 8 out
+io_status_dup_68_s1_bits_way_en 4 out
+io_status_dup_68_s2_valid 1 out
+io_status_dup_68_s2_bits_set 8 out
+io_status_dup_68_s2_bits_way_en 4 out
+io_status_dup_68_s3_valid 1 out
+io_status_dup_68_s3_bits_set 8 out
+io_status_dup_68_s3_bits_way_en 4 out
+io_status_dup_69_s1_valid 1 out
+io_status_dup_69_s1_bits_set 8 out
+io_status_dup_69_s1_bits_way_en 4 out
+io_status_dup_69_s2_valid 1 out
+io_status_dup_69_s2_bits_set 8 out
+io_status_dup_69_s2_bits_way_en 4 out
+io_status_dup_69_s3_valid 1 out
+io_status_dup_69_s3_bits_set 8 out
+io_status_dup_69_s3_bits_way_en 4 out
+io_status_dup_70_s1_valid 1 out
+io_status_dup_70_s1_bits_set 8 out
+io_status_dup_70_s1_bits_way_en 4 out
+io_status_dup_70_s2_valid 1 out
+io_status_dup_70_s2_bits_set 8 out
+io_status_dup_70_s2_bits_way_en 4 out
+io_status_dup_70_s3_valid 1 out
+io_status_dup_70_s3_bits_set 8 out
+io_status_dup_70_s3_bits_way_en 4 out
+io_status_dup_71_s1_valid 1 out
+io_status_dup_71_s1_bits_set 8 out
+io_status_dup_71_s1_bits_way_en 4 out
+io_status_dup_71_s2_valid 1 out
+io_status_dup_71_s2_bits_set 8 out
+io_status_dup_71_s2_bits_way_en 4 out
+io_status_dup_71_s3_valid 1 out
+io_status_dup_71_s3_bits_set 8 out
+io_status_dup_71_s3_bits_way_en 4 out
+io_lrsc_locked_block_valid 1 out
+io_lrsc_locked_block_bits 48 out
+io_invalid_resv_set 1 in
+io_update_resv_set 1 out
+io_block_lr 1 out
+io_error_valid 1 out
+io_error_bits_errorPaddr 48 out
+io_error_bits_severity 2 out
+io_error_bits_errorSource 1 out
+io_perf_0_value 6 out
+io_perf_1_value 6 out
+io_perf_2_value 6 out
+io_perf_3_value 6 out
+io_perf_4_value 6 out
+io_perf_5_value 6 out
+""".strip()
+
+
+def _parse_manifest(text: str) -> Mapping[str, PortSpec]:
+    specs: dict[str, PortSpec] = {}
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = line.split()
+        if len(parts) != 3:
+            raise BundleBindingError(f"invalid port manifest line: {raw!r}")
+        name, width_text, direction = parts
+        if direction not in ("in", "out"):
+            raise BundleBindingError(f"invalid direction for {name}: {direction!r}")
+        if name in specs:
+            raise BundleBindingError(f"duplicate port manifest entry: {name}")
+        width = int(width_text)
+        if width <= 0:
+            raise BundleBindingError(f"invalid width for {name}: {width}")
+        specs[name] = PortSpec(name, width, direction)
+    return MappingProxyType(specs)
+
+
+PORT_SPECS: Mapping[str, PortSpec] = _parse_manifest(_PORT_MANIFEST_TEXT)
+
+
+# Default external role that owns the input pins of each interface group.
+_INTERFACE_OWNERS = {
+    "clock": "env",
+    "reset": "env",
+    "probe_req": "probe_queue",
+    "probe_resp": "probe_queue",
+    "tag_evict": "evict_consumer",
+    "data_evict": "evict_consumer",
+    "miss_req": "miss_queue",
+    "refill_req": "miss_queue",
+    "refill_info": "miss_queue",
+    "mainpipe_info": "miss_queue",
+    "wbq_conflict_check": "wbq",
+    "wbq_block_miss_req": "wbq",
+    "store_req": "sbuffer",
+    "store_replay_resp": "sbuffer",
+    "store_hit_resp": "sbuffer",
+    "atomic_req": "lsu",
+    "atomic_resp": "lsu",
+    "wb": "wbq",
+    "evict_done": "probe_queue",
+    "prefetch_req": "prefetch",
+    "prefetch_stat": "prefetch",
+    "data_readline": "data_array",
+    "data_resp": "data_array",
+    "data_ecc": "data_array",
+    "data_write": "data_array",
+    "data_write_dup": "data_array",
+    "meta_read": "meta_array",
+    "meta_resp": "meta_array",
+    "meta_write": "meta_array",
+    "extra_meta_resp": "meta_array",
+    "error_flag_write": "meta_array",
+    "prefetch_flag_write": "meta_array",
+    "access_flag_write": "meta_array",
+    "latency_flag_write": "meta_array",
+    "tag_read": "tag_array",
+    "tag_resp": "tag_array",
+    "tag_write": "tag_array",
+    "tag_write_intend": "tag_array",
+    "misstrack_install": "replacer",
+    "replace_access": "replacer",
+    "replace_way": "replacer",
+    "evict_set": "replacer",
+    "btot_ways_for_set": "replacer",
+    "replace_req": "replacer",
+    "replace_block": "replacer",
+    "store_block_req": "wbq",
+    "store_block": "wbq",
+    "sms_agt_evict_req": "sms",
+    "status_dup": "observe",
+    "lrsc_locked_block": "lsu",
+    "invalid_resv_set": "wbq",
+    "update_resv_set": "lsu",
+    "block_lr": "lsu",
+    "error": "observe",
+    "perf": "observe",
+}
+_INTERFACE_PREFIXES = tuple(sorted(_INTERFACE_OWNERS, key=len, reverse=True))
+
+
+def _interface_for(raw_name: str) -> tuple[str, str]:
+    if raw_name in ("clock", "reset"):
+        return raw_name, ""
+    if not raw_name.startswith("io_"):
+        raise BundleBindingError(f"unmapped exported port name: {raw_name}")
+    rest = raw_name[3:]
+    for prefix in _INTERFACE_PREFIXES:
+        if rest == prefix:
+            return prefix, ""
+        if rest.startswith(prefix + "_"):
+            return prefix, rest[len(prefix) + 1:]
+    raise BundleBindingError(f"unmapped exported port name: {raw_name}")
+
+
+def _default_owner(raw_name: str) -> str:
+    return _INTERFACE_OWNERS[_interface_for(raw_name)[0]]
+
+
+def _role_ports() -> Mapping[str, tuple[str, ...]]:
+    by_role: dict[str, list[str]] = {}
+    for raw_name, spec in PORT_SPECS.items():
+        if spec.direction == "in":
+            by_role.setdefault(_default_owner(raw_name), []).append(raw_name)
+    return MappingProxyType({role: tuple(names) for role, names in by_role.items()})
+
+
+ROLE_PORTS: Mapping[str, tuple[str, ...]] = _role_ports()
+
+
+OBSERVATION_GAPS = MappingProxyType({
+    "store_mask_64_to_wmask_rmask_32": {
+        "ports": ("io_store_req_bits_mask", "io_data_write_bits_wmask", "io_data_readline_bits_rmask"),
+        "design_ref": "ut_project/docs/spec/design/MainPipe.md#26-观察点精度清单",
+        "verification_ref": "ut_project/docs/spec/verification/MainPipe.md#23-端口与观察精度缺口",
+        "status": "open",
+        "note": "64-bit byte mask vs 32-bit bank mask; OPEN-05/OBS-02, no default-zero mapping",
+    },
+    "atomic_resp_16b_window": {
+        "ports": ("io_atomic_resp_bits_data", "io_atomic_req_bits_word_idx"),
+        "design_ref": "ut_project/docs/spec/design/MainPipe.md#26-观察点精度清单",
+        "status": "open",
+        "note": "128-bit window vs 512-bit line; word_idx->8-bank mapping OBS-01",
+    },
+    "probe_resp_id_truncation": {
+        "ports": ("io_probe_req_bits_id", "io_probe_resp_bits_id"),
+        "design_ref": "ut_project/docs/spec/design/MainPipe.md#26-观察点精度清单",
+        "status": "open",
+        "note": "6-bit request id vs 3-bit response id; OBS-V-03, no truncation default",
+    },
+    "probe_resp_missing_coh_data": {
+        "ports": ("io_probe_resp_valid", "io_probe_resp_bits_id", "io_probe_resp_bits_replay"),
+        "design_ref": "ut_project/docs/spec/design/MainPipe.md#26-观察点精度清单",
+        "status": "open",
+        "note": "no coh/data fields on probe_resp; OBS-05",
+    },
+    "store_hit_resp_missing_miss": {
+        "ports": ("io_store_hit_resp_valid", "io_store_hit_resp_bits_id"),
+        "design_ref": "ut_project/docs/spec/verification/MainPipe.md#23-端口与观察精度缺口",
+        "status": "open",
+        "note": "no miss bit on store_hit_resp; OBS-V-04",
+    },
+    "error_missing_report_to_beu": {
+        "ports": ("io_error_valid", "io_error_bits_errorPaddr", "io_error_bits_severity", "io_error_bits_errorSource"),
+        "design_ref": "ut_project/docs/spec/design/MainPipe.md#26-观察点精度清单",
+        "status": "open",
+        "note": "no report_to_beu port; OBS-03/OBS-V-06",
+    },
+    "refill_mshr_gating": {
+        "ports": ("io_mainpipe_info_s3_refill_resp", "io_mainpipe_info_s3_miss_id"),
+        "design_ref": "ut_project/docs/spec/design/MainPipe.md#26-观察点精度清单",
+        "status": "open",
+        "note": "s3_refill_resp ECC recovery gating and MSHR lifecycle; OBS-06/OBS-V-08",
+    },
+    "prefetch_stat_semantics": {
+        "ports": ("io_prefetch_stat_total_prefetch", "io_prefetch_stat_pf_late_in_cache", "io_prefetch_stat_pf_source"),
+        "design_ref": "ut_project/docs/spec/design/MainPipe.md#26-观察点精度清单",
+        "status": "open",
+        "note": "3 exported fields; counting semantics open; OBS-07/OBS-V-07",
+    },
+    "duplicated_observation_ports": {
+        "ports": ("io_status_dup_0_s1_valid", "io_data_write_dup_0_valid"),
+        "design_ref": "ut_project/docs/spec/design/MainPipe.md#26-观察点精度清单",
+        "status": "auxiliary_observation_only",
+        "note": "72 status_dup copies x 9 fields and 32 data_write_dup copies x 3 fields; OBS-04/OBS-V-09",
+    },
+})
+
+
+@dataclass(frozen=True)
+class _Leaf:
+    spec: PortSpec
+
+
+_INDEX_RE = re.compile(r"^(\d+)(?:_(.*))?$")
+
+
+def _bits_tokens(sub: str) -> list[Any]:
+    if sub == "bits":
+        return ["bits"]
+    if sub.startswith("bits_"):
+        return ["bits", sub[5:]]
+    return [sub]
+
+
+def _sub_tokens(interface: str, sub: str) -> list[Any]:
+    if sub == "":
+        return ["value"]
+    if interface == "mainpipe_info" and sub[:3] in ("s2_", "s3_"):
+        return [sub[:2], sub[3:]]
+    if interface == "status_dup" and sub[:3] in ("s1_", "s2_", "s3_"):
+        return [sub[:2]] + _bits_tokens(sub[3:])
+    if interface == "data_write" and sub.startswith("bits_data_"):
+        tail = sub[len("bits_data_"):]
+        if not tail.isdigit():
+            raise BundleBindingError(f"invalid data bank field: {sub!r}")
+        return ["bits", "data", int(tail)]
+    return _bits_tokens(sub)
+
+
+def _tokens_for(interface: str, remainder: str):
+    if remainder == "":
+        return None
+    match = _INDEX_RE.match(remainder)
+    if match:
+        return [int(match.group(1))] + _sub_tokens(interface, match.group(2) or "")
+    return _sub_tokens(interface, remainder)
+
+
+def _insert(tree: dict, tokens: list[Any], spec: PortSpec, prefix: str) -> None:
+    node = tree
+    path = prefix
+    for token in tokens[:-1]:
+        path += f"[{token}]" if isinstance(token, int) else (("." if path else "") + token)
+        nxt = node.get(token)
+        if nxt is None:
+            nxt = {}
+            node[token] = nxt
+        elif not isinstance(nxt, dict):
+            raise BundleBindingError(f"bundle path conflict at {path}: leaf and aggregate mixed")
+        node = nxt
+    last = tokens[-1]
+    path += f"[{last}]" if isinstance(last, int) else (("." if path else "") + last)
+    if last in node:
+        raise BundleBindingError(f"duplicate raw port binding at bundle path {path}")
+    node[last] = _Leaf(spec)
+
+
+def _to_schema(node: Any, path: str, path_to_raw: dict[str, str]) -> Any:
+    if isinstance(node, _Leaf):
+        raw = node.spec.name
+        if path in path_to_raw:
+            raise BundleBindingError(f"duplicate bundle path {path}")
+        path_to_raw[path] = raw
+        return Field(raw, node.spec.width)
+    if not isinstance(node, dict):
+        raise BundleBindingError(f"invalid schema node at {path}")
+    if node and all(isinstance(key, int) for key in node):
+        keys = sorted(node)
+        if keys != list(range(len(keys))):
+            raise BundleBindingError(f"non-contiguous indexed fields at {path}: {keys[:8]}")
+        return tuple(_to_schema(node[key], f"{path}[{key}]", path_to_raw) for key in keys)
+    if any(isinstance(key, int) for key in node):
+        raise BundleBindingError(f"mixed indexed and named fields at {path}")
+    return {key: _to_schema(value, f"{path}.{key}", path_to_raw) for key, value in node.items()}
+
+
+def _build_schema(specs: Mapping[str, PortSpec]) -> tuple[dict[str, Any], dict[str, str]]:
+    trees: dict[str, Any] = {}
+    for raw, spec in specs.items():
+        interface, remainder = _interface_for(raw)
+        tokens = _tokens_for(interface, remainder)
+        if tokens is None:
+            if interface in trees:
+                raise BundleBindingError(f"interface {interface!r} mixes leaf and aggregate fields")
+            trees[interface] = _Leaf(spec)
+            continue
+        tree = trees.get(interface)
+        if tree is None:
+            tree = {}
+            trees[interface] = tree
+        elif isinstance(tree, _Leaf):
+            raise BundleBindingError(f"interface {interface!r} mixes leaf and aggregate fields")
+        _insert(tree, tokens, spec, interface)
+    path_to_raw: dict[str, str] = {}
+    schema = {interface: _to_schema(tree, interface, path_to_raw)
+              for interface, tree in trees.items()}
+    used = list(path_to_raw.values())
+    if len(used) != len(specs) or set(used) != set(specs):
+        missing = sorted(set(specs) - set(used))
+        extra = sorted(set(used) - set(specs))
+        raise BundleBindingError(
+            f"manifest coverage mismatch: missing={missing[:8]} extra={extra[:8]} "
+            f"used={len(used)} declared={len(specs)}"
+        )
+    return schema, path_to_raw
+
+
+def _is_native_pin(value: Any) -> bool:
+    return (callable(getattr(value, "IsInIO", None))
+            and callable(getattr(value, "IsOutIO", None))
+            and callable(getattr(value, "W", None)))
+
+
+def _actual_ports(root: Any) -> dict[str, Any]:
+    try:
+        members = vars(root)
+    except TypeError as error:
+        raise BundleBindingError("DUT root does not expose an instance port table") from error
+    pins = {name: value for name, value in members.items() if _is_native_pin(value)}
+    if not pins:
+        raise BundleBindingError("DUT root exposes no native signal pins")
+    return pins
+
+
+def _validate_root(root: Any, specs: Mapping[str, PortSpec]) -> dict[str, Any]:
+    actual = _actual_ports(root)
+    missing = sorted(set(specs) - set(actual))
+    extra = sorted(set(actual) - set(specs))
+    if missing:
+        raise BundleBindingError(
+            f"missing declared DUT ports: {missing[:12]} (total {len(missing)})"
+        )
+    if extra:
+        raise BundleBindingError(
+            f"unexpected exported DUT ports not in manifest: {extra[:12]} (total {len(extra)})"
+        )
+    problems: list[str] = []
+    for name, spec in specs.items():
+        signal = actual[name]
+        width = signal_width(signal)
+        if width != spec.width:
+            problems.append(f"{name}: width expected={spec.width} actual={width}")
+        is_out = bool(signal.IsOutIO())
+        is_in = bool(signal.IsInIO())
+        if is_out == is_in:
+            problems.append(f"{name}: ambiguous direction in={is_in} out={is_out}")
+            continue
+        direction = "out" if is_out else "in"
+        if direction != spec.direction:
+            problems.append(f"{name}: direction expected={spec.direction} actual={direction}")
+    if problems:
+        tail = f" (+{len(problems) - 12} more)" if len(problems) > 12 else ""
+        raise BundleBindingError("DUT port manifest mismatch: " + "; ".join(problems[:12]) + tail)
+    return actual
+
+
+_PATH_TOKEN_RE = re.compile(r"([A-Za-z_][A-Za-z0-9_]*)|\[(\d+)\]")
+
+
+def _parse_target_tokens(target: str) -> tuple[Any, ...]:
+    tokens: list[Any] = []
+    pos = 0
+    for match in _PATH_TOKEN_RE.finditer(target):
+        gap = target[pos:match.start()]
+        if gap not in ("", "."):
+            raise PortClaimError(f"invalid bundle path {target!r}")
+        if match.group(2) is not None:
+            tokens.append(int(match.group(2)))
+        else:
+            tokens.append(match.group(1))
+        pos = match.end()
+    if pos != len(target) or not tokens:
+        raise PortClaimError(f"invalid bundle path {target!r}")
+    return tuple(tokens)
+
+
+def _format_tokens(tokens: tuple[Any, ...]) -> str:
+    out = ""
+    for token in tokens:
+        out += f"[{token}]" if isinstance(token, int) else (("." if out else "") + token)
+    return out
+
+
+class MainPipeBundle:
+    """Checked hierarchical Bundle view over the real MainPipe port surface."""
+
+    def __init__(self, bundle: Bundle, root: Any, path_to_raw: dict[str, str],
+                 schema: dict[str, Any], specs: Mapping[str, PortSpec]) -> None:
+        self.bundle = bundle
+        self.root = root
+        self._path_to_raw = dict(path_to_raw)
+        self._raw_to_path = {raw: path for path, raw in path_to_raw.items()}
+        self._schema = schema
+        self._specs = specs
+        self._claims: dict[str, str] = {}
+
+    @classmethod
+    def bind(cls, root: Any, *, specs: Mapping[str, PortSpec] | None = None,
+             path: str = "mainpipe") -> "MainPipeBundle":
+        active = PORT_SPECS if specs is None else MappingProxyType(dict(specs))
+        _validate_root(root, active)
+        schema, path_to_raw = _build_schema(active)
+        try:
+            bundle = Bundle.bind(root, schema, path=path)
+        except Exception as error:  # Toffee validation error keeps context
+            raise BundleBindingError(f"failed to bind MainPipe Bundle: {error}") from error
+        prefix = path + "."
+        leaf_paths: list[str] = []
+        for leaf_path, _ in bundle.leaves():
+            if not leaf_path.startswith(prefix):
+                raise BundleBindingError(f"unexpected leaf path outside bundle: {leaf_path}")
+            leaf_paths.append(leaf_path[len(prefix):])
+        if len(leaf_paths) != len(active) or set(leaf_paths) != set(path_to_raw):
+            missing = sorted(set(path_to_raw) - set(leaf_paths))
+            extra = sorted(set(leaf_paths) - set(path_to_raw))
+            raise BundleBindingError(
+                f"bound leaf mismatch: bound={len(leaf_paths)} declared={len(active)} "
+                f"missing={missing[:8]} extra={extra[:8]}"
+            )
+        return cls(bundle, root, path_to_raw, schema, active)
+
+    def __getitem__(self, name: str) -> Any:
+        return self.bundle[name]
+
+    def __getattr__(self, name: str) -> Any:
+        if name == "bundle" or name.startswith("__"):
+            raise AttributeError(name)
+        return getattr(object.__getattribute__(self, "bundle"), name)
+
+    @property
+    def path_to_raw(self) -> Mapping[str, str]:
+        return MappingProxyType(self._path_to_raw)
+
+    @property
+    def raw_to_path(self) -> Mapping[str, str]:
+        return MappingProxyType(self._raw_to_path)
+
+    @property
+    def claims(self) -> Mapping[str, str]:
+        return MappingProxyType(self._claims)
+
+    def spec(self, raw_name: str) -> PortSpec:
+        try:
+            return self._specs[raw_name]
+        except KeyError as error:
+            raise BundleBindingError(f"unknown raw port: {raw_name}") from error
+
+    def _target_paths(self, target: str) -> list[str]:
+        if not isinstance(target, str) or not target:
+            raise PortClaimError("target must be a non-empty string")
+        if target in self._raw_to_path:
+            return [self._raw_to_path[target]]
+        canonical = _format_tokens(_parse_target_tokens(target))
+        if canonical in self._path_to_raw:
+            return [canonical]
+        matches = [path for path in self._path_to_raw
+                   if path.startswith(canonical + ".") or path.startswith(canonical + "[")]
+        if not matches:
+            raise PortClaimError(f"unknown bundle target: {target!r}")
+        return sorted(matches)
+
+    def _target_tokens(self, target: str) -> tuple[Any, ...]:
+        if target in self._raw_to_path:
+            return _parse_target_tokens(self._raw_to_path[target])
+        return _parse_target_tokens(target)
+
+    def _resolve_node(self, tokens: tuple[Any, ...]) -> Any:
+        node: Any = self.bundle
+        for token in tokens:
+            try:
+                node = node[token]
+            except (KeyError, IndexError, TypeError) as error:
+                raise PortClaimError(f"unknown bundle path: {_format_tokens(tokens)}") from error
+        return node
+
+    def leaf(self, target: str) -> Any:
+        return self._resolve_node(self._target_tokens(target))
+
+    def sample(self) -> Any:
+        return self.bundle.sample()
+
+    def sample_target(self, target: str) -> Any:
+        node = self.leaf(target)
+        if isinstance(node, Bundle):
+            return node.sample()
+        return sample_signal(node)
+
+    def claim(self, owner: str, *targets: str) -> tuple[str, ...]:
+        if not isinstance(owner, str) or not owner.strip():
+            raise PortClaimError("claim owner must be a non-empty role name")
+        planned: list[str] = []
+        conflicts: list[tuple[str, str, str]] = []
+        for target in targets:
+            paths = self._target_paths(target)
+            explicit_leaf = len(paths) == 1
+            input_count = 0
+            for path in paths:
+                raw = self._path_to_raw[path]
+                spec = self._specs[raw]
+                if spec.direction != "in":
+                    if explicit_leaf:
+                        raise PortClaimError(
+                            f"cannot claim DUT output pin {raw} (owner={owner!r})"
+                        )
+                    continue
+                input_count += 1
+                previous = self._claims.get(raw)
+                if previous is not None and previous != owner:
+                    conflicts.append((raw, previous, owner))
+                    continue
+                planned.append(raw)
+            if input_count == 0 and not conflicts:
+                raise PortClaimError(f"target {target!r} has no claimable input pins")
+        if conflicts:
+            detail = ", ".join(
+                f"{raw} already claimed by {prev!r} (requested by {owner!r})"
+                for raw, prev, owner in conflicts[:8]
+            )
+            raise PortClaimError(f"port claim conflict: {detail}")
+        claimed: list[str] = []
+        for raw in planned:
+            if raw not in self._claims:
+                self._claims[raw] = owner
+                claimed.append(raw)
+        return tuple(claimed)
+
+    def owner_of(self, target: str) -> str | None:
+        if target in self._specs:
+            raw = target
+        else:
+            raw = self._path_to_raw[self._target_paths(target)[0]]
+        return self._claims.get(raw)
+
+    def drive(self, owner: str, target: str, value: Any) -> tuple[str, ...]:
+        paths = self._target_paths(target)
+        tokens = self._target_tokens(target)
+        for path in paths:
+            raw = self._path_to_raw[path]
+            spec = self._specs[raw]
+            if spec.direction != "in":
+                raise PortClaimError(f"cannot drive DUT output pin {raw} (owner={owner!r})")
+            current = self._claims.get(raw)
+            if current is None:
+                raise PortClaimError(
+                    f"pin {raw} has no owner claim; call claim() before drive (owner={owner!r})"
+                )
+            if current != owner:
+                raise PortClaimError(f"pin {raw} is claimed by {current!r}, not {owner!r}")
+        node = self._resolve_node(tokens)
+        if isinstance(node, Bundle):
+            node.drive(value)
+        else:
+            if isinstance(value, (Mapping, list, tuple)):
+                raise PortClaimError(
+                    f"target {target!r} is a scalar leaf; structured value not allowed"
+                )
+            write_signal(node, value, _format_tokens(tokens))
+        return tuple(self._path_to_raw[path] for path in paths)
+
+
+def bind_mainpipe_bundle(root: Any, *, path: str = "mainpipe") -> MainPipeBundle:
+    return MainPipeBundle.bind(root, path=path)
+
+
+from .runtime import (
+    AcceptanceTimeout,
+    ArrayLine,
+    CheckerError,
+    CheckerIncompleteError,
+    MainPipeArrayModel,
+    MainPipeChecker,
+    MainPipeDriver,
+    MainPipeEnv,
+    MainPipeResponse,
+    REQUEST_CHANNELS,
+    RequestDomainError,
+    RequestLifecycleError,
+    RequestValidationError,
+    ResponseTimeout,
+    TransactionRequest,
+    make_atomic_request,
+    make_prefetch_request,
+    make_probe_request,
+    make_refill_request,
+    make_request,
+    make_store_request,
+)

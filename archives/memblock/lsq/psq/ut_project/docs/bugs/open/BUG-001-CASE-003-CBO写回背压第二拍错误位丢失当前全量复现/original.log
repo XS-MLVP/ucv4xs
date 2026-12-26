@@ -1,0 +1,145 @@
+run: results/20261226T035330Z-c65dd2e1
+nodeid: tests/test_scenario_templates.py::test_static_s_deq_wberr_cbo_writeback_hold_error_bits
+seed: 511117
+status: FAIL
+
+[setup] passed
+
+[call] failed
+   differences:
+E               exceptionVec_19: expected 1, actual 0
+E               exceptionVec_7: expected 1, actual 0
+E             status: checked=2, passed=1, failed=1, pending=0, processing=0
+
+/home/piyan/.venvs/ucagent/lib/python3.12/site-packages/toffee/scoreboard.py:353: ScoreboardMismatch
+
+The above exception was the direct cause of the following exception:
+
+env = <env.PhysicalStoreQueueEnv object at 0x7d13c39a0530>
+
+    @pytest.mark.scenario("PSQ-SPECIAL-WB")
+    @pytest.mark.scenario("PSQ-CHILD-FAIL-REPRO")
+    async def test_static_s_deq_wberr_cbo_writeback_hold_error_bits(env):
+        """S-DEQ-WBERR-1 targeted probe: CBO denied/corrupt under writeBack hold.
+    
+        Expected from PSQ-SPECIAL-WB (inferred, open independent basis): while
+        io_writeBack_ready=0 the writeBack valid and full payload, including
+        exceptionVec_19/7 from DCache corrupt/denied, must remain stable until the
+        handshake fire.
+        """
+        env.configure_downstream(DownstreamControl.all_idle())
+        await _reset_env(env)
+        env.configure_downstream(
+            DownstreamControl.accepting(
+                sbuffer_ctrl_resp_empty=1,
+                dcache_req_ready=1,
+                dcache_resp_valid=0,
+                dcache_resp_denied=0,
+                dcache_resp_corrupt=0,
+                writeback_ready=0,
+            )
+        )
+        env.set_vsq_pointers(
+            _no_permission_vsq(1, head_flag=0, head_value=0x42, head_former=1)
+        )
+        vaddr, paddr = 0x2000, 0x82000
+        receipts = []
+        ar = await env.offer_store_addr(
+            _sta(0, 0, vaddr=vaddr, paddr=paddr, size=3, fu_op_type=1)
+        )
+        assert ar.accepted
+        receipts.append(ar)
+        atr = await env.offer_store_addr_attr(_attr(0))
+        assert atr.accepted
+        receipts.append(atr)
+        dr = await env.offer_store_data(_std(0, 0, 0x55AA))
+        assert dr.accepted
+        receipts.append(dr)
+        await _wait_until(
+            env,
+            lambda s: _int_out(s, "load_queue", "stAddrReadyVec_0") == 1
+            and _int_out(s, "load_queue", "stDataReadyVec_0") == 1,
+            max_cycles=6,
+            label="wberr hold ready",
+        )
+        _complete_receipts(env, receipts, "wberr hold inputs sampled")
+        env.set_vsq_pointers(_vsq(1, head_flag=0, head_value=0x42, head_former=1))
+        req = await _wait_until(
+            env,
+            lambda s: _int_out(s, "dcache", "req_valid") == 1
+            and _int_in(s, "dcache", "req_ready") == 1,
+            max_cycles=12,
+            label="wberr hold dcache request",
+        )
+        assert _int_out(req, "dcache", "req_opcode") == 0
+        assert _int_out(req, "dcache", "req_address") == paddr
+        env.configure_downstream(
+            DownstreamControl.accepting(
+                sbuffer_ctrl_resp_empty=1,
+                dcache_req_ready=1,
+                dcache_resp_valid=1,
+                dcache_resp_denied=1,
+                dcache_resp_corrupt=1,
+                writeback_ready=0,
+            )
+        )
+        expected_errors = {
+            "robIdx_flag": 0,
+            "robIdx_value": 0x42,
+            "robIdx_isFormer": 1,
+            "exceptionVec_19": 1,
+            "exceptionVec_7": 1,
+        }
+        first = await _wait_until(
+            env,
+            lambda s: _int_out(s, "writeback", "valid") == 1,
+            max_cycles=8,
+            label="wberr hold writeback valid",
+        )
+        actual_first = {
+            name: _int_out(first, "writeback", name) for name in expected_errors
+        }
+        env.checker.compare_values("wberr_hold.first", expected_errors, actual_first)
+        # Hold writeBack backpressure for another cycle; error bits must not clear.
+>       held = await env.wait_cycles(1)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_scenario_templates.py:5263: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+env/__init__.py:286: in wait_cycles
+    await self._wait_received(target)
+env/__init__.py:209: in _wait_received
+    self._raise_consumer_error()
+env/__init__.py:205: in _raise_consumer_error
+    raise self._consumer_error
+env/__init__.py:187: in _consume
+    self.checker.observe(snapshot)
+checker.py:257: in observe
+    self._check_decoupled_outputs(snapshot, tick)
+checker.py:317: in _check_decoupled_outputs
+    self._compare_payload(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <checker.PhysicalStoreQueueChecker object at 0x7d13c370f950>, label = 'writeback.valid.hold'
+expected = {'debugInfo_isMMIO': 0, 'debugInfo_isNCIO': 0, 'exceptionVec_19': 1, 'exceptionVec_7': 1, ...}
+actual = {'debugInfo_isMMIO': 0, 'debugInfo_isNCIO': 0, 'exceptionVec_19': 0, 'exceptionVec_7': 0, ...}
+
+    def _compare_payload(self, label: str, expected: Mapping[str, int], actual: Mapping[str, int]) -> None:
+        try:
+            self._scoreboard.check(expected=dict(expected), actual=dict(actual))
+        except Exception as exc:
+>           raise CheckerContractError(
+                f"{label} payload changed under backpressure: {exc}"
+            ) from exc
+E           checker.CheckerContractError: writeback.valid.hold payload changed under backpressure: psq_checker.compare mismatch
+E             mode: DIRECT
+E             expected: {'robIdx_flag': 0, 'robIdx_value': 66, 'robIdx_isFormer': 1, 'exceptionVec_19': 1, 'exceptionVec_7': 1, 'debugInfo_isMMIO': 0, 'debugInfo_isNCIO': 0}
+E             actual:   {'robIdx_flag': 0, 'robIdx_value': 66, 'robIdx_isFormer': 1, 'exceptionVec_19': 0, 'exceptionVec_7': 0, 'debugInfo_isMMIO': 0, 'debugInfo_isNCIO': 0}
+E             differences:
+E               exceptionVec_19: expected 1, actual 0
+E               exceptionVec_7: expected 1, actual 0
+E             status: checked=2, passed=1, failed=1, pending=0, processing=0
+
+checker.py:446: CheckerContractError
+
+[teardown] passed

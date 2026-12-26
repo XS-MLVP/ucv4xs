@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "fixtures": "conftest.py",
+  "duts": {
+    "StoreQueue": {
+      "testbench": "storequeue",
+      "environment": "env/__init__.py",
+      "tests": [
+        "tests"
+      ],
+      "design_spec": "docs/spec/design/StoreQueue.md",
+      "verification_spec": "docs/spec/verification/StoreQueue.md"
+    }
+  }
+}

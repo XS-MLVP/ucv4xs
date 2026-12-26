@@ -1,0 +1,115 @@
+run: results/20261226T092150Z-d6c8e515
+nodeid: tests/test_scenarios_batch3.py::test_special_cbo_dcache_err
+seed: 328285
+status: FAIL
+
+[setup] passed
+
+[call] failed
+.resp.bits.denied"] = 1
+                upd["toDCache.resp.bits.corrupt"] = 1
+            if wb_seen:
+                upd["writeBack.ready"] = 1
+            s = await d.cycle(upd)
+            if s.value("toDCache.req.valid") == 1 and upd["toDCache.req.ready"] == 1:
+                req_seen = True
+            if (upd.get("toDCache.resp.valid") == 1
+                    and s.value("toDCache.resp.ready") == 1):
+                resp_sent = True
+            if wb_first is None and s.value("writeBack.valid") == 1:
+                wb_first = s
+            if s.value("writeBack.valid") == 1:
+                wb_seen = True
+            if wb_seen and d.wb_fires():
+                break
+        assert len(d.wb_fires()) == 1, len(d.wb_fires())
+        assert wb_first is not None
+        fire = d.wb_fires()[0]["sample"]
+        assert d.write_fires() == []
+        assert len(d.dcache_req_fires()) == 1
+        # The denied/corrupt mapping is present on the first writeBack valid cycle
+        # (before the backpressure hold defect clears it at the fire cycle).
+        d.compare("M-CBO-DCACHE-ERR", wb_first, wb_exception_records(
+            rob_idx=0, vaddr=vaddr, is_hyper=1,
+            is_mmio=0, is_ncio=0, exc7=1, exc19=1,
+        ))
+        sample_group(d, "FG-SPECIAL", cbo_sequence="denied_maps_access_fault")
+        sample_group(d, "FG-SPECIAL", cbo_sequence="corrupt_maps_hardware_error")
+>       d.compare("M-CBO-DCACHE-ERR", fire, {
+            **wb_exception_records(
+                rob_idx=0, vaddr=vaddr, is_hyper=1,
+                is_mmio=0, is_ncio=0, exc7=1, exc19=1,
+            ),
+            "status.sqEmpty": (1, 0),
+            **ptr_records("sqDeqPtr", 0),
+        })
+
+tests/test_scenarios_batch3.py:1126: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+env/sq_support.py:289: in compare
+    return self.env.compare_field_records(matrix_id, sample, expected_records)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+env/__init__.py:1289: in compare_field_records
+    self.compare(matrix_id, expected=expected, actual=actual)
+env/__init__.py:1269: in compare
+    self.ut_check(matrix_id, expected=expected, actual=actual)
+/home/piyan/UCAgent-data-api/ucagent/applications/ToffeeUT/src/toffee_ut/pytest_plugin.py:32: in compare
+    Scoreboard(cell).check(expected=expected, actual=actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <toffee.scoreboard.Scoreboard object at 0x7c8b64708800>
+
+    def check(
+        self,
+        *,
+        expected: ExpectedT,
+        actual: ActualT,
+        context: CheckContext | None = None,
+    ) -> None:
+        """Compare one pair and raise a contextual pytest-native failure."""
+    
+        if context is None:
+            context = CheckContext(self.name, self._mode)
+        self._checked += 1
+        try:
+            self.compare(expected, actual)
+        except ScoreboardMismatch as error:
+            self._failed += 1
+            record_check(self.name, False, str(error))
+            raise
+        except AssertionError as cause:
+            self._failed += 1
+            differences = (
+                cause.differences
+                if isinstance(cause, _ComparisonFailure)
+                else structural_differences(
+                    expected, actual, limit=self.max_differences
+                )
+            )
+            error = ScoreboardMismatch(
+                name=self.name,
+                expected=expected,
+                actual=actual,
+                context=context,
+                differences=differences,
+                status=self.status,
+            )
+            if self._first_failure is None:
+                self._first_failure = error
+            record_check(self.name, False, str(error))
+>           raise error from cause
+E           toffee.scoreboard.ScoreboardMismatch: M-CBO-DCACHE-ERR mismatch
+E             mode: DIRECT
+E             expected: (('writeBack.valid', 1, 1), ('exceptionInfo.valid', 1, 1), ('writeBack.bits.robIdx.value', 8, 0), ('writeBack.bits.robIdx.flag', 1, 0), ('writeBack.bits.robIdx.isFormer', 1, 0), ('writeBack.bits.exceptionVec_7', 1, 1), ('writeBack.bits.exceptionVec_19', 1, 1), ('writeBack.bits.debugInfo.isMMIO', 1, 0), ('writeBack.bits.debugInfo.isNCIO', 1, 0), ('exceptionInfo.bits.robIdx.value', 8, 0), ('exceptionInfo.bits.robIdx.flag', 1, 0), ('exceptionInfo.bits.robIdx.isFormer', 1, 0), ('exceptionInfo.bits.exceptionVec_7', 1, 1), ('exceptionInfo.bits.exceptionVec_19', 1, 1), ('exceptionInfo.bits.vaddr', 64, 8260), ('exceptionInfo.bits.isHyper', 1, 1), ('status.sqEmpty', 1, 0), ('sqDeqPtr.first_flag', 1, 0), ('sqDeqPtr.second_flag', 1, 0), ('sqDeqPtr.value', 6, 0))
+E             actual:   (('writeBack.valid', 1, 1), ('exceptionInfo.valid', 1, 1), ('writeBack.bits.robIdx.value', 8, 0), ('writeBack.bits.robIdx.flag', 1, 0), ('writeBack.bits.robIdx.isFormer', 1, 0), ('writeBack.bits.exceptionVec_7', 1, 0), ('writeBack.bits.exceptionVec_19', 1, 0), ('writeBack.bits.debugInfo.isMMIO', 1, 0), ('writeBack.bits.debugInfo.isNCIO', 1, 0), ('exceptionInfo.bits.robIdx.value', 8, 0), ('exceptionInfo.bits.robIdx.flag', 1, 0), ('exceptionInfo.bits.robIdx.isFormer', 1, 0), ('exceptionInfo.bits.exceptionVec_7', 1, 0), ('exceptionInfo.bits.exceptionVec_19', 1, 0), ('exceptionInfo.bits.vaddr', 64, 8260), ('exceptionInfo.bits.isHyper', 1, 1), ('status.sqEmpty', 1, 0), ('sqDeqPtr.first_flag', 1, 0), ('sqDeqPtr.second_flag', 1, 0), ('sqDeqPtr.value', 6, 0))
+E             differences:
+E               [5][2]: expected 1, actual 0
+E               [6][2]: expected 1, actual 0
+E               [12][2]: expected 1, actual 0
+E               [13][2]: expected 1, actual 0
+E             status: checked=1, passed=0, failed=1, pending=0, processing=0
+
+/home/piyan/UCAgent-data-api/.venv/lib/python3.12/site-packages/toffee/scoreboard.py:356: ScoreboardMismatch
+
+[teardown] passed
+

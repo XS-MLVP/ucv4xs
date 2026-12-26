@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "fixtures": "conftest.py",
+  "duts": {
+    "Arbiter3_StoreStageIO": {
+      "testbench": "arbiter3_storestageio",
+      "environment": "env/__init__.py",
+      "tests": [
+        "tests"
+      ],
+      "design_spec": "docs/spec/design/Arbiter3_StoreStageIO.md",
+      "verification_spec": "docs/spec/verification/Arbiter3_StoreStageIO.md"
+    }
+  }
+}

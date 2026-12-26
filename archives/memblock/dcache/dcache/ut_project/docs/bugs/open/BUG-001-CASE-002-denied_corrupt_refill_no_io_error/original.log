@@ -1,0 +1,152 @@
+run: results/20261226T043012Z-eba986db
+nodeid: tests/test_scenario_templates.py::test_err_refill_d_denied_corrupt_error_propagation
+seed: 124186
+status: FAIL
+
+[setup] passed
+
+[call] failed
+       domain_end = env.monitor.cycle
+            observed = [
+                snap
+                for snap in env.snapshots()
+                if grant_start <= snap.cycle <= domain_end
+                and snap.u("io_error_valid") == 1
+            ]
+            if observed:
+                for snap in observed:
+                    io_error_events.append((name, snap))
+                    print(
+                        f"ERR-REFILL load {name}: io_error_valid cycle={snap.cycle} "
+                        f"paddr={snap.u('io_error_bits_errorPaddr'):#x} "
+                        f"severity={snap.u('io_error_bits_severity')} "
+                        f"source={snap.u('io_error_bits_errorSource')}"
+                    )
+            else:
+                missing_io_error.append(f"load-{name}")
+    
+        # Atomic miss: D denied/corrupt must also appear on atomics resp error
+        # fields, with io_error_valid producing an error event.
+        for index, (name, denied, corrupt) in enumerate(
+            (("denied", 1, 0), ("corrupt", 0, 1))
+        ):
+            address = 0x8200 + index * 0x40
+            uid = 420 + index
+            request = AtomicRequest(
+                cmd=1,
+                vaddr=address,
+                addr=address,
+                word_idx=0,
+                amo_data=0x1122334455667788,
+                amo_mask=0x00FF,
+                amo_cmp=0,
+                uid=uid,
+            )
+            receipt = await env.send_atomic(request)
+            assert receipt.accepted
+            observation = await env.wait_for_l2_a_request(timeout_cycles=64)
+            expected_address = address & ((1 << 48) - 1)
+            assert observation.address == expected_address, (
+                f"err-refill atomic {name}: A address {observation.address:#x} != "
+                f"{expected_address:#x}"
+            )
+            await env.advance(1)
+            bit5 = (address >> 5) & 1
+            grant = L2GrantData(
+                channel=observation.channel,
+                source=observation.source,
+                data=_line_pattern(0xA0 + index),
+                denied=denied,
+                corrupt=corrupt,
+                echo0=bit5,
+                echo1=bit5 ^ 1,
+            )
+            atomic_grant_start = env.monitor.cycle
+            events = await env.send_grant_data(grant)
+            assert len(events) == 2
+    
+            checked = env.monitor.cycle - 1
+            resp_snapshots = []
+            for _ in range(80):
+                for snap in env.snapshots():
+                    if snap.cycle <= checked:
+                        continue
+                    if snap.u("io_lsu_atomics_resp_valid") == 1:
+                        resp_snapshots.append(snap)
+                checked = env.monitor.cycle
+                if resp_snapshots:
+                    break
+                await env.advance(1)
+            assert resp_snapshots, (
+                f"err-refill atomic {name}: no atomics resp_valid observed"
+            )
+            await env.advance(8)
+            for snap in env.snapshots():
+                if snap.cycle > checked and snap.u("io_lsu_atomics_resp_valid") == 1:
+                    resp_snapshots.append(snap)
+            assert len(resp_snapshots) == 1, (
+                f"err-refill atomic {name}: expected exactly one resp_valid, "
+                f"got {len(resp_snapshots)}"
+            )
+            response = resp_snapshots[0]
+            env.checker.check_fields(
+                response,
+                {
+                    "io_lsu_atomics_resp_bits_tl_error_tl_denied": denied,
+                    "io_lsu_atomics_resp_bits_tl_error_tl_corrupt": corrupt,
+                },
+                context=f"err-refill-atomics-error {name} uid={uid}",
+            )
+            env.checker.check_outputs_known(response)
+            print(
+                f"ERR-REFILL atomic {name}: cycle={response.cycle} "
+                f"denied="
+                f"{response.u('io_lsu_atomics_resp_bits_tl_error_tl_denied')} "
+                f"corrupt="
+                f"{response.u('io_lsu_atomics_resp_bits_tl_error_tl_corrupt')} "
+                f"error={response.u('io_lsu_atomics_resp_bits_error')} "
+                f"miss={response.u('io_lsu_atomics_resp_bits_miss')}"
+            )
+            env.record_response(
+                ("atomic", uid),
+                cycle=response.cycle,
+                detail=f"atomic miss with {name} grant",
+            )
+            env.complete_obligation(("atomic", uid), cycle=response.cycle)
+            atomic_end = env.monitor.cycle
+            observed = [
+                snap
+                for snap in env.snapshots()
+                if atomic_grant_start <= snap.cycle <= atomic_end
+                and snap.u("io_error_valid") == 1
+            ]
+            if observed:
+                for snap in observed:
+                    io_error_events.append((f"atomic-{name}", snap))
+                    print(
+                        f"ERR-REFILL atomic {name}: io_error_valid "
+                        f"cycle={snap.cycle} "
+                        f"paddr={snap.u('io_error_bits_errorPaddr'):#x} "
+                        f"severity={snap.u('io_error_bits_severity')} "
+                        f"source={snap.u('io_error_bits_errorSource')}"
+                    )
+            else:
+                missing_io_error.append(f"atomic-{name}")
+    
+>       assert not missing_io_error, (
+            "io_error_valid event not observed after injected D error domains: "
+            + ", ".join(missing_io_error)
+            + " (load/atomics response error fields matched the injected domain)"
+        )
+E       AssertionError: io_error_valid event not observed after injected D error domains: load-denied, load-corrupt, atomic-denied, atomic-corrupt (load/atomics response error fields matched the injected domain)
+E       assert not ['load-denied', 'load-corrupt', 'atomic-denied', 'atomic-corrupt']
+
+tests/test_scenario_templates.py:2403: AssertionError
+--- Captured stdout call ---
+ERR-REFILL load denied: followup cycle=287 denied=1 corrupt=0
+ERR-REFILL load corrupt: followup cycle=326 denied=0 corrupt=1
+ERR-REFILL atomic denied: cycle=355 denied=1 corrupt=0 error=1 miss=0
+ERR-REFILL atomic corrupt: cycle=374 denied=0 corrupt=1 error=1 miss=0
+
+
+[teardown] passed

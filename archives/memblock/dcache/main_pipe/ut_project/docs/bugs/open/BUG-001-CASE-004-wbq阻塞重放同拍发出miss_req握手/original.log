@@ -1,0 +1,76 @@
+run: results/20261225T134749Z-f970e336
+nodeid: tests/test_scenario_templates.py::test_amo_replay_then_retry_completes[wbq_block]
+seed: 37646
+status: FAIL
+
+[setup] passed
+
+[call] failed
+env = <env.runtime.MainPipeEnv object at 0x755b3e49a420>, cause = 'wbq_block'
+
+    @pytest.mark.api
+    @pytest.mark.scenario("S-FP-006-AMO-REPLAY")
+    @pytest.mark.parametrize("cause", ["miss_ready_low", "wbq_block"])
+    async def test_amo_replay_then_retry_completes(env, cause):
+        set_index, way, tag = 23, 2, 0x34
+        vaddr = _vaddr_for_index(set_index)
+        addr = _addr_for_index(set_index, tag)
+        old_line = _line_from_bytes([(index * 9 + 0x21) & 0xFF for index in range(64)])
+        old_word = old_line & ((1 << 64) - 1)
+        amo_data = 0x111
+        amo_mask = 0xFF
+        expected_word = (old_word + amo_data) & ((1 << 64) - 1)
+        expected_line = (old_line & ~((1 << 64) - 1)) | expected_word
+        expected_window = _atomic_window(old_line, 0)
+        if cause == "miss_ready_low":
+            env.set_control("miss_req_ready", 0)
+        else:
+            env.set_control("wbq_block_miss_req", 1)
+        await env.reset()
+    
+        first = await env.send_atomic(
+            cmd=CMD_M_XADD,
+            vaddr=vaddr,
+            addr=addr,
+            word_idx=0,
+            amo_data=amo_data,
+            amo_mask=amo_mask,
+            amo_cmp=0,
+        )
+        assert first.accepted is True
+        first_snaps = await _advance_to_completion(env, first)
+        replay_resp = next(item for item in first.responses if item.kind == "atomic_resp")
+        replay_snap = replay_resp.snapshot
+        assert replay_snap["io_atomic_resp_valid"] == 1
+        assert replay_snap["io_atomic_resp_bits_miss"] == 1
+        assert replay_snap["io_atomic_resp_bits_replay"] == 1
+        assert replay_snap["io_atomic_resp_bits_data"] == 0
+        assert replay_snap["io_atomic_resp_bits_source"] == AMO_SOURCE
+        # Replay outcome observed and compared; sampled before the forbidden
+        # miss_req-handshake check so a DUT side-effect bug cannot hide it.
+        env.sample_coverage(
+            "atomic",
+            {
+                "outcome": "amo_replay",
+                "amo_cmd": "add",
+                "cas_width": None,
+                "word_idx": 0,
+                "mask_form": "full",
+                "replay_cause": cause,
+                "write_enable": 0,
+            },
+        )
+        for observed in first_snaps:
+>           assert not (
+                observed.get("io_miss_req_valid", 0)
+                and observed.get("io_miss_req_ready", 0)
+            )
+E           AssertionError: assert not (1 and 1)
+E            +  where 1 = <built-in method get of dict object at 0x755b3ddb91c0>('io_miss_req_valid', 0)
+E            +    where <built-in method get of dict object at 0x755b3ddb91c0> = {'clock': 0, 'io_access_flag_write_bits_flag': 1, 'io_access_flag_write_bits_idx': 241, 'io_access_flag_write_bits_way_en': 6, ...}.get
+E            +  and   1 = <built-in method get of dict object at 0x755b3ddb91c0>('io_miss_req_ready', 0)
+E            +    where <built-in method get of dict object at 0x755b3ddb91c0> = {'clock': 0, 'io_access_flag_write_bits_flag': 1, 'io_access_flag_write_bits_idx': 241, 'io_access_flag_write_bits_way_en': 6, ...}.get
+
+tests/test_scenario_templates.py:485: AssertionError
+
+[teardown] passed

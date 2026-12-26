@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "waveform_file": "waveform-BUG-003-CASE-006-异常项背压下无异常报告.fst",
+  "signals": [],
+  "source_files": [],
+  "dut_python_path": null,
+  "test_case": "tests/test_scenarios_batch3.py::test_special_exc_hold",
+  "integrity_hmac": "c31ff07aaa7533092b5496539b48fbc3a80832868fe6a3dc91d410b29080e2d8"
+}
