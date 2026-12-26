@@ -212,16 +212,16 @@
       ],
       "smoke": "testbenches/get_e8_offset_in_vreg/tests/test_get_e8_offset_in_vreg_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "GetE8OffsetInVreg",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_vecExcpMod.GetE8OffsetInVreg",
         "direct_parents": [
           {
             "parent": "VecExcpDataMergeModule",
             "instance": "GetE8OffsetInVreg",
-            "line": 1635
+            "line": 1638
           }
         ],
         "declaration": {
