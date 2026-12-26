@@ -14,7 +14,7 @@
 |---|---|---|---|
 | `mbist_pipe_frontend` / `MbistPipeFrontend` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](mbist_pipe_frontend.md) | [实现、用例与命令](../../../testbenches/mbist_pipe_frontend/README.md) |
 | `mbist_pipe_mem_blk` / `MbistPipeMemBlk` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](mbist_pipe_mem_blk.md) | [实现、用例与命令](../../../testbenches/mbist_pipe_mem_blk/README.md) |
-| `mbist_intf_frontend` / `MbistIntfFrontend` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](mbist_intf_frontend.md) | [实现、用例与命令](../../../testbenches/mbist_intf_frontend/README.md) |
+| `mbist_intf_frontend` / `MbistIntfFrontend` | 已有资产；本基线待复验 | [范围、工作与完成条件](mbist_intf_frontend.md) | [实现、用例与命令](../../../testbenches/mbist_intf_frontend/README.md) |
 | `mbist_intf_l2` / `MbistIntfL2` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](mbist_intf_l2.md) | [实现、用例与命令](../../../testbenches/mbist_intf_l2/README.md) |
 | `mbist_intf_mem_blk` / `MbistIntfMemBlk` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](mbist_intf_mem_blk.md) | [实现、用例与命令](../../../testbenches/mbist_intf_mem_blk/README.md) |
 | `mbist_pipe_l2_prefetcher` / `MbistPipeL2Prefetcher` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](mbist_pipe_l2_prefetcher.md) | [实现、用例与命令](../../../testbenches/mbist_pipe_l2_prefetcher/README.md) |

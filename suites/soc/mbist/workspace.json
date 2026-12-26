@@ -79,16 +79,16 @@
       ],
       "smoke": "testbenches/mbist_intf_frontend/tests/test_mbist_intf_frontend_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "MbistIntfFrontend",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.frontend.inner_mbistIntf",
         "direct_parents": [
           {
             "parent": "Frontend",
             "instance": "inner_mbistIntf",
-            "line": 15195
+            "line": 10063
           }
         ],
         "declaration": {
