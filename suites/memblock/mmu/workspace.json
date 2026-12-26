@@ -12,7 +12,10 @@
         "docs/spec/verification/README.md",
         "docs/spec/verification/evidence/reports/tlbfa-20261024.md"
       ],
-      "environment": "testbenches/tlbfa/env/__init__.py",
+      "environment": [
+        "testbenches/tlbfa/env/__init__.py",
+        "testbenches/tlbfa/env/ucagent/__init__.py"
+      ],
       "tests": [
         "testbenches/tlbfa/tests",
         "testbenches/tlbfa/tests/test_tlbfa_basic.py",
@@ -54,7 +57,10 @@
         "docs/spec/verification/README.md",
         "docs/spec/verification/evidence/reports/wrapper-20261024.md"
       ],
-      "environment": "testbenches/wrapper/env/__init__.py",
+      "environment": [
+        "testbenches/wrapper/env/__init__.py",
+        "testbenches/wrapper/env/ucagent/__init__.py"
+      ],
       "tests": [
         "testbenches/wrapper/tests",
         "testbenches/wrapper/tests/test_wrapper.py"
@@ -93,7 +99,10 @@
         "docs/spec/verification/README.md",
         "docs/spec/verification/evidence/reports/tlb-20261024.md"
       ],
-      "environment": "testbenches/tlb/env/__init__.py",
+      "environment": [
+        "testbenches/tlb/env/__init__.py",
+        "testbenches/tlb/env/ucagent/__init__.py"
+      ],
       "tests": [
         "testbenches/tlb/tests",
         "testbenches/tlb/tests/test_tlb.py"
@@ -132,7 +141,10 @@
         "docs/spec/verification/README.md",
         "docs/spec/verification/evidence/reports/l2-leaves-20261024.md"
       ],
-      "environment": "testbenches/l2mq/env/missqueue.py",
+      "environment": [
+        "testbenches/l2mq/env/missqueue.py",
+        "testbenches/l2mq/env/ucagent/__init__.py"
+      ],
       "tests": [
         "testbenches/l2mq/tests",
         "testbenches/l2mq/tests/test_l2mq.py"
@@ -171,7 +183,10 @@
         "docs/spec/verification/README.md",
         "docs/spec/verification/evidence/reports/l2-leaves-20261024.md"
       ],
-      "environment": "testbenches/l2pf/env/l2pf.py",
+      "environment": [
+        "testbenches/l2pf/env/l2pf.py",
+        "testbenches/l2pf/env/ucagent/__init__.py"
+      ],
       "tests": [
         "testbenches/l2pf/tests",
         "testbenches/l2pf/tests/test_l2pf.py"
@@ -210,7 +225,10 @@
         "docs/spec/verification/README.md",
         "docs/spec/verification/evidence/reports/l2-filter-repeater-20261024.md"
       ],
-      "environment": "testbenches/ptwrepeater/env/ptw.py",
+      "environment": [
+        "testbenches/ptwrepeater/env/ptw.py",
+        "testbenches/ptwrepeater/env/ucagent/__init__.py"
+      ],
       "tests": [
         "testbenches/ptwrepeater/tests",
         "testbenches/ptwrepeater/tests/test_ptwrepeater.py"
@@ -254,7 +272,10 @@
         "docs/spec/verification/README.md",
         "docs/spec/verification/evidence/reports/l2-filter-repeater-20261024.md"
       ],
-      "environment": "testbenches/ptwfilter/env/ptw.py",
+      "environment": [
+        "testbenches/ptwfilter/env/ptw.py",
+        "testbenches/ptwfilter/env/ucagent/__init__.py"
+      ],
       "tests": [
         "testbenches/ptwfilter/tests",
         "testbenches/ptwfilter/tests/test_ptwfilter.py"
@@ -295,7 +316,10 @@
         "docs/spec/verification/README.md",
         "docs/spec/verification/evidence/reports/l2-midblocks-20261024.md"
       ],
-      "environment": "testbenches/ptw/env/ptw_walker.py",
+      "environment": [
+        "testbenches/ptw/env/ptw_walker.py",
+        "testbenches/ptw/env/ucagent/__init__.py"
+      ],
       "tests": [
         "testbenches/ptw/tests",
         "testbenches/ptw/tests/test_ptw.py",
@@ -335,7 +359,10 @@
         "docs/spec/verification/README.md",
         "docs/spec/verification/evidence/reports/l2-midblocks-20261024.md"
       ],
-      "environment": "testbenches/pmp/env/pmp.py",
+      "environment": [
+        "testbenches/pmp/env/pmp.py",
+        "testbenches/pmp/env/ucagent/__init__.py"
+      ],
       "tests": [
         "testbenches/pmp/tests",
         "testbenches/pmp/tests/test_pmp.py"
@@ -385,7 +412,10 @@
         "docs/spec/verification/README.md",
         "docs/spec/verification/evidence/reports/l2-midblocks-20261024.md"
       ],
-      "environment": "testbenches/bitmap/env/bitmap.py",
+      "environment": [
+        "testbenches/bitmap/env/bitmap.py",
+        "testbenches/bitmap/env/ucagent/__init__.py"
+      ],
       "tests": [
         "testbenches/bitmap/tests",
         "testbenches/bitmap/tests/test_bitmap.py"
@@ -425,7 +455,10 @@
         "docs/spec/verification/README.md",
         "docs/spec/verification/evidence/reports/l2-midblocks-20261024.md"
       ],
-      "environment": "testbenches/bitmapcache/env/bitmap.py",
+      "environment": [
+        "testbenches/bitmapcache/env/bitmap.py",
+        "testbenches/bitmapcache/env/ucagent/__init__.py"
+      ],
       "tests": [
         "testbenches/bitmapcache/tests",
         "testbenches/bitmapcache/tests/test_bitmapcache.py"
@@ -465,7 +498,10 @@
         "docs/spec/verification/README.md",
         "docs/spec/verification/evidence/reports/ptwcache-20261025.md"
       ],
-      "environment": "testbenches/ptwcache/env/ptwcache.py",
+      "environment": [
+        "testbenches/ptwcache/env/ptwcache.py",
+        "testbenches/ptwcache/env/ucagent/__init__.py"
+      ],
       "tests": [
         "testbenches/ptwcache/tests",
         "testbenches/ptwcache/tests/test_ptwcache.py"
@@ -504,9 +540,13 @@
       ],
       "verification_spec": [
         "docs/spec/verification/README.md",
-        "docs/spec/verification/evidence/reports/llptw-20261025.md"
+        "docs/spec/verification/evidence/reports/llptw-20261025.md",
+        "docs/spec/verification/llptw-ucagent.md"
       ],
-      "environment": "testbenches/llptw/env/llptw.py",
+      "environment": [
+        "testbenches/llptw/env/llptw.py",
+        "testbenches/llptw/env/ucagent/__init__.py"
+      ],
       "tests": [
         "testbenches/llptw/tests",
         "testbenches/llptw/tests/test_llptw.py"
@@ -536,34 +576,6 @@
       },
       "module_id": "M-9dc85483845e"
     },
-    "tlbn": {
-      "design_spec": [
-        "docs/spec/verification/functional-points/functional-points-tlbn.md",
-        "docs/spec/design/README.md"
-      ],
-      "verification_spec": [
-        "docs/spec/verification/README.md",
-        "docs/spec/verification/evidence/reports/tlbn-20261025.md"
-      ],
-      "environment": "testbenches/tlbn/env/__init__.py",
-      "tests": [
-        "testbenches/tlbn/tests",
-        "testbenches/tlbn/tests/test_tlbn.py"
-      ],
-      "chisel": [
-        "src/main/scala/xiangshan/cache/mmu/TLB.scala",
-        "src/main/scala/xiangshan/mem/MemBlock.scala"
-      ],
-      "testbench": "tlbn",
-      "binding": {
-        "observed_baseline": "public-e716c7658",
-        "observed_top": "TLBNonBlock",
-        "verification_state": "existing-unrevalidated",
-        "availability": "absent",
-        "reason": "当前完整 DefaultConfig 源码与生成 RTL 中无此模块；保留历史实现，未改绑替代模块。"
-      },
-      "module_id": "M-eeb716740ed3"
-    },
     "l2tlbwrapper": {
       "design_spec": [
         "docs/spec/verification/functional-points/functional-points-l2tlbwrapper.md",
@@ -573,7 +585,10 @@
         "docs/spec/verification/README.md",
         "docs/spec/verification/evidence/reports/l2tlbwrapper-20261025.md"
       ],
-      "environment": "testbenches/l2tlbwrapper/env/l2tlbwrapper.py",
+      "environment": [
+        "testbenches/l2tlbwrapper/env/l2tlbwrapper.py",
+        "testbenches/l2tlbwrapper/env/ucagent/__init__.py"
+      ],
       "tests": [
         "testbenches/l2tlbwrapper/tests",
         "testbenches/l2tlbwrapper/tests/test_l2tlbwrapper.py"
@@ -613,7 +628,10 @@
         "docs/spec/verification/README.md",
         "docs/spec/verification/evidence/reports/l2tlb-20261024.md"
       ],
-      "environment": "testbenches/l2tlb/env/l2tlb.py",
+      "environment": [
+        "testbenches/l2tlb/env/l2tlb.py",
+        "testbenches/l2tlb/env/ucagent/__init__.py"
+      ],
       "tests": [
         "testbenches/l2tlb/tests",
         "testbenches/l2tlb/tests/test_l2tlb.py"
@@ -651,7 +669,10 @@
         "docs/spec/verification/README.md",
         "docs/spec/verification/evidence/reports/hptw-20261024.md"
       ],
-      "environment": "testbenches/hptw/env/hptw.py",
+      "environment": [
+        "testbenches/hptw/env/hptw.py",
+        "testbenches/hptw/env/ucagent/__init__.py"
+      ],
       "tests": [
         "testbenches/hptw/tests",
         "testbenches/hptw/tests/test_hptw.py"
@@ -684,19 +705,23 @@
     "ptwfilter_entry": {
       "testbench": "ptwfilter_entry",
       "design_spec": "docs/spec/design/ptwfilter_entry.md",
-      "verification_spec": "docs/spec/verification/ptwfilter_entry.md",
-      "environment": "testbenches/ptwfilter_entry/env.py",
+      "verification_spec": [
+        "docs/spec/verification/ptwfilter_entry.md"
+      ],
+      "environment": [
+        "testbenches/ptwfilter_entry/env/ucagent/__init__.py"
+      ],
       "chisel": [
         "src/main/scala/xiangshan/cache/mmu/Repeater.scala"
       ],
       "tests": [
         "testbenches/ptwfilter_entry/tests"
       ],
-      "smoke": "testbenches/ptwfilter_entry/tests/test_ptwfilter_entry_smoke.py::test_smoke",
+      "smoke": "testbenches/ptwfilter_entry/tests/test_ptwfilter_entry_ucagent_basic_api.py::test_basic_api_issue_roundtrip",
       "binding": {
         "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "PTWFilterEntry_1",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.memBlock.inner_dtlbRepeater.PTWFilterEntry",
         "direct_parents": [
@@ -715,19 +740,23 @@
     "pmp_checker": {
       "testbench": "pmp_checker",
       "design_spec": "docs/spec/design/pmp_checker.md",
-      "verification_spec": "docs/spec/verification/pmp_checker.md",
-      "environment": "testbenches/pmp_checker/env.py",
+      "verification_spec": [
+        "docs/spec/verification/pmp_checker.md"
+      ],
+      "environment": [
+        "testbenches/pmp_checker/env/ucagent/__init__.py"
+      ],
       "chisel": [
         "src/main/scala/xiangshan/backend/fu/PMP.scala"
       ],
       "tests": [
         "testbenches/pmp_checker/tests"
       ],
-      "smoke": "testbenches/pmp_checker/tests/test_pmp_checker_smoke.py::test_smoke",
+      "smoke": "testbenches/pmp_checker/tests/test_pmp_checker_ucagent_basic_api.py::test_minimal_transaction",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "PMPChecker",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.nocMisc.pma.PMPChecker",
         "direct_parents": [
@@ -787,19 +816,23 @@
     "dtlb_load": {
       "testbench": "dtlb_load",
       "design_spec": "docs/spec/design/dtlb_load.md",
-      "verification_spec": "docs/spec/verification/dtlb_load.md",
-      "environment": "testbenches/dtlb_load/env.py",
+      "verification_spec": [
+        "docs/spec/verification/dtlb_load.md"
+      ],
+      "environment": [
+        "testbenches/dtlb_load/env/ucagent/__init__.py"
+      ],
       "chisel": [
         "src/main/scala/xiangshan/cache/mmu/TLB.scala"
       ],
       "tests": [
         "testbenches/dtlb_load/tests"
       ],
-      "smoke": "testbenches/dtlb_load/tests/test_dtlb_load_smoke.py::test_smoke",
+      "smoke": "testbenches/dtlb_load/tests/test_dtlb_load_ucagent_api_basic.py::test_basic_query_transaction",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "TLB_1",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.memBlock.inner_dtlb_ld_tlb_ld",
         "direct_parents": [
@@ -819,19 +852,23 @@
     "dtlb_store": {
       "testbench": "dtlb_store",
       "design_spec": "docs/spec/design/dtlb_store.md",
-      "verification_spec": "docs/spec/verification/dtlb_store.md",
-      "environment": "testbenches/dtlb_store/env.py",
+      "verification_spec": [
+        "docs/spec/verification/dtlb_store.md"
+      ],
+      "environment": [
+        "testbenches/dtlb_store/env/ucagent/__init__.py"
+      ],
       "chisel": [
         "src/main/scala/xiangshan/cache/mmu/TLB.scala"
       ],
       "tests": [
         "testbenches/dtlb_store/tests"
       ],
-      "smoke": "testbenches/dtlb_store/tests/test_dtlb_store_smoke.py::test_smoke",
+      "smoke": "testbenches/dtlb_store/tests/test_dtlb_store_ucagent_basic_api.py::test_basic_api_single_lane_first_response",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "TLB_2",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.memBlock.inner_dtlb_st_tlb_st",
         "direct_parents": [
@@ -851,19 +888,23 @@
     "dtlb_prefetch": {
       "testbench": "dtlb_prefetch",
       "design_spec": "docs/spec/design/dtlb_prefetch.md",
-      "verification_spec": "docs/spec/verification/dtlb_prefetch.md",
-      "environment": "testbenches/dtlb_prefetch/env.py",
+      "verification_spec": [
+        "docs/spec/verification/dtlb_prefetch.md"
+      ],
+      "environment": [
+        "testbenches/dtlb_prefetch/env/ucagent/__init__.py"
+      ],
       "chisel": [
         "src/main/scala/xiangshan/cache/mmu/TLB.scala"
       ],
       "tests": [
         "testbenches/dtlb_prefetch/tests"
       ],
-      "smoke": "testbenches/dtlb_prefetch/tests/test_dtlb_prefetch_smoke.py::test_smoke",
+      "smoke": "testbenches/dtlb_prefetch/tests/test_dtlb_prefetch_ucagent_basic_api.py::test_basic_api_single_query_roundtrip",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "TLB_3",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.memBlock.inner_dtlb_prefetch_tlb_prefetch",
         "direct_parents": [
@@ -879,6 +920,391 @@
         }
       },
       "module_id": "M-5d010f536091"
+    },
+    "ptwfilter_dtlb": {
+      "testbench": "ptwfilter_dtlb",
+      "design_spec": "docs/spec/design/ptwfilter_dtlb.md",
+      "verification_spec": [
+        "docs/spec/verification/ptwfilter_dtlb.md"
+      ],
+      "environment": [
+        "testbenches/ptwfilter_dtlb/env/ucagent/__init__.py"
+      ],
+      "chisel": [
+        "src/main/scala/xiangshan/cache/mmu/Repeater.scala"
+      ],
+      "tests": [
+        "testbenches/ptwfilter_dtlb/tests"
+      ],
+      "smoke": "testbenches/ptwfilter_dtlb/tests/test_ptwfilter_dtlb_ucagent_api_basic.py::test_api_basic_mode0_level3_transaction",
+      "module_id": "M-58e09c3763d4",
+      "binding": {
+        "observed_baseline": "public-9b0eeb0a5",
+        "observed_top": "PTWFilter_1",
+        "verification_state": "existing-unrevalidated",
+        "availability": "present",
+        "sample_instance": "XSTop.core_with_l2.core.memBlock.inner_dtlbRepeater",
+        "direct_parents": [
+          {
+            "parent": "MemBlockInlined",
+            "instance": "inner_dtlbRepeater"
+          }
+        ],
+        "declaration": {
+          "path": "src/main/scala/xiangshan/cache/mmu/Repeater.scala",
+          "line": 293
+        }
+      }
+    },
+    "ptwfilter_entry_itlb": {
+      "testbench": "ptwfilter_entry_itlb",
+      "design_spec": "docs/spec/design/ptwfilter_entry_itlb.md",
+      "verification_spec": [
+        "docs/spec/verification/ptwfilter_entry_itlb.md"
+      ],
+      "environment": [
+        "testbenches/ptwfilter_entry_itlb/env/ucagent/__init__.py"
+      ],
+      "chisel": [
+        "src/main/scala/xiangshan/cache/mmu/Repeater.scala"
+      ],
+      "tests": [
+        "testbenches/ptwfilter_entry_itlb/tests"
+      ],
+      "smoke": "testbenches/ptwfilter_entry_itlb/tests/test_ptwfilter_entry_itlb_ucagent_basic_api.py::test_api_offer_walk_finish",
+      "module_id": "M-27259dccb84a",
+      "binding": {
+        "observed_baseline": "public-9b0eeb0a5",
+        "observed_top": "PTWFilterEntry",
+        "verification_state": "existing-unrevalidated",
+        "availability": "present",
+        "sample_instance": "XSTop.core_with_l2.core.frontend.inner_itlbRepeater1.PTWFilterEntry",
+        "direct_parents": [
+          {
+            "parent": "PTWFilter",
+            "instance": "PTWFilterEntry"
+          }
+        ],
+        "declaration": {
+          "path": "src/main/scala/xiangshan/cache/mmu/Repeater.scala",
+          "line": 119
+        }
+      }
+    },
+    "ptwfilter_entry_store": {
+      "testbench": "ptwfilter_entry_store",
+      "design_spec": "docs/spec/design/ptwfilter_entry_store.md",
+      "verification_spec": [
+        "docs/spec/verification/ptwfilter_entry_store.md"
+      ],
+      "environment": [
+        "testbenches/ptwfilter_entry_store/env/ucagent/__init__.py"
+      ],
+      "chisel": [
+        "src/main/scala/xiangshan/cache/mmu/Repeater.scala"
+      ],
+      "tests": [
+        "testbenches/ptwfilter_entry_store/tests"
+      ],
+      "smoke": "testbenches/ptwfilter_entry_store/tests/test_ptwfilter_entry_store_ucagent_basic_api.py::test_alloc_first_attr",
+      "module_id": "M-27259dccb84a",
+      "binding": {
+        "observed_baseline": "public-9b0eeb0a5",
+        "observed_top": "PTWFilterEntry_2",
+        "verification_state": "existing-unrevalidated",
+        "availability": "present",
+        "sample_instance": "XSTop.core_with_l2.core.memBlock.inner_dtlbRepeater.PTWFilterEntry_1",
+        "direct_parents": [
+          {
+            "parent": "PTWFilter_1",
+            "instance": "PTWFilterEntry_1"
+          }
+        ],
+        "declaration": {
+          "path": "src/main/scala/xiangshan/cache/mmu/Repeater.scala",
+          "line": 119
+        }
+      }
+    },
+    "ptwfilter_entry_prefetch": {
+      "testbench": "ptwfilter_entry_prefetch",
+      "design_spec": "docs/spec/design/ptwfilter_entry_prefetch.md",
+      "verification_spec": [
+        "docs/spec/verification/ptwfilter_entry_prefetch.md"
+      ],
+      "environment": [
+        "testbenches/ptwfilter_entry_prefetch/env/ucagent/__init__.py"
+      ],
+      "chisel": [
+        "src/main/scala/xiangshan/cache/mmu/Repeater.scala"
+      ],
+      "tests": [
+        "testbenches/ptwfilter_entry_prefetch/tests"
+      ],
+      "smoke": "testbenches/ptwfilter_entry_prefetch/tests/test_ptwfilter_entry_prefetch_ucagent_basic_api.py::test_basic_api_offer_issue_response_finish",
+      "module_id": "M-27259dccb84a",
+      "binding": {
+        "observed_baseline": "public-9b0eeb0a5",
+        "observed_top": "PTWFilterEntry_3",
+        "verification_state": "existing-unrevalidated",
+        "availability": "present",
+        "sample_instance": "XSTop.core_with_l2.core.memBlock.inner_dtlbRepeater.PTWFilterEntry_2",
+        "direct_parents": [
+          {
+            "parent": "PTWFilter_1",
+            "instance": "PTWFilterEntry_2"
+          }
+        ],
+        "declaration": {
+          "path": "src/main/scala/xiangshan/cache/mmu/Repeater.scala",
+          "line": 119
+        }
+      }
+    },
+    "pmp_checker_memblock": {
+      "testbench": "pmp_checker_memblock",
+      "design_spec": "docs/spec/design/pmp_checker_memblock.md",
+      "verification_spec": [
+        "docs/spec/verification/pmp_checker_memblock.md"
+      ],
+      "environment": [
+        "testbenches/pmp_checker_memblock/env/ucagent/__init__.py"
+      ],
+      "chisel": [
+        "src/main/scala/xiangshan/backend/fu/PMP.scala"
+      ],
+      "tests": [
+        "testbenches/pmp_checker_memblock/tests"
+      ],
+      "smoke": "testbenches/pmp_checker_memblock/tests/test_pmp_checker_memblock_ucagent_basic_api_interface.py::test_public_transaction_lifecycle_fixed_answer_and_finish",
+      "module_id": "M-d029f33aaf88",
+      "binding": {
+        "observed_baseline": "public-9b0eeb0a5",
+        "observed_top": "PMPChecker_9",
+        "verification_state": "existing-unrevalidated",
+        "availability": "present",
+        "sample_instance": "XSTop.core_with_l2.core.memBlock.inner_pmp_checkers_0",
+        "direct_parents": [
+          {
+            "parent": "MemBlockInlined",
+            "instance": "inner_pmp_checkers_0"
+          }
+        ],
+        "declaration": {
+          "path": "src/main/scala/xiangshan/backend/fu/PMP.scala",
+          "line": 562
+        }
+      }
+    },
+    "wrapper_dtlb_load": {
+      "testbench": "wrapper_dtlb_load",
+      "design_spec": "docs/spec/design/wrapper_dtlb_load.md",
+      "verification_spec": [
+        "docs/spec/verification/wrapper_dtlb_load.md"
+      ],
+      "environment": [
+        "testbenches/wrapper_dtlb_load/env/ucagent/__init__.py"
+      ],
+      "chisel": [
+        "src/main/scala/xiangshan/cache/mmu/TLBStorage.scala"
+      ],
+      "tests": [
+        "testbenches/wrapper_dtlb_load/tests"
+      ],
+      "smoke": "testbenches/wrapper_dtlb_load/tests/test_wrapper_dtlb_load_ucagent_api_functional.py::test_api_cold_perport_read_misses",
+      "module_id": "M-e8e1b1bb2b5b",
+      "binding": {
+        "observed_baseline": "public-9b0eeb0a5",
+        "observed_top": "TlbStorageWrapper_1",
+        "verification_state": "existing-unrevalidated",
+        "availability": "present",
+        "sample_instance": "XSTop.core_with_l2.core.memBlock.inner_dtlb_ld_tlb_ld.entries",
+        "direct_parents": [
+          {
+            "parent": "TLB_1",
+            "instance": "entries"
+          }
+        ],
+        "declaration": {
+          "path": "src/main/scala/xiangshan/cache/mmu/TLBStorage.scala",
+          "line": 385
+        }
+      }
+    },
+    "wrapper_dtlb_store": {
+      "testbench": "wrapper_dtlb_store",
+      "design_spec": "docs/spec/design/wrapper_dtlb_store.md",
+      "verification_spec": [
+        "docs/spec/verification/wrapper_dtlb_store.md"
+      ],
+      "environment": [
+        "testbenches/wrapper_dtlb_store/env/ucagent/__init__.py"
+      ],
+      "chisel": [
+        "src/main/scala/xiangshan/cache/mmu/TLBStorage.scala"
+      ],
+      "tests": [
+        "testbenches/wrapper_dtlb_store/tests"
+      ],
+      "smoke": "testbenches/wrapper_dtlb_store/tests/test_wrapper_dtlb_store_ucagent_basic_api.py::test_basic_sector_transaction",
+      "module_id": "M-e8e1b1bb2b5b",
+      "binding": {
+        "observed_baseline": "public-9b0eeb0a5",
+        "observed_top": "TlbStorageWrapper_2",
+        "verification_state": "existing-unrevalidated",
+        "availability": "present",
+        "sample_instance": "XSTop.core_with_l2.core.memBlock.inner_dtlb_st_tlb_st.entries",
+        "direct_parents": [
+          {
+            "parent": "TLB_2",
+            "instance": "entries"
+          }
+        ],
+        "declaration": {
+          "path": "src/main/scala/xiangshan/cache/mmu/TLBStorage.scala",
+          "line": 385
+        }
+      }
+    },
+    "wrapper_dtlb_prefetch": {
+      "testbench": "wrapper_dtlb_prefetch",
+      "design_spec": "docs/spec/design/wrapper_dtlb_prefetch.md",
+      "verification_spec": [
+        "docs/spec/verification/wrapper_dtlb_prefetch.md"
+      ],
+      "environment": [
+        "testbenches/wrapper_dtlb_prefetch/env/ucagent/__init__.py"
+      ],
+      "chisel": [
+        "src/main/scala/xiangshan/cache/mmu/TLBStorage.scala"
+      ],
+      "tests": [
+        "testbenches/wrapper_dtlb_prefetch/tests"
+      ],
+      "smoke": "testbenches/wrapper_dtlb_prefetch/tests/test_wrapper_dtlb_prefetch_ucagent_basic_api.py::test_basic_cold_query_api",
+      "module_id": "M-e8e1b1bb2b5b",
+      "binding": {
+        "observed_baseline": "public-9b0eeb0a5",
+        "observed_top": "TlbStorageWrapper_3",
+        "verification_state": "existing-unrevalidated",
+        "availability": "present",
+        "sample_instance": "XSTop.core_with_l2.core.memBlock.inner_dtlb_prefetch_tlb_prefetch.entries",
+        "direct_parents": [
+          {
+            "parent": "TLB_3",
+            "instance": "entries"
+          }
+        ],
+        "declaration": {
+          "path": "src/main/scala/xiangshan/cache/mmu/TLBStorage.scala",
+          "line": 385
+        }
+      }
+    },
+    "tlbfa_dtlb_load": {
+      "testbench": "tlbfa_dtlb_load",
+      "design_spec": "docs/spec/design/tlbfa_dtlb_load.md",
+      "verification_spec": [
+        "docs/spec/verification/tlbfa_dtlb_load.md"
+      ],
+      "environment": [
+        "testbenches/tlbfa_dtlb_load/env/ucagent/__init__.py"
+      ],
+      "chisel": [
+        "src/main/scala/xiangshan/cache/mmu/TLBStorage.scala"
+      ],
+      "tests": [
+        "testbenches/tlbfa_dtlb_load/tests"
+      ],
+      "smoke": "testbenches/tlbfa_dtlb_load/tests/test_tlbfa_dtlb_load_ucagent_basic_api.py::test_api_cold_perlane",
+      "module_id": "M-6bdb43c82992",
+      "binding": {
+        "observed_baseline": "public-9b0eeb0a5",
+        "observed_top": "TLBFA_1",
+        "verification_state": "existing-unrevalidated",
+        "availability": "present",
+        "sample_instance": "XSTop.core_with_l2.core.memBlock.inner_dtlb_ld_tlb_ld.entries.page_ldtlb_storage_fa",
+        "direct_parents": [
+          {
+            "parent": "TlbStorageWrapper_1",
+            "instance": "page_ldtlb_storage_fa"
+          }
+        ],
+        "declaration": {
+          "path": "src/main/scala/xiangshan/cache/mmu/TLBStorage.scala",
+          "line": 26
+        }
+      }
+    },
+    "tlbfa_dtlb_store": {
+      "testbench": "tlbfa_dtlb_store",
+      "design_spec": "docs/spec/design/tlbfa_dtlb_store.md",
+      "verification_spec": [
+        "docs/spec/verification/tlbfa_dtlb_store.md"
+      ],
+      "environment": [
+        "testbenches/tlbfa_dtlb_store/env/ucagent/__init__.py"
+      ],
+      "chisel": [
+        "src/main/scala/xiangshan/cache/mmu/TLBStorage.scala"
+      ],
+      "tests": [
+        "testbenches/tlbfa_dtlb_store/tests"
+      ],
+      "smoke": "testbenches/tlbfa_dtlb_store/tests/test_tlbfa_dtlb_store_ucagent_basic_api.py::test_cold_miss_basic_transaction",
+      "module_id": "M-6bdb43c82992",
+      "binding": {
+        "observed_baseline": "public-9b0eeb0a5",
+        "observed_top": "TLBFA_2",
+        "verification_state": "existing-unrevalidated",
+        "availability": "present",
+        "sample_instance": "XSTop.core_with_l2.core.memBlock.inner_dtlb_st_tlb_st.entries.page_sttlb_storage_fa",
+        "direct_parents": [
+          {
+            "parent": "TlbStorageWrapper_2",
+            "instance": "page_sttlb_storage_fa"
+          }
+        ],
+        "declaration": {
+          "path": "src/main/scala/xiangshan/cache/mmu/TLBStorage.scala",
+          "line": 26
+        }
+      }
+    },
+    "tlbfa_dtlb_prefetch": {
+      "testbench": "tlbfa_dtlb_prefetch",
+      "design_spec": "docs/spec/design/tlbfa_dtlb_prefetch.md",
+      "verification_spec": [
+        "docs/spec/verification/tlbfa_dtlb_prefetch.md"
+      ],
+      "environment": [
+        "testbenches/tlbfa_dtlb_prefetch/env/ucagent/__init__.py"
+      ],
+      "chisel": [
+        "src/main/scala/xiangshan/cache/mmu/TLBStorage.scala"
+      ],
+      "tests": [
+        "testbenches/tlbfa_dtlb_prefetch/tests"
+      ],
+      "smoke": "testbenches/tlbfa_dtlb_prefetch/tests/test_tlbfa_dtlb_prefetch_ucagent_api_basic.py::test_api_cold_empty_read_miss",
+      "module_id": "M-6bdb43c82992",
+      "binding": {
+        "observed_baseline": "public-9b0eeb0a5",
+        "observed_top": "TLBFA_3",
+        "verification_state": "existing-unrevalidated",
+        "availability": "present",
+        "sample_instance": "XSTop.core_with_l2.core.memBlock.inner_dtlb_prefetch_tlb_prefetch.entries.page_pftlb_storage_fa",
+        "direct_parents": [
+          {
+            "parent": "TlbStorageWrapper_3",
+            "instance": "page_pftlb_storage_fa"
+          }
+        ],
+        "declaration": {
+          "path": "src/main/scala/xiangshan/cache/mmu/TLBStorage.scala",
+          "line": 26
+        }
+      }
     }
   }
 }

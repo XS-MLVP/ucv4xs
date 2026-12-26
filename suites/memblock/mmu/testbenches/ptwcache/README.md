@@ -12,8 +12,9 @@
 
 - 设计规格：[docs/spec/verification/functional-points/functional-points-ptwcache.md](../../docs/spec/verification/functional-points/functional-points-ptwcache.md) · [docs/spec/design/README.md](../../docs/spec/design/README.md)
 - 验证合同与计划：[docs/spec/verification/README.md](../../docs/spec/verification/README.md) · [docs/spec/verification/evidence/reports/ptwcache-20261025.md](../../docs/spec/verification/evidence/reports/ptwcache-20261025.md)
-- 公开环境：[testbenches/ptwcache/env/ptwcache.py](env/ptwcache.py)
+- 公开环境：[testbenches/ptwcache/env/ptwcache.py](env/ptwcache.py) · [testbenches/ptwcache/env/ucagent/__init__.py](env/ucagent/__init__.py)
 - 用例与自检：[testbenches/ptwcache/tests](tests) · [testbenches/ptwcache/tests/test_ptwcache.py](tests/test_ptwcache.py)
+- 实现职责：[testbenches/ptwcache/transactions.py](transactions.py) · [testbenches/ptwcache/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作

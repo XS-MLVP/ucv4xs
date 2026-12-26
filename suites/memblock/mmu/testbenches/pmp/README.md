@@ -12,8 +12,9 @@
 
 - 设计规格：[docs/spec/verification/functional-points/functional-points-l2-midblocks.md](../../docs/spec/verification/functional-points/functional-points-l2-midblocks.md) · [docs/spec/design/README.md](../../docs/spec/design/README.md)
 - 验证合同与计划：[docs/spec/verification/README.md](../../docs/spec/verification/README.md) · [docs/spec/verification/evidence/reports/l2-midblocks-20261024.md](../../docs/spec/verification/evidence/reports/l2-midblocks-20261024.md)
-- 公开环境：[testbenches/pmp/env/pmp.py](env/pmp.py)
+- 公开环境：[testbenches/pmp/env/pmp.py](env/pmp.py) · [testbenches/pmp/env/ucagent/__init__.py](env/ucagent/__init__.py)
 - 用例与自检：[testbenches/pmp/tests](tests) · [testbenches/pmp/tests/test_pmp.py](tests/test_pmp.py)
+- 实现职责：[testbenches/pmp/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作

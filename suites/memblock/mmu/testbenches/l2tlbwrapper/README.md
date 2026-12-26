@@ -15,8 +15,9 @@
 
 - 设计规格：[docs/spec/verification/functional-points/functional-points-l2tlbwrapper.md](../../docs/spec/verification/functional-points/functional-points-l2tlbwrapper.md) · [docs/spec/design/README.md](../../docs/spec/design/README.md)
 - 验证合同与计划：[docs/spec/verification/README.md](../../docs/spec/verification/README.md) · [docs/spec/verification/evidence/reports/l2tlbwrapper-20261025.md](../../docs/spec/verification/evidence/reports/l2tlbwrapper-20261025.md)
-- 公开环境：[testbenches/l2tlbwrapper/env/l2tlbwrapper.py](env/l2tlbwrapper.py)
+- 公开环境：[testbenches/l2tlbwrapper/env/l2tlbwrapper.py](env/l2tlbwrapper.py) · [testbenches/l2tlbwrapper/env/ucagent/__init__.py](env/ucagent/__init__.py)
 - 用例与自检：[testbenches/l2tlbwrapper/tests](tests) · [testbenches/l2tlbwrapper/tests/test_l2tlbwrapper.py](tests/test_l2tlbwrapper.py)
+- 实现职责：[testbenches/l2tlbwrapper/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作

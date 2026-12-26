@@ -19,7 +19,7 @@
 
 - 设计规格：[docs/spec/verification/functional-points/functional-points-l2-midblocks.md](../../docs/spec/verification/functional-points/functional-points-l2-midblocks.md) · [docs/spec/design/README.md](../../docs/spec/design/README.md)
 - 验证合同与计划：[docs/spec/verification/README.md](../../docs/spec/verification/README.md) · [docs/spec/verification/evidence/reports/l2-midblocks-20261024.md](../../docs/spec/verification/evidence/reports/l2-midblocks-20261024.md)
-- 公开环境：[testbenches/bitmapcache/env/bitmap.py](env/bitmap.py)
+- 公开环境：[testbenches/bitmapcache/env/bitmap.py](env/bitmap.py) · [testbenches/bitmapcache/env/ucagent/__init__.py](env/ucagent/__init__.py)
 - 用例与自检：[testbenches/bitmapcache/tests](tests) · [testbenches/bitmapcache/tests/test_bitmapcache.py](tests/test_bitmapcache.py)
 - 实现职责：[testbenches/bitmapcache/model.py](model.py) · [testbenches/bitmapcache/checker.py](checker.py) · [testbenches/bitmapcache/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)

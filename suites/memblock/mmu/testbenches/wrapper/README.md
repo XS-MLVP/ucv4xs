@@ -12,7 +12,7 @@
 
 - 设计规格：[docs/spec/verification/functional-points/functional-points-wrapper.md](../../docs/spec/verification/functional-points/functional-points-wrapper.md) · [docs/spec/design/README.md](../../docs/spec/design/README.md)
 - 验证合同与计划：[docs/spec/verification/README.md](../../docs/spec/verification/README.md) · [docs/spec/verification/evidence/reports/wrapper-20261024.md](../../docs/spec/verification/evidence/reports/wrapper-20261024.md)
-- 公开环境：[testbenches/wrapper/env/__init__.py](env/__init__.py)
+- 公开环境：[testbenches/wrapper/env/__init__.py](env/__init__.py) · [testbenches/wrapper/env/ucagent/__init__.py](env/ucagent/__init__.py)
 - 用例与自检：[testbenches/wrapper/tests](tests) · [testbenches/wrapper/tests/test_wrapper.py](tests/test_wrapper.py)
 - 实现职责：[testbenches/wrapper/model.py](model.py) · [testbenches/wrapper/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)

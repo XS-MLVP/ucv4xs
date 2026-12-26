@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/dtlb_prefetch.md](../../docs/spec/design/dtlb_prefetch.md)
 - 验证合同与计划：[docs/spec/verification/dtlb_prefetch.md](../../docs/spec/verification/dtlb_prefetch.md)
-- 公开环境：[testbenches/dtlb_prefetch/env.py](env.py)
+- 公开环境：[testbenches/dtlb_prefetch/env/ucagent/__init__.py](env/ucagent/__init__.py)
 - 用例与自检：[testbenches/dtlb_prefetch/tests](tests)
-- 实现职责：[testbenches/dtlb_prefetch/transactions.py](transactions.py)
+- 实现职责：[testbenches/dtlb_prefetch/transactions.py](transactions.py) · [testbenches/dtlb_prefetch/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info mmu --dut dtlb_prefetch
 ./scripts/ucv run mmu --dut dtlb_prefetch --collect-only --workers 1
-./scripts/ucv run mmu --dut dtlb_prefetch --workers 1 -- testbenches/dtlb_prefetch/tests/test_dtlb_prefetch_smoke.py::test_smoke
+./scripts/ucv run mmu --dut dtlb_prefetch --workers 1 -- testbenches/dtlb_prefetch/tests/test_dtlb_prefetch_ucagent_basic_api.py::test_basic_api_single_query_roundtrip
 ./scripts/ucv report
 ```
 
