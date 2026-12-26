@@ -498,56 +498,56 @@
       ],
       "smoke": "testbenches/h_perf_counter/tests/test_h_perf_counter_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "HPerfCounter",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
-        "sample_instance": "XSTop.core_with_l2.core.frontend.inner_perfEvents_hpm.perfEvents_hpc",
+        "sample_instance": "XSTop.core_with_l2.core.frontend.inner_perfEvents_hpm.hpc",
         "direct_parents": [
           {
             "parent": "HPerfMonitor",
-            "instance": "perfEvents_hpc",
+            "instance": "hpc",
             "line": 169
           },
           {
             "parent": "HPerfMonitor",
-            "instance": "perfEvents_hpc_1",
+            "instance": "hpc_1",
             "line": 200
           },
           {
             "parent": "HPerfMonitor",
-            "instance": "perfEvents_hpc_2",
+            "instance": "hpc_2",
             "line": 231
           },
           {
             "parent": "HPerfMonitor",
-            "instance": "perfEvents_hpc_3",
+            "instance": "hpc_3",
             "line": 262
           },
           {
             "parent": "HPerfMonitor",
-            "instance": "perfEvents_hpc_4",
+            "instance": "hpc_4",
             "line": 293
           },
           {
             "parent": "HPerfMonitor",
-            "instance": "perfEvents_hpc_5",
+            "instance": "hpc_5",
             "line": 324
           },
           {
             "parent": "HPerfMonitor",
-            "instance": "perfEvents_hpc_6",
+            "instance": "hpc_6",
             "line": 355
           },
           {
             "parent": "HPerfMonitor",
-            "instance": "perfEvents_hpc_7",
+            "instance": "hpc_7",
             "line": 386
           }
         ],
         "declaration": {
           "path": "utility/src/main/scala/utility/HardwarePerfMonitor.scala",
-          "line": 46
+          "line": 70
         }
       },
       "module_id": "M-99445d8a66c0"

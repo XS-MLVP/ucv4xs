@@ -14,7 +14,7 @@
 - 验证合同与计划：[docs/spec/verification/h_perf_counter.md](../../docs/spec/verification/h_perf_counter.md)
 - 公开环境：[testbenches/h_perf_counter/env.py](env.py)
 - 用例与自检：[testbenches/h_perf_counter/tests](tests)
-- 实现职责：[testbenches/h_perf_counter/transactions.py](transactions.py)
+- 实现职责：[testbenches/h_perf_counter/transactions.py](transactions.py) · [testbenches/h_perf_counter/model.py](model.py) · [testbenches/h_perf_counter/checker.py](checker.py) · [testbenches/h_perf_counter/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
