@@ -28,7 +28,7 @@
 | `gpa_mem` / `GPAMem` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](gpa_mem.md) | [实现、用例与命令](../../../testbenches/gpa_mem/README.md) |
 | `h_perf_counter` / `HPerfCounter` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](h_perf_counter.md) | [实现、用例与命令](../../../testbenches/h_perf_counter/README.md) |
 | `perf_events_module` / `perfEventsModule` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](perf_events_module.md) | [实现、用例与命令](../../../testbenches/perf_events_module/README.md) |
-| `top_down_gen` / `TopDownGen` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](top_down_gen.md) | [实现、用例与命令](../../../testbenches/top_down_gen/README.md) |
+| `top_down_gen` / `TopDownGen` | 已有资产；本基线待复验 | [范围、工作与完成条件](top_down_gen.md) | [实现、用例与命令](../../../testbenches/top_down_gen/README.md) |
 | `backend` / `Backend` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](backend.md) | [实现、用例与命令](../../../testbenches/backend/README.md) |
 
 <!-- ucv:work-index:end -->

@@ -712,16 +712,16 @@
       ],
       "smoke": "testbenches/top_down_gen/tests/test_top_down_gen_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "TopDownGen",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_topDownMod",
         "direct_parents": [
           {
             "parent": "Backend",
             "instance": "inner_topDownMod",
-            "line": 18816
+            "line": 12109
           }
         ],
         "declaration": {
