@@ -10,11 +10,11 @@
 
 ## 工作入口
 
-- 设计规格：[docs/spec/design/functional-points-miss-ready-gen.md](../../docs/spec/design/functional-points-miss-ready-gen.md) · [docs/spec/design/README.md](../../docs/spec/design/README.md)
-- 验证合同与计划：[docs/spec/verification/README.md](../../docs/spec/verification/README.md) · [docs/spec/verification/evidence/miss-ready-gen-20261024.md](../../docs/spec/verification/evidence/miss-ready-gen-20261024.md)
-- 公开环境：[testbenches/miss_ready_gen/env/__init__.py](env/__init__.py)
+- 设计规格：[docs/spec/design/functional-points-miss-ready-gen.md](../../docs/spec/design/functional-points-miss-ready-gen.md) · [docs/spec/design/README.md](../../docs/spec/design/README.md) · [docs/spec/design/miss_ready_gen-ucagent.md](../../docs/spec/design/miss_ready_gen-ucagent.md)
+- 验证合同与计划：[docs/spec/verification/README.md](../../docs/spec/verification/README.md) · [docs/spec/verification/evidence/miss-ready-gen-20261024.md](../../docs/spec/verification/evidence/miss-ready-gen-20261024.md) · [docs/spec/verification/miss_ready_gen-ucagent.md](../../docs/spec/verification/miss_ready_gen-ucagent.md)
+- 公开环境：[testbenches/miss_ready_gen/env/__init__.py](env/__init__.py) · [testbenches/miss_ready_gen/env/ucagent/__init__.py](env/ucagent/__init__.py)
 - 用例与自检：[testbenches/miss_ready_gen/tests](tests)
-- 实现职责：[testbenches/miss_ready_gen/coverage.py](coverage.py)
+- 实现职责：[testbenches/miss_ready_gen/transactions](transactions) · [testbenches/miss_ready_gen/coverage](coverage)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
