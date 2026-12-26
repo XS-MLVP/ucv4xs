@@ -14,7 +14,7 @@
 - 验证合同与计划：[docs/spec/verification/nf_mapped_elem_idx.md](../../docs/spec/verification/nf_mapped_elem_idx.md)
 - 公开环境：[testbenches/nf_mapped_elem_idx/env.py](env.py)
 - 用例与自检：[testbenches/nf_mapped_elem_idx/tests](tests)
-- 实现职责：[testbenches/nf_mapped_elem_idx/transactions.py](transactions.py)
+- 实现职责：[testbenches/nf_mapped_elem_idx/transactions.py](transactions.py) · [testbenches/nf_mapped_elem_idx/model.py](model.py) · [testbenches/nf_mapped_elem_idx/checker.py](checker.py) · [testbenches/nf_mapped_elem_idx/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作

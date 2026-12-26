@@ -17,7 +17,7 @@
 | `wb_data_path` / `WbDataPath` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](wb_data_path.md) | [实现、用例与命令](../../../testbenches/wb_data_path/README.md) |
 | `vl_reg_file` / `VlRegFile` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](vl_reg_file.md) | [实现、用例与命令](../../../testbenches/vl_reg_file/README.md) |
 | `wb_fu_busy_table` / `WbFuBusyTable` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](wb_fu_busy_table.md) | [实现、用例与命令](../../../testbenches/wb_fu_busy_table/README.md) |
-| `nf_mapped_elem_idx` / `NfMappedElemIdx` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](nf_mapped_elem_idx.md) | [实现、用例与命令](../../../testbenches/nf_mapped_elem_idx/README.md) |
+| `nf_mapped_elem_idx` / `NfMappedElemIdx` | 已有资产；本基线待复验 | [范围、工作与完成条件](nf_mapped_elem_idx.md) | [实现、用例与命令](../../../testbenches/nf_mapped_elem_idx/README.md) |
 | `get_e8_offset_in_vreg` / `GetE8OffsetInVreg` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](get_e8_offset_in_vreg.md) | [实现、用例与命令](../../../testbenches/get_e8_offset_in_vreg/README.md) |
 | `exception_merge` / `VecExcpDataMergeModule` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](exception_merge.md) | [实现、用例与命令](../../../testbenches/exception_merge/README.md) |
 | `iq_vialu_vimac_vmove_vfcvt_vfmac` / `IssueQueueVialuVimacVmoveVfcvtVfmac` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](iq_vialu_vimac_vmove_vfcvt_vfmac.md) | [实现、用例与命令](../../../testbenches/iq_vialu_vimac_vmove_vfcvt_vfmac/README.md) |

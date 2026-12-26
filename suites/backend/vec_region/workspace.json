@@ -180,16 +180,16 @@
       ],
       "smoke": "testbenches/nf_mapped_elem_idx/tests/test_nf_mapped_elem_idx_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "NfMappedElemIdx",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_vecExcpMod.NfMappedElemIdx",
         "direct_parents": [
           {
             "parent": "VecExcpDataMergeModule",
             "instance": "NfMappedElemIdx",
-            "line": 1640
+            "line": 1643
           }
         ],
         "declaration": {

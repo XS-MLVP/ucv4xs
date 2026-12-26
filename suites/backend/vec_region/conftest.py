@@ -1,7 +1,10 @@
 """Register testbench-owned fixtures here; keep one suite pytest root."""
 import pytest
 
-pytest_plugins = ("ucv.pytest_selftest",)
+pytest_plugins = (
+    "ucv.pytest_selftest",
+    "suites.backend.vec_region.testbenches.nf_mapped_elem_idx.tests.fixtures",
+)
 
 
 @pytest.fixture
