@@ -14,7 +14,7 @@
 - 验证合同与计划：[docs/spec/verification/imsic_wrap.md](../../docs/spec/verification/imsic_wrap.md)
 - 公开环境：[testbenches/imsic_wrap/env.py](env.py)
 - 用例与自检：[testbenches/imsic_wrap/tests](tests)
-- 实现职责：[testbenches/imsic_wrap/transactions.py](transactions.py)
+- 实现职责：[testbenches/imsic_wrap/transactions.py](transactions.py) · [testbenches/imsic_wrap/model.py](model.py) · [testbenches/imsic_wrap/checker.py](checker.py) · [testbenches/imsic_wrap/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
