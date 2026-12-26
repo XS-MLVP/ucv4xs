@@ -14,7 +14,7 @@
 - 验证合同与计划：[docs/spec/verification/README.md](../../docs/spec/verification/README.md) · [docs/spec/verification/evidence/reports/wrapper-20261024.md](../../docs/spec/verification/evidence/reports/wrapper-20261024.md)
 - 公开环境：[testbenches/wrapper/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/wrapper/tests](tests) · [testbenches/wrapper/tests/test_wrapper.py](tests/test_wrapper.py)
-- 实现职责：[testbenches/wrapper/model.py](model.py) · [testbenches/wrapper/coverage.py](coverage.py)
+- 实现职责：[testbenches/wrapper/transactions.py](transactions.py) · [testbenches/wrapper/model.py](model.py) · [testbenches/wrapper/checker.py](checker.py) · [testbenches/wrapper/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info mmu --dut wrapper
 ./scripts/ucv run mmu --dut wrapper --collect-only --workers 1
-./scripts/ucv run mmu --dut wrapper --workers 1
+./scripts/ucv run mmu --dut wrapper --workers 1 -- testbenches/wrapper/tests/test_wrapper.py::test_reset_and_initial_plru_victim_sequence
 ./scripts/ucv report
 ```
 

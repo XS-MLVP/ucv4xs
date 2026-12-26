@@ -142,6 +142,8 @@ class WrapperCoverage:
         self.fence = FENCE_DEFINITION.instantiate("wrapper.fence")
         self.reset = RESET_DEFINITION.instantiate("wrapper.reset")
         self.timing = TIMING_DEFINITION.instantiate("wrapper.timing")
+        point = CoverPointDef("gate", {str(code): Bin.values(code) for code in range(4)})
+        self.refresh = CoverGroupDef("wrapper.checked_refresh", (point,)).instantiate("wrapper.refresh")
 
     def sample_refill(self, way: int, state: str, entry) -> None:
         self.replace.sample(

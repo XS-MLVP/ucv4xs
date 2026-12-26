@@ -9,11 +9,13 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from suites.memblock.mmu.testbenches.tlbfa.model import ALL_STAGE
+from suites.memblock.mmu.testbenches.tlbfa.model import ONLY_S2
 from suites.memblock.mmu.testbenches.tlbfa.model import Context
 from suites.memblock.mmu.testbenches.tlbfa.model import ExpectedResponse
 from suites.memblock.mmu.testbenches.tlbfa.model import Refill
 from suites.memblock.mmu.testbenches.tlbfa.model import TlbfaModel
 from suites.memblock.mmu.testbenches.tlbfa.model import WAYS
+from suites.memblock.mmu.testbenches.wrapper.transactions import PayloadFlags
 
 
 def _ceil_log2(value: int) -> int:
@@ -126,6 +128,8 @@ class WrapperModel:
     def __init__(self) -> None:
         self.tlbfa = TlbfaModel()
         self.plru = PseudoLRU(WAYS)
+        self.flags: dict[int, PayloadFlags] = {}
+        self.faults: set[int] = set()
         self.last_refill_way: int | None = None
         self.last_lookup_hit_way: int | None = None
 
@@ -136,6 +140,8 @@ class WrapperModel:
     def reset(self) -> None:
         self.tlbfa.reset()
         self.plru.reset()
+        self.flags.clear()
+        self.faults.clear()
         self.last_refill_way = None
         self.last_lookup_hit_way = None
 
@@ -145,9 +151,19 @@ class WrapperModel:
     def refill(self, data: Refill) -> int:
         way = self.plru.victim()
         self.tlbfa.refill(way, data)
+        self.flags[way] = PayloadFlags(data.s1_perm_d, data.s2_perm_d, data.s2_perm_w, data.s2_perm_r)
+        self.faults.discard(way)
+        if ((data.s2xlate != ONLY_S2 and data.s1_pf)
+                or (data.s2xlate in (ONLY_S2, ALL_STAGE) and data.s2_gpf)):
+            self.faults.add(way)
         self.plru.access(way)
         self.last_refill_way = way
         return way
+
+    def clear_faults(self) -> None:
+        for way in self.faults:
+            self.tlbfa.valid[way] = 0
+        self.faults.clear()
 
     def lookup(self, vpn: int, s2xlate: int) -> ExpectedResponse:
         expected = self.tlbfa.lookup(vpn, s2xlate)

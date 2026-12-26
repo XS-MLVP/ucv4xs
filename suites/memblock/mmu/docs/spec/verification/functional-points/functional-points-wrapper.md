@@ -8,6 +8,27 @@
 把对外读请求/回填/失效透传到叶子，并用 tree-PLRU 选择回填 way。它不是新的条目语义
 模型；条目命中、PPN、权限和 sfence 语义仍由真实 `TLBFA` 执行。
 
+## 当前基线合同与证据（2026-12-26 UTC）
+
+负责人：吴天择。`M-e8e1b1bb2b5b`，`public-9b0eeb0a5` / DefaultConfig。
+依据 `cache/mmu/TLBStorage.scala:385` 的真实叶子连接及替换策略。封装层不导出 way 和
+响应 valid。`refill` 返回的 victim 是模型预测，只有后续探测哪些地址命中才提供硬件证据；
+响应按请求节拍观察。`virt` 在本切点表示 `fenceVirt`，立即驱动后由 Execution 推进。
+
+- WRAP-PF-01：`test_refresh_preserves_unfaulted_translations_and_permissions` 穷举刷新使能与
+  重定向的四种组合，核对 S1 页故障及两阶段 G 页故障清除，同时检查正常预取项保留。
+- WRAP-PERM-01：按预测替换位置保留原始回填的 S1.D 和 G.D/W/R，不从响应反推。
+  逐笔比较并检查单匹配负载下 `multiHit` 为零。自检逐位注错并模拟虚假冲突。
+
+旧接口 `virt` 导致 8 ERROR。修正后 UCAgent 执行
+`ucv build mmu --dut wrapper --rtl-source release --require-unified-baseline`，独立构建和原生冒烟通过。
+`ucv run mmu --dut wrapper --workers 1 --seed 1 --require-unified-baseline` 的
+`run-20261226T012606985086Z`：9 项 DUT 场景（含 2 个翻转压力），1 项专用、12 项共享自检通过。
+Toffee 六组覆盖 100%；`TlbStorageWrapper.sv` 行 12/12、分支 3/4（第 311 行 else）、翻转
+1080/1082（未触发多命中）。`ucv report` 的 `run_status=PASS`，八项 MMU 开放问题仍使
+`hardware_verdict=INCOMPLETE`，UCAgent 严格门禁未通过。下一步跟进
+`WRAPPER-PLRU-NO-INVALID-PRIORITY`，多命中恢复与预取页故障拒收未在本层证明。
+
 ## 1. 复位与初始状态
 
 | ID | 功能点 | 关键行为 |

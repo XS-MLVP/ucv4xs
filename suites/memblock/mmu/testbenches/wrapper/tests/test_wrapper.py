@@ -39,7 +39,6 @@ async def test_reset_and_initial_plru_victim_sequence(wrapper_env):
             victim = await env.refill(data, f"refill {index}")
             victims.append(victim)
             pairs.append(pair_for(NO_S2, tag))
-        # PLRU starts at zero; these are the first victims of the real wrapper.
         assert victims[0] == 0
         assert victims[1] == 32
         # The pure tree-PLRU fill order leaves ways 15 and 31 untouched during
@@ -214,15 +213,37 @@ async def test_wrapper_storage_bits_toggle_in_every_selected_way(wrapper_env):
             NO_S2, 0, 0, 0, valididx=(0,) * 8, pteidx=(0,) * 8,
             ppn_low=(0,) * 8, s1_perm_r=0, s1_perm_w=0, s1_perm_x=0,
             s2_perm_a=0, s2_perm_x=0, s1_perm_a=0, s1_perm_u=0,
+            s1_perm_d=0, s2_perm_d=0, s2_perm_w=0, s2_perm_r=0,
             s1_v=0,
         )
         for index in range(63):
-            await env.refill(ones, f"ones {index}")
+            await env.refill(ones, f"ones {index}", prefetched=True)
         assert env.all_ways_valid()
         await env.reset("with_valid_entries")
         for index in range(63):
             await env.refill(zeros, f"zeros {index}")
         assert env.all_ways_valid()
+
+
+async def test_refresh_preserves_unfaulted_translations_and_permissions(wrapper_env):
+    env = wrapper_env
+    async with execution(env):
+        for enabled, redirect in ((False, False), (True, False), (False, True), (True, True)):
+            await env.reset()
+            await env.refill(make_refill(NO_S2, 0, 0x123, 0x111, s1_pf=1))
+            await env.refill(make_refill(ALL_STAGE, 0, 0x345, 0x222, s2_gpf=1))
+            good = make_refill(ALL_STAGE, 0, 0x567, 0x333, s1_perm_d=0, s2_perm_d=1,
+                               s2_perm_w=0, s2_perm_r=1)
+            await env.refill(good, prefetched=True)
+            await env.refresh_faults(enabled=enabled, redirect=redirect)
+            for stage, tag in ((NO_S2, 0x123), (ALL_STAGE, 0x345)):
+                response = await env.lookup(lookup_vpn(stage, tag), stage)
+                assert response.hit == int(not (enabled and redirect))
+            kept = await env.lookup(lookup_vpn(ALL_STAGE, 0x567), ALL_STAGE)
+            assert kept.hit and not kept.perm["d"] and kept.g_perm["d"]
+            assert kept.g_perm["r"] and not kept.g_perm["w"]
+            env.coverage.refresh.sample({"gate": int(enabled) * 2 + int(redirect)})
+        env.coverage.refresh.assert_coverage(100)
 
 
 # WRAP-LOOKUP-01: input context and fence address bits are all exercised by

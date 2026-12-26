@@ -8,8 +8,6 @@ from toffee import RisingEdge
 from suites.memblock.mmu.testbenches.tlbfa.env import CONTEXT_NAME
 from suites.memblock.mmu.testbenches.tlbfa.env import PAGE_NAME
 from suites.memblock.mmu.testbenches.tlbfa.env import RespSnap
-from suites.memblock.mmu.testbenches.tlbfa.env import PERM_KEYS
-from suites.memblock.mmu.testbenches.tlbfa.env import G_PERM_KEYS
 from suites.memblock.mmu.testbenches.tlbfa.model import MASK
 from suites.memblock.mmu.testbenches.tlbfa.model import NO_S2
 from suites.memblock.mmu.testbenches.tlbfa.model import Context
@@ -17,6 +15,12 @@ from suites.memblock.mmu.testbenches.tlbfa.model import ExpectedResponse
 from suites.memblock.mmu.testbenches.tlbfa.model import Refill
 from suites.memblock.mmu.testbenches.tlbfa.model import TlbfaModel
 from suites.memblock.mmu.testbenches.wrapper.model import WrapperModel
+from suites.memblock.mmu.testbenches.wrapper.checker import check_flags
+from suites.memblock.mmu.testbenches.wrapper.transactions import PayloadFlags
+
+
+PERM_KEYS = ("pf", "af", "v", "a", "u", "x", "w", "r")
+G_PERM_KEYS = ("pf", "af", "a", "x")
 
 
 @dataclass
@@ -50,11 +54,15 @@ class WrapperEnv:
             satp_asid=d.io_csr_satp_asid,
             vsatp_asid=d.io_csr_vsatp_asid,
             hgatp_vmid=d.io_csr_hgatp_vmid,
-            virt=d.io_csr_priv_virt,
+            virt=d.io_csr_priv_fenceVirt,
             bme=d.io_csr_mbmc_BME,
             cmode=d.io_csr_mbmc_CMODE,
         )
         self.req_valid = d.io_r_req_0_valid
+        self._enable_refresh = d.io_csr_pfRefresh_enable
+        self._clear = d.io_pfClear
+        self._conflict = d.io_multiHit
+        self._prefetch = d.io_w_bits_data_fromHwPrefetch
         self.req_vpn = d.io_r_req_0_bits_vpn
         self.req_s2xlate = d.io_r_req_0_bits_s2xlate
         self.resp = dict(
@@ -63,8 +71,9 @@ class WrapperEnv:
             pbmt=d.io_r_resp_0_bits_pbmt_0,
             g_pbmt=d.io_r_resp_0_bits_g_pbmt_0,
             s2xlate=d.io_r_resp_0_bits_s2xlate_0,
-            **{f"perm_{key}": getattr(d, f"io_r_resp_0_bits_perm_0_{key}") for key in PERM_KEYS},
-            **{f"g_perm_{key}": getattr(d, f"io_r_resp_0_bits_g_perm_0_{key}") for key in G_PERM_KEYS},
+            **{f"perm_{key}": getattr(d, f"io_r_resp_0_bits_perm_0_{key}") for key in (*PERM_KEYS, "d")},
+            **{f"g_perm_{key}": getattr(d, f"io_r_resp_0_bits_g_perm_0_{key}")
+               for key in (*G_PERM_KEYS, "d", "w", "r")},
         )
         self.w_valid = d.io_w_valid
         self._w_pins = {
@@ -75,6 +84,7 @@ class WrapperEnv:
             "s1_n": d.io_w_bits_data_s1_entry_n,
             "s1_pbmt": d.io_w_bits_data_s1_entry_pbmt,
             "s1_perm_a": d.io_w_bits_data_s1_entry_perm_a,
+            "s1_perm_d": d.io_w_bits_data_s1_entry_perm_d,
             "s1_perm_g": d.io_w_bits_data_s1_entry_perm_g,
             "s1_perm_u": d.io_w_bits_data_s1_entry_perm_u,
             "s1_perm_x": d.io_w_bits_data_s1_entry_perm_x,
@@ -91,6 +101,9 @@ class WrapperEnv:
             "s2_pbmt": d.io_w_bits_data_s2_entry_pbmt,
             "s2_ppn": d.io_w_bits_data_s2_entry_ppn,
             "s2_perm_a": d.io_w_bits_data_s2_entry_perm_a,
+            "s2_perm_d": d.io_w_bits_data_s2_entry_perm_d,
+            "s2_perm_w": d.io_w_bits_data_s2_entry_perm_w,
+            "s2_perm_r": d.io_w_bits_data_s2_entry_perm_r,
             "s2_perm_x": d.io_w_bits_data_s2_entry_perm_x,
             "s2_level": d.io_w_bits_data_s2_entry_level,
             "s2_gpf": d.io_w_bits_data_s2_gpf,
@@ -128,12 +141,10 @@ class WrapperEnv:
                 raise KeyError(key)
             setattr(self.model.context, key, value)
         self._drive_context(self.model.context)
-        self.dut.RefreshComb()
 
     def drive_raw_csr(self, **values: int) -> None:
         for key, value in values.items():
             self._write(self.csr[key], value)
-        self.dut.RefreshComb()
 
     def _drive_req(self, valid: int, vpn: int = 0, s2xlate: int = 0) -> None:
         self._write(self.req_valid, valid)
@@ -164,7 +175,7 @@ class WrapperEnv:
         self._write(pins["s1_vmid"], data.s1_vmid & MASK["vmid"])
         self._write(pins["s1_n"], data.s1_n)
         self._write(pins["s1_pbmt"], data.s1_pbmt)
-        for key in ("s1_perm_a", "s1_perm_g", "s1_perm_u", "s1_perm_x", "s1_perm_w", "s1_perm_r"):
+        for key in ("s1_perm_d", "s1_perm_a", "s1_perm_g", "s1_perm_u", "s1_perm_x", "s1_perm_w", "s1_perm_r"):
             self._write(pins[key], getattr(data, key))
         self._write(pins["s1_level"], data.s1_level)
         self._write(pins["s1_v"], data.s1_v)
@@ -180,15 +191,15 @@ class WrapperEnv:
         self._write(pins["s2_n"], data.s2_n)
         self._write(pins["s2_pbmt"], data.s2_pbmt)
         self._write(pins["s2_ppn"], data.s2_ppn & ((1 << 38) - 1))
-        self._write(pins["s2_perm_a"], data.s2_perm_a)
-        self._write(pins["s2_perm_x"], data.s2_perm_x)
+        for key in ("s2_perm_d", "s2_perm_a", "s2_perm_x", "s2_perm_w", "s2_perm_r"):
+            self._write(pins[key], getattr(data, key))
         self._write(pins["s2_level"], data.s2_level)
         self._write(pins["s2_gpf"], data.s2_gpf)
         self._write(pins["s2_gaf"], data.s2_gaf)
 
     def read_response(self) -> RespSnap:
-        perm = {key: self.read(self.resp[f"perm_{key}"]) for key in PERM_KEYS}
-        g_perm = {key: self.read(self.resp[f"g_perm_{key}"]) for key in G_PERM_KEYS}
+        perm = {key: self.read(self.resp[f"perm_{key}"]) for key in (*PERM_KEYS, "d")}
+        g_perm = {key: self.read(self.resp[f"g_perm_{key}"]) for key in (*G_PERM_KEYS, "d", "w", "r")}
         return RespSnap(
             valid=1 if self._req_outstanding else 0,
             hit=self.read(self.resp["hit"]),
@@ -205,6 +216,9 @@ class WrapperEnv:
     def _check(self, snap: RespSnap, expected: ExpectedResponse, note: str) -> None:
         assert snap.valid == expected.valid, f"{note}: valid"
         assert snap.hit == expected.hit, f"{note}: hit {snap.hit} != {expected.hit}"
+        flags = PayloadFlags(snap.perm["d"], snap.g_perm["d"], snap.g_perm["w"], snap.g_perm["r"])
+        wanted = self.model.flags[expected.way] if expected.hit else PayloadFlags(0, 0, 0, 0)
+        check_flags(wanted, flags, self.read(self._conflict), note)
         if expected.hit:
             assert snap.ppn == expected.ppn, f"{note}: ppn {snap.ppn:#x} != {expected.ppn:#x}"
             assert snap.pbmt == expected.pbmt, f"{note}: pbmt"
@@ -221,6 +235,9 @@ class WrapperEnv:
             assert all(value == 0 for value in snap.g_perm.values())
 
     async def reset(self, context: str = "empty") -> None:
+        self._enable_refresh.Set(0)
+        self._clear.Set(0)
+        self._prefetch.Set(0)
         self._drive_req(0)
         self._drive_sfence(0)
         self._drive_refill(None)
@@ -236,10 +253,21 @@ class WrapperEnv:
         if self.coverage is not None:
             self.coverage.sample_reset(context)
 
-    async def refill(self, data: Refill, note: str = "") -> int:
+    async def refresh_faults(self, *, enabled: bool, redirect: bool) -> None:
+        self._enable_refresh.Set(int(enabled))
+        self._clear.Set(int(redirect))
+        await self.edge()
+        if enabled and redirect:
+            self.model.clear_faults()
+        self._enable_refresh.Set(0)
+        self._clear.Set(0)
+
+    async def refill(self, data: Refill, note: str = "", *, prefetched: bool = False) -> int:
         victim = self.model.victim()
+        self._prefetch.Set(int(prefetched))
         self._drive_refill(data)
         await self.edge()
+        self._prefetch.Set(0)
         was_valid = self.model.tlbfa.valid[victim]
         self.model.refill(data)
         if self.coverage is not None:

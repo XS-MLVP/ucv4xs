@@ -65,7 +65,7 @@
       ],
       "testbench": "wrapper",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "TlbStorageWrapper",
         "verification_state": "existing-unrevalidated",
         "availability": "present",
@@ -74,15 +74,16 @@
           {
             "parent": "TLB",
             "instance": "entries",
-            "line": 1054
+            "line": 1058
           }
         ],
         "declaration": {
           "path": "src/main/scala/xiangshan/cache/mmu/TLBStorage.scala",
-          "line": 339
+          "line": 385
         }
       },
-      "module_id": "M-e8e1b1bb2b5b"
+      "module_id": "M-e8e1b1bb2b5b",
+      "smoke": "testbenches/wrapper/tests/test_wrapper.py::test_reset_and_initial_plru_victim_sequence"
     },
     "tlb": {
       "design_spec": [
