@@ -1,0 +1,72 @@
+run: results/20261225T123048Z-7d3181b5
+nodeid: tests/test_scenarios.py::test_s_flush_tag_mismatch
+seed: 498874
+status: FAIL
+
+[setup] passed
+
+[call] failed
+env = <env.UncacheEnv object at 0x7e26ec3e6c60>
+
+    @pytest.mark.scenario("S-FLUSH-TAG-MISMATCH")
+    async def test_s_flush_tag_mismatch(env):
+        """S-FLUSH-TAG-MISMATCH (requirement Q-FLUSH).
+    
+        Stimulus: establish at least one valid store entry so the buffer is
+        non-empty; on the loadunit interface drive s0Req_valid with a block
+        s0Req_vaddr, then s1Req_paddr to a different block with s1Kill=0, and
+        observe s2 matchInvalid and subsequent drain; repeat with an empty buffer
+        as control.
+    
+        Expected/independent oracle: with a non-empty buffer, vaddr/paddr tag
+        mismatch sets s2Resp_bits_matchInvalid and triggers drain: new LSQ input
+        stops, accepted entries settle, io_flush_empty becomes true per no-valid-
+        entries-and-empty-skid condition and auto-clears; with an empty buffer the
+        same request creates no phantom entry, does not hang, and leaves later
+        normal requests unaffected.
+    
+        Completion: matchInvalid beat and drain trigger causality is observed, all
+        accepted requests settle, the system recovers accepting new requests after
+        empty with no residual drain or deadlock, and the empty-buffer control
+        shows no false drain.
+        """
+        await env.reset()
+        # Empty-buffer control: mismatch request must not trigger a phantom drain.
+        await env.forward(
+            ForwardReq(port=0, vaddr=0xC0000, paddr=0xD0000, kill=0)
+        )
+        ctrl = await env.next_forward(timeout_cycles=8)
+        assert ctrl.match_invalid == 0
+        assert ctrl.forward_mask == 0
+        await env.wait_cycles(2)
+        assert env.flush_empty() == 1
+        assert env.lsq_req_ready() == 1
+        # Non-empty buffer: inflight store matching vaddr, different paddr.
+        store = _mk(XWR, 0xB0000, 0xFF, 1, data=0x0123456789ABCDEF)
+        sid = (await _issue_id(env, store)).sid
+        await env.next_tl_a(timeout_cycles=8)
+        await env.forward(
+            ForwardReq(port=0, vaddr=0xB0000, paddr=0xC0000, kill=0)
+        )
+        fwd = await env.next_forward(timeout_cycles=8)
+        await env.wait_cycles(2)
+        gated_ready = env.lsq_req_ready()
+        await env.send_tl_d(TlDResp(source=sid, denied=0, data=0x33, corrupt=0))
+        await env.next_resp(timeout_cycles=16)
+        await env.wait_cycles(2)
+        empty_after = env.flush_empty()
+        ready_after = env.lsq_req_ready()
+        recovery = _mk(XRD, 0xB1000, 0xFF, 2)
+        rsid = (await _issue_id(env, recovery)).sid
+        await env.next_tl_a(timeout_cycles=8)
+        rresp = await _serve_one(env, rsid, data=0xBEEF)
+        assert rresp.data == 0xBEEF
+        await env.finish(timeout_cycles=16, observe_cycles=2)
+        assert fwd.match_invalid == 1
+>       assert fwd.forward_mask == 0
+E       assert 255 == 0
+E        +  where 255 = ForwardResp(port=0, forward_mask=255, forward_data=(239, 205, 171, 137, 103, 69, 35, 1, 0, 0, 0, 0, 0, 0, 0, 0), match_invalid=1).forward_mask
+
+tests/test_scenarios.py:1389: AssertionError
+
+[teardown] passed

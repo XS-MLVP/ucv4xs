@@ -1,0 +1,87 @@
+run: results/20261226T030446Z-60eb3236
+nodeid: tests/test_scenario_templates.py::test_static_s_esb_port1_ready_without_port0
+seed: 511117
+status: FAIL
+
+[setup] passed
+
+[call] failed
+env = <env.PhysicalStoreQueueEnv object at 0x7fedf8b7ba10>
+
+    @pytest.mark.scenario("PSQ-DEQ-ESB")
+    @pytest.mark.scenario("PSQ-CHILD-FAIL-REPRO")
+    async def test_static_s_esb_port1_ready_without_port0(env):
+        """S-ESB-PORT1-1 targeted probe: port1 must not fire without port0 fire.
+    
+        Expected from PSQ-DEQ-ESB (inferred, open independent basis): port1 valid
+        is not presented before port0 and port1 fire depends on port0 fire; the
+        allocated order is preserved.
+        """
+        await _reset_env(env)
+        env.configure_downstream(
+            DownstreamControl.accepting(sbuffer_ready_0=0, sbuffer_ready_1=0)
+        )
+        env.set_vsq_pointers(_no_permission_vsq(2))
+        data0 = 0x1111222233334444_5555666677778888
+        data1 = 0xAAAABBBBCCCCDDDD_EEEEFFFF00001111
+        _a0, r0 = await _offer_store(env, 0, 0, 0x1000, 0x81000, 3, data0)
+        _a1, r1 = await _offer_store(env, 0, 1, 0x2000, 0x82000, 3, data1)
+        await _wait_until(
+            env,
+            lambda s: _int_out(s, "load_queue", "stAddrReadyVec_0") == 1
+            and _int_out(s, "load_queue", "stDataReadyVec_0") == 1
+            and _int_out(s, "load_queue", "stAddrReadyVec_1") == 1
+            and _int_out(s, "load_queue", "stDataReadyVec_1") == 1,
+            max_cycles=10,
+            label="esb two stores ready",
+        )
+        _complete_receipts(env, r0 + r1, "esb two stores input sampled")
+        env.set_vsq_pointers(_vsq(2, pre_valid=1, retired_ptr=2, enq_ptr=2))
+        both = await _wait_until(
+            env,
+            lambda s: _int_out(s, "sbuffer_req_0", "valid") == 1
+            and _int_out(s, "sbuffer_req_1", "valid") == 1
+            and _int_in(s, "sbuffer_req_0", "ready") == 0
+            and _int_in(s, "sbuffer_req_1", "ready") == 0,
+            max_cycles=12,
+            label="esb both ports valid under backpressure",
+        )
+        exp0 = _expected_sbuffer_fields(0x1000, 0x81000, 3, data0)
+        exp1 = _expected_sbuffer_fields(0x2000, 0x82000, 3, data1)
+        env.checker.compare_values(
+            "esb_hold.req0",
+            exp0,
+            {name: _int_out(both, "sbuffer_req_0", name) for name in exp0},
+        )
+        env.checker.compare_values(
+            "esb_hold.req1",
+            exp1,
+            {name: _int_out(both, "sbuffer_req_1", name) for name in exp1},
+        )
+        # Release only port1 while port0 remains backpressured.
+        env.configure_downstream(
+            DownstreamControl.accepting(sbuffer_ready_0=0, sbuffer_ready_1=1)
+        )
+        edge = await env.wait_cycles(1)
+        observed = {
+            "sbuffer_req_0_valid": _int_out(edge, "sbuffer_req_0", "valid"),
+            "sbuffer_req_0_ready": _int_in(edge, "sbuffer_req_0", "ready"),
+            "sbuffer_req_1_valid": _int_out(edge, "sbuffer_req_1", "valid"),
+            "sbuffer_req_1_ready": _int_in(edge, "sbuffer_req_1", "ready"),
+            "sbuffer_req_1_data": _int_out(edge, "sbuffer_req_1", "data"),
+            "sbuffer_req_1_addr": _int_out(edge, "sbuffer_req_1", "addr"),
+        }
+>       assert not (
+            observed["sbuffer_req_1_valid"] == 1
+            and observed["sbuffer_req_1_ready"] == 1
+            and observed["sbuffer_req_0_ready"] == 0
+        ), (
+            "port1 fired while port0 was not ready; expected FIFO order and "
+            f"port1 fire dependent on port0 fire: observed={observed!r}"
+        )
+E       AssertionError: port1 fired while port0 was not ready; expected FIFO order and port1 fire dependent on port0 fire: observed={'sbuffer_req_0_valid': 1, 'sbuffer_req_0_ready': 0, 'sbuffer_req_1_valid': 1, 'sbuffer_req_1_ready': 1, 'sbuffer_req_1_data': 226855257439031502727993705501399453969, 'sbuffer_req_1_addr': 532480}
+E       assert not (1 == 1 and 1 == 1 and 0 == 0)
+
+tests/test_scenario_templates.py:5333: AssertionError
+
+[teardown] passed

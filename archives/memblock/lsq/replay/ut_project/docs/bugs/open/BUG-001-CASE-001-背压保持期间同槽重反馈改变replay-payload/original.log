@@ -1,0 +1,110 @@
+run: results/20261226T020915Z-32bcc142
+nodeid: tests/test_static_candidates.py::test_static_s1_same_slot_refeed_payload_stable
+seed: 404775
+status: FAIL
+
+[setup] passed
+
+[call] failed
+env = <env.agent.LoadQueueReplayEnv object at 0x7c9a5492ecc0>
+
+    @pytest.mark.scenario("SC-HOLD-BACKPRESSURE-STABLE")
+    async def test_static_s1_same_slot_refeed_payload_stable(env):
+        """S-S1-PAYLOAD-HOLD-6: same-slot need_rep=1 feedback while s1 is held.
+    
+        Legal precondition per verification spec: the slot has been scheduled (its
+        replay line has already appeared) and feedback targets the owned slot.  When
+        s1 is valid and ready=0, LRQ-HOLD requires the valid UID and every exported
+        payload field to stay bit-stable across the backpressure hold.
+        """
+        await reset_env(env)
+        slot, alloc = (await fill_slots(env, 1, uid_start=1, ready=(0, 0, 0)))[0]
+        lane = slot % 3
+        req = build_enq(
+            slot,
+            alloc.rob_idx,
+            alloc.lq_idx,
+            CAUSE_DR,
+            vaddr=0x40,
+            uop_overrides={"pdest": 0x21},
+        )
+        out = await env.offer(req)
+        assert out.accepted(0)
+        assert out.event(0).kind == "first_enqueue"
+    
+        held = None
+        for _ in range(8):
+            held_out = await env.drive_cycle(ready=(0, 0, 0))
+            if held_out.sample.output(f"io_replay_{lane}_valid") == 1:
+                held = held_out.sample
+                break
+        assert held is not None, "slot was never presented on s1"
+        assert held.output(f"io_replay_{lane}_bits_replayQueueIdx") == slot
+        recorded = {
+            name: held.output(f"io_replay_{lane}_bits_{name}")
+            for name in REPLAY_PAYLOAD_FIELDS
+        }
+    
+        # Same-slot refeed while s1 is held: updates cause/vaddr/pdest for the
+        # still-owned scheduled slot.  ready stays 0 throughout.
+        refeed = build_enq(
+            slot,
+            alloc.rob_idx,
+            alloc.lq_idx,
+            CAUSE_WF,
+            lane=0,
+            is_load_replay=1,
+            need_rep=1,
+            vaddr=0x88,
+            uop_overrides={"pdest": 0x77},
+        )
+        refeed_out = await env.drive_cycle(enqs=[refeed], ready=(0, 0, 0))
+        assert refeed_out.enq_events[0].accepted
+        assert refeed_out.enq_events[0].kind == "refeed"
+    
+        # Next rising edge after the accepted feedback: still held under ready=0.
+>       after = await env.drive_cycle(ready=(0, 0, 0))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_static_candidates.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+env/agent.py:392: in drive_cycle
+    sample = await self._step_once(enq_requests=enq_map)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+env/agent.py:324: in _step_once
+    sample = self.checker.observe(transfer.value)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+checker.py:171: in observe
+    self._check_hold(self._previous, sample)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <checker.LqrEnvironmentChecker object at 0x7c9a52b20d70>
+previous = CycleSample(cycle=7, inputs=mappingproxy({'clock': 1, 'reset': 0, 'io_redirect_valid': 0, 'io_redirect_bits_level': 0,...: 0, 'io_perf_8_value': 0, 'io_perf_9_value': 0, 'io_perf_10_value': 0, 'io_perf_11_value': 0, 'io_perf_12_value': 0}))
+current = CycleSample(cycle=8, inputs=mappingproxy({'clock': 1, 'reset': 0, 'io_redirect_valid': 0, 'io_redirect_bits_level': 0,...: 0, 'io_perf_8_value': 0, 'io_perf_9_value': 0, 'io_perf_10_value': 0, 'io_perf_11_value': 0, 'io_perf_12_value': 0}))
+
+    def _check_hold(self, previous: CycleSample, current: CycleSample) -> None:
+        if not self.check_hold:
+            return
+        if previous.input("reset") or current.input("reset"):
+            return
+        if previous.input("io_redirect_valid") or current.input("io_redirect_valid"):
+            return
+        for lane in range(3):
+            if previous.replay_valid(lane) and not previous.replay_ready(lane):
+                if not current.replay_valid(lane):
+                    raise LqrCheckerError(
+                        f"cycle {current.cycle}: lane {lane} dropped valid under "
+                        f"backpressure from cycle {previous.cycle}"
+                    )
+                for port in REPLAY_PAYLOAD_PORTS[lane]:
+                    if current.outputs[port] != previous.outputs[port]:
+>                       raise LqrCheckerError(
+                            f"cycle {current.cycle}: lane {lane} payload {port!r} "
+                            f"changed under backpressure: previous="
+                            f"{previous.outputs[port]}, current={current.outputs[port]}"
+                        )
+E                       checker.LqrCheckerError: cycle 8: lane 0 payload 'io_replay_0_bits_vaddr' changed under backpressure: previous=64, current=136
+
+checker.py:162: LqrCheckerError
+
+[teardown] passed

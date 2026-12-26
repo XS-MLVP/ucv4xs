@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "fixtures": "conftest.py",
+  "duts": {
+    "FrontendBridge": {
+      "testbench": "frontendbridge",
+      "environment": "env/__init__.py",
+      "tests": [
+        "tests"
+      ],
+      "design_spec": "docs/spec/design/FrontendBridge.md",
+      "verification_spec": "docs/spec/verification/FrontendBridge.md"
+    }
+  }
+}

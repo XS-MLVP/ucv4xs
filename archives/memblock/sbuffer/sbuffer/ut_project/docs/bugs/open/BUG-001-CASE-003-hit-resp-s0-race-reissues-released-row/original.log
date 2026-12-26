@@ -1,0 +1,153 @@
+run: results/20261226T071720Z-48d9bea6
+nodeid: tests/test_scenario_templates.py::test_scenario_rsp_01_hit_release_and_reallocation
+seed: 431178
+status: FAIL
+
+[setup] passed
+
+[call] failed
+        settled = await env.cycle()
+        if valid_values == [0, 0, 0, 0, 0] and env.read_flags(settled["outputs"])["sbempty"] == 1:
+            sample_group("FC-RESP-01", {"hit_resp_effect": "release_row"})
+        ut_check(
+            "M-RSP-01-RELEASE",
+            expected={"valid": [0, 0, 0, 0, 0]},
+            actual={"valid": valid_values},
+        )
+        check_flags(
+            env,
+            ut_check,
+            "M-RSP-01-RELEASE",
+            settled["outputs"],
+            sbempty=1,
+            sbFull=0,
+            flush_empty=1,
+        )
+    
+        await reset_clean(env)
+        model_r = SbufferModel()
+        p2, v2 = 0x201, 0x301
+        await accept_enqueue(env, model_r, 0, enqueue_req(p2, v2, 1, 0x1, 0x34))
+        await env.pulse_flush(is_cmo=0, cycles=1)
+        response = await env.receive_dcache_req(timeout_seconds=2.0)
+        old_row = check_write(env, ut_check, "M-RSP-01-REALLOC", response, model_r)
+        await env.pulse_hit_resp(response.payload["id"] & 0xF)
+        model_r.rows.remove(old_row)
+        for _ in range(3):
+            await env.cycle()
+        v2_new = 0x302
+        await accept_enqueue(env, model_r, 0, enqueue_req(p2, v2_new, 2, 0x4, 0x560000))
+        await env.cycle()
+        _, realloc_fwd = await drive_forward_concurrent(
+            env, {0: {"s0_vaddr": v2_new << 6, "s1_paddr": (p2 << 6) | (2 << 4)}}
+        )
+        expected_realloc = forward_expected(
+            model_r, v2_new << 6, (p2 << 6) | (2 << 4), 0
+        )
+        realloc_obs = env.read_forward(realloc_fwd["outputs"], 0)
+        if audit_forward_matches(realloc_obs, expected_realloc) and realloc_obs["mask"] != 0:
+            sample_group("FC-RESP-01", {"hit_resp_effect": "reallocate_new_data"})
+        env.checker.check_forward(
+            realloc_fwd["outputs"], 0, expected_realloc, "M-RSP-01-REALLOC"
+        )
+        await env.pulse_flush(is_cmo=0, cycles=1)
+        new_response = await env.receive_dcache_req(timeout_seconds=2.0)
+        check_write(env, ut_check, "M-RSP-01-REALLOC", new_response, model_r)
+        await env.pulse_hit_resp(new_response.payload["id"] & 0xF)
+        for _ in range(4):
+            await env.cycle()
+    
+        await reset_clean(env)
+        model_s = SbufferModel()
+        p3, v3 = 0x202, 0x303
+        await accept_enqueue(env, model_s, 0, enqueue_req(p3, v3, 0, 0x1, 0x45))
+        await env.pulse_flush(is_cmo=0, cycles=1)
+        response = await env.receive_dcache_req(timeout_seconds=2.0)
+        row_s = check_write(env, ut_check, "M-RSP-01-S0-RACE", response, model_s)
+        row_id = response.payload["id"]
+        await env.cycle({"dcache": {"req_ready": 0}})
+        await env.pulse_replay_resp(row_id & 0xF)
+        for _ in range(17):
+            await env.cycle()
+        hit_rec = await env.cycle(
+            {"dcache": {"req_ready": 0, "hit_resp_valid": 1, "hit_resp_id": row_id & 0xF}}
+        )
+        if (
+            hit_rec["inputs"]["dcache"]["hit_resp_valid"] == 1
+            and (hit_rec["inputs"]["dcache"]["hit_resp_id"] & 0xF) == (row_id & 0xF)
+        ):
+            sample_group(
+                "FC-RESP-01",
+                {"hit_resp_effect": "same_cycle_s0_release_wins"},
+                metadata={
+                    "actual_valid_after_release": env.read_dcache_valid(
+                        hit_rec["outputs"]
+                    )
+                },
+            )
+        check_ready(env, ut_check, "M-RSP-01-S0-RACE", hit_rec["outputs"], 0, 1)
+>       ut_check(
+            "M-RSP-01-S0-RACE",
+            expected={"valid_after_release": 0},
+            actual={"valid_after_release": env.read_dcache_valid(hit_rec["outputs"])},
+        )
+
+tests/test_scenario_templates.py:1181: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/piyan/UCAgent-data-api/ucagent/applications/ToffeeUT/src/toffee_ut/pytest_plugin.py:30: in compare
+    Scoreboard(cell).check(expected=expected, actual=actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <toffee.scoreboard.Scoreboard object at 0x77d2d5c722a0>
+
+    def check(
+        self,
+        *,
+        expected: ExpectedT,
+        actual: ActualT,
+        context: CheckContext | None = None,
+    ) -> None:
+        """Compare one pair and raise a contextual pytest-native failure."""
+    
+        if context is None:
+            context = CheckContext(self.name, self._mode)
+        self._checked += 1
+        try:
+            self.compare(expected, actual)
+        except ScoreboardMismatch as error:
+            self._failed += 1
+            record_check(self.name, False, str(error))
+            raise
+        except AssertionError as cause:
+            self._failed += 1
+            differences = (
+                cause.differences
+                if isinstance(cause, _ComparisonFailure)
+                else structural_differences(
+                    expected, actual, limit=self.max_differences
+                )
+            )
+            error = ScoreboardMismatch(
+                name=self.name,
+                expected=expected,
+                actual=actual,
+                context=context,
+                differences=differences,
+                status=self.status,
+            )
+            if self._first_failure is None:
+                self._first_failure = error
+            record_check(self.name, False, str(error))
+>           raise error from cause
+E           toffee.scoreboard.ScoreboardMismatch: M-RSP-01-S0-RACE mismatch
+E             mode: DIRECT
+E             expected: {'valid_after_release': 0}
+E             actual:   {'valid_after_release': 1}
+E             differences:
+E               valid_after_release: expected 0, actual 1
+E             status: checked=1, passed=0, failed=1, pending=0, processing=0
+
+/home/piyan/UCAgent-data-api/.venv/lib/python3.12/site-packages/toffee/scoreboard.py:356: ScoreboardMismatch
+
+[teardown] passed
+

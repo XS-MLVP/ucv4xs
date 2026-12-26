@@ -1,0 +1,112 @@
+run: results/20261226T024851Z-dd1bb2b6
+nodeid: tests/test_case_templates.py::test_template_s_error_denied
+seed: 302092
+status: FAIL
+
+[setup] passed
+
+[call] failed
+env = <env.DCacheWrapperEnv object at 0x71192d681250>
+
+    @pytest.mark.scenario("S-ERROR-DENIED")
+    async def test_template_s_error_denied(env):
+        """S-ERROR-DENIED (R-ERROR-PROP).
+    
+        Stimulus: inject d_bits_denied=1 on a legal refill response (D channel) for
+        a requested 64-byte-aligned physical address, then observe
+        io_error_valid/errorPaddr and the corresponding LSU load denied response
+        bit by same-edge snapshot.
+        Independent expected: io_error_valid appears in the response window with
+        errorPaddr equal to the 48-bit request/refill physical address and the LSU
+        response denied bit is 1; severity/errorSource mapping awaits the owner
+        contract and is not invented.
+        Completion: each injected denied is observed at io_error and response error
+        bit and settled; unconfirmed mapping stays gap.
+        """
+        await _reset_to_idle(env)
+        for ch in (0, 1):
+            env.set_l2_ready(ch, "a", 1)
+            env.set_l2_ready(ch, "e", 1)
+        paddr = 0x1_1000
+        request = minimal_atomic_request(
+            cmd=0,
+            vaddr=paddr,
+            addr=paddr,
+            word_idx=0,
+            amo_data=1,
+            amo_mask=0x1,
+            amo_cmp=0,
+        )
+        handle = await env.send_atomic(request)
+        assert handle.offered and handle.accepted
+        observed = await env.recv("atomics_req_monitor")
+        env.check(expected=request.to_bits(), actual=observed.value)
+    
+        monitor_name, acquire = await _wait_event(
+            env, ("l2_ch0_a_monitor", "l2_ch1_a_monitor"), 128
+        )
+        channel = 0 if monitor_name.startswith("l2_ch0") else 1
+        env.check(
+            expected={"address": paddr & ~0x3F},
+            actual={"address": acquire.value["address"]},
+        )
+        grant = L2DRequest(
+            opcode=5,
+            param=0,
+            size=5,
+            source=acquire.value["source"],
+            sink=0,
+            denied=1,
+            echo_isKeyword=0,
+            data=0,
+            corrupt=0,
+        )
+        grant_handle = await env.send_l2_d(channel, grant)
+        assert grant_handle.accepted
+        grant_observed = await env.recv(f"l2_ch{channel}_d_monitor")
+        env.check(expected=grant.to_bits(), actual=grant_observed.value)
+        env.complete(grant_handle)
+    
+        resp_task = asyncio.create_task(env.monitors["atomics_resp_monitor"].recv())
+        error_task = asyncio.create_task(env.monitors["error_monitor"].recv())
+        resp_event = None
+        error_event = None
+        waited_after_resp = 0
+        try:
+            for _ in range(128):
+                if resp_task.done() and resp_event is None:
+                    resp_event = resp_task.result()
+                if error_task.done() and error_event is None:
+                    error_event = error_task.result()
+                if resp_event is not None and error_event is not None:
+                    break
+                if resp_event is not None:
+                    waited_after_resp += 1
+                    if waited_after_resp >= 16:
+                        break
+                await env.wait_cycles(1)
+        finally:
+            for task in (resp_task, error_task):
+                if not task.done():
+                    task.cancel()
+            await asyncio.gather(resp_task, error_task, return_exceptions=True)
+    
+        assert resp_event is not None, "atomic response not observed after denied refill"
+        resp = resp_event.value["resp"]["bits"]
+        env.check(
+            expected={"tl_denied": 1},
+            actual={"tl_denied": resp["tl_error_tl_denied"]},
+        )
+        env.record_response(handle, resp_event, monitor_name="atomics_resp_monitor")
+        await _assert_no_event(env, ("atomics_resp_monitor",), 8)
+        env.complete(handle)
+    
+>       assert error_event is not None, (
+            "io_error_valid was not observed in the denied refill response window"
+        )
+E       AssertionError: io_error_valid was not observed in the denied refill response window
+E       assert None is not None
+
+tests/test_case_templates.py:2932: AssertionError
+
+[teardown] passed

@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "fixtures": "conftest.py",
+  "duts": {
+    "DuplicatedTagArray": {
+      "testbench": "duplicatedtagarray",
+      "environment": "env/__init__.py",
+      "tests": [
+        "tests"
+      ],
+      "design_spec": "docs/spec/design/DuplicatedTagArray.md",
+      "verification_spec": "docs/spec/verification/DuplicatedTagArray.md"
+    }
+  }
+}

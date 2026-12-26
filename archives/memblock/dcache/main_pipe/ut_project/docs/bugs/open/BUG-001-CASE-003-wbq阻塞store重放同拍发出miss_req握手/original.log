@@ -1,0 +1,61 @@
+run: results/20261225T134749Z-f970e336
+nodeid: tests/test_basic_api.py::test_store_miss_wbq_block_replay_then_retry
+seed: 37646
+status: FAIL
+
+[setup] passed
+
+[call] failed
+env = <env.runtime.MainPipeEnv object at 0x755b3f7b7980>
+
+    @pytest.mark.api
+    @pytest.mark.scenario("S-FP-004-STORE-REPLAY")
+    async def test_store_miss_wbq_block_replay_then_retry(env):
+        set_index, tag, req_id = 21, 0x555, 22
+        vaddr = _vaddr_for(set_index)
+        addr = _addr_for(set_index, tag)
+        byte_mask = 1 << 1  # single byte: partial-bank merge on the retry
+        new_line = _line_from_bytes([(index * 19 + 3) & 0xFF for index in range(64)])
+        env.set_control("wbq_block_miss_req", 1)
+        await _start(env)
+    
+        first = await env.send_store(
+            addr=addr, vaddr=vaddr, data=new_line, mask=byte_mask, id=req_id
+        )
+        assert first.accepted is True
+        snapshots = await _advance_to_completion(env, first)
+        replay = next(
+            item for item in first.responses if item.kind == "store_replay_resp"
+        )
+        assert replay.id == req_id
+        assert replay.snapshot["io_store_replay_resp_valid"] == 1
+        assert not any(item.kind == "store_hit_resp" for item in first.responses)
+        # The replay outcome itself is observed and compared; sample before the
+        # forbidden-side-effect checks so a DUT side-effect bug does not hide the
+        # reached replay cause.
+        env.sample_coverage(
+            "store",
+            {
+                "outcome": "replay",
+                "mask_form": _store_mask_form(byte_mask),
+                "hit_coh": None,
+                "miss_reason": None,
+                "full_overwrite": None,
+                "replay_cause": "wbq_block",
+                "readline": None,
+            },
+        )
+        for snap in snapshots:
+            assert snap.get("io_store_hit_resp_valid", 0) == 0
+>           assert not (
+                snap.get("io_miss_req_valid", 0) and snap.get("io_miss_req_ready", 0)
+            )
+E           AssertionError: assert not (1 and 1)
+E            +  where 1 = <built-in method get of dict object at 0x755b3e33eb00>('io_miss_req_valid', 0)
+E            +    where <built-in method get of dict object at 0x755b3e33eb00> = {'clock': 0, 'io_access_flag_write_bits_flag': 1, 'io_access_flag_write_bits_idx': 241, 'io_access_flag_write_bits_way_en': 6, ...}.get
+E            +  and   1 = <built-in method get of dict object at 0x755b3e33eb00>('io_miss_req_ready', 0)
+E            +    where <built-in method get of dict object at 0x755b3e33eb00> = {'clock': 0, 'io_access_flag_write_bits_flag': 1, 'io_access_flag_write_bits_idx': 241, 'io_access_flag_write_bits_way_en': 6, ...}.get
+
+tests/test_basic_api.py:689: AssertionError
+
+[teardown] passed

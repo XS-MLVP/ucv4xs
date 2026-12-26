@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "fixtures": "conftest.py",
+  "duts": {
+    "ICacheCtrlBuffer": {
+      "testbench": "icachectrlbuffer",
+      "environment": "env/__init__.py",
+      "tests": [
+        "tests"
+      ],
+      "design_spec": "docs/spec/design/ICacheCtrlBuffer.md",
+      "verification_spec": "docs/spec/verification/ICacheCtrlBuffer.md"
+    }
+  }
+}

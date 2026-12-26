@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "fixtures": "conftest.py",
+  "duts": {
+    "DCacheEccCorrect": {
+      "testbench": "dcacheecccorrect",
+      "environment": "env/__init__.py",
+      "tests": [
+        "tests"
+      ],
+      "design_spec": "docs/spec/design/DCacheEccCorrect.md",
+      "verification_spec": "docs/spec/verification/DCacheEccCorrect.md"
+    }
+  }
+}

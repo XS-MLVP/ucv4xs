@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "fixtures": "conftest.py",
+  "duts": {
+    "MainPipe": {
+      "testbench": "mainpipe",
+      "environment": "env/__init__.py",
+      "tests": [
+        "tests"
+      ],
+      "design_spec": "docs/spec/design/MainPipe.md",
+      "verification_spec": "docs/spec/verification/MainPipe.md"
+    }
+  }
+}

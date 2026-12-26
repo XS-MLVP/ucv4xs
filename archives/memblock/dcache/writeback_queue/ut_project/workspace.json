@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "fixtures": "conftest.py",
+  "duts": {
+    "WritebackQueue": {
+      "testbench": "writebackqueue",
+      "environment": "env/__init__.py",
+      "tests": [
+        "tests"
+      ],
+      "design_spec": "docs/spec/design/WritebackQueue.md",
+      "verification_spec": "docs/spec/verification/WritebackQueue.md"
+    }
+  }
+}

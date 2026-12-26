@@ -1,0 +1,138 @@
+run: results/20261226T070518Z-18f93d52
+nodeid: tests/test_scenarios_batch3.py::test_special_exc_item
+seed: 328285
+status: FAIL
+
+[setup] passed
+
+[call] failed
+rive_single_store_setup(
+            d, slot=2, rob=2, vaddr=0x1040, paddr=0x2040, data=0xCAFEBABE,
+            size=2, nc=1, mem_back=1, rob_head=0, extra=BLOCK_ALL,
+        )
+        # Complete the ordinary predecessor so the exception item reaches head.
+        deq1 = None
+        for _ in range(20):
+            s = await d.cycle(dict(READY_BOTH, **rob_head_updates(0)))
+            if read_ptr(s, "sqDeqPtr") == 1:
+                deq1 = s
+                break
+        assert deq1 is not None
+        obs = compare_write_events(
+            d, "M-EXC-NO-WRITE",
+            [logical_store_fields(ord_store["vaddr"], ord_store["paddr"],
+                                  ord_store["data"], ord_store["size"])],
+        )
+        assert len(obs) == 1
+        assert all(e["addr"] != 0x2004 for e in obs)
+    
+        # Advance ROB head across the exception item under writeBack backpressure.
+        window = []
+        for cyc in range(24):
+            head = 1 if cyc < 12 else 2
+            s = await d.cycle(dict(READY_BOTH, **rob_head_updates(head), **{
+                "writeBack.ready": 0,
+            }))
+            window.append(s)
+        no_write_sample = window[-1]
+        assert d.uncache_req_fires() == [] and d.dcache_req_fires() == []
+        assert len(d.write_fires()) == 1
+        d.compare("M-EXC-NO-WRITE", no_write_sample, {
+            "writeToSbuffer.port0.req.valid": (1, 0),
+            "writeToSbuffer.port1.req.valid": (1, 0),
+            "toUncacheBuffer.req.valid": (1, 0),
+            "toDCache.req.valid": (1, 0),
+            "sbufferCtrl.req.flush": (1, 0),
+            "toRob.mmioBusy": (1, 0),
+            "status.sqEmpty": (1, 0),
+            **ptr_records("sqDeqPtr", 1),
+        })
+        # Expect one exported exception report. Vector metadata is not exported
+        # by the input source, so only the derivable fields are asserted.
+        report_sample = None
+        for s in window:
+            if s.value("writeBack.valid") == 1 or s.value("exceptionInfo.valid") == 1:
+                report_sample = s
+                break
+        if report_sample is None:
+            report_sample = window[-1]
+>       d.compare("M-EXC-REPORT", report_sample, {
+            "writeBack.valid": (1, 1),
+            "exceptionInfo.valid": (1, 1),
+            "writeBack.bits.robIdx.value": (8, 1),
+            "exceptionInfo.bits.robIdx.value": (8, 1),
+            "exceptionInfo.bits.vaddr": (64, exc_vaddr),
+            "exceptionInfo.bits.isHyper": (1, 1),
+            "writeBack.bits.debugInfo.isMMIO": (1, 0),
+            "writeBack.bits.debugInfo.isNCIO": (1, 0),
+        })
+
+tests/test_scenarios_batch3.py:1165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+env/sq_support.py:229: in compare
+    return self.env.compare_field_records(matrix_id, sample, expected_records)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+env/__init__.py:1289: in compare_field_records
+    self.compare(matrix_id, expected=expected, actual=actual)
+env/__init__.py:1269: in compare
+    self.ut_check(matrix_id, expected=expected, actual=actual)
+/home/piyan/UCAgent-data-api/ucagent/applications/ToffeeUT/src/toffee_ut/pytest_plugin.py:30: in compare
+    Scoreboard(cell).check(expected=expected, actual=actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <toffee.scoreboard.Scoreboard object at 0x75476839b3e0>
+
+    def check(
+        self,
+        *,
+        expected: ExpectedT,
+        actual: ActualT,
+        context: CheckContext | None = None,
+    ) -> None:
+        """Compare one pair and raise a contextual pytest-native failure."""
+    
+        if context is None:
+            context = CheckContext(self.name, self._mode)
+        self._checked += 1
+        try:
+            self.compare(expected, actual)
+        except ScoreboardMismatch as error:
+            self._failed += 1
+            record_check(self.name, False, str(error))
+            raise
+        except AssertionError as cause:
+            self._failed += 1
+            differences = (
+                cause.differences
+                if isinstance(cause, _ComparisonFailure)
+                else structural_differences(
+                    expected, actual, limit=self.max_differences
+                )
+            )
+            error = ScoreboardMismatch(
+                name=self.name,
+                expected=expected,
+                actual=actual,
+                context=context,
+                differences=differences,
+                status=self.status,
+            )
+            if self._first_failure is None:
+                self._first_failure = error
+            record_check(self.name, False, str(error))
+>           raise error from cause
+E           toffee.scoreboard.ScoreboardMismatch: M-EXC-REPORT mismatch
+E             mode: DIRECT
+E             expected: (('writeBack.valid', 1, 1), ('exceptionInfo.valid', 1, 1), ('writeBack.bits.robIdx.value', 8, 1), ('exceptionInfo.bits.robIdx.value', 8, 1), ('exceptionInfo.bits.vaddr', 64, 4100), ('exceptionInfo.bits.isHyper', 1, 1), ('writeBack.bits.debugInfo.isMMIO', 1, 0), ('writeBack.bits.debugInfo.isNCIO', 1, 0))
+E             actual:   (('writeBack.valid', 1, 0), ('exceptionInfo.valid', 1, 0), ('writeBack.bits.robIdx.value', 8, 2), ('exceptionInfo.bits.robIdx.value', 8, 2), ('exceptionInfo.bits.vaddr', 64, 4100), ('exceptionInfo.bits.isHyper', 1, 1), ('writeBack.bits.debugInfo.isMMIO', 1, 0), ('writeBack.bits.debugInfo.isNCIO', 1, 0))
+E             differences:
+E               [0][2]: expected 1, actual 0
+E               [1][2]: expected 1, actual 0
+E               [2][2]: expected 1, actual 2
+E               [3][2]: expected 1, actual 2
+E             status: checked=1, passed=0, failed=1, pending=0, processing=0
+
+/home/piyan/UCAgent-data-api/.venv/lib/python3.12/site-packages/toffee/scoreboard.py:356: ScoreboardMismatch
+
+[teardown] passed
+

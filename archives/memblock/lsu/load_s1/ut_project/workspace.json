@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "fixtures": "conftest.py",
+  "duts": {
+    "LoadUnitS1": {
+      "testbench": "loadunits1",
+      "environment": "env/__init__.py",
+      "tests": [
+        "tests"
+      ],
+      "design_spec": "docs/spec/design/LoadUnitS1.md",
+      "verification_spec": "docs/spec/verification/LoadUnitS1.md"
+    }
+  }
+}

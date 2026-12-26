@@ -1,0 +1,8 @@
+# Local exploration files from the original UT sessions.
+/memblock/*/*/ut_project/*probe*
+/memblock/*/*/ut_project/_trace_*.json
+/memblock/*/*/ut_project/_api*.txt
+/memblock/*/*/ut_project/_scratch_test.txt
+/memblock/*/*/ut_project/debug_env.txt
+/memblock/*/*/ut_project/test_tmp.txt
+/memblock/*/*/ut_project/tmp_toffee_api*.txt

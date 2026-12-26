@@ -1,0 +1,121 @@
+run: results/20261226T014716Z-cea205eb
+nodeid: tests/test_scenario_templates.py::test_s_cross_16b_page_boundary_no_carry
+seed: 959320
+status: FAIL
+
+[setup] passed
+
+[call] failed
+ge tag 2 at 16B block 0 (vaddr
+        0x2000, 4B). Independent page-tag model expects no VA/PA match, mask=0 and
+        matchInvalid=0. Any matchInvalid=1 here is a real RTL long-carry failure
+        (static candidate S-PADDR-NEXT16-CARRY) and is retained as FAIL.
+        """
+        ctrl = make_ctrl(SqPtr(0, 0, 0))
+        boundary_store = make_store(
+            0,
+            vaddr=0x1FF1,
+            size=4,
+            byte_mask=0xFFFF,
+            data=data_bytes(0x74),
+            paddr_high=PADDR_HIGH,
+            cross_16_byte=1,
+        )
+        q = make_query(
+            0,
+            vaddr=0x2000,
+            size=2,
+            sq_idx=SqPtr(0, 0, 1),
+            s1_paddr=paddr_for(0x2000, OTHER_PADDR_HIGH),
+        )
+>       _, resp, exp = await run_single_query(
+            env,
+            q,
+            s0_ctrl=ctrl,
+            s1_bank={0: boundary_store},
+            source="S-CROSS-16B/page-boundary-no-carry",
+        )
+
+tests/test_scenario_templates.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scenario_templates.py:212: in run_single_query
+    response = await env.receive(handle, timeout_cycles=1)  # S2 edge: checked response
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+env/agent.py:554: in receive
+    await self.step()
+env/agent.py:502: in step
+    result = self.checker.observe(snapshot)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+checker.py:300: in observe
+    return self._observe_cycle(cycle, snapshot)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+checker.py:401: in _observe_cycle
+    self._compare_fields(lane, cycle, exp, resp)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <checker.ForwardChecker object at 0x7b65426ee660>, lane = 0, cycle = 2
+expected = ExpectedResponse(forward_mask=0, forward_data=(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), forward_invalid=0, mat...alid=0, data_invalid=SqPtr(first_flag=0, second_flag=0, value=0), valid=1, source='S-CROSS-16B/page-boundary-no-carry')
+actual = LaneResponse(lane=0, valid=1, forward_mask=0, forward_data=(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), forward_i...(first_flag=0, second_flag=0, value=0), data_invalid_valid=0, data_invalid=SqPtr(first_flag=0, second_flag=0, value=0))
+
+    def _compare_fields(
+        self,
+        lane: int,
+        cycle: int,
+        expected: ExpectedResponse,
+        actual: LaneResponse,
+    ) -> None:
+        if actual.valid != 1:
+            raise MissingResponseError(
+                "s2Resp.valid=0 when a response was due", lane=lane, cycle=cycle
+            )
+        exp_dict: dict[str, Any] = {
+            "forward_mask": expected.forward_mask,
+            "forward_invalid": expected.forward_invalid,
+            "match_invalid": expected.match_invalid,
+            "addr_invalid_valid": expected.addr_invalid_valid,
+            "data_invalid_valid": expected.data_invalid_valid,
+        }
+        act_dict: dict[str, Any] = {
+            "forward_mask": actual.forward_mask,
+            "forward_invalid": actual.forward_invalid,
+            "match_invalid": actual.match_invalid,
+            "addr_invalid_valid": actual.addr_invalid_valid,
+            "data_invalid_valid": actual.data_invalid_valid,
+        }
+        # The 16-bit forward_mask is compared in full. Data bytes are compared
+        # only where the independent expected mask marks the byte valid
+        # (C-BYTE-ROTATE/FWD-BYTE-ROTATE: invalid bytes are not correctness
+        # evidence and are not used to declare a mismatch).
+        for index in range(FORWARD_BYTES):
+            if (expected.forward_mask >> index) & 1:
+                exp_dict[f"forward_data[{index}]"] = expected.forward_data[index]
+                act_dict[f"forward_data[{index}]"] = actual.forward_data[index]
+        # Identity bits are compared only when the corresponding valid flag is
+        # asserted. If valid differs, the valid-key mismatch already fails.
+        if expected.addr_invalid_valid == 1 and actual.addr_invalid_valid == 1:
+            exp_dict["addr_invalid"] = expected.addr_invalid.as_tuple()
+            act_dict["addr_invalid"] = actual.addr_invalid.as_tuple()
+        if expected.data_invalid_valid == 1 and actual.data_invalid_valid == 1:
+            exp_dict["data_invalid"] = expected.data_invalid.as_tuple()
+            act_dict["data_invalid"] = actual.data_invalid.as_tuple()
+    
+        self._field_checks += len(exp_dict)
+        try:
+            self._scoreboard.check(expected=exp_dict, actual=act_dict)
+        except (ScoreboardMismatch, AssertionError) as error:
+>           raise FieldMismatchError(
+                "response field mismatch",
+                lane=lane,
+                cycle=cycle,
+                details={
+                    "expected_source": expected.source,
+                    "expected": exp_dict,
+                    "actual": act_dict,
+                    "scoreboard_error": str(error),
+                },
+            ) from error
+E           checker.FieldMismatchError: [FIELD_MISMATCH] lane=0 cycle=2 response field mismatch details={'expected_source': 'S-CROSS-16B/page-boundary-no-carry', 'expected': {'forward_mask': 0, 'forward_invalid': 0, 'match_invalid': 0, 'addr_invalid_valid': 0, 'data_invalid_valid': 0}, 'actual': {'forward_mask': 0, 'forward_invalid': 0, 'match_invalid': 1, 'addr_invalid_valid': 0, 'data_invalid_valid': 0}, 'scoreboard_error': "forward.response mismatch\n  mode: DIRECT\n  expected: {'forward_mask': 0, 'forward_invalid': 0, 'match_invalid': 0, 'addr_invalid_valid': 0, 'data_invalid_valid': 0}\n  actual:   {'forward_mask': 0, 'forward_invalid': 0, 'match_invalid': 1, 'addr_invalid_valid': 0, 'data_invalid_valid': 0}\n  differences:\n    match_invalid: expected 0, actual 1\n  status: checked=1, passed=0, failed=1, pending=0, processing=0"}
+
+checker.py:530: FieldMismatchError
+
+[teardown] passed

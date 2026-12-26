@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "fixtures": "conftest.py",
+  "duts": {
+    "BitMapFreeList_1": {
+      "testbench": "bitmapfreelist_1",
+      "environment": "env/__init__.py",
+      "tests": [
+        "tests"
+      ],
+      "design_spec": "docs/spec/design/BitMapFreeList_1.md",
+      "verification_spec": "docs/spec/verification/BitMapFreeList_1.md"
+    }
+  }
+}

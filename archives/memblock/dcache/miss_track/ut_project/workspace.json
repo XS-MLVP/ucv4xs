@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "fixtures": "conftest.py",
+  "duts": {
+    "MissTrack": {
+      "testbench": "misstrack",
+      "environment": "env/__init__.py",
+      "tests": [
+        "tests"
+      ],
+      "design_spec": "docs/spec/design/MissTrack.md",
+      "verification_spec": "docs/spec/verification/MissTrack.md"
+    }
+  }
+}

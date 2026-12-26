@@ -1,0 +1,154 @@
+run: results/20261226T071018Z-1800fa19
+nodeid: tests/test_scenario_templates.py::test_scenario_rsp_02_replay_resend_and_window
+seed: 431178
+status: FAIL
+
+[setup] passed
+
+[call] failed
+erify resend occurs within the finite
+        window, a second replay resets the window, no further requests appear after
+        hit_resp release and window exhaustion; record exact phase as still open.
+        """
+        await reset_clean(env)
+        model = SbufferModel()
+        p, v = 0x210, 0x310
+        await accept_enqueue(env, model, 0, enqueue_req(p, v, 1, 0x5, 0x00330011))
+        await env.pulse_flush(is_cmo=0, cycles=1)
+        first = await env.receive_dcache_req(timeout_seconds=2.0)
+        row = check_write(env, ut_check, "M-RSP-02-RESEND", first, model)
+        first_id = first.payload["id"]
+        await env.cycle({"dcache": {"req_ready": 0}})
+        await env.pulse_replay_resp(first_id & 0xF)
+        cycles = 0
+        valid_seen = False
+        last = None
+        for _ in range(40):
+            last = await env.cycle()
+            cycles += 1
+            if env.read_dcache_valid(last["outputs"]) == 1:
+                valid_seen = True
+                break
+        ut_check(
+            "M-RSP-02-RESEND",
+            expected={"within_bound": True},
+            actual={"within_bound": valid_seen and cycles <= 32},
+        )
+        assert valid_seen
+        await env.cycle({"dcache": {"req_ready": 1}})
+        resent = await env.receive_dcache_req(timeout_seconds=2.0)
+        expected_resend = model.expected_payload(row, first_id)
+        if (
+            valid_seen
+            and cycles <= 32
+            and resent.payload["id"] == first_id
+            and audit_payload_matches_model(resent.payload, expected_resend)
+        ):
+            sample_group("FC-RESP-02", {"replay_effect": "resend_same_payload"})
+        env.check_response(
+            resent, expected_resend, "M-RSP-02-RESEND"
+        )
+        resent_id = resent.payload["id"]
+        assert resent_id == first_id
+        await env.pulse_hit_resp(first_id & 0xF)
+        model.rows.remove(row)
+        for _ in range(4):
+            await env.cycle()
+    
+        await reset_clean(env)
+        model_c = SbufferModel()
+        p, v = 0x211, 0x311
+        await accept_enqueue(env, model_c, 0, enqueue_req(p, v, 2, 0x3, 0x00440022))
+        await env.pulse_flush(is_cmo=0, cycles=1)
+        first = await env.receive_dcache_req(timeout_seconds=2.0)
+        row = check_write(env, ut_check, "M-RSP-02-COUNT-RESET", first, model_c)
+        first_id = first.payload["id"]
+        await env.cycle({"dcache": {"req_ready": 0}})
+        await env.pulse_replay_resp(first_id & 0xF)
+        first_wait_valid = []
+        for _ in range(8):
+            rec = await env.cycle()
+            first_wait_valid.append(env.read_dcache_valid(rec["outputs"]))
+        ut_check(
+            "M-RSP-02-COUNT-RESET",
+            expected={"early_valid": [0] * 8},
+            actual={"early_valid": first_wait_valid},
+        )
+        await env.pulse_replay_resp(first_id & 0xF)
+        sample_group(
+            "FC-RESP-02",
+            {"replay_effect": "replay_resets_count"},
+            metadata={"second_replay_issued": True},
+        )
+        early_valid = []
+        for _ in range(12):
+            rec = await env.cycle()
+            early_valid.append(env.read_dcache_valid(rec["outputs"]))
+>       ut_check(
+            "M-RSP-02-COUNT-RESET",
+            expected={"early_resend_after_second": [0] * 12},
+            actual={"early_resend_after_second": early_valid},
+        )
+
+tests/test_scenario_templates.py:1304: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/piyan/UCAgent-data-api/ucagent/applications/ToffeeUT/src/toffee_ut/pytest_plugin.py:30: in compare
+    Scoreboard(cell).check(expected=expected, actual=actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <toffee.scoreboard.Scoreboard object at 0x7edaf995caa0>
+
+    def check(
+        self,
+        *,
+        expected: ExpectedT,
+        actual: ActualT,
+        context: CheckContext | None = None,
+    ) -> None:
+        """Compare one pair and raise a contextual pytest-native failure."""
+    
+        if context is None:
+            context = CheckContext(self.name, self._mode)
+        self._checked += 1
+        try:
+            self.compare(expected, actual)
+        except ScoreboardMismatch as error:
+            self._failed += 1
+            record_check(self.name, False, str(error))
+            raise
+        except AssertionError as cause:
+            self._failed += 1
+            differences = (
+                cause.differences
+                if isinstance(cause, _ComparisonFailure)
+                else structural_differences(
+                    expected, actual, limit=self.max_differences
+                )
+            )
+            error = ScoreboardMismatch(
+                name=self.name,
+                expected=expected,
+                actual=actual,
+                context=context,
+                differences=differences,
+                status=self.status,
+            )
+            if self._first_failure is None:
+                self._first_failure = error
+            record_check(self.name, False, str(error))
+>           raise error from cause
+E           toffee.scoreboard.ScoreboardMismatch: M-RSP-02-COUNT-RESET mismatch
+E             mode: DIRECT
+E             expected: {'early_resend_after_second': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+E             actual:   {'early_resend_after_second': [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1]}
+E             differences:
+E               early_resend_after_second[8]: expected 0, actual 1
+E               early_resend_after_second[9]: expected 0, actual 1
+E               early_resend_after_second[10]: expected 0, actual 1
+E               early_resend_after_second[11]: expected 0, actual 1
+E             status: checked=1, passed=0, failed=1, pending=0, processing=0
+
+/home/piyan/UCAgent-data-api/.venv/lib/python3.12/site-packages/toffee/scoreboard.py:356: ScoreboardMismatch
+
+[teardown] passed
+
