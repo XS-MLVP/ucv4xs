@@ -39,3 +39,16 @@ def pytest_addoption(parser):
         )
     except ValueError:
         pass
+
+
+@pytest.fixture
+def ut_check():
+    """Compare one planned matrix cell using Toffee Scoreboard."""
+    from toffee.scoreboard import Scoreboard
+
+    def compare(cell, *, expected, actual):
+        if not isinstance(cell, str) or not cell.strip():
+            raise ValueError("Call ut_check with a non-empty behavior_matrix id")
+        Scoreboard(cell).check(expected=expected, actual=actual)
+
+    return compare
