@@ -14,7 +14,7 @@
 - 验证合同与计划：[docs/spec/verification/mbist_pipe_frontend.md](../../docs/spec/verification/mbist_pipe_frontend.md)
 - 公开环境：[testbenches/mbist_pipe_frontend/env.py](env.py)
 - 用例与自检：[testbenches/mbist_pipe_frontend/tests](tests)
-- 实现职责：[testbenches/mbist_pipe_frontend/transactions.py](transactions.py)
+- 实现职责：[testbenches/mbist_pipe_frontend/transactions.py](transactions.py) · [testbenches/mbist_pipe_frontend/model.py](model.py) · [testbenches/mbist_pipe_frontend/checker.py](checker.py) · [testbenches/mbist_pipe_frontend/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作

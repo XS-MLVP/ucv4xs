@@ -15,16 +15,16 @@
       ],
       "smoke": "testbenches/mbist_pipe_frontend/tests/test_mbist_pipe_frontend_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "MbistPipeFrontend",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.frontend.inner_mbistPl",
         "direct_parents": [
           {
             "parent": "Frontend",
             "instance": "inner_mbistPl",
-            "line": 14851
+            "line": 9719
           }
         ],
         "declaration": {
