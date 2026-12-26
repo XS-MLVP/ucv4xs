@@ -239,16 +239,16 @@
       ],
       "smoke": "testbenches/imsic/tests/test_imsic_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "IMSIC",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_intRegion.intExuBlock.exuALU0_AluCsrFenceLink.csr.imsic.imsic",
         "direct_parents": [
           {
             "parent": "IMSIC_WRAP",
             "instance": "imsic",
-            "line": 27
+            "line": 28
           }
         ],
         "declaration": {
