@@ -59,12 +59,16 @@ async def test_all_storage_bits_toggle_in_every_way(tlbfa_env):
             s1_perm_x=0,
             s2_perm_a=0,
             s2_perm_x=0,
+            s2_perm_d=0,
+            s2_perm_w=0,
+            s2_perm_r=0,
             s1_perm_a=0,
+            s1_perm_d=0,
             s1_perm_u=0,
             s1_v=0,
         )
         for way in range(48):
-            await env.refill(ones, way, f"ones way {way}")
+            await env.refill(ones, way, f"ones way {way}", prefetched=True)
         # Reset clears validity but deliberately leaves the payload registers
         # intact; this is the 1->0 edge for the valid bits.
         await env.reset("with_valid_entries")

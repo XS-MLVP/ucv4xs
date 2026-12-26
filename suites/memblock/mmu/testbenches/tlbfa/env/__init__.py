@@ -5,7 +5,9 @@ from dataclasses import dataclass
 
 from toffee import RisingEdge
 
+from suites.memblock.mmu.testbenches.tlbfa.checker import check_rejected_fault
 from suites.memblock.mmu.testbenches.tlbfa.coverage import TlbfaCoverage
+from suites.memblock.mmu.testbenches.tlbfa.transactions import FaultRefresh
 from suites.memblock.mmu.testbenches.tlbfa.model import ALL_STAGE
 from suites.memblock.mmu.testbenches.tlbfa.model import MASK
 from suites.memblock.mmu.testbenches.tlbfa.model import NO_S2
@@ -26,8 +28,8 @@ CONTEXT_NAME = {
     ONLY_S2: "stage2_only",
     ALL_STAGE: "two_stage",
 }
-PERM_KEYS = ("pf", "af", "v", "a", "u", "x", "w", "r")
-G_PERM_KEYS = ("pf", "af", "a", "x")
+PERM_KEYS = ("pf", "af", "v", "d", "a", "u", "x", "w", "r")
+G_PERM_KEYS = ("pf", "af", "d", "a", "x", "w", "r")
 
 
 @dataclass
@@ -74,11 +76,15 @@ class TlbfaEnv:
             satp_asid=d.io_csr_satp_asid,
             vsatp_asid=d.io_csr_vsatp_asid,
             hgatp_vmid=d.io_csr_hgatp_vmid,
-            virt=d.io_csr_priv_virt,
+            virt=d.io_csr_priv_fenceVirt,
             bme=d.io_csr_mbmc_BME,
             cmode=d.io_csr_mbmc_CMODE,
         )
         self.req_valid = d.io_r_req_0_valid
+        self._refresh = d.io_csr_pfRefresh_enable
+        self._redirect = d.io_pfClear
+        self._prefetch = d.io_w_bits_data_fromHwPrefetch
+        self._multi_hit = d.io_multiHit
         self.req_vpn = d.io_r_req_0_bits_vpn
         self.req_s2xlate = d.io_r_req_0_bits_s2xlate
         self.resp = dict(
@@ -98,6 +104,7 @@ class TlbfaEnv:
         self._w_pins = {
             "s2xlate": d.io_w_bits_data_s2xlate,
             "s1_tag": d.io_w_bits_data_s1_entry_tag,
+            "s1_perm_d": d.io_w_bits_data_s1_entry_perm_d,
             "s1_asid": d.io_w_bits_data_s1_entry_asid,
             "s1_vmid": d.io_w_bits_data_s1_entry_vmid,
             "s1_n": d.io_w_bits_data_s1_entry_n,
@@ -119,6 +126,9 @@ class TlbfaEnv:
             "s2_pbmt": d.io_w_bits_data_s2_entry_pbmt,
             "s2_ppn": d.io_w_bits_data_s2_entry_ppn,
             "s2_perm_a": d.io_w_bits_data_s2_entry_perm_a,
+            "s2_perm_d": d.io_w_bits_data_s2_entry_perm_d,
+            "s2_perm_w": d.io_w_bits_data_s2_entry_perm_w,
+            "s2_perm_r": d.io_w_bits_data_s2_entry_perm_r,
             "s2_perm_x": d.io_w_bits_data_s2_entry_perm_x,
             "s2_level": d.io_w_bits_data_s2_entry_level,
             "s2_gpf": d.io_w_bits_data_s2_gpf,
@@ -168,7 +178,6 @@ class TlbfaEnv:
                 raise KeyError(key)
             setattr(self.model.context, key, value)
         self._drive_context(self.model.context)
-        self.dut.RefreshComb()
 
     def drive_raw_csr(self, **values: int) -> None:
         """Drive CSR input ports without changing the semantic model.
@@ -178,7 +187,6 @@ class TlbfaEnv:
         """
         for key, value in values.items():
             self._write(self.csr[key], value)
-        self.dut.RefreshComb()
 
     def _drive_req(self, valid: int, vpn: int = 0, s2xlate: int = 0) -> None:
         self._write(self.req_valid, valid)
@@ -219,7 +227,7 @@ class TlbfaEnv:
         self._write(pins["s1_vmid"], data.s1_vmid & MASK["vmid"])
         self._write(pins["s1_n"], data.s1_n)
         self._write(pins["s1_pbmt"], data.s1_pbmt)
-        for key in ("s1_perm_a", "s1_perm_g", "s1_perm_u", "s1_perm_x", "s1_perm_w", "s1_perm_r"):
+        for key in ("s1_perm_d", "s1_perm_a", "s1_perm_g", "s1_perm_u", "s1_perm_x", "s1_perm_w", "s1_perm_r"):
             self._write(pins[key], getattr(data, key))
         self._write(pins["s1_level"], data.s1_level)
         self._write(pins["s1_v"], data.s1_v)
@@ -235,8 +243,8 @@ class TlbfaEnv:
         self._write(pins["s2_n"], data.s2_n)
         self._write(pins["s2_pbmt"], data.s2_pbmt)
         self._write(pins["s2_ppn"], data.s2_ppn & ((1 << 38) - 1))
-        self._write(pins["s2_perm_a"], data.s2_perm_a)
-        self._write(pins["s2_perm_x"], data.s2_perm_x)
+        for key in ("s2_perm_d", "s2_perm_a", "s2_perm_x", "s2_perm_w", "s2_perm_r"):
+            self._write(pins[key], getattr(data, key))
         self._write(pins["s2_level"], data.s2_level)
         self._write(pins["s2_gpf"], data.s2_gpf)
         self._write(pins["s2_gaf"], data.s2_gaf)
@@ -399,6 +407,9 @@ class TlbfaEnv:
 
     # ------------------------------------------------------------------ operations
     async def reset(self, context: str = "empty") -> None:
+        self._refresh.Set(0)
+        self._redirect.Set(0)
+        self._prefetch.Set(0)
         self._drive_req(0)
         self._drive_sfence(0)
         self._drive_refill(None)
@@ -416,14 +427,16 @@ class TlbfaEnv:
         if self.coverage is not None:
             self.coverage.sample_reset(context)
 
-    async def refill(self, data: Refill, way: int, note: str = "") -> AccessSnap:
+    async def refill(self, data: Refill, way: int, note: str = "", *, prefetched: bool = False) -> AccessSnap:
         expected_access = way
+        self._prefetch.Set(int(prefetched))
         self._drive_refill(data, way)
         await self.edge()
+        self._prefetch.Set(0)
         access = self.read_access()
         assert access.valid == 1, f"{note}: refill must report touch valid"
         assert access.bits == expected_access, f"{note}: refill touch {access.bits} != {way}"
-        self.model.refill(way, data)
+        self.model.refill(way, data, prefetched=prefetched)
         if self.coverage is not None:
             entry = self.model.entries[way]
             assert entry is not None
@@ -437,14 +450,26 @@ class TlbfaEnv:
         assert self.read(self.access_valid) == 0, f"{note}: refill touch must last one cycle"
         return access
 
+    async def refresh_faults(self, request: FaultRefresh) -> None:
+        self._refresh.Set(int(request.enabled))
+        self._redirect.Set(int(request.redirect))
+        await self.edge()
+        if request.enabled and request.redirect:
+            self.model.clear_faults()
+        self._refresh.Set(0)
+        self._redirect.Set(0)
+
     async def lookup(self, vpn: int, s2xlate: int, note: str = "") -> RespSnap:
         expected = self.model.lookup(vpn, s2xlate)
         self._drive_req(1, vpn, s2xlate)
         self._req_outstanding = 1
         await self.edge()
         snap = self.read_response()
-        self.check_response(snap, expected, note)
-        self._sample_lookup(vpn, s2xlate, expected)
+        if self.model.reject_prefetched_fault(expected.way):
+            check_rejected_fault(snap.hit, snap.access_valid, self.read(self._multi_hit))
+        else:
+            self.check_response(snap, expected, note)
+            self._sample_lookup(vpn, s2xlate, expected)
         self._drive_req(0)
         await self.edge()
         assert self._req_outstanding == 1

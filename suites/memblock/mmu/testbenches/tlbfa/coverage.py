@@ -278,6 +278,11 @@ class TlbfaCoverage:
         self.timing = TIMING_DEFINITION.instantiate("tlbfa.timing")
         self.touch = TOUCH_DEFINITION.instantiate("tlbfa.touch")
         self.reset = RESET_DEFINITION.instantiate("tlbfa.reset")
+        point = CoverPointDef("case", {f"case_{code}": Bin.values(code) for code in range(16)})
+        self.refresh = CoverGroupDef("tlbfa.checked_refresh", (point,)).instantiate("tlbfa.refresh")
+
+    def sample_refresh(self, stage: int, enabled: bool, redirect: bool) -> None:
+        self.refresh.sample({"case": stage * 4 + 2 * int(enabled) + int(redirect)})
 
     def sample_lookup(
         self,

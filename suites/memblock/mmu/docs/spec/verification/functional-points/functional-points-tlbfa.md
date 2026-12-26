@@ -8,6 +8,33 @@ TLBFA 是 L1 TLB 的条目存储叶子：保存翻译结果，按 VPN 与地址�
 返回物理页号与权限元数据，并接受 PTW 回填和 sfence 失效。下面的功能点用微架构行为
 表述，而不是把端口信号逐条列成“某个 bit 等于 0/1”。
 
+## 当前基线增量（2026-12-26 UTC）
+
+负责人：吴天择，`M-6bdb43c82992`。`public-9b0eeb0a5` / DefaultConfig，依据
+`cache/mmu/TLBStorage.scala:47` 的故障筛选、`:75` 的预取拒收和 `:263` 的清除优先级。
+原有上下文 `virt` 在本切点只表示 `fenceVirt`，不是当前访存虚拟化状态。上下文立即写入，
+由 Execution 推进后在事务边界采样，不直接刷新受管 XClock。该实例没有独立的响应 valid 输出，
+测试依据读请求节拍对齐响应，不能据此证明内部 valid 信号。
+
+- TLBFA-PF-01：`test_refresh_gate_and_fault_type` 比较四种翻译阶段 × 刷新使能 × 重定向。
+  只在两信号同时有效时清除相关阶段页故障；对照访问故障和正常项保持，核对后采样 16 个 bin。
+- TLBFA-PF-02：`test_demand_rejects_and_removes_prefetched_fault` 预取故障被普通请求拒收，
+  首次响应不得报命中、touch 或多命中。由于数据选择在拒收前发生，此拍不以载荷清零为条件；
+  第二次请求执行原有普通 miss 的完整零值检查。正常预取回填必须命中。自检逐个反转三个判据。
+- `test_dirty_and_guest_permissions_are_independent` 用四组不同组合逐位检查 S1.D 和 G.D/W/R，
+  期望来自回填事务，纠正旧环境未接引脚而模型固定为零的漏检。
+- 不把预取故障是否已在回填时被丢弃、并发清除与同 way 覆写优先级或多命中恢复计为已证。
+  下阶段需补这些冲突场景并跟进 `TLBFA-LEVEL3-FAKE-PTE-UNREACHABLE`。
+
+首次旧 `virt` 端口造成 31 ERROR；完成适配及补测后，UCAgent 调用
+`ucv build mmu --dut tlbfa --rtl-source release --require-unified-baseline` 构建、原生冒烟通过。
+`ucv run mmu --dut tlbfa --seed 1 --workers 1 --require-unified-baseline`，
+`run-20261226T012301589288Z`：34 个 DUT 用例（含 4 个翻转压力、1 个行为刻画）、
+1 个专用和 12 个共享自检通过。Toffee 9 组功能覆盖 100%，`TLBFA.sv` 行 2798/2798、
+分支 154/156（第 8997、14238 行各缺一侧）、翻转 17948/18152。
+`ucv report` 为 `run_status=PASS`，MMU 八个开放问题仍使 `hardware_verdict=INCOMPLETE`，
+UCAgent 严格检查未通过，行为刻画不替代缺陷定性。
+
 ## 1. 复位与可见性
 
 | ID | 功能点（人类可读） | 关键行为 |

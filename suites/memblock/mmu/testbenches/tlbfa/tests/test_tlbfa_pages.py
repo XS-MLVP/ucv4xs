@@ -227,6 +227,22 @@ async def test_payload_metadata_is_returned_from_selected_entry(tlbfa_env):
         assert snap.g_perm["a"] == 0 and snap.g_perm["x"] == 0
 
 
+async def test_dirty_and_guest_permissions_are_independent(tlbfa_env):
+    env = tlbfa_env
+    async with execution(env):
+        await env.reset()
+        for way, flags in enumerate(((1, 0, 0, 1), (0, 1, 1, 1), (1, 1, 0, 0), (0, 0, 0, 0))):
+            dirty, guest_dirty, guest_write, guest_read = flags
+            tag = 0x1200 + way
+            data = make_refill(ALL_STAGE, 0, tag, 0x345, s1_perm_d=dirty,
+                               s2_perm_d=guest_dirty, s2_perm_w=guest_write, s2_perm_r=guest_read,
+                               s2_perm_x=1)
+            await env.refill(data, way)
+            snap = await env.lookup(lookup_vpn(ALL_STAGE, tag), ALL_STAGE)
+            assert snap.hit
+            assert (snap.perm["d"], snap.g_perm["d"], snap.g_perm["w"], snap.g_perm["r"]) == flags
+
+
 # TLBFA-HIT-01: characterize the implemented all-stage level merge for a fake
 # stage-1 PTE with a stage-2 exception. The generated condition order makes the
 # documented "force level 3" arm unreachable; the observed result is s1_level.

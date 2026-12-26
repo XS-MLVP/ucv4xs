@@ -96,6 +96,13 @@ class StoredEntry:
     ppn_low: tuple[int, ...]
     g_perm: dict[str, int]
     vmid: int
+    prefetched: bool = False
+
+    @property
+    def has_page_fault(self) -> bool:
+        stage_one = self.s2xlate != ONLY_S2 and self.perm["pf"]
+        stage_two = self.s2xlate in (ONLY_S2, ALL_STAGE) and self.g_perm["pf"]
+        return bool(stage_one or stage_two)
 
 
 def _inner_level(data: Refill) -> int:
@@ -175,7 +182,7 @@ def make_stored(data: Refill) -> StoredEntry:
         pf=data.s1_pf,
         af=data.s1_af,
         v=data.s1_v,
-        d=0,
+        d=data.s1_perm_d,
         a=data.s1_perm_a,
         g=data.s1_perm_g,
         u=data.s1_perm_u,
@@ -187,13 +194,13 @@ def make_stored(data: Refill) -> StoredEntry:
         pf=data.s2_gpf,
         af=data.s2_gaf,
         v=0,
-        d=0,
+        d=data.s2_perm_d,
         a=data.s2_perm_a,
         g=0,
         u=0,
         x=data.s2_perm_x,
-        w=0,
-        r=0,
+        w=data.s2_perm_w,
+        r=data.s2_perm_r,
     )
     return StoredEntry(
         s2xlate=data.s2xlate,
@@ -253,13 +260,28 @@ class TlbfaModel:
                 raise KeyError(key)
             setattr(self.context, key, value)
 
-    def refill(self, way: int, data: Refill, sfence: bool = False) -> None:
+    def refill(self, way: int, data: Refill, sfence: bool = False, *, prefetched: bool = False) -> None:
         if 0 <= way < WAYS:
             self.entries[way] = make_stored(data)
+            self.entries[way].prefetched = prefetched
             # The generated validity update gives an active sfence priority
             # over the refill write of the same cycle.
             if not sfence:
                 self.valid[way] = 1
+
+    def clear_faults(self) -> None:
+        for way, entry in enumerate(self.entries):
+            if entry is not None and entry.has_page_fault:
+                self.valid[way] = 0
+
+    def reject_prefetched_fault(self, way: int | None) -> bool:
+        if way is None:
+            return False
+        entry = self.entries[way]
+        if entry is not None and entry.prefetched and entry.has_page_fault:
+            self.valid[way] = 0
+            return True
+        return False
 
     # ------------------------------------------------------------------ match
     def _tag_level_hit(self, entry: StoredEntry, vpn: int) -> bool:

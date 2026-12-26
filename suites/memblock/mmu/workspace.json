@@ -26,7 +26,7 @@
       ],
       "testbench": "tlbfa",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "TLBFA",
         "verification_state": "existing-unrevalidated",
         "availability": "present",
@@ -35,7 +35,7 @@
           {
             "parent": "TlbStorageWrapper",
             "instance": "page_itlb_storage_fa",
-            "line": 314
+            "line": 318
           }
         ],
         "declaration": {
@@ -43,7 +43,8 @@
           "line": 26
         }
       },
-      "module_id": "M-6bdb43c82992"
+      "module_id": "M-6bdb43c82992",
+      "smoke": "testbenches/tlbfa/tests/test_tlbfa_basic.py::test_reset_makes_storage_empty_and_idle"
     },
     "wrapper": {
       "design_spec": [
