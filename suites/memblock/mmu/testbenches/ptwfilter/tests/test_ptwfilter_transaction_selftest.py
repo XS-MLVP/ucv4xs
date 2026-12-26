@@ -3,30 +3,28 @@ from __future__ import annotations
 
 import pytest
 
-from suites.memblock.mmu.testbenches.shared.tests.transaction_helpers import (
-    READY_CASES, Signal, _dut, _install_ready_cycle,
-)
+from suites.memblock.mmu.testbenches.shared.tests.transaction_helpers import Signal, _dut
 from suites.memblock.mmu.testbenches.ptwfilter.env.ptw import FilterEnv
 from suites.memblock.mmu.testbenches.ptwfilter.transactions import Req
 
 pytestmark = pytest.mark.selftest
 
 
-async def test_offer_acceptance_is_the_same_cycle_fire():
-    """Acceptance follows the pre-edge ready, including both transitions."""
-    for env_type, attrs, signal_name in (
-            (FilterEnv, ("req_valid", "req_vpn", "req_s2", "req_getgpa"),
-             "req_valid"),):
-        for before, after in READY_CASES:
-            env = env_type.__new__(env_type)
-            for name in attrs:
-                setattr(env, name, Signal())
-            env.req_ready = Signal(before)
-            env.dut = _dut()
-            fires: list[bool] = []
-            _install_ready_cycle(env, getattr(env, signal_name), before, after, fires)
-            reported = await env.offer_request(Req(0x20000))
-            assert reported is fires[0], (env_type.__name__, before, after)
+async def test_offer_is_a_single_valid_pulse_not_an_allocation_ack():
+    env = FilterEnv.__new__(FilterEnv)
+    env.req_valid = Signal()
+    env.req_vpn = Signal()
+    env.req_s2 = Signal()
+    env.req_getgpa = Signal()
+    samples = []
+
+    async def edge():
+        samples.append((env.req_valid.value, env.req_vpn.value, env.req_s2.value, env.req_getgpa.value))
+
+    env.edge = edge
+    assert await env.offer_request(Req(0x20000, 3, 1)) is None
+    assert samples == [(1, 0x20000, 3, 1)]
+    assert env.req_valid.value == 0
 
 
 def test_structural_ptw_response_is_a_named_channel_operation():

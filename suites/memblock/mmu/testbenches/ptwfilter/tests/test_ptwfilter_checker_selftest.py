@@ -1,7 +1,7 @@
 """Legal and corrupt response controls for the extracted FIL-02/FIL-05 checker."""
 import pytest
 
-from suites.memblock.mmu.testbenches.ptwfilter.checker import check_single_response
+from suites.memblock.mmu.testbenches.ptwfilter.checker import check_returned_fields, check_single_response
 from suites.memblock.mmu.testbenches.ptwfilter.model import s1_values, staged_values
 from suites.memblock.mmu.testbenches.ptwfilter.transactions import Req
 
@@ -20,3 +20,12 @@ def test_single_completion_rejects_bad_identity_or_payload():
         check_single_response(clean, 0x10000, 0x12345)
         with pytest.raises(AssertionError):
             check_single_response(clean | {field: bad}, 0x10000, 0x12345)
+
+
+def test_returned_fields_reject_input_echo_and_sector_corruption():
+    offered = {"s1_entry_ppn": 0x123, "s2_entry_perm_d": 1, "s1_pteidx_7": 1}
+    actual = dict(prefetch=0, s1_entry_ppn=0x123, s2_entry_perm_d=1, pteidx=[0] * 7 + [1])
+    check_returned_fields(actual, offered)
+    for name, value in (("s1_entry_ppn", 0), ("s2_entry_perm_d", 0), ("pteidx", [0] * 8), ("prefetch", 1)):
+        with pytest.raises(AssertionError, match=name):
+            check_returned_fields(actual | {name: value}, offered)

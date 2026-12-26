@@ -1,20 +1,22 @@
 """Standalone ptwfilter environment and port adaptation."""
 from __future__ import annotations
 
-from toffee import RisingEdge
+from toffee import CombStable, RisingEdge
 
 from suites.memblock.mmu.testbenches.shared.env.execution import sweep_inputs
 from suites.memblock.mmu.testbenches.ptwfilter.transactions import Req
+from suites.memblock.mmu.testbenches.ptwfilter.checker import check_returned_fields
 
 
 S1_KEYS = ("entry_tag", "entry_asid", "entry_vmid", "entry_n", "entry_pbmt",
            "entry_perm_a", "entry_perm_g", "entry_perm_u", "entry_perm_x",
            "entry_perm_w", "entry_perm_r", "entry_level", "entry_v", "entry_ppn",
-           "addr_low")
+           "addr_low", "entry_perm_d", "pf", "af")
 
 
 S2_KEYS = ("entry_tag", "entry_vmid", "entry_n", "entry_pbmt", "entry_ppn",
-           "entry_perm_a", "entry_perm_x", "entry_level", "gpf", "gaf")
+           "entry_perm_d", "entry_perm_a", "entry_perm_x", "entry_perm_w", "entry_perm_r",
+           "entry_level", "gpf", "gaf")
 
 
 def s1_pin(dut, key: str):
@@ -31,15 +33,15 @@ class FilterEnv:
         self.coverage = coverage
         self.tick = 0
         d = dut
-        self.req_ready = d.io_tlb_req_0_ready
         self.req_valid = d.io_tlb_req_0_valid
         self.req_vpn = d.io_tlb_req_0_bits_vpn
         self.req_s2 = d.io_tlb_req_0_bits_s2xlate
         self.req_getgpa = d.io_tlb_req_0_bits_getGpa
         self.resp_valid = d.io_tlb_resp_valid
         self.resp_s2 = d.io_tlb_resp_bits_data_s2xlate
-        self.resp_s1 = {key: s1_pin(d, key) for key in S1_KEYS}
-        self.resp_s2_bits = {key: s2_pin(d, key) for key in S2_KEYS}
+        self.resp_s1 = {key: getattr(d, f"io_tlb_resp_bits_data_s1_{key}") for key in S1_KEYS}
+        self.resp_s2_bits = {key: getattr(d, f"io_tlb_resp_bits_data_s2_{key}") for key in S2_KEYS}
+        self.resp_prefetch = d.io_tlb_resp_bits_data_fromHwPrefetch
         self.resp_getgpa = d.io_tlb_resp_bits_data_getGpa
         self.resp_valididx = [getattr(d, f"io_tlb_resp_bits_data_s1_valididx_{i}") for i in range(8)]
         self.resp_pteidx = [getattr(d, f"io_tlb_resp_bits_data_s1_pteidx_{i}") for i in range(8)]
@@ -65,7 +67,7 @@ class FilterEnv:
             vsatp_changed=d.io_csr_vsatp_changed,
             hgatp_vmid=d.io_csr_hgatp_vmid,
             hgatp_changed=d.io_csr_hgatp_changed,
-            virt_changed=d.io_csr_priv_virt_changed,
+            virt_changed=d.io_csr_priv_virtChanged,
         )
 
     async def edge(self) -> None:
@@ -74,11 +76,6 @@ class FilterEnv:
 
     def read(self, signal) -> int:
         return int(signal.value)
-
-    def _settle_comb(self) -> None:
-        refresh = getattr(getattr(self, "dut", None), "RefreshComb", None)
-        if refresh is not None:
-            refresh()
 
     async def reset(self) -> None:
         self.req_valid.Set(0)
@@ -92,7 +89,6 @@ class FilterEnv:
         await self.edge()
         self.dut.reset.Set(0)
         await self.edge()
-        assert self.read(self.req_ready) == 1
         assert self.read(self.resp_valid) == 0
         assert self.read(self.ptw_valid) == 0
 
@@ -100,45 +96,28 @@ class FilterEnv:
         self.csr["satp_asid"].Set(satp)
         self.csr["vsatp_asid"].Set(vsatp)
         self.csr["hgatp_vmid"].Set(vmid)
-        self.dut.RefreshComb()
-
-    def request_ready(self) -> int:
-        return self.read(self.req_ready)
 
     def ptw_request_valid(self) -> int:
         return self.read(self.ptw_valid)
-
-    def response_ready(self) -> int:
-        return self.read(self.ptw_resp_ready)
 
     def set_ptw_ready(self, value: int) -> None:
         if value not in (0, 1):
             raise ValueError("PTW ready must be 0 or 1")
         self.ptw_ready.Set(value)
-        self.dut.RefreshComb()
 
     async def accept_ptw(self) -> None:
         """Complete one PTW request handshake."""
+        assert self.ptw_request_valid(), "PTW issue missing at accept"
         self.ptw_ready.Set(1)
         await self.edge()
         self.ptw_ready.Set(0)
 
-    async def offer_request(self, req: Req, note: str = "") -> bool:
-        """Offer one request and report this cycle's real handshake fire.
-
-        Acceptance is the pre-edge ``valid && ready`` seen after the payload
-        is driven and combinational logic settles; a later ready level is not
-        evidence that this offer was accepted.
-        """
+    async def offer_request(self, req: Req) -> None:
+        """Present valid for one edge; allocation is only observable through later traffic."""
         self.req_valid.Set(1)
-        self.req_vpn.Set(req.vpn)
-        self.req_s2.Set(req.s2xlate)
-        self.req_getgpa.Set(req.get_gpa)
-        self._settle_comb()
-        fire = bool(self.read(self.req_valid) and self.read(self.req_ready))
+        self.stream_request(req.vpn, req.s2xlate, req.get_gpa)
         await self.edge()
         self.req_valid.Set(0)
-        return fire
 
     def begin_request_stream(self) -> None:
         self.req_valid.Set(1)
@@ -148,7 +127,6 @@ class FilterEnv:
         self.req_vpn.Set(vpn)
         self.req_s2.Set(s2)
         self.req_getgpa.Set(getgpa)
-        self.dut.RefreshComb()
 
     async def end_request_stream(self) -> None:
         self.req_valid.Set(0)
@@ -159,7 +137,6 @@ class FilterEnv:
             signal.Set(0)
         self.sfence.Set(0)
         self.ptw_resp_valid.Set(0)
-        self.dut.RefreshComb()
 
     async def pulse_csr_change(self, key: str, *, hold: int = 1,
                                settle: int = 3) -> None:
@@ -199,23 +176,19 @@ class FilterEnv:
         for key, value in fields.items():
             if value is not None:
                 self.ptw_resp_pins[key].Set(value)
-        self.dut.RefreshComb()
 
     def drive_ptw_response_valid(self, valid: int) -> None:
         if valid not in (0, 1):
             raise ValueError("PTW response valid must be 0 or 1")
         self.ptw_resp_valid.Set(valid)
-        self.dut.RefreshComb()
 
     def clear_ptw_response(self) -> None:
         """Release the PTW response valid level without touching its payload."""
         self.ptw_resp_valid.Set(0)
-        self.dut.RefreshComb()
 
     def structural_input_sweep(self, value: int) -> None:
         excluded = [self.dut.clock, self.dut.reset, self.req_valid]
         sweep_inputs(self.dut, value, excluded)
-        self.dut.RefreshComb()
 
     def _drive_ptw_resp(self, values: dict | None) -> None:
         for pin in self.ptw_resp_pins.values():
@@ -224,29 +197,20 @@ class FilterEnv:
             for key, value in values.items():
                 self.ptw_resp_pins[key].Set(value)
         self.ptw_resp_valid.Set(1 if values is not None else 0)
-        self.dut.RefreshComb()
 
     async def ptw_respond_same_cycle(self, values: dict, note: str = "") -> dict:
         """Drive a response in the current cycle and sample it on the edge."""
         self._drive_ptw_resp(values)
         await self.edge()
-        snap = self.read_resp()
         self._drive_ptw_resp(None)
+        await CombStable()
+        snap = self.read_resp()
+        if snap["valid"]:
+            check_returned_fields(snap, values)
         return snap
 
     async def send(self, req: Req, note: str = "") -> None:
-        """Send one request, asserting the same-cycle handshake actually fired."""
-        self.req_valid.Set(1)
-        self.req_vpn.Set(req.vpn)
-        self.req_s2.Set(req.s2xlate)
-        self.req_getgpa.Set(req.get_gpa)
-        self._settle_comb()
-        fire = bool(self.read(self.req_valid) and self.read(self.req_ready))
-        if not fire:
-            self.req_valid.Set(0)
-            raise RuntimeError(f"{note}: filter request port did not accept the offer")
-        await self.edge()
-        self.req_valid.Set(0)
+        await self.offer_request(req)
         await self.edge()
 
     async def wait_ptw_req(self, note: str = "", max_cycles: int = 8) -> tuple[int, int]:
@@ -257,11 +221,9 @@ class FilterEnv:
         raise TimeoutError(f"{note}: no PTW request")
 
     async def ptw_respond(self, values: dict, note: str = "") -> dict:
-        self._drive_ptw_resp(values)
+        snap = await self.ptw_respond_same_cycle(values, note)
         await self.edge()
-        snap = self.read_resp()
-        self._drive_ptw_resp(None)
-        await self.edge()
+        assert not self.read(self.resp_valid), f"{note}: response repeated"
         return snap
 
     def read_resp(self) -> dict:
@@ -271,6 +233,7 @@ class FilterEnv:
             **{f"s1_{key}": self.read(pin) for key, pin in self.resp_s1.items()},
             **{f"s2_{key}": self.read(pin) for key, pin in self.resp_s2_bits.items()},
             "getgpa": self.read(self.resp_getgpa),
+            "prefetch": self.read(self.resp_prefetch),
             "valididx": [self.read(pin) for pin in self.resp_valididx],
             "pteidx": [self.read(pin) for pin in self.resp_pteidx],
             "ppn_low": [self.read(pin) for pin in self.resp_ppn_low],

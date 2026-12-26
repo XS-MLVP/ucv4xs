@@ -16,7 +16,6 @@ async def test_single_request_issue_match_and_release(filter_env):
         await env.reset()
         env.set_asid(satp=0)
         await env.send(Req(0x10000, 0), "single")
-        assert env.request_ready() == 1
         vpn, stage = await env.wait_ptw_req("issue")
         assert (vpn, stage) == (0x10000, 0)
         if env.coverage is not None:
@@ -70,7 +69,6 @@ async def test_duplicate_request_is_merged(filter_env):
             env.coverage.sample("merge", 0)
         await env.edge()
         # After completion the filter is empty again.
-        assert env.request_ready() == 1
         assert env.ptw_request_valid() == 0
 
 
@@ -81,25 +79,25 @@ async def test_capacity_eight_and_drain(filter_env):
         await env.reset()
         env.set_asid(satp=0)
         entries = [Req(0x20000 + index * 8, 0) for index in range(8)]
-        for index, req in enumerate(entries):
-            assert env.request_ready() == 1, f"entry {index}"
-            await env.send(req, f"entry {index}")
-            if env.coverage is not None:
-                env.coverage.sample("enqueue", req.s2xlate)
-        # The queue is full; a ninth distinct request must not be accepted.
-        assert not await env.offer_request(Req(0x30000, 0), "capacity")
-        if env.coverage is not None:
-            env.coverage.sample("full")
-        # Drain all eight through matching PTW responses.
-        for index, req in enumerate(entries):
-            vpn, stage = await env.wait_ptw_req(f"drain {index}")
-            while (vpn, stage) != (req.vpn, req.s2xlate):
-                # Filter may issue a previously queued entry first.
-                await env.accept_ptw()
-                vpn, stage = await env.wait_ptw_req(f"drain skip {index}")
+        for req in entries:
+            await env.offer_request(req)
+        overflow = Req(0x30000)
+        await env.offer_request(overflow)
+        remaining = {(req.vpn, req.s2xlate) for req in entries}
+        for index in range(8):
+            issued = await env.wait_ptw_req(f"drain {index}")
+            assert issued in remaining, f"unexpected, duplicate or overflow issue: {issued}"
+            remaining.remove(issued)
             await env.accept_ptw()
-            resp = await env.ptw_respond(s1_values(req.vpn))
-            assert resp["valid"] == 1
+            resp = await env.ptw_respond(s1_values(issued[0]))
+            check_single_response(resp, vpn=issued[0], ppn=0x12345)
+            env.coverage.sample("enqueue", issued[1])
+        assert not remaining
+        assert not env.ptw_request_valid()
+        assert not (await env.ptw_respond(s1_values(overflow.vpn)))["valid"]
+        await env.send(overflow)
+        assert await env.wait_ptw_req("replay after drain") == (overflow.vpn, 0)
+        env.coverage.sample("full")
 
 
 # PTWFIL-05
@@ -111,7 +109,7 @@ async def test_flush_clears_pending_entries(filter_env):
         for index in range(3):
             await env.send(Req(0x40000 + index * 8, 0))
         await env.flush()
-        assert env.request_ready() == 1
+        assert not (await env.ptw_respond(s1_values(0x40000)))["valid"]
         if env.coverage is not None:
             env.coverage.sample("flush")
         # A fresh request after flush is issued.
@@ -151,9 +149,7 @@ async def test_stage_classes_match(filter_env):
             req = Req(0x60000 + stage * 8, stage)
             await env.send(req, f"stage {stage}")
             vpn, s2 = await env.wait_ptw_req(f"stage {stage} issue")
-            while (vpn, s2) != (req.vpn, req.s2xlate):
-                await env.accept_ptw()
-                vpn, s2 = await env.wait_ptw_req(f"stage {stage} skip")
+            assert (vpn, s2) == (req.vpn, req.s2xlate)
             await env.accept_ptw()
             resp = await env.ptw_respond(staged_values(req, satp=1, vsatp=2, vmid=3))
             assert resp["valid"] == 1, f"stage {stage}"
@@ -173,9 +169,7 @@ async def test_response_payload_extremes(filter_env):
         for endpoint in (1, 0):
             await env.send(req, "payload extreme")
             vpn, _ = await env.wait_ptw_req("payload issue")
-            while vpn != req.vpn:
-                await env.accept_ptw()
-                vpn, _ = await env.wait_ptw_req("payload skip")
+            assert vpn == req.vpn
             await env.accept_ptw()
             values = staged_values(req)
             values.update({
@@ -184,6 +178,12 @@ async def test_response_payload_extremes(filter_env):
                 "s1_entry_n": endpoint,
                 "s1_addr_low": 7 if endpoint else 0,
                 "s1_entry_perm_w": endpoint,
+                "s1_entry_perm_d": endpoint,
+                "s1_pf": endpoint,
+                "s1_af": endpoint,
+                "s2_entry_perm_d": endpoint,
+                "s2_entry_perm_w": endpoint,
+                "s2_entry_perm_r": 1,
                 "s1_entry_perm_u": endpoint,
                 "s1_entry_perm_g": endpoint,
                 "s2_entry_n": endpoint,
@@ -246,24 +246,23 @@ async def test_all_bits_toggle(filter_env):
         assert restored["valid"] == 1 and restored["s1_entry_tag"] == 0x20000 >> 3
 
 
-# PTWFIL-10: a PTW response arriving in the same cycle as the head issue
-# suppresses that issue and removes the entry (issue_filtered path).
-async def test_response_suppresses_same_cycle_issue(filter_env):
+async def test_registered_response_suppresses_matching_replay(filter_env):
     env = filter_env
     async with execution(env):
         await env.reset()
-        env.set_asid(satp=0)
-        req = Req(0x90000, 0)
+        req = Req(0x90000)
         await env.send(req)
-        await env.wait_ptw_req("head issue")
-        # Head is now visible and would fire if ready. Respond in this cycle.
+        assert await env.wait_ptw_req("head") == (req.vpn, 0)
         env.set_ptw_ready(1)
-        values = staged_values(req)
-        resp = await env.ptw_respond_same_cycle(values)
+        resp = await env.ptw_respond_same_cycle(staged_values(req))
         env.set_ptw_ready(0)
         assert resp["valid"] == 1
-        await env.edge()
-        assert env.ptw_request_valid() == 0
+        await env.offer_request(req)
+        for _ in range(3):
+            assert not env.ptw_request_valid()
+            await env.edge()
+        await env.send(req)
+        assert await env.wait_ptw_req("fresh after match") == (req.vpn, 0)
 
 
 # PTWFIL-11: each CSR-change source independently flushes pending entries.
@@ -277,12 +276,10 @@ async def test_csr_change_flush_sources(filter_env):
             assert env.ptw_request_valid() == 1
             await env.pulse_csr_change(key)
             assert env.ptw_request_valid() == 0
-            assert env.request_ready() == 1
+            assert not (await env.ptw_respond(s1_values(0xA0000)))["valid"]
 
 
-# PTWFIL-12: eight outstanding issued requests drive the inflight counter up
-# and back down as their responses arrive.
-async def test_inflight_counter_eight(filter_env):
+async def test_eight_issued_requests_complete_in_reverse_order(filter_env):
     env = filter_env
     async with execution(env):
         await env.reset()
@@ -296,11 +293,10 @@ async def test_inflight_counter_eight(filter_env):
             issued.append(vpn)
             await env.accept_ptw()
         assert sorted(issued) == sorted(req.vpn for req in reqs)
-        for req in reqs:
+        for req in reversed(reqs):
             resp = await env.ptw_respond(staged_values(req))
             assert resp["valid"] == 1
             await env.edge()
-        assert env.request_ready() == 1
 
 
 # PTWFIL-13: high VPN bits and per-way tag-match directions.  Two rounds of

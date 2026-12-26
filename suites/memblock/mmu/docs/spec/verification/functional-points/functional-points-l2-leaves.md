@@ -62,16 +62,38 @@ FIL 的 Req、响应构造、环境/checker、覆盖和 14 个既有场景均归
 
 | ID | 功能点 | 关键行为 |
 |---|---|---|
-| FIL-01 | 8 项待处理队列与容量 | 最多 8 条 distinct 请求；满时 `tlb_req_0_ready=0`，drain 后恢复 |
+| FIL-01 | 8 项待处理队列与容量 | 满时第九条独立请求不分配；验证原八条发射、返回及腾空后重发，第九条没有对外 ready 指示 |
 | FIL-02 | 向 PTW 发射并按翻译键匹配响应 | PTW 响应经 tag/asid/vmid/level/valididx 命中后，下一拍产生一次 TLB 响应 |
 | FIL-03 | 相同 VPN+s2xlate 的重复请求合并 | 只产生一条 PTW 请求、一个 pending entry；一次响应完成重复请求 |
 | FIL-04 | 不匹配响应不释放请求 | 错误 tag 的响应不产生 TLB 响应；之后正确响应仍可完成 |
 | FIL-05 | 响应 payload/getGpa/valididx/ppn_low 透传 | s1/s2 entry、getGpa、8 个 valididx/ppn_low/pteidx 与匹配响应一致 |
 | FIL-06 | 四类翻译阶段都参与匹配 | noS2 / onlyStage1 / onlyStage2 / allStage 的响应键均可命中 |
 | FIL-07 | flush 清空所有 pending 与 inflight 状态 | sfence 和四类 CSR changed 均独立生效；flush 后可重新入队 |
-| FIL-08 | 同周期响应抑制发射 | 响应与队头发射同拍时置 `issue_filtered`，不重复发射并释放 entry |
-| FIL-09 | 8 条 outstanding 的 inflight 计数 | 连续发射 8 条后计数升到 8，再随响应逐条降回 |
+| FIL-08 | 登记响应抑制匹配重放 | 队头与响应可同拍握手，下一拍处理已登记响应时同键请求不重新分配，再次独立请求可发射 |
+| FIL-09 | 8 条未完成请求 | 逐个确认 8 个不同键的发射，逆序返回均匹配；不推断内部计数器 |
 | FIL-10 | 输入/输出全位扫描 | 全 0/全 1 payload、vpn、s2xlate、getGpa 位均实际翻转两方向 |
+
+### PTWFilter 基线复核（2026-12-26 UTC）
+
+负责人：吴天择。`M-58e09c3763d4`，`public-9b0eeb0a5` / DefaultConfig。
+`Frontend.scala:214` 接入 ITLB 变体，`MMUConst.scala` 指定 8 项。`Repeater.scala:119` 的
+分配规则与 `:293` 的顶层区分 valid 请求和真正分配，TLB 输入 ready 在源码恒真且未导出。
+不能再以旧版 ready 拉低判断满或用模拟 ready 的转换自检证明接收。`offer_request` 仅发一拍，
+自检核对沿上载荷与撤销；容量场景检查八个不同键恰好各发一次，第九个响应不匹配，重放后能发出。
+`io_ptw_req_0_ready` 仍真实驱动，不能与缺失的 TLB 侧 ready 混淆。
+
+FIL-05 原适配器的两组标量曾读取激励引脚，可能误报透传通过。现在先撤销输入并用 `CombStable`
+稳定，再从独立的 TLB 输出检查响应、权限和八个扇区，额外注入错误返回值自检。
+输入端点全位压力不作为合法翻译。下一步由父级核查满时重放、跨组仲裁及 DTLB 的 hint 接口。
+
+UCAgent 自定义检查器首次等待同工程构建锁超时，未运行用例；适配前
+`run-20261226T010646101860Z` 为 14 ERROR、15 PASS，旧引脚与本版不符。
+`ucv build mmu --dut ptwfilter --rtl-source release --require-unified-baseline` 构建、冒烟通过，
+`ucv run mmu --dut ptwfilter --workers 1 --seed 1 --require-unified-baseline` 复跑
+`run-20261226T013004737388Z` 为 30 PASS（14 项 DUT，含端点压力；4 项专属、12 项共享自检）。
+功能覆盖组 100%，顶层行 65/65、分支 5/6、翻转 1894/1896，未翻转的
+`io_tlb_resp_bits_data_fromHwPrefetch` 在该变体恒为零。`ucv report` 仍列出 MMU 八项开放问题，
+`hardware_verdict=INCOMPLETE`，UCAgent 严格通过检查未通过，不据此关闭既有问题。
 
 ## 范围与已知缺口
 
