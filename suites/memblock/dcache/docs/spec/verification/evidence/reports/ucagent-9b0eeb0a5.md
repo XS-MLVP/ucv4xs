@@ -24,6 +24,7 @@
 | [ProbeQueue](../../../../../testbenches/probe_queue/README.md) | 20261226T180903Z-8cf2a84e | 完成 | INCOMPLETE | 29/0/0 | 26/0/0 | 45/45 | 5/0/2/14 | 98.73% (155/157) | 94.87% (74/78) | 89.82% (7162/7974) |
 | [WritebackQueue](../../../../../testbenches/writeback_queue/README.md) | 20261226T185143Z-76ac580a | 完成 | INCOMPLETE | 21/0/0 | 16/0/0 | 23/23 | 5/0/0/9 | 99.56% (454/456) | 98.92% (275/278) | 95.82% (6328/6604) |
 
+- 13 个 DUT 的全量回执均记录功能覆盖组覆盖率 100%。检查点结论仍包括 FAIL、INCOMPLETE、UNCERTAIN，完整交付判定见上表。
 - 合计全量 P/F/U 为 344/9/0，功能候选 P/F/U 为 303/9/0。
 - 矩阵比较 358/358，检查点 P/F/I/U 为 80/8/5/82。
 - 交付判定 FAIL 4 个 DUT、INCOMPLETE 8 个 DUT、PASS 1 个 DUT。
@@ -84,4 +85,4 @@
 - 新增 env/ucagent/、独立 fixture、角色模块、test_*_ucagent* 及补充设计/验证规格，保留既有 testbench 用例。
 - 上表属于 UCAgent 运行环境。迁移后的 ucv4xs 运行环境独立核查，不能用上表替代仓库全量复跑。
 - Toffee 2.3.0 环境中，63 个新增测试文件共收集 353 个测试，pytest 收集通过。DCacheEccCorrect 12 PASS、MissReadyGen 13 PASS 的迁移后独立运行使用相同基线和本机现有 Picker。
-- ucv check dcache --require-unified-baseline 结构检查通过，严格 suite-layout 审计通过（transaction boundary 栏 needs-adapter）。当前仓库未按锁定 Picker 全量重建及复跑 13 个 DUT。
+- ucv check dcache --require-unified-baseline 结构检查通过，严格 suite-layout 审计通过（transaction boundary 栏 needs-adapter），公开资产审计通过。当前仓库未按锁定 Picker 全量重建及复跑 13 个 DUT。
