@@ -5,6 +5,20 @@
 [工作空间参考](reference/workspace.md#release-锁与缓存)。编译问题可查
 [构建经验](lessons/build-and-toolchain.md)，不从历史成功记录推断当前已构建。
 
+## Kunminghu V3 源码基线（2026-12-25）
+
+[public-002fcf7cc](../baselines/public-002fcf7cc.json) 固定 `kunminghu-v3` 的
+`002fcf7cce23092e39b36e8bc39b068d9f3a14b6`，包含 80 个递归 gitlink。相对
+`public-9b0eeb0a5`，`XSCache`、`YuQuan`、`difftest` 和 `ready-to-run` 指针变化。
+此版本未登记 RTL release，不更改默认下载基线。
+
+要在独立检出中统一验证此版本，把根 `ucv.json` 的 `baseline` 设为 `public-002fcf7cc`，
+保留 internal 工程的显式引用。按[本地配置](local-configuration.md)指定香山定制
+`firtool 1.162.0-param`，使用 JDK 17 和 `ucv setup --profile full`，先运行
+`ucv list public_all --require-unified-baseline` 核对选择，再执行
+`ucv prepare <suite> --dut <dut> --rtl-source source`。其余公开 DUT 可复用本机已核验的
+整芯片生成结果。旧工作索引需按所选基线重新生成，不把旧绑定、功能或覆盖结论转记到新版本。
+
 ## 为什么锁定完整基线
 
 源码 commit 只确定顶层仓库，不足以确定递归子模块、DefaultConfig、生成器参数和补丁。
