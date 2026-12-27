@@ -1,0 +1,301 @@
+{
+  "dut": "llc/snoop_unit",
+  "baseline": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+  "source_links": {},
+  "specs": {
+    "design": {
+      "source_sha256": "25ffea755f7458c662443569aab027bcce0c21d18c92d26426177d7269917116",
+      "migrated_sha256": "25ffea755f7458c662443569aab027bcce0c21d18c92d26426177d7269917116",
+      "prior_sha256": "11b946fb8ed0f1277aa195d973e078727e516e8e3e8cfa3ca2fea0255f660543"
+    },
+    "verification": {
+      "source_sha256": "32f6d85f947de1e397f753f01aa7ec12802d5bb0c3a3c27b7d13ed74384eacfd",
+      "migrated_sha256": "32f6d85f947de1e397f753f01aa7ec12802d5bb0c3a3c27b7d13ed74384eacfd",
+      "prior_sha256": "1a4c0bebaf2117c9706623bad3b6cbbb1f9bc4ae8639db1532135da6e641bda1"
+    }
+  },
+  "prior_task": "task-49",
+  "current_task": "task-000055",
+  "previous_to_current": {},
+  "current_to_schema2": {
+    "tests/test_api_contract_selftest.py::test_api_field_validation_unknown_missing_and_range": "testbenches/snoop_unit/tests/test_api_contract_selftest.py::test_api_field_validation_unknown_missing_and_range",
+    "tests/test_api_contract_selftest.py::test_api_receive_timeout_and_finish_rejection": "testbenches/snoop_unit/tests/test_api_contract_selftest.py::test_api_receive_timeout_and_finish_rejection",
+    "tests/test_api_contract_selftest.py::test_api_send_accept_receive_finish_distinction": "testbenches/snoop_unit/tests/test_api_contract_selftest.py::test_api_send_accept_receive_finish_distinction",
+    "tests/test_basic_api.py::test_basic_bypass_transaction_offer_response_and_settle": "testbenches/snoop_unit/tests/test_basic_api.py::test_basic_bypass_transaction_offer_response_and_settle",
+    "tests/test_diag_widths.py::test_binding_rejects_single_width_deviation[io_in_bits_set-13-12]": "testbenches/snoop_unit/tests/test_diag_widths.py::test_binding_rejects_single_width_deviation[io_in_bits_set-13-12]",
+    "tests/test_diag_widths.py::test_binding_rejects_single_width_deviation[io_in_valid-1-2]": "testbenches/snoop_unit/tests/test_diag_widths.py::test_binding_rejects_single_width_deviation[io_in_valid-1-2]",
+    "tests/test_diag_widths.py::test_binding_rejects_single_width_deviation[io_out_bits_fwdNID-11-10]": "testbenches/snoop_unit/tests/test_diag_widths.py::test_binding_rejects_single_width_deviation[io_out_bits_fwdNID-11-10]",
+    "tests/test_diag_widths.py::test_binding_rejects_single_width_deviation[io_out_bits_tag-27-26]": "testbenches/snoop_unit/tests/test_diag_widths.py::test_binding_rejects_single_width_deviation[io_out_bits_tag-27-26]",
+    "tests/test_diag_widths.py::test_binding_rejects_single_width_deviation[io_out_valid-1-2]": "testbenches/snoop_unit/tests/test_diag_widths.py::test_binding_rejects_single_width_deviation[io_out_valid-1-2]",
+    "tests/test_diag_widths.py::test_port_contract_matches_spec_and_sample_widths": "testbenches/snoop_unit/tests/test_diag_widths.py::test_port_contract_matches_spec_and_sample_widths",
+    "tests/test_env_selftest.py::test_env_coverage_classification_and_comparator_independence": "testbenches/snoop_unit/tests/test_env_selftest.py::test_env_coverage_classification_and_comparator_independence",
+    "tests/test_env_selftest.py::test_env_dependency_opcode_classification_matches_formal_bins": "testbenches/snoop_unit/tests/test_env_selftest.py::test_env_dependency_opcode_classification_matches_formal_bins",
+    "tests/test_env_selftest.py::test_env_finish_negative_outstanding_and_positive_settled": "testbenches/snoop_unit/tests/test_env_selftest.py::test_env_finish_negative_outstanding_and_positive_settled",
+    "tests/test_env_selftest.py::test_env_releases_execution_and_backend[exception]": "testbenches/snoop_unit/tests/test_env_selftest.py::test_env_releases_execution_and_backend[exception]",
+    "tests/test_env_selftest.py::test_env_releases_execution_and_backend[normal]": "testbenches/snoop_unit/tests/test_env_selftest.py::test_env_releases_execution_and_backend[normal]",
+    "tests/test_env_selftest.py::test_env_same_cycle_issue_and_accept_identity_controls": "testbenches/snoop_unit/tests/test_env_selftest.py::test_env_same_cycle_issue_and_accept_identity_controls",
+    "tests/test_env_selftest.py::test_env_snapshot_full_vector_positive_and_single_deviation": "testbenches/snoop_unit/tests/test_env_selftest.py::test_env_snapshot_full_vector_positive_and_single_deviation",
+    "tests/test_env_selftest.py::test_env_width_control_and_restored_bit_comparison": "testbenches/snoop_unit/tests/test_env_selftest.py::test_env_width_control_and_restored_bit_comparison",
+    "tests/test_model_selftest.py::test_model_ack_unlocks_only_lowest_waiter_per_cycle": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_ack_unlocks_only_lowest_waiter_per_cycle",
+    "tests/test_model_selftest.py::test_model_backpressure_holds_presented_payload": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_backpressure_holds_presented_payload",
+    "tests/test_model_selftest.py::test_model_distinct_wait_ids_unlock_in_descending_ack_order": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_distinct_wait_ids_unlock_in_descending_ack_order",
+    "tests/test_model_selftest.py::test_model_fixture_dirty_state_is_case_local": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_fixture_dirty_state_is_case_local",
+    "tests/test_model_selftest.py::test_model_fixture_is_fresh_for_next_case": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_fixture_is_fresh_for_next_case",
+    "tests/test_model_selftest.py::test_model_full_buffer_drops_17th_request": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_full_buffer_drops_17th_request",
+    "tests/test_model_selftest.py::test_model_full_buffer_same_cycle_release_rejects_new_accept": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_full_buffer_same_cycle_release_rejects_new_accept",
+    "tests/test_model_selftest.py::test_model_full_waiting_buffer_allows_bypass": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_full_waiting_buffer_allows_bypass",
+    "tests/test_model_selftest.py::test_model_known_answer_rejects_single_field_deviation[bank]": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_known_answer_rejects_single_field_deviation[bank]",
+    "tests/test_model_selftest.py::test_model_known_answer_rejects_single_field_deviation[chi_opcode]": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_known_answer_rejects_single_field_deviation[chi_opcode]",
+    "tests/test_model_selftest.py::test_model_known_answer_rejects_single_field_deviation[do_not_go_to_sd]": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_known_answer_rejects_single_field_deviation[do_not_go_to_sd]",
+    "tests/test_model_selftest.py::test_model_known_answer_rejects_single_field_deviation[fwd_nid]": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_known_answer_rejects_single_field_deviation[fwd_nid]",
+    "tests/test_model_selftest.py::test_model_known_answer_rejects_single_field_deviation[fwd_txn_id]": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_known_answer_rejects_single_field_deviation[fwd_txn_id]",
+    "tests/test_model_selftest.py::test_model_known_answer_rejects_single_field_deviation[ret_to_src]": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_known_answer_rejects_single_field_deviation[ret_to_src]",
+    "tests/test_model_selftest.py::test_model_known_answer_rejects_single_field_deviation[set]": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_known_answer_rejects_single_field_deviation[set]",
+    "tests/test_model_selftest.py::test_model_known_answer_rejects_single_field_deviation[snp_vec_0]": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_known_answer_rejects_single_field_deviation[snp_vec_0]",
+    "tests/test_model_selftest.py::test_model_known_answer_rejects_single_field_deviation[tag]": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_known_answer_rejects_single_field_deviation[tag]",
+    "tests/test_model_selftest.py::test_model_known_answer_rejects_single_field_deviation[txn_id]": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_known_answer_rejects_single_field_deviation[txn_id]",
+    "tests/test_model_selftest.py::test_model_known_answer_rejects_single_field_deviation[valid]": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_known_answer_rejects_single_field_deviation[valid]",
+    "tests/test_model_selftest.py::test_model_match_negative_single_condition[opcode_0x01]": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_match_negative_single_condition[opcode_0x01]",
+    "tests/test_model_selftest.py::test_model_match_negative_single_condition[opcode_0x27]": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_match_negative_single_condition[opcode_0x27]",
+    "tests/test_model_selftest.py::test_model_match_negative_single_condition[repl_snp_off]": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_match_negative_single_condition[repl_snp_off]",
+    "tests/test_model_selftest.py::test_model_match_negative_single_condition[resp_invalid]": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_match_negative_single_condition[resp_invalid]",
+    "tests/test_model_selftest.py::test_model_match_negative_single_condition[set_mismatch]": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_match_negative_single_condition[set_mismatch]",
+    "tests/test_model_selftest.py::test_model_match_negative_single_condition[tag_mismatch]": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_match_negative_single_condition[tag_mismatch]",
+    "tests/test_model_selftest.py::test_model_match_negative_single_condition[w_compack_set]": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_match_negative_single_condition[w_compack_set]",
+    "tests/test_model_selftest.py::test_model_match_positive_three_legal_opcodes[12]": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_match_positive_three_legal_opcodes[12]",
+    "tests/test_model_selftest.py::test_model_match_positive_three_legal_opcodes[38]": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_match_positive_three_legal_opcodes[38]",
+    "tests/test_model_selftest.py::test_model_match_positive_three_legal_opcodes[7]": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_match_positive_three_legal_opcodes[7]",
+    "tests/test_model_selftest.py::test_model_multi_respinfo_match_uses_lowest_reqid": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_multi_respinfo_match_uses_lowest_reqid",
+    "tests/test_model_selftest.py::test_model_reset_clears_slots_masks_and_cancels": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_reset_clears_slots_masks_and_cancels",
+    "tests/test_model_selftest.py::test_model_reset_during_cycle_bypass_is_recorded_inferred_rule": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_reset_during_cycle_bypass_is_recorded_inferred_rule",
+    "tests/test_model_selftest.py::test_model_rr_drain_order_lowest_first": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_rr_drain_order_lowest_first",
+    "tests/test_model_selftest.py::test_model_rr_pendingmask_memory_skips_later_ready_lower_slot": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_rr_pendingmask_memory_skips_later_ready_lower_slot",
+    "tests/test_model_selftest.py::test_model_same_cycle_write_not_unlocked_by_ack": "testbenches/snoop_unit/tests/test_model_selftest.py::test_model_same_cycle_write_not_unlocked_by_ack",
+    "tests/test_native_toggle_stress.py::test_native_dependency_update_id_paths": "testbenches/snoop_unit/tests/test_native_toggle_stress.py::test_native_dependency_update_id_paths",
+    "tests/test_native_toggle_stress.py::test_native_toggle_all_slots_and_sideband": "testbenches/snoop_unit/tests/test_native_toggle_stress.py::test_native_toggle_all_slots_and_sideband",
+    "tests/test_random_scenarios.py::test_random_alloc_dep_waiting": "testbenches/snoop_unit/tests/test_random_scenarios.py::test_random_alloc_dep_waiting",
+    "tests/test_random_scenarios.py::test_random_alloc_lowest_slot": "testbenches/snoop_unit/tests/test_random_scenarios.py::test_random_alloc_lowest_slot",
+    "tests/test_random_scenarios.py::test_random_backpressure_buffer_hold": "testbenches/snoop_unit/tests/test_random_scenarios.py::test_random_backpressure_buffer_hold",
+    "tests/test_random_scenarios.py::test_random_backpressure_pattern": "testbenches/snoop_unit/tests/test_random_scenarios.py::test_random_backpressure_pattern",
+    "tests/test_random_scenarios.py::test_random_blocked_by_ready": "testbenches/snoop_unit/tests/test_random_scenarios.py::test_random_blocked_by_ready",
+    "tests/test_random_scenarios.py::test_random_buffer_alloc_payloads": "testbenches/snoop_unit/tests/test_random_scenarios.py::test_random_buffer_alloc_payloads",
+    "tests/test_random_scenarios.py::test_random_bypass_payload_fidelity": "testbenches/snoop_unit/tests/test_random_scenarios.py::test_random_bypass_payload_fidelity",
+    "tests/test_random_scenarios.py::test_random_conc_issue_alloc": "testbenches/snoop_unit/tests/test_random_scenarios.py::test_random_conc_issue_alloc",
+    "tests/test_random_scenarios.py::test_random_dep_ack_match": "testbenches/snoop_unit/tests/test_random_scenarios.py::test_random_dep_ack_match",
+    "tests/test_random_scenarios.py::test_random_dep_ack_multi": "testbenches/snoop_unit/tests/test_random_scenarios.py::test_random_dep_ack_multi",
+    "tests/test_random_scenarios.py::test_random_dep_match_multi": "testbenches/snoop_unit/tests/test_random_scenarios.py::test_random_dep_match_multi",
+    "tests/test_random_scenarios.py::test_random_dep_match_positive": "testbenches/snoop_unit/tests/test_random_scenarios.py::test_random_dep_match_positive",
+    "tests/test_random_scenarios.py::test_random_out_handshake_sequence": "testbenches/snoop_unit/tests/test_random_scenarios.py::test_random_out_handshake_sequence",
+    "tests/test_random_scenarios.py::test_random_rr_drain_occupancy": "testbenches/snoop_unit/tests/test_random_scenarios.py::test_random_rr_drain_occupancy",
+    "tests/test_scenario_templates.py::test_alloc_dep_waiting": "testbenches/snoop_unit/tests/test_scenario_templates.py::test_alloc_dep_waiting",
+    "tests/test_scenario_templates.py::test_alloc_field_hold": "testbenches/snoop_unit/tests/test_scenario_templates.py::test_alloc_field_hold",
+    "tests/test_scenario_templates.py::test_alloc_lowest_slot": "testbenches/snoop_unit/tests/test_scenario_templates.py::test_alloc_lowest_slot",
+    "tests/test_scenario_templates.py::test_bypass_backpressure_buffer": "testbenches/snoop_unit/tests/test_scenario_templates.py::test_bypass_backpressure_buffer",
+    "tests/test_scenario_templates.py::test_bypass_blocked_by_ready": "testbenches/snoop_unit/tests/test_scenario_templates.py::test_bypass_blocked_by_ready",
+    "tests/test_scenario_templates.py::test_bypass_nomatch_replsnp1": "testbenches/snoop_unit/tests/test_scenario_templates.py::test_bypass_nomatch_replsnp1",
+    "tests/test_scenario_templates.py::test_conc_issue_alloc": "testbenches/snoop_unit/tests/test_scenario_templates.py::test_conc_issue_alloc",
+    "tests/test_scenario_templates.py::test_dep_ack_match": "testbenches/snoop_unit/tests/test_scenario_templates.py::test_dep_ack_match",
+    "tests/test_scenario_templates.py::test_dep_ack_multi": "testbenches/snoop_unit/tests/test_scenario_templates.py::test_dep_ack_multi",
+    "tests/test_scenario_templates.py::test_dep_ack_multi_slot14_15_order": "testbenches/snoop_unit/tests/test_scenario_templates.py::test_dep_ack_multi_slot14_15_order",
+    "tests/test_scenario_templates.py::test_dep_ack_neg": "testbenches/snoop_unit/tests/test_scenario_templates.py::test_dep_ack_neg",
+    "tests/test_scenario_templates.py::test_dep_ack_samecycle_write": "testbenches/snoop_unit/tests/test_scenario_templates.py::test_dep_ack_samecycle_write",
+    "tests/test_scenario_templates.py::test_dep_match_multi": "testbenches/snoop_unit/tests/test_scenario_templates.py::test_dep_match_multi",
+    "tests/test_scenario_templates.py::test_dep_match_multi_slot14_15_priority": "testbenches/snoop_unit/tests/test_scenario_templates.py::test_dep_match_multi_slot14_15_priority",
+    "tests/test_scenario_templates.py::test_dep_match_neg": "testbenches/snoop_unit/tests/test_scenario_templates.py::test_dep_match_neg",
+    "tests/test_scenario_templates.py::test_dep_match_pos": "testbenches/snoop_unit/tests/test_scenario_templates.py::test_dep_match_pos",
+    "tests/test_scenario_templates.py::test_full_bypass_when_full": "testbenches/snoop_unit/tests/test_scenario_templates.py::test_full_bypass_when_full",
+    "tests/test_scenario_templates.py::test_full_drop_17th": "testbenches/snoop_unit/tests/test_scenario_templates.py::test_full_drop_17th",
+    "tests/test_scenario_templates.py::test_full_samecycle_release": "testbenches/snoop_unit/tests/test_scenario_templates.py::test_full_samecycle_release",
+    "tests/test_scenario_templates.py::test_issue_backpressure": "testbenches/snoop_unit/tests/test_scenario_templates.py::test_issue_backpressure",
+    "tests/test_scenario_templates.py::test_issue_backpressure_ack_unlock_hold": "testbenches/snoop_unit/tests/test_scenario_templates.py::test_issue_backpressure_ack_unlock_hold",
+    "tests/test_scenario_templates.py::test_issue_rr_drain": "testbenches/snoop_unit/tests/test_scenario_templates.py::test_issue_rr_drain",
+    "tests/test_scenario_templates.py::test_out_const_fields": "testbenches/snoop_unit/tests/test_scenario_templates.py::test_out_const_fields",
+    "tests/test_scenario_templates.py::test_out_handshake": "testbenches/snoop_unit/tests/test_scenario_templates.py::test_out_handshake",
+    "tests/test_scenario_templates.py::test_reset_bypass_during": "testbenches/snoop_unit/tests/test_scenario_templates.py::test_reset_bypass_during",
+    "tests/test_scenario_templates.py::test_reset_cancel": "testbenches/snoop_unit/tests/test_scenario_templates.py::test_reset_cancel",
+    "tests/test_scenario_templates.py::test_reset_post_empty": "testbenches/snoop_unit/tests/test_scenario_templates.py::test_reset_post_empty"
+  },
+  "run": "results/20261226T190951Z-26a55576",
+  "verdict": "FAIL",
+  "open_findings": {
+    "BUG-001": [
+      {
+        "source": "BUG-001-CASE-004-public-9b0eeb0a5-backpressure-ack-payload-preempt",
+        "run": "20261226T190244Z-1318ed66",
+        "sha256": {
+          "report.md": "fe1e6b665f45e92c0e47af87cd8990247e3dea51fecdee32b387fe9e061457f0",
+          "original.log": "56158e1be1b4748aef1c044785f1cc6cf4a0bd8127a380a6147a79f51e087f42",
+          "waveform.fst": "99576569bd69ec4842b97a4251372996055f549f421d960ead44e5a8defe830b"
+        }
+      },
+      {
+        "source": "BUG-001-CASE-005-public-9b0eeb0a5-full-backpressure-ack-payload-preempt",
+        "run": "20261226T190951Z-26a55576",
+        "sha256": {
+          "report.md": "508049c8627bb819c289ad85d41c440e24d2fc272e7ae8c76c38859accd0ab0e",
+          "original.log": "bcf7c885cd51861f0e14cc18cedacde3643cc68b9877a0421784846c5e128949",
+          "waveform.fst": "37bad38aaaeb9dd7e48df14c178409101bd998581be9472f43f33e98585a4b29"
+        }
+      }
+    ]
+  },
+  "integration_notes": [
+    "The native trigger vector uses indexed access to avoid an abort in the generated SWIG iterator. Trigger order, clock engine, checker, BUG-001 and test selection are unchanged."
+  ],
+  "lineage": [
+    {
+      "task": "task-49",
+      "summary_sha256": "3a6a20d7f8b581b19fee8998fffbfd857138c0770df6e9558bac7ca3d4e8de8c",
+      "verdict": "FAIL"
+    },
+    {
+      "task": "task-000055",
+      "summary_sha256": "5453f3544d78b24bfc8d81b4c09041c3de9ca851b73216d5d86181e2dfcfcd58",
+      "verdict": "FAIL",
+      "report_sha256": "7fbd2ad8c63093b49263a779c5d532a2bf8d12936f8963225d136f52113b7c04",
+      "run": "results/20261226T190951Z-26a55576"
+    }
+  ],
+  "evidence": {
+    "line": [
+      768,
+      770,
+      99.74025974025975
+    ],
+    "functional": 100.0,
+    "tests": {
+      "FAIL": 1,
+      "PASS": 91,
+      "UNCERTAIN": 4
+    },
+    "raw": {
+      "results/20261226T190951Z-26a55576/cases.json": "3ded75b758b7f72523edcf766110fe8bc162c8a144f5dd1d06c0a9a01b64f381",
+      "results/20261226T190951Z-26a55576/junit.xml": "71390acd4db400c9db538b45fc7a270b1b77eeba86740d1af6981768144d8cc9",
+      "results/20261226T190951Z-26a55576/manifest.json": "162aadd32de65a132ef866f9fc07fce3a6e2ca4c53b00de94929ce4b5d2c5883",
+      "results/20261226T190951Z-26a55576/receipt.json": "2e22e2d6614704f65260a477e16b97d17f830385fa658cec91badedc0e2b1e78",
+      "results/20261226T190951Z-26a55576/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results/20261226T190951Z-26a55576/stdout.log": "ad47120e09b7fafcf57a9600740bc2b6571cef462e4c7a0a151e8b6d49d27d91"
+    },
+    "rtl": {
+      "FastArbiter_119.sv": "9aac7885a70df1e709c6c4f3a8cd99482be39b0176c9a65f31f1c0b28627283f",
+      "SnoopUnit.sv": "cbe45dd5ccf562a97f5dac36baced327debfc0c5559f739c414dd0a122d5b68d"
+    },
+    "unconfirmed": [
+      "FC-BYPASS",
+      "FC-BUFFER-ALLOC",
+      "FC-BUFFER-ISSUE",
+      "FC-BUFFER-FULL",
+      "FC-CONCURRENCY",
+      "FC-DEP-MATCH",
+      "FC-DEP-ACK",
+      "FC-OUT-HANDSHAKE",
+      "FC-RESET"
+    ],
+    "execution": "completed",
+    "outcome": "succeeded",
+    "evidence": "accepted",
+    "new_nodes": [],
+    "line_fields": [
+      "hit",
+      "found",
+      "percent"
+    ]
+  },
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "llc",
+    "dut": "snoop_unit",
+    "module_id": "M-be49d1c062af",
+    "top": "SnoopUnit",
+    "baseline": {
+      "name": "public-9b0eeb0a5",
+      "commit": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/snoop_unit",
+      "design_spec": "docs/spec/design/snoop_unit.md",
+      "verification_spec": "docs/spec/verification/snoop_unit.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_complete": true,
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "lineage_path": "lineage",
+    "node_mapping_path": "current_to_schema2",
+    "semantic_verdict": "FAIL",
+    "scope": "Schema2 packaging and source traceability. Native evidence comes from the UCAgent workspace. Unconfirmed requirements remain OPEN."
+  },
+  "repository_regression": {
+    "status": "FAIL",
+    "hardware_verdict": "FAIL",
+    "counts": {
+      "PASS": 91,
+      "FAIL": 1,
+      "UNCERTAIN": 4
+    },
+    "selection": "all mapped nodes",
+    "seed": 1,
+    "workers": 1,
+    "source_sha256": "8ece7270f3ef5d3528d5ef5cc5437afdc409ffd7547f6844fb79684e3d8c95af",
+    "completed_at": "2026-12-27T03:30:36.908473+00:00",
+    "sha256": {
+      "regression-3jcr9g06/run/run.json": "69717391f92f242c28beb413c428eae384805d554d71a0b915074b874f0b2f1c",
+      "regression-3jcr9g06/run/summary.json": "ed8dcc4f39996c549b00d07eeb9415e7d3b9e4d4be7cc3cfc58be5703b802614",
+      "regression-3jcr9g06/run/llc-builds.json": "72df5130e1bc55eb406e25b22e0cabebd6d8556ec181f91f8c592c9ab7101e83",
+      "regression-3jcr9g06/run/cases/llc/cases.json": "441952845d74be160a41a5c46e25d044a1f71298669fa6756c560d82a2a2817a",
+      "build-423l8wny/execution.log": "25f9508c1b5be631b60f694e260b2b29a2a10f0fcd4ced3e1fee9672dbabdcbb",
+      "regression-3jcr9g06/execution.log": "97f672f35e849c740bf2fa4640d00738c1628e9c334ece764f1a3d6387ed379d",
+      "regression-3jcr9g06/exit.json": "d92ed706719b8178f30a13360eed52ce9744ec92ed2950d0f92bcfd8eb97c250",
+      "build-423l8wny/exit.json": "723b573388d157b51c86e24f04b7cf0583e4e0ef322ef15ad718c640f627319e"
+    },
+    "scope": "Repository replay only. The original UCAgent verdict and open requirements remain unchanged."
+  },
+  "repository_replay_history": [
+    {
+      "status": "FAIL",
+      "hardware_verdict": "INCOMPLETE",
+      "counts": {},
+      "case_receipt": "missing",
+      "source_sha256": "f3b84450c5e75528e9163748c4c4e28c3131490dfd77ca951db85b05a4c981ee",
+      "exit_code": 250,
+      "reason": "Native iterator abort before case receipt publication. This is an execution error. BUG-001 stays open.",
+      "sha256": {
+        "exit.json": "f6f901c7591caf536c1d5a82aaa04f0b8607dbf8bbd61bc2aeb858db58a55452",
+        "execution.log": "3fd5182a9db7696e6eb37233afd8408ac900b0aae551a4c0576af9695a60dca4",
+        "run/run.json": "98f8043fb81b2e87f89af098e9c869a06c234a0d5e1532056f4dd555c6bdb6e5",
+        "run/summary.json": "878fe7d3352a4c72ad4b5b0617bfe33005ecbe03ed0e64b60b6d5f52d254d968",
+        "run/logs/llc.log": "44db11816ca7a5e90506f18893ce3eb81b8bb8ec0136ea22046d5c382c8b5c52"
+      }
+    },
+    {
+      "status": "FAIL",
+      "hardware_verdict": "FAIL",
+      "counts": {
+        "PASS": 89,
+        "FAIL": 3,
+        "UNCERTAIN": 4
+      },
+      "selection": "all mapped nodes",
+      "seed": 1,
+      "workers": 1,
+      "source_sha256": "57cc47b1ce10830b01906b260e40704bbd676f991c5536b9529a741f10563aee",
+      "completed_at": "2026-12-27T02:54:49.382672+00:00",
+      "sha256": {
+        "regression-0wie650h/run/run.json": "be96b3cc43ea6a53b3780ae79d34583538a1b222e1cd02e7c75679c130c17b21",
+        "regression-0wie650h/run/summary.json": "8e58e1020b85c301a49c55763a634762c7b3057a39bb7f7d3f3eb1722eff8ce7",
+        "regression-0wie650h/run/llc-builds.json": "72df5130e1bc55eb406e25b22e0cabebd6d8556ec181f91f8c592c9ab7101e83",
+        "regression-0wie650h/run/cases/llc/cases.json": "9ee705e51326865d1dd452e3af38d5a6b2688bb965bc357357706130afd4c318",
+        "build-r6nwlw4d/execution.log": "25f9508c1b5be631b60f694e260b2b29a2a10f0fcd4ced3e1fee9672dbabdcbb",
+        "regression-0wie650h/execution.log": "e0a2845f0ae011409701a51e976c107a43e051c02789a703e1e3e2ae51954115",
+        "regression-0wie650h/exit.json": "59d5635698feba308c62d9877a90f95a0a17aa1b6ca59cd698334c71e0a0af94",
+        "build-r6nwlw4d/exit.json": "a7beb72195cf1b58467c7f855dc1ba0fd4d2bf1832f8d093cf916e49804abd77"
+      },
+      "scope": "Repository replay only. The original UCAgent verdict and open requirements remain unchanged.",
+      "reason": "Lifecycle tests tracked the old backend name. The indexed adapter now uses the original injection point. BUG-001 retained."
+    }
+  ]
+}

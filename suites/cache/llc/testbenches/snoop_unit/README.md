@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/snoop_unit.md](../../docs/spec/design/snoop_unit.md)
 - 验证合同与计划：[docs/spec/verification/snoop_unit.md](../../docs/spec/verification/snoop_unit.md)
-- 公开环境：[testbenches/snoop_unit/env.py](env.py)
+- 公开环境：[testbenches/snoop_unit/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/snoop_unit/tests](tests)
-- 实现职责：[testbenches/snoop_unit/transactions.py](transactions.py)
+- 实现职责：[testbenches/snoop_unit/model.py](model.py) · [testbenches/snoop_unit/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info llc --dut snoop_unit
 ./scripts/ucv run llc --dut snoop_unit --collect-only --workers 1
-./scripts/ucv run llc --dut snoop_unit --workers 1 -- testbenches/snoop_unit/tests/test_snoop_unit_smoke.py::test_smoke
+./scripts/ucv run llc --dut snoop_unit --workers 1 -- testbenches/snoop_unit/tests/test_basic_api.py::test_basic_bypass_transaction_offer_response_and_settle
 ./scripts/ucv report
 ```
 
