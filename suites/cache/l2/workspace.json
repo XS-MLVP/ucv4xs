@@ -375,18 +375,18 @@
       "testbench": "txdat",
       "design_spec": "docs/spec/design/txdat.md",
       "verification_spec": "docs/spec/verification/txdat.md",
-      "environment": "testbenches/txdat/env.py",
+      "environment": "testbenches/txdat/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/TXDAT.scala"
       ],
       "tests": [
         "testbenches/txdat/tests"
       ],
-      "smoke": "testbenches/txdat/tests/test_txdat_smoke.py::test_smoke",
+      "smoke": "testbenches/txdat/tests/test_transaction_api.py::test_api_concurrent_accept_and_deliver",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "TXDAT",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.slices_0.txdat",
         "direct_parents": [
@@ -416,7 +416,8 @@
           "line": 34
         }
       },
-      "module_id": "M-6b6702798ad2"
+      "module_id": "M-6b6702798ad2",
+      "source_manifest": "manifest/txdat.json"
     },
     "cdp_prefetcher": {
       "testbench": "cdp_prefetcher",
