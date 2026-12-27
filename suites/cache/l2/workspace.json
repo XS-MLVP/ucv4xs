@@ -565,18 +565,18 @@
       "testbench": "mmio_bridge_entry",
       "design_spec": "docs/spec/design/mmio_bridge_entry.md",
       "verification_spec": "docs/spec/verification/mmio_bridge_entry.md",
-      "environment": "testbenches/mmio_bridge_entry/env.py",
+      "environment": "testbenches/mmio_bridge_entry/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/MMIOBridge.scala"
       ],
       "tests": [
         "testbenches/mmio_bridge_entry/tests"
       ],
-      "smoke": "testbenches/mmio_bridge_entry/tests/test_mmio_bridge_entry_smoke.py::test_smoke",
+      "smoke": "testbenches/mmio_bridge_entry/tests/test_api.py::test_clean_full_write_compdbid_and_handoff",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "MMIOBridgeEntry",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.mmioBridge.entries_0",
         "direct_parents": [
@@ -596,7 +596,8 @@
           "line": 69
         }
       },
-      "module_id": "M-07226b6d6309"
+      "module_id": "M-07226b6d6309",
+      "source_manifest": "manifest/mmio_bridge_entry.json"
     },
     "txrsp": {
       "testbench": "txrsp",
