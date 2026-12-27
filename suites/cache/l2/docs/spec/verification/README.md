@@ -24,7 +24,7 @@
 | `txdat` / `TXDAT` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](txdat.md) | [实现、用例与命令](../../../testbenches/txdat/README.md) |
 | `cdp_prefetcher` / `CDPPrefetcher` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](cdp_prefetcher.md) | [实现、用例与命令](../../../testbenches/cdp_prefetcher/README.md) |
 | `v_best_offset_prefetch` / `VBestOffsetPrefetch` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](v_best_offset_prefetch.md) | [实现、用例与命令](../../../testbenches/v_best_offset_prefetch/README.md) |
-| `data_storage` / `DataStorage` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](data_storage.md) | [实现、用例与命令](../../../testbenches/data_storage/README.md) |
+| `data_storage` / `DataStorage` | 接入状态未登记；查合同与运行证据 | [范围、工作与完成条件](data_storage.md) | [实现、用例与命令](../../../testbenches/data_storage/README.md) |
 | `txreq` / `TXREQ` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](txreq.md) | [实现、用例与命令](../../../testbenches/txreq/README.md) |
 | `mmio_bridge_entry` / `MMIOBridgeEntry` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](mmio_bridge_entry.md) | [实现、用例与命令](../../../testbenches/mmio_bridge_entry/README.md) |
 | `txrsp` / `TXRSP` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](txrsp.md) | [实现、用例与命令](../../../testbenches/txrsp/README.md) |

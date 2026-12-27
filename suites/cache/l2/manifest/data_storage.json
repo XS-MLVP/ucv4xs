@@ -1,0 +1,281 @@
+{
+  "dut": "l2/data_storage",
+  "baseline": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+  "source_links": {
+    "baseline.json": {
+      "sha256": "c2ee690a66691788a087dee5439d48298e39f55d045a8e919353769546e160dd"
+    },
+    "ut_project/results/input_inventory.json": {
+      "sha256": "3998c6fc3e950bdd75024867c1c6d07b97ad615684a63648ea1dc6cc74a92eac"
+    }
+  },
+  "specs": {
+    "design": {
+      "source_sha256": "62cfb6d6a9dc1371fd730f1fa0cf30c70bcb71db2af99bbd1c7ec3a206a14b50",
+      "migrated_sha256": "bc33057ce3f75ace1ffbe7375bf5aeeb68dac9a5924d4885f2b05a8f76dad5d0",
+      "prior_sha256": "43605501612947de95e4d53b67c545ab84b9b245fc124a7fc4f9e5eae4880ba4"
+    },
+    "verification": {
+      "source_sha256": "530cad767d06da61ef4b8db59653f5bbb4e43440686b410b9120cf54609bd77b",
+      "migrated_sha256": "484d2fcb87c265c4246615f92ff755648e7143474c20b133f883931439b1bd1d",
+      "prior_sha256": "7a35ab4397d61f90adb7328ca39ec827ee7414d3ab16b643298190d69f4419f4"
+    }
+  },
+  "prior_task": "task-000012",
+  "current_task": "task-000050",
+  "previous_to_current": {},
+  "current_to_schema2": {
+    "tests/test_data_storage_api.py::test_adjacent_banks_each_settle_at_their_own_first_window": "testbenches/data_storage/tests/test_data_storage_api.py::test_adjacent_banks_each_settle_at_their_own_first_window",
+    "tests/test_data_storage_api.py::test_bank_way_row_and_slice_isolation": "testbenches/data_storage/tests/test_data_storage_api.py::test_bank_way_row_and_slice_isolation",
+    "tests/test_data_storage_api.py::test_isolated_write_then_first_read_window": "testbenches/data_storage/tests/test_data_storage_api.py::test_isolated_write_then_first_read_window",
+    "tests/test_data_storage_api.py::test_mbist_ack_tracks_sampled_request_and_withdrawal": "testbenches/data_storage/tests/test_data_storage_api.py::test_mbist_ack_tracks_sampled_request_and_withdrawal",
+    "tests/test_data_storage_api.py::test_qualified_zero_read_between_nonzero_and_empty_windows": "testbenches/data_storage/tests/test_data_storage_api.py::test_qualified_zero_read_between_nonzero_and_empty_windows",
+    "tests/test_data_storage_api.py::test_quiet_reset_cancels_pending_read_and_retains_written_row": "testbenches/data_storage/tests/test_data_storage_api.py::test_quiet_reset_cancels_pending_read_and_retains_written_row",
+    "tests/test_data_storage_ecc_leaf.py::test_ecc_leaf_error_aggregation_and_raw_payload": "testbenches/data_storage/tests/test_data_storage_ecc_leaf.py::test_ecc_leaf_error_aggregation_and_raw_payload",
+    "tests/test_data_storage_environment.py::test_api_checks_independent_read_windows_during_alternating_requests": "testbenches/data_storage/tests/test_data_storage_environment.py::test_api_checks_independent_read_windows_during_alternating_requests",
+    "tests/test_data_storage_environment.py::test_api_invalid_main_request_has_no_effect_and_uid_can_be_retried": "testbenches/data_storage/tests/test_data_storage_environment.py::test_api_invalid_main_request_has_no_effect_and_uid_can_be_retried",
+    "tests/test_data_storage_environment.py::test_api_mbist_and_slice_inputs_are_validated_before_any_write": "testbenches/data_storage/tests/test_data_storage_environment.py::test_api_mbist_and_slice_inputs_are_validated_before_any_write",
+    "tests/test_data_storage_environment.py::test_api_rejects_other_transactions_while_driver_is_waiting": "testbenches/data_storage/tests/test_data_storage_environment.py::test_api_rejects_other_transactions_while_driver_is_waiting",
+    "tests/test_data_storage_environment.py::test_api_reset_cancels_only_named_reads_that_have_not_reached_the_window": "testbenches/data_storage/tests/test_data_storage_environment.py::test_api_reset_cancels_only_named_reads_that_have_not_reached_the_window",
+    "tests/test_data_storage_environment.py::test_backend_converts_native_run_limit_without_hits": "testbenches/data_storage/tests/test_data_storage_environment.py::test_backend_converts_native_run_limit_without_hits",
+    "tests/test_data_storage_environment.py::test_bundle_matches_native_export": "testbenches/data_storage/tests/test_data_storage_environment.py::test_bundle_matches_native_export",
+    "tests/test_data_storage_environment.py::test_env_captures_all_fields_at_related_clock_phases": "testbenches/data_storage/tests/test_data_storage_environment.py::test_env_captures_all_fields_at_related_clock_phases",
+    "tests/test_data_storage_environment.py::test_env_delivers_first_mbist_ack_on_request_edge": "testbenches/data_storage/tests/test_data_storage_environment.py::test_env_delivers_first_mbist_ack_on_request_edge",
+    "tests/test_data_storage_environment.py::test_env_rejects_falling_read_sample_and_accepts_rising": "testbenches/data_storage/tests/test_data_storage_environment.py::test_env_rejects_falling_read_sample_and_accepts_rising",
+    "tests/test_data_storage_environment.py::test_env_rejects_single_payload_error_at_first_response_window": "testbenches/data_storage/tests/test_data_storage_environment.py::test_env_rejects_single_payload_error_at_first_response_window",
+    "tests/test_data_storage_environment.py::test_env_requires_live_uid_and_rejects_unsettled_or_duplicate_completion": "testbenches/data_storage/tests/test_data_storage_environment.py::test_env_requires_live_uid_and_rejects_unsettled_or_duplicate_completion",
+    "tests/test_data_storage_environment.py::test_env_settles_accepted_read_at_first_response_window": "testbenches/data_storage/tests/test_data_storage_environment.py::test_env_settles_accepted_read_at_first_response_window",
+    "tests/test_data_storage_environment.py::test_environment_releases_native_clock_on_exit[body-and-cleanup-error]": "testbenches/data_storage/tests/test_data_storage_environment.py::test_environment_releases_native_clock_on_exit[body-and-cleanup-error]",
+    "tests/test_data_storage_environment.py::test_environment_releases_native_clock_on_exit[cleanup-error]": "testbenches/data_storage/tests/test_data_storage_environment.py::test_environment_releases_native_clock_on_exit[cleanup-error]",
+    "tests/test_data_storage_environment.py::test_environment_releases_native_clock_on_exit[exception]": "testbenches/data_storage/tests/test_data_storage_environment.py::test_environment_releases_native_clock_on_exit[exception]",
+    "tests/test_data_storage_environment.py::test_environment_releases_native_clock_on_exit[normal]": "testbenches/data_storage/tests/test_data_storage_environment.py::test_environment_releases_native_clock_on_exit[normal]",
+    "tests/test_data_storage_environment.py::test_execution_advances_native_xclock_edge": "testbenches/data_storage/tests/test_data_storage_environment.py::test_execution_advances_native_xclock_edge",
+    "tests/test_data_storage_environment.py::test_native_observation_catalog": "testbenches/data_storage/tests/test_data_storage_environment.py::test_native_observation_catalog",
+    "tests/test_data_storage_environment.py::test_native_target_phase": "testbenches/data_storage/tests/test_data_storage_environment.py::test_native_target_phase",
+    "tests/test_data_storage_model.py::test_bank_way_slice_and_address_history": "testbenches/data_storage/tests/test_data_storage_model.py::test_bank_way_slice_and_address_history",
+    "tests/test_data_storage_model.py::test_checker_pairs_exact_response_with_wrong_payload_error_phase_and_identity": "testbenches/data_storage/tests/test_data_storage_model.py::test_checker_pairs_exact_response_with_wrong_payload_error_phase_and_identity",
+    "tests/test_data_storage_model.py::test_checker_payload_mask_limits_comparison_to_known_diagnostic_lanes": "testbenches/data_storage/tests/test_data_storage_model.py::test_checker_payload_mask_limits_comparison_to_known_diagnostic_lanes",
+    "tests/test_data_storage_model.py::test_checker_rejects_duplicate_identity_and_unsettled_obligation": "testbenches/data_storage/tests/test_data_storage_model.py::test_checker_rejects_duplicate_identity_and_unsettled_obligation",
+    "tests/test_data_storage_model.py::test_fixture_starts_without_uid_history_epoch_or_cached_words[0]": "testbenches/data_storage/tests/test_data_storage_model.py::test_fixture_starts_without_uid_history_epoch_or_cached_words[0]",
+    "tests/test_data_storage_model.py::test_fixture_starts_without_uid_history_epoch_or_cached_words[1]": "testbenches/data_storage/tests/test_data_storage_model.py::test_fixture_starts_without_uid_history_epoch_or_cached_words[1]",
+    "tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[check-and-overall-information-bit-zero]": "testbenches/data_storage/tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[check-and-overall-information-bit-zero]",
+    "tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[check-and-overall-nonzero-endpoint]": "testbenches/data_storage/tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[check-and-overall-nonzero-endpoint]",
+    "tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[check-and-overall-zero]": "testbenches/data_storage/tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[check-and-overall-zero]",
+    "tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[clean-information-bit-zero]": "testbenches/data_storage/tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[clean-information-bit-zero]",
+    "tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[clean-nonzero-endpoint]": "testbenches/data_storage/tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[clean-nonzero-endpoint]",
+    "tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[clean-zero]": "testbenches/data_storage/tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[clean-zero]",
+    "tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[hamming-check-information-bit-zero]": "testbenches/data_storage/tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[hamming-check-information-bit-zero]",
+    "tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[hamming-check-nonzero-endpoint]": "testbenches/data_storage/tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[hamming-check-nonzero-endpoint]",
+    "tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[hamming-check-zero]": "testbenches/data_storage/tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[hamming-check-zero]",
+    "tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[information-and-check-information-bit-zero]": "testbenches/data_storage/tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[information-and-check-information-bit-zero]",
+    "tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[information-and-check-nonzero-endpoint]": "testbenches/data_storage/tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[information-and-check-nonzero-endpoint]",
+    "tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[information-and-check-zero]": "testbenches/data_storage/tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[information-and-check-zero]",
+    "tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[information-and-overall-information-bit-zero]": "testbenches/data_storage/tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[information-and-overall-information-bit-zero]",
+    "tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[information-and-overall-nonzero-endpoint]": "testbenches/data_storage/tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[information-and-overall-nonzero-endpoint]",
+    "tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[information-and-overall-zero]": "testbenches/data_storage/tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[information-and-overall-zero]",
+    "tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[information-information-bit-zero]": "testbenches/data_storage/tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[information-information-bit-zero]",
+    "tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[information-nonzero-endpoint]": "testbenches/data_storage/tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[information-nonzero-endpoint]",
+    "tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[information-zero]": "testbenches/data_storage/tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[information-zero]",
+    "tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[overall-check-information-bit-zero]": "testbenches/data_storage/tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[overall-check-information-bit-zero]",
+    "tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[overall-check-nonzero-endpoint]": "testbenches/data_storage/tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[overall-check-nonzero-endpoint]",
+    "tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[overall-check-zero]": "testbenches/data_storage/tests/test_data_storage_model.py::test_math_ecc_fixed_vectors[overall-check-zero]",
+    "tests/test_data_storage_model.py::test_math_ecc_wrong_error_predicates_are_distinguished": "testbenches/data_storage/tests/test_data_storage_model.py::test_math_ecc_wrong_error_predicates_are_distinguished",
+    "tests/test_data_storage_model.py::test_oracle_scope_binds_current_configuration_units_and_open_boundaries": "testbenches/data_storage/tests/test_data_storage_model.py::test_oracle_scope_binds_current_configuration_units_and_open_boundaries",
+    "tests/test_data_storage_model.py::test_partial_access_reset_and_explicit_reissue": "testbenches/data_storage/tests/test_data_storage_model.py::test_partial_access_reset_and_explicit_reissue",
+    "tests/test_data_storage_model.py::test_raw_word_view_and_ordinary_view_invalidation": "testbenches/data_storage/tests/test_data_storage_model.py::test_raw_word_view_and_ordinary_view_invalidation",
+    "tests/test_data_storage_model.py::test_unknown_zero_and_endpoint_words": "testbenches/data_storage/tests/test_data_storage_model.py::test_unknown_zero_and_endpoint_words",
+    "tests/test_data_storage_model.py::test_unqualified_inputs_and_illegal_plan_controls[False-False]": "testbenches/data_storage/tests/test_data_storage_model.py::test_unqualified_inputs_and_illegal_plan_controls[False-False]",
+    "tests/test_data_storage_model.py::test_unqualified_inputs_and_illegal_plan_controls[False-True]": "testbenches/data_storage/tests/test_data_storage_model.py::test_unqualified_inputs_and_illegal_plan_controls[False-True]",
+    "tests/test_data_storage_model.py::test_unqualified_inputs_and_illegal_plan_controls[True-False]": "testbenches/data_storage/tests/test_data_storage_model.py::test_unqualified_inputs_and_illegal_plan_controls[True-False]",
+    "tests/test_data_storage_random.py::test_random_mbist_isolated_raw_rewrites_and_capture": "testbenches/data_storage/tests/test_data_storage_random.py::test_random_mbist_isolated_raw_rewrites_and_capture",
+    "tests/test_data_storage_random.py::test_random_ordinary_addresses_rewrites_and_long_history": "testbenches/data_storage/tests/test_data_storage_random.py::test_random_ordinary_addresses_rewrites_and_long_history",
+    "tests/test_data_storage_scenarios.py::test_adjacent_same_bank_current_request_priority_diagnostic": "testbenches/data_storage/tests/test_data_storage_scenarios.py::test_adjacent_same_bank_current_request_priority_diagnostic",
+    "tests/test_data_storage_scenarios.py::test_alternating_banks_all_read_write_direction_pairs": "testbenches/data_storage/tests/test_data_storage_scenarios.py::test_alternating_banks_all_read_write_direction_pairs",
+    "tests/test_data_storage_scenarios.py::test_bank_way_and_local_address_endpoints": "testbenches/data_storage/tests/test_data_storage_scenarios.py::test_bank_way_and_local_address_endpoints",
+    "tests/test_data_storage_scenarios.py::test_blocked_slice_and_same_bank_interposition_read_diagnostic": "testbenches/data_storage/tests/test_data_storage_scenarios.py::test_blocked_slice_and_same_bank_interposition_read_diagnostic",
+    "tests/test_data_storage_scenarios.py::test_clean_rows_both_banks_all_slice_write_and_read_observations": "testbenches/data_storage/tests/test_data_storage_scenarios.py::test_clean_rows_both_banks_all_slice_write_and_read_observations",
+    "tests/test_data_storage_scenarios.py::test_four_slice_commit_and_neighbor_guard_readback": "testbenches/data_storage/tests/test_data_storage_scenarios.py::test_four_slice_commit_and_neighbor_guard_readback",
+    "tests/test_data_storage_scenarios.py::test_mbist_ack_direction_stretch_refresh_and_miss_controls": "testbenches/data_storage/tests/test_data_storage_scenarios.py::test_mbist_ack_direction_stretch_refresh_and_miss_controls",
+    "tests/test_data_storage_scenarios.py::test_mbist_ack_while_waiting_or_target_clock_blocked": "testbenches/data_storage/tests/test_data_storage_scenarios.py::test_mbist_ack_while_waiting_or_target_clock_blocked",
+    "tests/test_data_storage_scenarios.py::test_mbist_address_endpoints_and_full_width_differential_fields": "testbenches/data_storage/tests/test_data_storage_scenarios.py::test_mbist_address_endpoints_and_full_width_differential_fields",
+    "tests/test_data_storage_scenarios.py::test_mbist_all_slice_ids_broadcast_and_stale_selection": "testbenches/data_storage/tests/test_data_storage_scenarios.py::test_mbist_all_slice_ids_broadcast_and_stale_selection",
+    "tests/test_data_storage_scenarios.py::test_mbist_capture_phase_with_withdrawal_and_intervening_address": "testbenches/data_storage/tests/test_data_storage_scenarios.py::test_mbist_capture_phase_with_withdrawal_and_intervening_address",
+    "tests/test_data_storage_scenarios.py::test_mbist_direction_conflict_hold_and_ordinary_overlap": "testbenches/data_storage/tests/test_data_storage_scenarios.py::test_mbist_direction_conflict_hold_and_ordinary_overlap",
+    "tests/test_data_storage_scenarios.py::test_mixed_qualification_never_creates_new_access": "testbenches/data_storage/tests/test_data_storage_scenarios.py::test_mixed_qualification_never_creates_new_access",
+    "tests/test_data_storage_scenarios.py::test_qualified_ingress_and_idle_payload_have_exact_targets": "testbenches/data_storage/tests/test_data_storage_scenarios.py::test_qualified_ingress_and_idle_payload_have_exact_targets",
+    "tests/test_data_storage_scenarios.py::test_quiet_reset_clears_control_in_each_pending_phase": "testbenches/data_storage/tests/test_data_storage_scenarios.py::test_quiet_reset_clears_control_in_each_pending_phase",
+    "tests/test_data_storage_scenarios.py::test_read_tags_target_edges_and_first_response_window": "testbenches/data_storage/tests/test_data_storage_scenarios.py::test_read_tags_target_edges_and_first_response_window",
+    "tests/test_data_storage_scenarios.py::test_read_zero_identity_write_and_idle_selection_windows": "testbenches/data_storage/tests/test_data_storage_scenarios.py::test_read_zero_identity_write_and_idle_selection_windows",
+    "tests/test_data_storage_scenarios.py::test_reset_and_capture_same_timestamp_order_diagnostic": "testbenches/data_storage/tests/test_data_storage_scenarios.py::test_reset_and_capture_same_timestamp_order_diagnostic",
+    "tests/test_data_storage_scenarios.py::test_reset_keeps_committed_and_suppresses_uncommitted_actions": "testbenches/data_storage/tests/test_data_storage_scenarios.py::test_reset_keeps_committed_and_suppresses_uncommitted_actions",
+    "tests/test_data_storage_scenarios.py::test_single_request_hold_expires_without_replay": "testbenches/data_storage/tests/test_data_storage_scenarios.py::test_single_request_hold_expires_without_replay",
+    "tests/test_data_storage_scenarios.py::test_single_slice_write_inhibit_release_and_explicit_reissue": "testbenches/data_storage/tests/test_data_storage_scenarios.py::test_single_slice_write_inhibit_release_and_explicit_reissue",
+    "tests/test_data_storage_scenarios.py::test_slice_aux_source_selection_and_independent_pulse": "testbenches/data_storage/tests/test_data_storage_scenarios.py::test_slice_aux_source_selection_and_independent_pulse",
+    "tests/test_data_storage_scenarios.py::test_slice_bypass_controls_equivalent_in_behavioral_shell": "testbenches/data_storage/tests/test_data_storage_scenarios.py::test_slice_bypass_controls_equivalent_in_behavioral_shell",
+    "tests/test_data_storage_scenarios.py::test_slice_main_clock_gate_and_cgen_cross": "testbenches/data_storage/tests/test_data_storage_scenarios.py::test_slice_main_clock_gate_and_cgen_cross"
+  },
+  "run": "results/20261227T015118Z-a28e9ef9",
+  "verdict": "INCOMPLETE",
+  "integration_notes": [
+    "Repository Execution registers the original driver and both edge monitors through one Toffee Agent. The checker, stimulus and coverage definitions are unchanged. The seed falls back to UCV_SEED.",
+    "The generated DataStorageDut_top wrapper is used in the monitor and its native catalog check. All lookup suffixes, widths, indices and assertions are retained."
+  ],
+  "lineage": [
+    {
+      "task": "task-000012",
+      "summary_sha256": "1ff4904f2156545f5f0b608c9e3ebe327be7d55537dd54112da6c56c34017efb",
+      "verdict": "INCOMPLETE"
+    },
+    {
+      "task": "task-000050",
+      "summary_sha256": "8e5529977a56cfd96daef0a8497462650dbfd306bfb59488c579ae59025f75c0",
+      "verdict": "INCOMPLETE",
+      "report_sha256": "b6e3aadddbdb205fb0c51e102ee4e541e64ceba2cf9467e43144fa0e4bb139ce",
+      "run": "results/20261227T015118Z-a28e9ef9"
+    }
+  ],
+  "evidence": {
+    "line": [
+      163,
+      165,
+      98.78787878787878
+    ],
+    "functional": 100.0,
+    "tests": {
+      "PASS": 88
+    },
+    "raw": {
+      "results/20261227T015118Z-a28e9ef9/cases.json": "f3252a8ce40d18d0c9b9f7658d3d4a1187ab7edc164fb11b13296f44c016d828",
+      "results/20261227T015118Z-a28e9ef9/junit.xml": "451d3c5342b253f43ba8e22cee970f17fc6abd9cc48acba30a7bab234ee1bf1b",
+      "results/20261227T015118Z-a28e9ef9/manifest.json": "38b6b470b83376ba470a0b433f685ad93450be9da66c590e4b14263d559facae",
+      "results/20261227T015118Z-a28e9ef9/receipt.json": "7228692f40f22925e62722d81a8d28a91510606ae515a7e749bc5c0322b5c968",
+      "results/20261227T015118Z-a28e9ef9/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results/20261227T015118Z-a28e9ef9/stdout.log": "5da2c93833406c4c3c34d94bd2be9ca14595d135667248bcbf15553f1f745f88"
+    },
+    "rtl": {
+      "ClockGate.sv": "b3c25dde7c9a2dc08d84a5d7a4bb707d1c96b8e37acc5bcd9959bfd9c2175253",
+      "ClockMux.sv": "3c1b04fb307a0c382997da4440db9144efe41bf48ceed92218cc519dbd47f5d6",
+      "DataStorage.sv": "80e472952d0afb6a9b76fbf7c84f1c8f9363fc666bfcbbfbb6e8703c369504c1",
+      "GatedSplittedSRAM.sv": "1015f94336ec8f1ffd3bb8df32b9f65fca2ff66464c73c65976eb38100b726a9",
+      "GatedSplittedSRAM_1.sv": "cf3632eff9dc24287ad0f44b24f004f74375685d725ffa32268fd15edefd89cb",
+      "L2DataStorage.sv": "1cccaa02397c02e2339cfe08d37363c93533008455a14fd53e65dd20c2f36c8d",
+      "MbistClockGateCell_255.sv": "3a482726006aebcec05dd40056f98cf689e1520bd2db3d047dfb5820157bf622",
+      "SRAMTemplate_335.sv": "f5eca1dc42b0db27b51fe74baa126e6e2084fda798fea7f27292d3c1dc0e945f",
+      "SRAMTemplate_340.sv": "90defa81aea73840f12612fce1256eae246c1538939bd102440cd333f6618d23",
+      "array_4096x137.sv": "3d8174756267c58da38d7c0de35ce5ce2bf3e72db7bf0950227974f846f17a8b",
+      "sram_array_1p4096x137m137s1h1l2b_l2_dat.sv": "3c52194acd3580112f15edbb047e48db53574a244e237a4ae1ec360edf66445d"
+    },
+    "unconfirmed": [
+      "P-INGRESS",
+      "P-HOLD",
+      "P-STORAGE",
+      "P-READ",
+      "P-ECC-CODE-RULE",
+      "P-ECC",
+      "P-MBIST-SELECT",
+      "P-MBIST-TARGET",
+      "P-MBIST-CAPTURE",
+      "P-DFT-CLOCK",
+      "P-DFT-BYPASS",
+      "P-RESET",
+      "OPEN-PARENT-CONTRACT",
+      "OPEN-ECC-CONTRACT",
+      "OPEN-MBIST-CONTRACT",
+      "OPEN-DFT-MACRO",
+      "OPEN-EXECUTION"
+    ],
+    "execution": "completed",
+    "outcome": "succeeded",
+    "evidence": "accepted",
+    "new_nodes": [
+      "tests/test_data_storage_model.py::test_checker_pairs_exact_response_with_wrong_payload_error_phase_and_identity",
+      "tests/test_data_storage_model.py::test_checker_payload_mask_limits_comparison_to_known_diagnostic_lanes",
+      "tests/test_data_storage_model.py::test_checker_rejects_duplicate_identity_and_unsettled_obligation",
+      "tests/test_data_storage_model.py::test_oracle_scope_binds_current_configuration_units_and_open_boundaries"
+    ],
+    "line_fields": [
+      "hit",
+      "found",
+      "percent"
+    ]
+  },
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "l2",
+    "dut": "data_storage",
+    "module_id": "M-a3019d1e8b48",
+    "top": "DataStorage",
+    "baseline": {
+      "name": "public-9b0eeb0a5",
+      "commit": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/data_storage",
+      "design_spec": "docs/spec/design/data_storage.md",
+      "verification_spec": "docs/spec/verification/data_storage.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_complete": true,
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "lineage_path": "lineage",
+    "node_mapping_path": "current_to_schema2",
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "Schema2 packaging and source traceability. Native evidence comes from the UCAgent workspace. Unconfirmed requirements remain OPEN."
+  },
+  "repository_regression": {
+    "status": "PASS",
+    "hardware_verdict": "PASS",
+    "counts": {
+      "PASS": 88
+    },
+    "selection": "all mapped nodes",
+    "seed": 1,
+    "workers": 1,
+    "source_sha256": "9da06271600a75a36a72d16357e46228e8eb91795d742c26faf6e00954f09d71",
+    "completed_at": "2026-12-27T03:28:49.347046+00:00",
+    "sha256": {
+      "regression-z_ghbp5p/run/run.json": "ff66e5fa6c564a0c17524fb84ab634a963d7807f422fe4fd26b5e31f7ffed205",
+      "regression-z_ghbp5p/run/summary.json": "c7495df87a2bc81f55b0eed44d94a4412e65c7d904a48281ff54af5b642898b2",
+      "regression-z_ghbp5p/run/l2-builds.json": "1d51487da0c1251d6335a9051ca3e775fcdb1ad8c55a800a8869cc57862d254e",
+      "regression-z_ghbp5p/run/cases/l2/cases.json": "5d3c5bf9a13503cb88d057b35036efee8d7a8aa8f131b543a4841cb1ca47c3a1",
+      "build-mrxjqkby/execution.log": "120d081a2fd5601d94a1be38615c65e55616fba20cfcf7410f283f6d7e87aaf9",
+      "regression-z_ghbp5p/execution.log": "57df0142cb71fdde6a35918b6c8fd2fa38dd5f56854e495daa464bd7dcbd84c5",
+      "regression-z_ghbp5p/exit.json": "9e82ef5f4b294bc67a98dfb9b183883b6d1d58f97d440f24c900c3f1d9097220",
+      "build-mrxjqkby/exit.json": "4d09b698f6079681c3ff6230d593c86fe6554bdcdb70613769e16c7f872e7905"
+    },
+    "scope": "Repository replay only. The original UCAgent verdict and open requirements remain unchanged."
+  },
+  "repository_replay_history": [
+    {
+      "status": "FAIL",
+      "hardware_verdict": "FAIL",
+      "counts": {
+        "ERROR": 44,
+        "PASS": 38,
+        "FAIL": 6
+      },
+      "selection": "all mapped nodes",
+      "seed": 1,
+      "workers": 1,
+      "source_sha256": "806b0096ac072eae93d4a315055be83ee143b7273906bf97f34758fa12f903ce",
+      "completed_at": "2026-12-27T02:46:00.828248+00:00",
+      "sha256": {
+        "regression-sy8imfys/run/run.json": "c530dffa4f22c6d8bb6ed6059f8bf9e9e7b8f8dc7ffab544eaddd7a667bd0bd7",
+        "regression-sy8imfys/run/summary.json": "43dcda530f9aa0655bb967607122a6cd260745bac1ada4e25c481e581b8edb0c",
+        "regression-sy8imfys/run/l2-builds.json": "1d51487da0c1251d6335a9051ca3e775fcdb1ad8c55a800a8869cc57862d254e",
+        "regression-sy8imfys/run/cases/l2/cases.json": "a03cea8e4c71e76605dea485cf6076f04cf5cd217b71d6aa97c60f029fcf512c",
+        "build-10brha_l/execution.log": "120d081a2fd5601d94a1be38615c65e55616fba20cfcf7410f283f6d7e87aaf9",
+        "regression-sy8imfys/execution.log": "6d5fd232e245dd70301aa304305f79bf2935c2c6baa738e348e21c75789c75aa",
+        "regression-sy8imfys/exit.json": "8574185489d25ec53ba72dbe8f2ac274dc46c7057372c44e2bf616bac8f67d41",
+        "build-10brha_l/exit.json": "ced67631ebcda80b2a46c0b75fc5454ed7aab3c7f4cdbb0f017aeb23c5f0ee07"
+      },
+      "scope": "Repository replay only. The original UCAgent verdict and open requirements remain unchanged.",
+      "reason": "The standalone DataStorage wrapper did not match the generated repository top. Original failures retained."
+    }
+  ]
+}

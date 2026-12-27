@@ -486,18 +486,18 @@
       "testbench": "data_storage",
       "design_spec": "docs/spec/design/data_storage.md",
       "verification_spec": "docs/spec/verification/data_storage.md",
-      "environment": "testbenches/data_storage/env.py",
+      "environment": "testbenches/data_storage/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/DataStorage.scala"
       ],
       "tests": [
         "testbenches/data_storage/tests"
       ],
-      "smoke": "testbenches/data_storage/tests/test_data_storage_smoke.py::test_smoke",
+      "smoke": "testbenches/data_storage/tests/test_data_storage_api.py::test_isolated_write_then_first_read_window",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "DataStorage",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.slices_0.dataStorage",
         "direct_parents": [
@@ -512,7 +512,8 @@
           "line": 50
         }
       },
-      "module_id": "M-a3019d1e8b48"
+      "module_id": "M-a3019d1e8b48",
+      "source_manifest": "manifest/data_storage.json"
     },
     "txreq": {
       "testbench": "txreq",
