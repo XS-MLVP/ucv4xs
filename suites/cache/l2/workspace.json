@@ -1013,18 +1013,18 @@
       "testbench": "mshr_buffer",
       "design_spec": "docs/spec/design/mshr_buffer.md",
       "verification_spec": "docs/spec/verification/mshr_buffer.md",
-      "environment": "testbenches/mshr_buffer/env.py",
+      "environment": "testbenches/mshr_buffer/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/MSHRBuffer.scala"
       ],
       "tests": [
         "testbenches/mshr_buffer/tests"
       ],
-      "smoke": "testbenches/mshr_buffer/tests/test_mshr_buffer_smoke.py::test_smoke",
+      "smoke": "testbenches/mshr_buffer/tests/test_basic_api.py::test_w1_full_write_then_read_same_id",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "MSHRBuffer",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.slices_0.refillBuf",
         "direct_parents": [
@@ -1054,7 +1054,8 @@
           "line": 40
         }
       },
-      "module_id": "M-b055b8dc767b"
+      "module_id": "M-b055b8dc767b",
+      "source_manifest": "manifest/mshr_buffer.json"
     },
     "prefetch_receiver": {
       "testbench": "prefetch_receiver",

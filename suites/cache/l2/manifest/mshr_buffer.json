@@ -1,0 +1,248 @@
+{
+  "dut": "l2/mshr_buffer",
+  "baseline": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+  "source_links": {},
+  "specs": {
+    "design": {
+      "source_sha256": "08490f645ff88307a078e54e68f96947998f31e6f76c0848d45076fb150361f9",
+      "migrated_sha256": "08490f645ff88307a078e54e68f96947998f31e6f76c0848d45076fb150361f9",
+      "prior_sha256": "0968fbe18535878aaf1c7b81ac99ec0e16f71d92aee4ddcf96172c8ae627dbca"
+    },
+    "verification": {
+      "source_sha256": "5f1f0132290bdc1a8941db85cb841be7d912675554b2c5a427ca1141e6da5a6c",
+      "migrated_sha256": "5f1f0132290bdc1a8941db85cb841be7d912675554b2c5a427ca1141e6da5a6c",
+      "prior_sha256": "b62d4c32deab7c2fa474377e6a43f2ea9cb1c0e3c2ef49d37cade71c0406bfa5"
+    }
+  },
+  "prior_task": "task-000007",
+  "current_task": "task-000037",
+  "previous_to_current": {},
+  "current_to_schema2": {
+    "tests/test_basic_api.py::test_cycle_mapping_requires_complete_exact_schema": "testbenches/mshr_buffer/tests/test_basic_api.py::test_cycle_mapping_requires_complete_exact_schema",
+    "tests/test_basic_api.py::test_transaction_fields_enforce_width_and_type[FullWrite-args3-ValueError-write.data]": "testbenches/mshr_buffer/tests/test_basic_api.py::test_transaction_fields_enforce_width_and_type[FullWrite-args3-ValueError-write.data]",
+    "tests/test_basic_api.py::test_transaction_fields_enforce_width_and_type[MaskedWrite-args4-ValueError-w0.beat_mask]": "testbenches/mshr_buffer/tests/test_basic_api.py::test_transaction_fields_enforce_width_and_type[MaskedWrite-args4-ValueError-w0.beat_mask]",
+    "tests/test_basic_api.py::test_transaction_fields_enforce_width_and_type[ReadRequest-args0-ValueError-read.raw_id]": "testbenches/mshr_buffer/tests/test_basic_api.py::test_transaction_fields_enforce_width_and_type[ReadRequest-args0-ValueError-read.raw_id]",
+    "tests/test_basic_api.py::test_transaction_fields_enforce_width_and_type[ReadRequest-args1-ValueError-read.raw_id]": "testbenches/mshr_buffer/tests/test_basic_api.py::test_transaction_fields_enforce_width_and_type[ReadRequest-args1-ValueError-read.raw_id]",
+    "tests/test_basic_api.py::test_transaction_fields_enforce_width_and_type[ReadRequest-args2-TypeError-read.valid]": "testbenches/mshr_buffer/tests/test_basic_api.py::test_transaction_fields_enforce_width_and_type[ReadRequest-args2-TypeError-read.valid]",
+    "tests/test_basic_api.py::test_w1_full_write_then_read_same_id": "testbenches/mshr_buffer/tests/test_basic_api.py::test_w1_full_write_then_read_same_id",
+    "tests/test_env_selftest.py::test_native_response_comparator_rejects_one_wrong_field": "testbenches/mshr_buffer/tests/test_env_selftest.py::test_native_response_comparator_rejects_one_wrong_field",
+    "tests/test_env_selftest.py::test_native_sampling_and_finish": "testbenches/mshr_buffer/tests/test_env_selftest.py::test_native_sampling_and_finish",
+    "tests/test_model_selftest.py::test_fixed_characterization_history[full_line_half_order]": "testbenches/mshr_buffer/tests/test_model_selftest.py::test_fixed_characterization_history[full_line_half_order]",
+    "tests/test_model_selftest.py::test_fixed_characterization_history[full_width_write_identity]": "testbenches/mshr_buffer/tests/test_model_selftest.py::test_fixed_characterization_history[full_width_write_identity]",
+    "tests/test_model_selftest.py::test_fixed_characterization_history[masked_high_half_update]": "testbenches/mshr_buffer/tests/test_model_selftest.py::test_fixed_characterization_history[masked_high_half_update]",
+    "tests/test_model_selftest.py::test_fixed_characterization_history[partial_write_knows_only_selected_half]": "testbenches/mshr_buffer/tests/test_model_selftest.py::test_fixed_characterization_history[partial_write_knows_only_selected_half]",
+    "tests/test_model_selftest.py::test_fixed_characterization_history[same_edge_read_uses_prior_history]": "testbenches/mshr_buffer/tests/test_model_selftest.py::test_fixed_characterization_history[same_edge_read_uses_prior_history]",
+    "tests/test_model_selftest.py::test_fixed_characterization_history[same_slot_zero_mask_collision]": "testbenches/mshr_buffer/tests/test_model_selftest.py::test_fixed_characterization_history[same_slot_zero_mask_collision]",
+    "tests/test_model_selftest.py::test_fixed_characterization_history[unwritten_slot_is_unknown]": "testbenches/mshr_buffer/tests/test_model_selftest.py::test_fixed_characterization_history[unwritten_slot_is_unknown]",
+    "tests/test_model_selftest.py::test_reference_model_state_isolation[low_bit_pattern]": "testbenches/mshr_buffer/tests/test_model_selftest.py::test_reference_model_state_isolation[low_bit_pattern]",
+    "tests/test_model_selftest.py::test_reference_model_state_isolation[top_bit]": "testbenches/mshr_buffer/tests/test_model_selftest.py::test_reference_model_state_isolation[top_bit]",
+    "tests/test_model_selftest.py::test_synthetic_comparator_known_and_unknown_bits": "testbenches/mshr_buffer/tests/test_model_selftest.py::test_synthetic_comparator_known_and_unknown_bits",
+    "tests/test_model_selftest.py::test_unwritten_response_has_no_comparison": "testbenches/mshr_buffer/tests/test_model_selftest.py::test_unwritten_response_has_no_comparison",
+    "tests/test_mshr_buffer_random.py::test_address_pairs": "testbenches/mshr_buffer/tests/test_mshr_buffer_random.py::test_address_pairs",
+    "tests/test_mshr_buffer_random.py::test_known_halves": "testbenches/mshr_buffer/tests/test_mshr_buffer_random.py::test_known_halves",
+    "tests/test_mshr_buffer_random.py::test_read_gaps": "testbenches/mshr_buffer/tests/test_mshr_buffer_random.py::test_read_gaps",
+    "tests/test_mshr_buffer_random.py::test_refill_lines": "testbenches/mshr_buffer/tests/test_mshr_buffer_random.py::test_refill_lines",
+    "tests/test_mshr_buffer_random.py::test_reset_windows": "testbenches/mshr_buffer/tests/test_mshr_buffer_random.py::test_reset_windows",
+    "tests/test_mshr_buffer_random.py::test_slot_pairs": "testbenches/mshr_buffer/tests/test_mshr_buffer_random.py::test_slot_pairs",
+    "tests/test_mshr_buffer_scenarios.py::test_s_a_alias_read_high_bits_with_neighbor_control[128-1]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_a_alias_read_high_bits_with_neighbor_control[128-1]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_a_alias_read_high_bits_with_neighbor_control[16-1]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_a_alias_read_high_bits_with_neighbor_control[16-1]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_a_alias_read_high_bits_with_neighbor_control[255-14]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_a_alias_read_high_bits_with_neighbor_control[255-14]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_a_alias_read_high_bits_with_neighbor_control[32-1]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_a_alias_read_high_bits_with_neighbor_control[32-1]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_a_alias_read_high_bits_with_neighbor_control[64-1]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_a_alias_read_high_bits_with_neighbor_control[64-1]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_a_hit_write_boundaries_with_full_slot_sentinels[w0_id00]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_a_hit_write_boundaries_with_full_slot_sentinels[w0_id00]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_a_hit_write_boundaries_with_full_slot_sentinels[w0_id0f]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_a_hit_write_boundaries_with_full_slot_sentinels[w0_id0f]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_a_hit_write_boundaries_with_full_slot_sentinels[w1_id00]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_a_hit_write_boundaries_with_full_slot_sentinels[w1_id00]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_a_hit_write_boundaries_with_full_slot_sentinels[w1_id0f]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_a_hit_write_boundaries_with_full_slot_sentinels[w1_id0f]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_a_miss_high_bit_and_mixed_hit_characterization[w0_id10]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_a_miss_high_bit_and_mixed_hit_characterization[w0_id10]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_a_miss_high_bit_and_mixed_hit_characterization[w0_id20]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_a_miss_high_bit_and_mixed_hit_characterization[w0_id20]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_a_miss_high_bit_and_mixed_hit_characterization[w0_id40]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_a_miss_high_bit_and_mixed_hit_characterization[w0_id40]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_a_miss_high_bit_and_mixed_hit_characterization[w0_id80]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_a_miss_high_bit_and_mixed_hit_characterization[w0_id80]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_a_miss_high_bit_and_mixed_hit_characterization[w0_idff]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_a_miss_high_bit_and_mixed_hit_characterization[w0_idff]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_a_miss_high_bit_and_mixed_hit_characterization[w1_id10]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_a_miss_high_bit_and_mixed_hit_characterization[w1_id10]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_a_miss_high_bit_and_mixed_hit_characterization[w1_id20]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_a_miss_high_bit_and_mixed_hit_characterization[w1_id20]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_a_miss_high_bit_and_mixed_hit_characterization[w1_id40]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_a_miss_high_bit_and_mixed_hit_characterization[w1_id40]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_a_miss_high_bit_and_mixed_hit_characterization[w1_id80]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_a_miss_high_bit_and_mixed_hit_characterization[w1_id80]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_a_miss_high_bit_and_mixed_hit_characterization[w1_idff]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_a_miss_high_bit_and_mixed_hit_characterization[w1_idff]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_c_distinct_slots_parallel_writes_and_same_slot_control[mask_00]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_c_distinct_slots_parallel_writes_and_same_slot_control[mask_00]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_c_distinct_slots_parallel_writes_and_same_slot_control[mask_01]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_c_distinct_slots_parallel_writes_and_same_slot_control[mask_01]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_c_distinct_slots_parallel_writes_and_same_slot_control[mask_10]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_c_distinct_slots_parallel_writes_and_same_slot_control[mask_10]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_c_distinct_slots_parallel_writes_and_same_slot_control[mask_11]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_c_distinct_slots_parallel_writes_and_same_slot_control[mask_11]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_c_same_slot_collision_and_delayed_side_effect_control[mask_00]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_c_same_slot_collision_and_delayed_side_effect_control[mask_00]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_c_same_slot_collision_and_delayed_side_effect_control[mask_01]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_c_same_slot_collision_and_delayed_side_effect_control[mask_01]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_c_same_slot_collision_and_delayed_side_effect_control[mask_10]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_c_same_slot_collision_and_delayed_side_effect_control[mask_10]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_c_same_slot_collision_and_delayed_side_effect_control[mask_11]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_c_same_slot_collision_and_delayed_side_effect_control[mask_11]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_r_hold_off_edge_pulse_invalid_edges_and_recovery": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_r_hold_off_edge_pulse_invalid_edges_and_recovery",
+    "tests/test_mshr_buffer_scenarios.py::test_s_r_known_partial_history_and_first_write_edge[history_both]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_r_known_partial_history_and_first_write_edge[history_both]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_r_known_partial_history_and_first_write_edge[history_high]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_r_known_partial_history_and_first_write_edge[history_high]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_r_known_partial_history_and_first_write_edge[history_low]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_r_known_partial_history_and_first_write_edge[history_low]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_r_known_partial_history_and_first_write_edge[history_none]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_r_known_partial_history_and_first_write_edge[history_none]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_r_old_overlap_replay_and_paired_controls[control_no_write]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_r_old_overlap_replay_and_paired_controls[control_no_write]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_r_old_overlap_replay_and_paired_controls[control_w0_mask00]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_r_old_overlap_replay_and_paired_controls[control_w0_mask00]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_r_old_overlap_replay_and_paired_controls[control_w1_slot4]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_r_old_overlap_replay_and_paired_controls[control_w1_slot4]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_r_old_overlap_replay_and_paired_controls[overlap_collision_mask10]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_r_old_overlap_replay_and_paired_controls[overlap_collision_mask10]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_r_old_overlap_replay_and_paired_controls[overlap_w0_mask01]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_r_old_overlap_replay_and_paired_controls[overlap_w0_mask01]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_r_old_overlap_replay_and_paired_controls[overlap_w1_full]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_r_old_overlap_replay_and_paired_controls[overlap_w1_full]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_r_stream_continuous_reads_and_invalid_gap_control": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_r_stream_continuous_reads_and_invalid_gap_control",
+    "tests/test_mshr_buffer_scenarios.py::test_s_w_invalid_off_edge_and_invalid_write_characterization": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_w_invalid_off_edge_and_invalid_write_characterization",
+    "tests/test_mshr_buffer_scenarios.py::test_s_w_mask_full_port_control": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_w_mask_full_port_control",
+    "tests/test_mshr_buffer_scenarios.py::test_s_w_mask_per_mask_characterization[mask_00]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_w_mask_per_mask_characterization[mask_00]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_w_mask_per_mask_characterization[mask_01]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_w_mask_per_mask_characterization[mask_01]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_w_mask_per_mask_characterization[mask_10]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_w_mask_per_mask_characterization[mask_10]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_w_mask_per_mask_characterization[mask_11]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_w_mask_per_mask_characterization[mask_11]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_w_stream_consecutive_edges_and_read_after_write[1-2]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_w_stream_consecutive_edges_and_read_after_write[1-2]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_z_response_reset_phase_windows_and_recovery[assert]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_z_response_reset_phase_windows_and_recovery[assert]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_z_response_reset_phase_windows_and_recovery[high_edge]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_z_response_reset_phase_windows_and_recovery[high_edge]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_z_response_reset_phase_windows_and_recovery[idle]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_z_response_reset_phase_windows_and_recovery[idle]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_z_response_reset_phase_windows_and_recovery[recover]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_z_response_reset_phase_windows_and_recovery[recover]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_z_response_reset_phase_windows_and_recovery[release]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_z_response_reset_phase_windows_and_recovery[release]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_z_storage_reset_high_write_and_recovery_history[different_slots_w0_10]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_z_storage_reset_high_write_and_recovery_history[different_slots_w0_10]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_z_storage_reset_high_write_and_recovery_history[high_id_w0_and_legal_w1]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_z_storage_reset_high_write_and_recovery_history[high_id_w0_and_legal_w1]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_z_storage_reset_high_write_and_recovery_history[no_write]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_z_storage_reset_high_write_and_recovery_history[no_write]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_z_storage_reset_high_write_and_recovery_history[same_writes_w0_00]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_z_storage_reset_high_write_and_recovery_history[same_writes_w0_00]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_z_storage_reset_high_write_and_recovery_history[w0_01]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_z_storage_reset_high_write_and_recovery_history[w0_01]",
+    "tests/test_mshr_buffer_scenarios.py::test_s_z_storage_reset_high_write_and_recovery_history[w1_full]": "testbenches/mshr_buffer/tests/test_mshr_buffer_scenarios.py::test_s_z_storage_reset_high_write_and_recovery_history[w1_full]"
+  },
+  "run": "results/20261226T151329Z-7c17a02c",
+  "verdict": "INCOMPLETE",
+  "lineage": [
+    {
+      "task": "task-000007",
+      "summary_sha256": "ddad2ee44492bf5fdeaf1cea9b4159ce12ee69d8ec8ffc88a49c24e5cee9961e",
+      "verdict": "INCOMPLETE"
+    },
+    {
+      "task": "task-000037",
+      "summary_sha256": "f3e2b173922b9afe0d49e4a4bdcbeb811112be10d13fb528d580984fef1535bf",
+      "verdict": "INCOMPLETE",
+      "report_sha256": "b98b02a88483b64ffaf775793b8db181a769802c5d32ad96b180239e00287a8d",
+      "run": "results/20261226T151329Z-7c17a02c"
+    }
+  ],
+  "evidence": {
+    "line": [
+      107,
+      110,
+      97.27272727272727
+    ],
+    "functional": 100.0,
+    "tests": {
+      "PASS": 83
+    },
+    "raw": {
+      "results/20261226T151329Z-7c17a02c/cases.json": "c76ae81ae2b23e8ef7857027f0d149128f87e637152b2477f0ece5a8ee4e65a5",
+      "results/20261226T151329Z-7c17a02c/junit.xml": "f923fd52a4791b94ca80d465e3dd981765278ecd905979ba54f6cf9b8ef0ff8b",
+      "results/20261226T151329Z-7c17a02c/manifest.json": "89b9ef93670dec17c12ec15f5088112948d95a231a9987ff2b0f7b2ce2571e48",
+      "results/20261226T151329Z-7c17a02c/receipt.json": "a5e0bf2d2547a9d5bf2939a1c1aca5ee3c613eaea6515cd8c8d3caecea9a001c",
+      "results/20261226T151329Z-7c17a02c/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results/20261226T151329Z-7c17a02c/stdout.log": "580a66c6fe2173da29f7256d50127f85e456170b1d8ba25b1f01433353693e20"
+    },
+    "rtl": {
+      "MSHRBuffer.sv": "4e6019bc255c744a21407ade75420814576138f24b20c9341205b00834855930"
+    },
+    "unconfirmed": [
+      "MSHR-WRITE",
+      "MSHR-COLLISION",
+      "MSHR-ADDRESS",
+      "MSHR-READ",
+      "MSHR-RESET",
+      "OPEN-DOMAIN-01",
+      "OPEN-OWNER-01",
+      "OPEN-RESET-01",
+      "OPEN-EXEC-01"
+    ],
+    "execution": "completed",
+    "outcome": "succeeded",
+    "evidence": "accepted",
+    "new_nodes": [
+      "tests/test_basic_api.py::test_cycle_mapping_requires_complete_exact_schema",
+      "tests/test_basic_api.py::test_transaction_fields_enforce_width_and_type[FullWrite-args3-ValueError-write.data]",
+      "tests/test_basic_api.py::test_transaction_fields_enforce_width_and_type[MaskedWrite-args4-ValueError-w0.beat_mask]",
+      "tests/test_basic_api.py::test_transaction_fields_enforce_width_and_type[ReadRequest-args0-ValueError-read.raw_id]",
+      "tests/test_basic_api.py::test_transaction_fields_enforce_width_and_type[ReadRequest-args1-ValueError-read.raw_id]",
+      "tests/test_basic_api.py::test_transaction_fields_enforce_width_and_type[ReadRequest-args2-TypeError-read.valid]"
+    ],
+    "line_fields": [
+      "hit",
+      "found",
+      "percent"
+    ]
+  },
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "l2",
+    "dut": "mshr_buffer",
+    "module_id": "M-b055b8dc767b",
+    "top": "MSHRBuffer",
+    "baseline": {
+      "name": "public-9b0eeb0a5",
+      "commit": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/mshr_buffer",
+      "design_spec": "docs/spec/design/mshr_buffer.md",
+      "verification_spec": "docs/spec/verification/mshr_buffer.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_complete": true,
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "lineage_path": "lineage",
+    "node_mapping_path": "current_to_schema2",
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "Schema2 packaging and source traceability. Native evidence comes from the UCAgent workspace. Unconfirmed requirements remain OPEN."
+  },
+  "repository_regression": {
+    "status": "PASS",
+    "hardware_verdict": "PASS",
+    "counts": {
+      "PASS": 83
+    },
+    "selection": "all mapped nodes",
+    "seed": 1,
+    "workers": 1,
+    "source_sha256": "a6626956ce37df95759e3ac281d0205455b09bc1b67e6489f97fcc55d0dccd46",
+    "completed_at": "2026-12-26T17:36:50.115452+00:00",
+    "sha256": {
+      "regression-kcu9c38s/run/run.json": "a25c9ad48a5f072adcfe7ec3bb214d84e3a595ff88810aea6424d7e7901bbdc2",
+      "regression-kcu9c38s/run/summary.json": "daeffd5c6a29baf7188d2cd5c3322d327f2c8c97af8ebd3125e3602c84047fac",
+      "regression-kcu9c38s/run/l2-builds.json": "23687ccd67f6a4a942b818a25bee8f5cec523dc863153423ee276810137ebea1",
+      "regression-kcu9c38s/run/cases/l2/cases.json": "a04d517e7d8285b79bedcbc6036461f607171a4916192158305a0ec1c030074a",
+      "build-pwdg5d1h/execution.log": "4c01b8dbdd80bc157c9bd6c67ebdf1786efb71d2107ad9cc183b4df3ab2484c5",
+      "regression-kcu9c38s/execution.log": "ceda4f4fbf96aea6690e4ed8a9705db787a7c68d0407b0d5d415376af8ba6839",
+      "regression-kcu9c38s/exit.json": "f0087a147d2943bee726492fefd5ac94acd8dc36801854ddf08d0c20df6d3300",
+      "build-pwdg5d1h/exit.json": "b6e7dd6cb1b1d9c44c310f0e5b724cbf64d7940b57d50a50fdce519787dee801"
+    },
+    "scope": "Repository replay only. The original UCAgent verdict and open requirements remain unchanged."
+  },
+  "repository_replay_history": [
+    {
+      "status": "FAIL",
+      "hardware_verdict": "FAIL",
+      "counts": {
+        "PASS": 18,
+        "ERROR": 65
+      },
+      "selection": "all mapped nodes",
+      "seed": 1,
+      "workers": 1,
+      "source_sha256": "112b7ee5fe36a85e033a16a2fffa31d0f2ebe38b4df4d15cf67f76dac8ca9bd5",
+      "completed_at": "2026-12-26T17:31:25.275565+00:00",
+      "sha256": {
+        "regression-y8kny7dc/run/run.json": "649acddf9a9a805ffef1527e022be1f49c23255ef792207a566b57b6660b0d1b",
+        "regression-y8kny7dc/run/summary.json": "5549576198b60d339c77e193572a19fe17ccfb43dd7b2c7b724501ac5c42ff24",
+        "regression-y8kny7dc/run/l2-builds.json": "23687ccd67f6a4a942b818a25bee8f5cec523dc863153423ee276810137ebea1",
+        "regression-y8kny7dc/run/cases/l2/cases.json": "cfd10c6df7a33e8c5c09dd1886401f0ed8bd6aaaf1cf537d3121e9e98bd218b5",
+        "build-hwz_140d/execution.log": "4c01b8dbdd80bc157c9bd6c67ebdf1786efb71d2107ad9cc183b4df3ab2484c5",
+        "regression-y8kny7dc/execution.log": "40aaf0f7d9ee74d9308c2b28685bd8ff75b808ed411ae82e275d351bcd3179d0",
+        "regression-y8kny7dc/exit.json": "62b9c2df15ed8fa8b901cae90bffc71c029030908616640eb7220128683ced5f",
+        "build-hwz_140d/exit.json": "b4f15415cc7b3e3858e991b9eb26c055b70886a61a87dd231c6ca7df6869aa4f"
+      },
+      "scope": "Repository replay only. The original UCAgent verdict and open requirements remain unchanged.",
+      "reason": "Toffee Execution rejected the monitors argument during setup. The migrated environment now registers the same FallingEdge SamplingMonitor through Agent. The trigger, capture function, transaction checks and full test selection are unchanged."
+    }
+  ]
+}
