@@ -1060,18 +1060,18 @@
       "testbench": "prefetch_receiver",
       "design_spec": "docs/spec/design/prefetch_receiver.md",
       "verification_spec": "docs/spec/verification/prefetch_receiver.md",
-      "environment": "testbenches/prefetch_receiver/env.py",
+      "environment": "testbenches/prefetch_receiver/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/prefetch/PrefetchReceiver.scala"
       ],
       "tests": [
         "testbenches/prefetch_receiver/tests"
       ],
-      "smoke": "testbenches/prefetch_receiver/tests/test_prefetch_receiver_smoke.py::test_smoke",
+      "smoke": "testbenches/prefetch_receiver/tests/test_prefetch_receiver_api.py::test_concurrent_first_stable_windows",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "PrefetchReceiver",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.prefetcher.pfRcv",
         "direct_parents": [
@@ -1086,7 +1086,8 @@
           "line": 36
         }
       },
-      "module_id": "M-689ee6454274"
+      "module_id": "M-689ee6454274",
+      "source_manifest": "manifest/prefetch_receiver.json"
     },
     "coupled_l2": {
       "testbench": "coupled_l2",

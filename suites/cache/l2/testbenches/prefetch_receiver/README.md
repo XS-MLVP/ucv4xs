@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/prefetch_receiver.md](../../docs/spec/design/prefetch_receiver.md)
 - 验证合同与计划：[docs/spec/verification/prefetch_receiver.md](../../docs/spec/verification/prefetch_receiver.md)
-- 公开环境：[testbenches/prefetch_receiver/env.py](env.py)
+- 公开环境：[testbenches/prefetch_receiver/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/prefetch_receiver/tests](tests)
-- 实现职责：[testbenches/prefetch_receiver/transactions.py](transactions.py)
+- 实现职责：[testbenches/prefetch_receiver/transactions.py](transactions.py) · [testbenches/prefetch_receiver/model.py](model.py) · [testbenches/prefetch_receiver/checker.py](checker.py) · [testbenches/prefetch_receiver/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info l2 --dut prefetch_receiver
 ./scripts/ucv run l2 --dut prefetch_receiver --collect-only --workers 1
-./scripts/ucv run l2 --dut prefetch_receiver --workers 1 -- testbenches/prefetch_receiver/tests/test_prefetch_receiver_smoke.py::test_smoke
+./scripts/ucv run l2 --dut prefetch_receiver --workers 1 -- testbenches/prefetch_receiver/tests/test_prefetch_receiver_api.py::test_concurrent_first_stable_windows
 ./scripts/ucv report
 ```
 

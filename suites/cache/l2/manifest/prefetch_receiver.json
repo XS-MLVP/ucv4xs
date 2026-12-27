@@ -1,0 +1,162 @@
+{
+  "dut": "l2/prefetch_receiver",
+  "baseline": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+  "source_links": {
+    "workspace.json": "a83260af607a56e4258b04b1f881567e9cbff9d0ccc9b3fe10170a2253bbecac",
+    "ut_project/docs/reviews/prefetch_receiver-static-review.md": "0ca28519794748f54890129015106148bfacb8861ec3767b5688dc056838e33a",
+    "COVERAGE-POLICY.json": "d67dff0065f7182f22eb5618cc498512d688a6d055990d5948700d8649f7c712",
+    "ut_project/docs/reviews/prefetch_receiver-stage-evidence.md": "053e528b5a029862af8274917de6e03f0a13894682bcef05ce681661370756ea",
+    "operator_inputs/branch-counter-generation-20261208/branch-counter-generation-replay-20261208.log": "98ef514d34dae64cccb7725c706f6872f7f8ed4feb12fcf90de10040870f80c6",
+    "operator_inputs/branch-counter-generation-20261208/branch-counter-generation-5.052-20261208.log": "e6cd16636714349b6e59e743b399366adb023e47d447fbae6b775859316d409b",
+    "inputs/rtl2spec/PrefetchReceiver_design_document_zh.md": "4a91e986a4d1c6b250eba6f888957d875fe8fdef59de45160483e3af6a36d831",
+    "inputs/rtl2spec/PrefetchReceiver_document_quality_review.md": "a167c16dda0f1afd102d724281d08f07c2f68c8fed47b7c8fbba640412fa863c",
+    "ut_project/docs/spec/verification/prefetch_receiver-line-map.md": "4ff7ea3264862405cae7815d9aa917aac101c573c89c778d9213f27503cbe79c",
+    "inputs/rtl2spec/evidence/ports.csv": "644c42128c106cddadf0f702d05d8986a1e787bebb3941ef626b7790cc583f44",
+    "inputs/rtl2spec/validation.json": "56938b789f14914a10af75b0ecddf1afd8fceb05ee6e2a4d9651938513935260",
+    "inputs/rtl2spec/evidence/manifest.json": "e13521fa8784c6e93eb715315530947743c073d13b4c1f56a50f5b65ed21f5e6",
+    "ut_project/results/20261208T042636Z-1dbd4502/receipt.json": "ba857d29659ba86a089a4891d2f20d96989f9a267d37fb4210fa81812fd00ae6",
+    "ut_project/results/20261208T050711Z-d28379e8/receipt.json": "50a8a730eeaaa853063f5a43aa20168c01324be80695bcff5d8e646bee3f24e1",
+    "ut_project/docs/reviews/prefetch_receiver-handoff-inventory.md": "0a78da0a7f4d0e407f83c47e4b2f1e6b497aecb911b784e498708f442c1be5ba"
+  },
+  "specs": {
+    "design": {
+      "source_sha256": "fcae08c79a8ba044c275f698a56c9cf3a2d52f4589b76ac0b22ba1777bf44540",
+      "migrated_sha256": "a32be5da851405cf800a5c56dd020a98bc6a30dae518183de851b190ea287e32"
+    },
+    "verification": {
+      "source_sha256": "043b6d3a2c6507505e4ecb400f7923803541177a3e212bb4f624f0f70f9cf0c8",
+      "migrated_sha256": "e221b4b8d1eabec565d6a9ff86577d5e13d600ce6522529c1fd20291ff4ba118"
+    }
+  },
+  "current_to_schema2": {
+    "tests/test_coverage_selfcheck.py::test_address_and_source_cross_counts": "testbenches/prefetch_receiver/tests/test_coverage_selfcheck.py::test_address_and_source_cross_counts",
+    "tests/test_coverage_selfcheck.py::test_bad_output_fails_and_breaks_window_adjacency[set_index]": "testbenches/prefetch_receiver/tests/test_coverage_selfcheck.py::test_bad_output_fails_and_breaks_window_adjacency[set_index]",
+    "tests/test_coverage_selfcheck.py::test_bad_output_fails_and_breaks_window_adjacency[source]": "testbenches/prefetch_receiver/tests/test_coverage_selfcheck.py::test_bad_output_fails_and_breaks_window_adjacency[source]",
+    "tests/test_coverage_selfcheck.py::test_bad_output_fails_and_breaks_window_adjacency[tag]": "testbenches/prefetch_receiver/tests/test_coverage_selfcheck.py::test_bad_output_fails_and_breaks_window_adjacency[tag]",
+    "tests/test_coverage_selfcheck.py::test_bad_output_fails_and_breaks_window_adjacency[valid]": "testbenches/prefetch_receiver/tests/test_coverage_selfcheck.py::test_bad_output_fails_and_breaks_window_adjacency[valid]",
+    "tests/test_coverage_selfcheck.py::test_ineligible_or_nonadjacent_windows_do_not_hit_transition": "testbenches/prefetch_receiver/tests/test_coverage_selfcheck.py::test_ineligible_or_nonadjacent_windows_do_not_hit_transition",
+    "tests/test_coverage_selfcheck.py::test_local_coverage_report": "testbenches/prefetch_receiver/tests/test_coverage_selfcheck.py::test_local_coverage_report",
+    "tests/test_coverage_selfcheck.py::test_unknown_output_is_a_comparison_failure": "testbenches/prefetch_receiver/tests/test_coverage_selfcheck.py::test_unknown_output_is_a_comparison_failure",
+    "tests/test_env_selfcheck.py::test_native_bundle_claim": "testbenches/prefetch_receiver/tests/test_env_selfcheck.py::test_native_bundle_claim",
+    "tests/test_env_selfcheck.py::test_native_checked_windows": "testbenches/prefetch_receiver/tests/test_env_selfcheck.py::test_native_checked_windows",
+    "tests/test_env_selfcheck.py::test_native_rejects_each_stale_output_field[set_index]": "testbenches/prefetch_receiver/tests/test_env_selfcheck.py::test_native_rejects_each_stale_output_field[set_index]",
+    "tests/test_env_selfcheck.py::test_native_rejects_each_stale_output_field[source]": "testbenches/prefetch_receiver/tests/test_env_selfcheck.py::test_native_rejects_each_stale_output_field[source]",
+    "tests/test_env_selfcheck.py::test_native_rejects_each_stale_output_field[tag]": "testbenches/prefetch_receiver/tests/test_env_selfcheck.py::test_native_rejects_each_stale_output_field[tag]",
+    "tests/test_env_selfcheck.py::test_native_rejects_each_stale_output_field[valid]": "testbenches/prefetch_receiver/tests/test_env_selfcheck.py::test_native_rejects_each_stale_output_field[valid]",
+    "tests/test_env_selfcheck.py::test_native_rejects_stale_snapshot": "testbenches/prefetch_receiver/tests/test_env_selfcheck.py::test_native_rejects_stale_snapshot",
+    "tests/test_env_selfcheck.py::test_native_releases_after_comparison_failure": "testbenches/prefetch_receiver/tests/test_env_selfcheck.py::test_native_releases_after_comparison_failure",
+    "tests/test_env_selfcheck.py::test_native_requires_complete_expected": "testbenches/prefetch_receiver/tests/test_env_selfcheck.py::test_native_requires_complete_expected",
+    "tests/test_model_selfcheck.py::test_address_boundary_pairs[bits-15-16]": "testbenches/prefetch_receiver/tests/test_model_selfcheck.py::test_address_boundary_pairs[bits-15-16]",
+    "tests/test_model_selfcheck.py::test_address_boundary_pairs[bits-47-48]": "testbenches/prefetch_receiver/tests/test_model_selfcheck.py::test_address_boundary_pairs[bits-47-48]",
+    "tests/test_model_selfcheck.py::test_address_boundary_pairs[bits-5-6]": "testbenches/prefetch_receiver/tests/test_model_selfcheck.py::test_address_boundary_pairs[bits-5-6]",
+    "tests/test_model_selfcheck.py::test_address_full_width_and_ignored_bits": "testbenches/prefetch_receiver/tests/test_model_selfcheck.py::test_address_full_width_and_ignored_bits",
+    "tests/test_model_selfcheck.py::test_qualification_four_cells": "testbenches/prefetch_receiver/tests/test_model_selfcheck.py::test_qualification_four_cells",
+    "tests/test_model_selfcheck.py::test_source_high_bit_pair": "testbenches/prefetch_receiver/tests/test_model_selfcheck.py::test_source_high_bit_pair",
+    "tests/test_model_selfcheck.py::test_withdraw_and_reopen_use_current_payload": "testbenches/prefetch_receiver/tests/test_model_selfcheck.py::test_withdraw_and_reopen_use_current_payload",
+    "tests/test_prefetch_receiver_api.py::test_concurrent_first_stable_windows": "testbenches/prefetch_receiver/tests/test_prefetch_receiver_api.py::test_concurrent_first_stable_windows",
+    "tests/test_prefetch_receiver_random.py::test_both_controls_withdrawn_then_reopen": "testbenches/prefetch_receiver/tests/test_prefetch_receiver_random.py::test_both_controls_withdrawn_then_reopen",
+    "tests/test_prefetch_receiver_random.py::test_mixed_address_fields_and_combined_ignored_masks": "testbenches/prefetch_receiver/tests/test_prefetch_receiver_random.py::test_mixed_address_fields_and_combined_ignored_masks",
+    "tests/test_prefetch_receiver_scenarios.py::test_address_fields_and_ignored_bits": "testbenches/prefetch_receiver/tests/test_prefetch_receiver_scenarios.py::test_address_fields_and_ignored_bits",
+    "tests/test_prefetch_receiver_scenarios.py::test_concurrent_five_windows_and_four_transitions": "testbenches/prefetch_receiver/tests/test_prefetch_receiver_scenarios.py::test_concurrent_five_windows_and_four_transitions",
+    "tests/test_prefetch_receiver_scenarios.py::test_qualification_truth_table_and_payload_independence": "testbenches/prefetch_receiver/tests/test_prefetch_receiver_scenarios.py::test_qualification_truth_table_and_payload_independence",
+    "tests/test_prefetch_receiver_scenarios.py::test_source_passthrough_for_all_encodings": "testbenches/prefetch_receiver/tests/test_prefetch_receiver_scenarios.py::test_source_passthrough_for_all_encodings"
+  },
+  "verdict": "INCOMPLETE",
+  "lineage": [
+    {
+      "task": "task-000090",
+      "baseline": "public-292ba8ef6",
+      "execution": "completed",
+      "summary_sha256": "d8f01a52db85e0a650379693ee97445097a848d529a457594ed79faa7d18274a",
+      "receipt_sha256": "ce5a202bacc2b0479b370f61d4aabb460561a5d2ba0345a504832c89c9938d64",
+      "run": "results/20261211T083206Z-0214570d",
+      "verdict": "INCOMPLETE",
+      "order": 69
+    }
+  ],
+  "rtl_reuse": {
+    "top": "PrefetchReceiver",
+    "old_sha256": {
+      "PrefetchReceiver.sv": "5ed9a74b51099d8684c70c98b1dcdef1740c1a3dfe5d7c3e014404588f8af4b9"
+    },
+    "new_sha256": {
+      "PrefetchReceiver.sv": "5d6533248d3a7ce03cb0e70620ed435c57aa1ba0cfedf648f058fa96cc333bcb"
+    },
+    "difference": "Only the first CIRCT firtool comment differs. All remaining bytes match.",
+    "same_build_options_excluding_jobs_and_timeout": true
+  },
+  "original_evidence": {
+    "tests": {
+      "PASS": 31
+    },
+    "line": {
+      "coverage": 60.0,
+      "found": 5,
+      "hit": 3,
+      "missing_builds": [],
+      "state": "collected",
+      "uncovered": [
+        {
+          "build": "b847b9131a496eacb4c8fb50cf5eea8348d3d0bc6437584451df535af3c04d09",
+          "count": 0,
+          "line": 37,
+          "source": "ut_project/dut/prefetch_receiver/prefetch_receiver_top.sv"
+        },
+        {
+          "build": "b847b9131a496eacb4c8fb50cf5eea8348d3d0bc6437584451df535af3c04d09",
+          "count": 0,
+          "line": 38,
+          "source": "ut_project/dut/prefetch_receiver/prefetch_receiver_top.sv"
+        }
+      ]
+    },
+    "unconfirmed_requirements": 7,
+    "seed": 1,
+    "full_selection": true
+  },
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "l2",
+    "dut": "prefetch_receiver",
+    "module_id": "M-689ee6454274",
+    "top": "PrefetchReceiver",
+    "baseline": {
+      "name": "public-9b0eeb0a5",
+      "commit": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/prefetch_receiver",
+      "design_spec": "docs/spec/design/prefetch_receiver.md",
+      "verification_spec": "docs/spec/verification/prefetch_receiver.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_complete": true,
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "lineage_path": "lineage",
+    "node_mapping_path": "current_to_schema2",
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "Schema2 packaging and traceability. The line counts and semantic verdict come from the original public-292ba8ef6 task. No new UCAgent run."
+  },
+  "repository_regression": {
+    "status": "PASS",
+    "hardware_verdict": "PASS",
+    "counts": {
+      "PASS": 31
+    },
+    "seed": 1,
+    "workers": 1,
+    "selection": "all mapped nodes",
+    "source_sha256": "ac665cb07105596ff35470190264ba17514bf0f52bbafc76b676066f74e61209",
+    "sha256": {
+      "run.json": "773f6a3c907df16553fbde32a04b3eb74f535dec093b94cf7a46cb6814a59fee",
+      "summary.json": "f7eb5531eb5f54a740f77639488837e94df6b3e22c8e794f5ea6a574a2e567ba",
+      "l2-builds.json": "34c42eda520592eb4ca4b7492da6135d5e625254a4d09090e3f5bbf929d5f288",
+      "cases/l2/cases.json": "c1655e884ea2f21d9ccc9a3558f38447dc94a33302256bfe98aba459e11f7a84"
+    }
+  }
+}

@@ -38,7 +38,7 @@
 | `rxrsp` / `RXRSP` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](rxrsp.md) | [实现、用例与命令](../../../testbenches/rxrsp/README.md) |
 | `prefetch_controller` / `PrefetchController` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](prefetch_controller.md) | [实现、用例与命令](../../../testbenches/prefetch_controller/README.md) |
 | `mshr_buffer` / `MSHRBuffer` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](mshr_buffer.md) | [实现、用例与命令](../../../testbenches/mshr_buffer/README.md) |
-| `prefetch_receiver` / `PrefetchReceiver` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](prefetch_receiver.md) | [实现、用例与命令](../../../testbenches/prefetch_receiver/README.md) |
+| `prefetch_receiver` / `PrefetchReceiver` | 接入状态未登记；查合同与运行证据 | [范围、工作与完成条件](prefetch_receiver.md) | [实现、用例与命令](../../../testbenches/prefetch_receiver/README.md) |
 | `coupled_l2` / `CoupledL2` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](coupled_l2.md) | [实现、用例与命令](../../../testbenches/coupled_l2/README.md) |
 | `l2top` / `L2Top` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](l2top.md) | [实现、用例与命令](../../../testbenches/l2top/README.md) |
 | `slice0` / `Slice` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](slice0.md) | [实现、用例与命令](../../../testbenches/slice0/README.md) |
