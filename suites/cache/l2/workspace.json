@@ -249,18 +249,18 @@
       "testbench": "sink_c",
       "design_spec": "docs/spec/design/sink_c.md",
       "verification_spec": "docs/spec/verification/sink_c.md",
-      "environment": "testbenches/sink_c/env.py",
+      "environment": "testbenches/sink_c/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/SinkC.scala"
       ],
       "tests": [
         "testbenches/sink_c/tests"
       ],
-      "smoke": "testbenches/sink_c/tests/test_sink_c_smoke.py::test_smoke",
+      "smoke": "testbenches/sink_c/tests/test_api.py::test_release_one",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "SinkC",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.slices_0.sinkC",
         "direct_parents": [
@@ -290,7 +290,8 @@
           "line": 36
         }
       },
-      "module_id": "M-ea8e9bd30415"
+      "module_id": "M-ea8e9bd30415",
+      "source_manifest": "manifest/sink_c.json"
     },
     "grant_buffer": {
       "testbench": "grant_buffer",
