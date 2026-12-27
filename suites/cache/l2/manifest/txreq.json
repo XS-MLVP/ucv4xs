@@ -1,0 +1,243 @@
+{
+  "dut": "l2/txreq",
+  "baseline": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+  "source_links": {},
+  "specs": {
+    "design": {
+      "source_sha256": "d89fe7432eefe557bcc6ca68cd3f5484d7c0d5899526fe9269d6b26d2dd22691",
+      "migrated_sha256": "d89fe7432eefe557bcc6ca68cd3f5484d7c0d5899526fe9269d6b26d2dd22691",
+      "prior_sha256": "46c169b10d592d1a571543f43167cb57638476aac354d6ad37f8531dec69d80b"
+    },
+    "verification": {
+      "source_sha256": "834f6b7baac001fdc30eb9b6881d174b90866fdc7c51631993bd8884e53164eb",
+      "migrated_sha256": "834f6b7baac001fdc30eb9b6881d174b90866fdc7c51631993bd8884e53164eb",
+      "prior_sha256": "db4fbb0bafccc844dd2acdb12c4a3bbbdcd10b012ea019412e897537bb09c247"
+    }
+  },
+  "prior_task": "task-000008",
+  "current_task": "task-000043",
+  "previous_to_current": {},
+  "current_to_schema2": {
+    "tests/test_api.py::test_empty_competition_no_bypass": "testbenches/txreq/tests/test_api.py::test_empty_competition_no_bypass",
+    "tests/test_api.py::test_mshr_acceptance_and_backpressure": "testbenches/txreq/tests/test_api.py::test_mshr_acceptance_and_backpressure",
+    "tests/test_api.py::test_occupied_reset_local_obligations[no-reset]": "testbenches/txreq/tests/test_api.py::test_occupied_reset_local_obligations[no-reset]",
+    "tests/test_api.py::test_occupied_reset_local_obligations[reset]": "testbenches/txreq/tests/test_api.py::test_occupied_reset_local_obligations[reset]",
+    "tests/test_api.py::test_one_stall_then_two_deliveries": "testbenches/txreq/tests/test_api.py::test_one_stall_then_two_deliveries",
+    "tests/test_api.py::test_pipe_presentation_and_local_delivery": "testbenches/txreq/tests/test_api.py::test_pipe_presentation_and_local_delivery",
+    "tests/test_api.py::test_source_selection_with_old_head[competing]": "testbenches/txreq/tests/test_api.py::test_source_selection_with_old_head[competing]",
+    "tests/test_api.py::test_source_selection_with_old_head[mshr-only]": "testbenches/txreq/tests/test_api.py::test_source_selection_with_old_head[mshr-only]",
+    "tests/test_envcheck.py::test_async_reset_cancels_only_local_pending": "testbenches/txreq/tests/test_envcheck.py::test_async_reset_cancels_only_local_pending",
+    "tests/test_envcheck.py::test_bounded_finish_rejects_undelivered_uid": "testbenches/txreq/tests/test_envcheck.py::test_bounded_finish_rejects_undelivered_uid",
+    "tests/test_envcheck.py::test_close_error_preserves_body_failure": "testbenches/txreq/tests/test_envcheck.py::test_close_error_preserves_body_failure",
+    "tests/test_envcheck.py::test_first_issue_profile_and_frozen_identity": "testbenches/txreq/tests/test_envcheck.py::test_first_issue_profile_and_frozen_identity",
+    "tests/test_envcheck.py::test_frozen_fields_reject_single_wrong_expectation": "testbenches/txreq/tests/test_envcheck.py::test_frozen_fields_reject_single_wrong_expectation",
+    "tests/test_envcheck.py::test_missing_simultaneous_acceptance_is_detected": "testbenches/txreq/tests/test_envcheck.py::test_missing_simultaneous_acceptance_is_detected",
+    "tests/test_envcheck.py::test_offer_requires_complete_input_and_answer": "testbenches/txreq/tests/test_envcheck.py::test_offer_requires_complete_input_and_answer",
+    "tests/test_envcheck.py::test_offered_uid_waits_for_observed_acceptance": "testbenches/txreq/tests/test_envcheck.py::test_offered_uid_waits_for_observed_acceptance",
+    "tests/test_envcheck.py::test_old_head_and_mshr_accept_same_edge": "testbenches/txreq/tests/test_envcheck.py::test_old_head_and_mshr_accept_same_edge",
+    "tests/test_envcheck.py::test_reset_trace_rejects_missing_launch[high]": "testbenches/txreq/tests/test_envcheck.py::test_reset_trace_rejects_missing_launch[high]",
+    "tests/test_envcheck.py::test_reset_trace_rejects_missing_launch[low]": "testbenches/txreq/tests/test_envcheck.py::test_reset_trace_rejects_missing_launch[low]",
+    "tests/test_envcheck.py::test_session_propagates_body_error": "testbenches/txreq/tests/test_envcheck.py::test_session_propagates_body_error",
+    "tests/test_envcheck.py::test_session_reentry_preserves_outer_context": "testbenches/txreq/tests/test_envcheck.py::test_session_reentry_preserves_outer_context",
+    "tests/test_envcheck.py::test_startup_failure_unwinds_session": "testbenches/txreq/tests/test_envcheck.py::test_startup_failure_unwinds_session",
+    "tests/test_envcheck.py::test_strict_port_binding_and_claim": "testbenches/txreq/tests/test_envcheck.py::test_strict_port_binding_and_claim",
+    "tests/test_envcheck.py::test_waiting_offer_and_pipe_candidate": "testbenches/txreq/tests/test_envcheck.py::test_waiting_offer_and_pipe_candidate",
+    "tests/test_envcheck.py::test_wrong_expected_rejected_on_first_valid_head": "testbenches/txreq/tests/test_envcheck.py::test_wrong_expected_rejected_on_first_valid_head",
+    "tests/test_modelcheck.py::test_admission_order_rejects_first_offer_and_new_head_delivery": "testbenches/txreq/tests/test_modelcheck.py::test_admission_order_rejects_first_offer_and_new_head_delivery",
+    "tests/test_modelcheck.py::test_contention_fifo_and_uid_terminals[drain]": "testbenches/txreq/tests/test_modelcheck.py::test_contention_fifo_and_uid_terminals[drain]",
+    "tests/test_modelcheck.py::test_contention_fifo_and_uid_terminals[reset]": "testbenches/txreq/tests/test_modelcheck.py::test_contention_fifo_and_uid_terminals[reset]",
+    "tests/test_modelcheck.py::test_fill15_reservation_and_full_pre_edge_capacity": "testbenches/txreq/tests/test_modelcheck.py::test_fill15_reservation_and_full_pre_edge_capacity",
+    "tests/test_modelcheck.py::test_frozen_address_coordinates_distinguish_truncation": "testbenches/txreq/tests/test_modelcheck.py::test_frozen_address_coordinates_distinguish_truncation",
+    "tests/test_modelcheck.py::test_frozen_fields_distinguish_source_profile_and_attribute_wiring": "testbenches/txreq/tests/test_modelcheck.py::test_frozen_fields_distinguish_source_profile_and_attribute_wiring",
+    "tests/test_modelcheck.py::test_read_unique_candidate_zero_field[lpIDWithPadding]": "testbenches/txreq/tests/test_modelcheck.py::test_read_unique_candidate_zero_field[lpIDWithPadding]",
+    "tests/test_modelcheck.py::test_read_unique_candidate_zero_field[mpam_mpamNS]": "testbenches/txreq/tests/test_modelcheck.py::test_read_unique_candidate_zero_field[mpam_mpamNS]",
+    "tests/test_modelcheck.py::test_read_unique_candidate_zero_field[mpam_partID]": "testbenches/txreq/tests/test_modelcheck.py::test_read_unique_candidate_zero_field[mpam_partID]",
+    "tests/test_modelcheck.py::test_read_unique_candidate_zero_field[mpam_perfMonGroup]": "testbenches/txreq/tests/test_modelcheck.py::test_read_unique_candidate_zero_field[mpam_perfMonGroup]",
+    "tests/test_modelcheck.py::test_read_unique_candidate_zero_field[ns]": "testbenches/txreq/tests/test_modelcheck.py::test_read_unique_candidate_zero_field[ns]",
+    "tests/test_modelcheck.py::test_read_unique_candidate_zero_field[returnNID]": "testbenches/txreq/tests/test_modelcheck.py::test_read_unique_candidate_zero_field[returnNID]",
+    "tests/test_modelcheck.py::test_read_unique_candidate_zero_field[returnTxnID]": "testbenches/txreq/tests/test_modelcheck.py::test_read_unique_candidate_zero_field[returnTxnID]",
+    "tests/test_modelcheck.py::test_read_unique_candidate_zero_field[rsvdc]": "testbenches/txreq/tests/test_modelcheck.py::test_read_unique_candidate_zero_field[rsvdc]",
+    "tests/test_modelcheck.py::test_read_unique_candidate_zero_field[snoopMe]": "testbenches/txreq/tests/test_modelcheck.py::test_read_unique_candidate_zero_field[snoopMe]",
+    "tests/test_modelcheck.py::test_read_unique_candidate_zero_field[stashNIDValid]": "testbenches/txreq/tests/test_modelcheck.py::test_read_unique_candidate_zero_field[stashNIDValid]",
+    "tests/test_modelcheck.py::test_read_unique_candidate_zero_field[tagOp]": "testbenches/txreq/tests/test_modelcheck.py::test_read_unique_candidate_zero_field[tagOp]",
+    "tests/test_modelcheck.py::test_read_unique_candidate_zero_field[traceTag]": "testbenches/txreq/tests/test_modelcheck.py::test_read_unique_candidate_zero_field[traceTag]",
+    "tests/test_modelcheck.py::test_reset_rejects_swapped_cancellation_kinds_at_equal_counts": "testbenches/txreq/tests/test_modelcheck.py::test_reset_rejects_swapped_cancellation_kinds_at_equal_counts",
+    "tests/test_modelcheck.py::test_single_request_rejects_early_and_missing_delivery": "testbenches/txreq/tests/test_modelcheck.py::test_single_request_rejects_early_and_missing_delivery",
+    "tests/test_modelcheck.py::test_slot1_match_is_visible_at_fill14_but_aliases_at_fill15": "testbenches/txreq/tests/test_modelcheck.py::test_slot1_match_is_visible_at_fill14_but_aliases_at_fill15",
+    "tests/test_modelcheck.py::test_stalled_head_uses_driven_slice": "testbenches/txreq/tests/test_modelcheck.py::test_stalled_head_uses_driven_slice",
+    "tests/test_modelcheck.py::test_waiting_uid_is_distinct_from_local_reset_cancellation": "testbenches/txreq/tests/test_modelcheck.py::test_waiting_uid_is_distinct_from_local_reset_cancellation",
+    "tests/test_txreq_scenarios.py::test_address_fixed[slice0-mshr]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_address_fixed[slice0-mshr]",
+    "tests/test_txreq_scenarios.py::test_address_fixed[slice0-pipe]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_address_fixed[slice0-pipe]",
+    "tests/test_txreq_scenarios.py::test_address_fixed[slice1-mshr]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_address_fixed[slice1-mshr]",
+    "tests/test_txreq_scenarios.py::test_address_fixed[slice1-pipe]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_address_fixed[slice1-pipe]",
+    "tests/test_txreq_scenarios.py::test_address_fixed[slice2-mshr]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_address_fixed[slice2-mshr]",
+    "tests/test_txreq_scenarios.py::test_address_fixed[slice2-pipe]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_address_fixed[slice2-pipe]",
+    "tests/test_txreq_scenarios.py::test_address_fixed[slice3-mshr]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_address_fixed[slice3-mshr]",
+    "tests/test_txreq_scenarios.py::test_address_fixed[slice3-pipe]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_address_fixed[slice3-pipe]",
+    "tests/test_txreq_scenarios.py::test_address_high_probe": "testbenches/txreq/tests/test_txreq_scenarios.py::test_address_high_probe",
+    "tests/test_txreq_scenarios.py::test_address_live_probe": "testbenches/txreq/tests/test_txreq_scenarios.py::test_address_live_probe",
+    "tests/test_txreq_scenarios.py::test_delivery_gaps[continuous]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_delivery_gaps[continuous]",
+    "tests/test_txreq_scenarios.py::test_delivery_gaps[gaps]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_delivery_gaps[gaps]",
+    "tests/test_txreq_scenarios.py::test_fields_bits[mshr]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_fields_bits[mshr]",
+    "tests/test_txreq_scenarios.py::test_fields_bits[pipe]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_fields_bits[pipe]",
+    "tests/test_txreq_scenarios.py::test_fields_history": "testbenches/txreq/tests/test_txreq_scenarios.py::test_fields_history",
+    "tests/test_txreq_scenarios.py::test_fields_sources": "testbenches/txreq/tests/test_txreq_scenarios.py::test_fields_sources",
+    "tests/test_txreq_scenarios.py::test_first_slot_at_fourteen": "testbenches/txreq/tests/test_txreq_scenarios.py::test_first_slot_at_fourteen",
+    "tests/test_txreq_scenarios.py::test_full_queue_forward_progress": "testbenches/txreq/tests/test_txreq_scenarios.py::test_full_queue_forward_progress",
+    "tests/test_txreq_scenarios.py::test_occupied_reset_depth_variants[full-no-reset]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_occupied_reset_depth_variants[full-no-reset]",
+    "tests/test_txreq_scenarios.py::test_occupied_reset_depth_variants[full-reset]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_occupied_reset_depth_variants[full-reset]",
+    "tests/test_txreq_scenarios.py::test_occupied_reset_depth_variants[partial-no-reset]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_occupied_reset_depth_variants[partial-no-reset]",
+    "tests/test_txreq_scenarios.py::test_occupied_reset_depth_variants[partial-reset]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_occupied_reset_depth_variants[partial-reset]",
+    "tests/test_txreq_scenarios.py::test_pressure_all[depth10]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_pressure_all[depth10]",
+    "tests/test_txreq_scenarios.py::test_pressure_all[depth11]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_pressure_all[depth11]",
+    "tests/test_txreq_scenarios.py::test_pressure_all[depth12]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_pressure_all[depth12]",
+    "tests/test_txreq_scenarios.py::test_pressure_all[depth16]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_pressure_all[depth16]",
+    "tests/test_txreq_scenarios.py::test_pressure_first": "testbenches/txreq/tests/test_txreq_scenarios.py::test_pressure_first",
+    "tests/test_txreq_scenarios.py::test_pressure_full_release": "testbenches/txreq/tests/test_txreq_scenarios.py::test_pressure_full_release",
+    "tests/test_txreq_scenarios.py::test_pressure_other_slots[slot2]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_pressure_other_slots[slot2]",
+    "tests/test_txreq_scenarios.py::test_pressure_other_slots[slot3]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_pressure_other_slots[slot3]",
+    "tests/test_txreq_scenarios.py::test_pressure_other_slots[slot4]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_pressure_other_slots[slot4]",
+    "tests/test_txreq_scenarios.py::test_pressure_pipe_block[no-pipe]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_pressure_pipe_block[no-pipe]",
+    "tests/test_txreq_scenarios.py::test_pressure_pipe_block[pipe]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_pressure_pipe_block[pipe]",
+    "tests/test_txreq_scenarios.py::test_queue_concurrent[ready]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_queue_concurrent[ready]",
+    "tests/test_txreq_scenarios.py::test_queue_concurrent[stalled]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_queue_concurrent[stalled]",
+    "tests/test_txreq_scenarios.py::test_queue_empty[empty]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_queue_empty[empty]",
+    "tests/test_txreq_scenarios.py::test_queue_empty[old-head]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_queue_empty[old-head]",
+    "tests/test_txreq_scenarios.py::test_queue_full_pipe_probe[full-serving]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_queue_full_pipe_probe[full-serving]",
+    "tests/test_txreq_scenarios.py::test_queue_full_pipe_probe[full-stalled]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_queue_full_pipe_probe[full-stalled]",
+    "tests/test_txreq_scenarios.py::test_queue_full_pipe_probe[nonfull]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_queue_full_pipe_probe[nonfull]",
+    "tests/test_txreq_scenarios.py::test_queue_wrap[continuous]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_queue_wrap[continuous]",
+    "tests/test_txreq_scenarios.py::test_queue_wrap[intermittent]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_queue_wrap[intermittent]",
+    "tests/test_txreq_scenarios.py::test_random_queue_history": "testbenches/txreq/tests/test_txreq_scenarios.py::test_random_queue_history",
+    "tests/test_txreq_scenarios.py::test_reset_convergence[0-high]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_reset_convergence[0-high]",
+    "tests/test_txreq_scenarios.py::test_reset_convergence[0-low]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_reset_convergence[0-low]",
+    "tests/test_txreq_scenarios.py::test_reset_convergence[1-high]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_reset_convergence[1-high]",
+    "tests/test_txreq_scenarios.py::test_reset_convergence[1-low]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_reset_convergence[1-low]",
+    "tests/test_txreq_scenarios.py::test_reset_convergence[None-high]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_reset_convergence[None-high]",
+    "tests/test_txreq_scenarios.py::test_reset_convergence[None-low]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_reset_convergence[None-low]",
+    "tests/test_txreq_scenarios.py::test_reset_empty[no-reset]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_reset_empty[no-reset]",
+    "tests/test_txreq_scenarios.py::test_reset_empty[reset]": "testbenches/txreq/tests/test_txreq_scenarios.py::test_reset_empty[reset]",
+    "tests/test_txreq_scenarios.py::test_select_idle": "testbenches/txreq/tests/test_txreq_scenarios.py::test_select_idle",
+    "tests/test_txreq_scenarios.py::test_slot_return_without_service": "testbenches/txreq/tests/test_txreq_scenarios.py::test_slot_return_without_service"
+  },
+  "run": "results/20261226T223558Z-1ef4f032",
+  "verdict": "INCOMPLETE",
+  "integration_notes": [
+    "The existing TxreqMonitor is registered with the Toffee Agent. It retains the same RisingEdge sampling, checker and coverage consumers. The suite seed takes precedence over the standalone fallback."
+  ],
+  "lineage": [
+    {
+      "task": "task-000008",
+      "summary_sha256": "d761e57f96544d1da2bf426b541a6ac8984a6c65ce27acc1dc5965b6d177f4b7",
+      "verdict": "INCOMPLETE"
+    },
+    {
+      "task": "task-000043",
+      "summary_sha256": "de1e1c393264be86bc97cc5022dc7336a905ddb267ee40b390cfd24f42cdc77e",
+      "verdict": "INCOMPLETE",
+      "report_sha256": "ad1b102c2a0b7e6affd67f4ef5a5cc7a0ebc483ece5ac4a53d136d5a2e250886",
+      "run": "results/20261226T223558Z-1ef4f032"
+    }
+  ],
+  "evidence": {
+    "line": [
+      24,
+      26,
+      92.3076923076923
+    ],
+    "functional": 100.0,
+    "tests": {
+      "PASS": 101
+    },
+    "raw": {
+      "results/20261226T223558Z-1ef4f032/cases.json": "e0a40bae4e0ae2950666ced4420109847bd4cb2e83df47fbdbaa60477834ddac",
+      "results/20261226T223558Z-1ef4f032/junit.xml": "0ab6a88adb4dda953dd22fef06b42989e1d3302d58ebb5b176749c9c6fcfa65e",
+      "results/20261226T223558Z-1ef4f032/manifest.json": "f5fff8040343ae508c81640ce173b8b4b3ec498d5e0af1cd3b9ed0ca0a0075e5",
+      "results/20261226T223558Z-1ef4f032/receipt.json": "85e0d095b19d0d28beb03b63a4848d1c630944d1eefcf1dc23a108e83498ce98",
+      "results/20261226T223558Z-1ef4f032/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results/20261226T223558Z-1ef4f032/stdout.log": "49d792d3d223abba16490b165c7ac8d91f89aea7a8e8e9a233482627eeccd115"
+    },
+    "rtl": {
+      "Queue16_CHIREQ.sv": "adbde22c1ee9fcc40c768362ea91d6c2f9dc7e9662475c53d0a21037bf836bf0",
+      "TXREQ.sv": "a2182bf71e12a38333e84406f81c70bd53fb43b4b9b0a38492509c0f0642f61f",
+      "ram_16x137.sv": "3392659ca95c99dcc216ce6ae31eae40147692f41c4921490041ef8db38dd20c"
+    },
+    "unconfirmed": [
+      "TXREQ-R-SELECT",
+      "TXREQ-R-PIPE",
+      "TXREQ-R-PRESSURE",
+      "TXREQ-R-DELIVERY",
+      "TXREQ-R-CREDIT",
+      "TXREQ-R-QUEUE",
+      "TXREQ-R-FIELDS",
+      "TXREQ-R-ADDRESS",
+      "TXREQ-R-OBSERVE",
+      "TXREQ-R-RESET",
+      "TXREQ-R-RESET-CONTRACT",
+      "TXREQ-R-PROTOCOL",
+      "TXREQ-R-SLICE",
+      "TXREQ-R-ORACLE",
+      "TXREQ-R-VERIFY"
+    ],
+    "execution": "completed",
+    "outcome": "succeeded",
+    "evidence": "accepted",
+    "new_nodes": [],
+    "line_fields": [
+      "hit",
+      "found",
+      "percent"
+    ]
+  },
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "l2",
+    "dut": "txreq",
+    "module_id": "M-e0b23a0966c2",
+    "top": "TXREQ",
+    "baseline": {
+      "name": "public-9b0eeb0a5",
+      "commit": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/txreq",
+      "design_spec": "docs/spec/design/txreq.md",
+      "verification_spec": "docs/spec/verification/txreq.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_complete": true,
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "lineage_path": "lineage",
+    "node_mapping_path": "current_to_schema2",
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "Schema2 packaging and source traceability. Native evidence comes from the UCAgent workspace. Unconfirmed requirements remain OPEN."
+  },
+  "repository_regression": {
+    "status": "PASS",
+    "hardware_verdict": "PASS",
+    "counts": {
+      "PASS": 101
+    },
+    "selection": "all mapped nodes",
+    "seed": 1,
+    "workers": 1,
+    "source_sha256": "7bc20ce9329fde379e4bf5cfad5aaa451b734db58d82f5fcb62a6dd76f0798ff",
+    "completed_at": "2026-12-27T02:21:15.548783+00:00",
+    "sha256": {
+      "regression-p9q5fehu/run/run.json": "5a251ac9c5d8e9a3164892ee30cbe9a39334009708ec06ed7c6dba35ef28a1f6",
+      "regression-p9q5fehu/run/summary.json": "5654a84ce75e55a5b1d0239766d69890011523e3f248ae54cd8c35eecf9b5c75",
+      "regression-p9q5fehu/run/l2-builds.json": "496fe0b65ad42d16f46cf5f6547ab04e4cc0edde4bfdc966f4c651734c50d688",
+      "regression-p9q5fehu/run/cases/l2/cases.json": "299ecfe041fddc7b2aa2c08c96dd04dcd39769919fbc518be07cc195908b0847",
+      "build-_ht39anx/execution.log": "2d8f948023ddd9276fd2e8bc4c11cee03eaf3b535bd6adc5fb7346ca202385ca",
+      "regression-p9q5fehu/execution.log": "103cb3dcae11524ec8e9cbd459e84ad68008fec7399b5f8411dc6b39b3dc7db5",
+      "regression-p9q5fehu/exit.json": "c416b2ef2b319cc78452f161dd0f7eec6b04a12369eb3c9026f973b8d7849177",
+      "build-_ht39anx/exit.json": "35d82568c3098c6d450f4ed6a339ef95372c366d3e928e748751767661add3cc"
+    },
+    "scope": "Repository replay only. The original UCAgent verdict and open requirements remain unchanged."
+  }
+}

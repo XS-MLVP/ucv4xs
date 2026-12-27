@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/txreq.md](../../docs/spec/design/txreq.md)
 - 验证合同与计划：[docs/spec/verification/txreq.md](../../docs/spec/verification/txreq.md)
-- 公开环境：[testbenches/txreq/env.py](env.py)
+- 公开环境：[testbenches/txreq/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/txreq/tests](tests)
-- 实现职责：[testbenches/txreq/transactions.py](transactions.py)
+- 实现职责：[testbenches/txreq/transactions.py](transactions.py) · [testbenches/txreq/model.py](model.py) · [testbenches/txreq/checker.py](checker.py) · [testbenches/txreq/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info l2 --dut txreq
 ./scripts/ucv run l2 --dut txreq --collect-only --workers 1
-./scripts/ucv run l2 --dut txreq --workers 1 -- testbenches/txreq/tests/test_txreq_smoke.py::test_smoke
+./scripts/ucv run l2 --dut txreq --workers 1 -- testbenches/txreq/tests/test_api.py::test_mshr_acceptance_and_backpressure
 ./scripts/ucv report
 ```
 

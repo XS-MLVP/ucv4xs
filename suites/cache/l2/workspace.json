@@ -518,18 +518,18 @@
       "testbench": "txreq",
       "design_spec": "docs/spec/design/txreq.md",
       "verification_spec": "docs/spec/verification/txreq.md",
-      "environment": "testbenches/txreq/env.py",
+      "environment": "testbenches/txreq/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/TXREQ.scala"
       ],
       "tests": [
         "testbenches/txreq/tests"
       ],
-      "smoke": "testbenches/txreq/tests/test_txreq_smoke.py::test_smoke",
+      "smoke": "testbenches/txreq/tests/test_api.py::test_mshr_acceptance_and_backpressure",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "TXREQ",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.slices_0.txreq",
         "direct_parents": [
@@ -559,7 +559,8 @@
           "line": 33
         }
       },
-      "module_id": "M-e0b23a0966c2"
+      "module_id": "M-e0b23a0966c2",
+      "source_manifest": "manifest/txreq.json"
     },
     "mmio_bridge_entry": {
       "testbench": "mmio_bridge_entry",
