@@ -1,0 +1,265 @@
+{
+  "dut": "plic/int_buffer",
+  "baseline": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+  "source_links": {
+    "baseline.json": {
+      "sha256": "4b04f87c127da036cc525d929245c7fe3fb0641ed24d14105bf859e012aaa29d"
+    },
+    "COVERAGE-POLICY.json": {
+      "sha256": "46620f1773aad8a5b629f5cd44a18d9e1f7d8bd8b7b80406a909dae53bea702a"
+    },
+    "inputs/rtl/IntBuffer.sv": {
+      "sha256": "d317ae2322b50f7e8499c1c0a5a97afab344f3d1f7433a26c60d38e3246d8fdf"
+    },
+    "ut_project/results/input_inventory.json": {
+      "sha256": "deab39565bab2005b1dc6ad08c22e6bdd63643b465e31957a79dd3e9bc7857a7"
+    },
+    "previous_project/workspace.json": {
+      "sha256": "8434df844476e16c74fa9603823ae6590630b62552ead12c1901f7af97ac9b85"
+    },
+    "previous_project/model.py": {
+      "sha256": "92a04039cbb826414523d7d772ee372bdf6fa13a44ecfa9c4a5f32cdfa74f496"
+    },
+    "previous_project/checker.py": {
+      "sha256": "83036930616502405737bad09877ecb311ef6d3a4125d4c94cc2f419acdcb4ae"
+    },
+    "previous_project/coverage.py": {
+      "sha256": "23e3c04b0f926d27f110d5e742708b09b4a2c9598df4ea20bdb5e0869f0f4a5e"
+    },
+    "previous_project/docs/spec/design/int_buffer.md": {
+      "sha256": "cb7bc91ce1f442bfd6159f072171b5763413f8618b3edca223f9fe6b553d2d95"
+    },
+    "previous_project/docs/spec/verification/int_buffer.md": {
+      "sha256": "26e8bc30a4ccd72ac62869e01f5620508193a0932310285bef214b953b57a29c"
+    },
+    "previous_project/docs/delivery-summary.json": {
+      "sha256": "9eb4de04ddab89f286b1428e1461fe66e77575e81d914f9eb287bf3bd2fbe1b6"
+    }
+  },
+  "specs": {
+    "design": {
+      "source_sha256": "52e5dd57ecd39cb9dd375b53767df9b6053b501043546876732232ff9fd0a0a7",
+      "migrated_sha256": "9201d3fd72364ad4b1b7ff7db81b31bbfd548df1ca74841c0fdd12c60231543a",
+      "prior_sha256": "cb7bc91ce1f442bfd6159f072171b5763413f8618b3edca223f9fe6b553d2d95"
+    },
+    "verification": {
+      "source_sha256": "be42fc2f91da0308e12dfce15b65c023cb47e390e55a83721385ba0ded9008ba",
+      "migrated_sha256": "e2294367a0a1068b8b11362482749c593884f00191f1db636311049146a6d05c",
+      "prior_sha256": "26e8bc30a4ccd72ac62869e01f5620508193a0932310285bef214b953b57a29c"
+    }
+  },
+  "prior_task": "task-000005",
+  "current_task": "task-000049",
+  "previous_to_current": {
+    "tests/test_env_selfcheck.py::test_bundle_ownership": "tests/test_env_selfcheck.py::test_bundle_ownership",
+    "tests/test_env_selfcheck.py::test_environment_phase_delivery": "tests/test_env_selfcheck.py::test_environment_phase_delivery",
+    "tests/test_env_selfcheck.py::test_environment_rejects_invalid_event_operations": "tests/test_env_selfcheck.py::test_environment_rejects_invalid_event_operations",
+    "tests/test_env_selfcheck.py::test_environment_rejects_malformed_delivery": "tests/test_env_selfcheck.py::test_environment_rejects_malformed_delivery",
+    "tests/test_env_selfcheck.py::test_environment_rejects_wrong_expected_output": "tests/test_env_selfcheck.py::test_environment_rejects_wrong_expected_output",
+    "tests/test_env_selfcheck.py::test_reset_asserted_at_first_evaluation": "tests/test_env_selfcheck.py::test_reset_asserted_at_first_evaluation",
+    "tests/test_env_selfcheck.py::test_transaction_contract_rejects_malformed_values": "tests/test_env_selfcheck.py::test_transaction_contract_rejects_malformed_values",
+    "tests/test_int_buffer_api.py::test_adjacent_rising_edges_sample_binary_input": "tests/test_int_buffer_api.py::test_adjacent_rising_edges_sample_binary_input",
+    "tests/test_int_buffer_api.py::test_asserted_reset_wins_across_rising_edges": "tests/test_int_buffer_api.py::test_asserted_reset_wins_across_rising_edges",
+    "tests/test_int_buffer_api.py::test_first_rising_edge_after_release_samples_current_input": "tests/test_int_buffer_api.py::test_first_rising_edge_after_release_samples_current_input",
+    "tests/test_int_buffer_api.py::test_reset_assertion_clears_without_clock_edge": "tests/test_int_buffer_api.py::test_reset_assertion_clears_without_clock_edge",
+    "tests/test_int_buffer_api.py::test_reset_release_preserves_cleared_output_in_both_phases": "tests/test_int_buffer_api.py::test_reset_release_preserves_cleared_output_in_both_phases",
+    "tests/test_int_buffer_api.py::test_static_and_falling_edge_windows_hold_last_sample": "tests/test_int_buffer_api.py::test_static_and_falling_edge_windows_hold_last_sample",
+    "tests/test_int_buffer_modelcheck.py::test_separate_reset_assertion_clears_without_clock_edge": "tests/test_int_buffer_modelcheck.py::test_separate_reset_assertion_clears_without_clock_edge"
+  },
+  "current_to_schema2": {
+    "tests/test_env_selfcheck.py::test_bundle_ownership": "testbenches/int_buffer/tests/test_env_selfcheck.py::test_bundle_ownership",
+    "tests/test_env_selfcheck.py::test_checker_rejects_wrong_actual_output": "testbenches/int_buffer/tests/test_env_selfcheck.py::test_checker_rejects_wrong_actual_output",
+    "tests/test_env_selfcheck.py::test_environment_phase_delivery": "testbenches/int_buffer/tests/test_env_selfcheck.py::test_environment_phase_delivery",
+    "tests/test_env_selfcheck.py::test_environment_rejects_invalid_event_operations": "testbenches/int_buffer/tests/test_env_selfcheck.py::test_environment_rejects_invalid_event_operations",
+    "tests/test_env_selfcheck.py::test_environment_rejects_malformed_delivery": "testbenches/int_buffer/tests/test_env_selfcheck.py::test_environment_rejects_malformed_delivery",
+    "tests/test_env_selfcheck.py::test_environment_rejects_wrong_expected_output": "testbenches/int_buffer/tests/test_env_selfcheck.py::test_environment_rejects_wrong_expected_output",
+    "tests/test_env_selfcheck.py::test_reset_asserted_at_first_evaluation": "testbenches/int_buffer/tests/test_env_selfcheck.py::test_reset_asserted_at_first_evaluation",
+    "tests/test_env_selfcheck.py::test_transaction_contract_rejects_malformed_values": "testbenches/int_buffer/tests/test_env_selfcheck.py::test_transaction_contract_rejects_malformed_values",
+    "tests/test_int_buffer_api.py::test_adjacent_rising_edges_sample_binary_input": "testbenches/int_buffer/tests/test_int_buffer_api.py::test_adjacent_rising_edges_sample_binary_input",
+    "tests/test_int_buffer_api.py::test_asserted_reset_wins_across_rising_edges": "testbenches/int_buffer/tests/test_int_buffer_api.py::test_asserted_reset_wins_across_rising_edges",
+    "tests/test_int_buffer_api.py::test_first_rising_edge_after_release_samples_current_input": "testbenches/int_buffer/tests/test_int_buffer_api.py::test_first_rising_edge_after_release_samples_current_input",
+    "tests/test_int_buffer_api.py::test_reset_assertion_clears_without_clock_edge": "testbenches/int_buffer/tests/test_int_buffer_api.py::test_reset_assertion_clears_without_clock_edge",
+    "tests/test_int_buffer_api.py::test_reset_release_preserves_cleared_output_in_both_phases": "testbenches/int_buffer/tests/test_int_buffer_api.py::test_reset_release_preserves_cleared_output_in_both_phases",
+    "tests/test_int_buffer_api.py::test_static_and_falling_edge_windows_hold_last_sample": "testbenches/int_buffer/tests/test_int_buffer_api.py::test_static_and_falling_edge_windows_hold_last_sample",
+    "tests/test_int_buffer_modelcheck.py::test_asserted_reset_has_priority_over_high_input_on_rising_edge": "testbenches/int_buffer/tests/test_int_buffer_modelcheck.py::test_asserted_reset_has_priority_over_high_input_on_rising_edge",
+    "tests/test_int_buffer_modelcheck.py::test_checker_accepts_exactly_ordered_before_after_observations": "testbenches/int_buffer/tests/test_int_buffer_modelcheck.py::test_checker_accepts_exactly_ordered_before_after_observations",
+    "tests/test_int_buffer_modelcheck.py::test_checker_enforces_completion_obligations_and_rejects_duplicates": "testbenches/int_buffer/tests/test_int_buffer_modelcheck.py::test_checker_enforces_completion_obligations_and_rejects_duplicates",
+    "tests/test_int_buffer_modelcheck.py::test_checker_rejects_each_wrong_pin_field[auto_in_0]": "testbenches/int_buffer/tests/test_int_buffer_modelcheck.py::test_checker_rejects_each_wrong_pin_field[auto_in_0]",
+    "tests/test_int_buffer_modelcheck.py::test_checker_rejects_each_wrong_pin_field[auto_out_0]": "testbenches/int_buffer/tests/test_int_buffer_modelcheck.py::test_checker_rejects_each_wrong_pin_field[auto_out_0]",
+    "tests/test_int_buffer_modelcheck.py::test_checker_rejects_each_wrong_pin_field[clock]": "testbenches/int_buffer/tests/test_int_buffer_modelcheck.py::test_checker_rejects_each_wrong_pin_field[clock]",
+    "tests/test_int_buffer_modelcheck.py::test_checker_rejects_each_wrong_pin_field[reset]": "testbenches/int_buffer/tests/test_int_buffer_modelcheck.py::test_checker_rejects_each_wrong_pin_field[reset]",
+    "tests/test_int_buffer_modelcheck.py::test_checker_rejects_misaligned_identity_phase_or_event[wrong-event]": "testbenches/int_buffer/tests/test_int_buffer_modelcheck.py::test_checker_rejects_misaligned_identity_phase_or_event[wrong-event]",
+    "tests/test_int_buffer_modelcheck.py::test_checker_rejects_misaligned_identity_phase_or_event[wrong-phase]": "testbenches/int_buffer/tests/test_int_buffer_modelcheck.py::test_checker_rejects_misaligned_identity_phase_or_event[wrong-phase]",
+    "tests/test_int_buffer_modelcheck.py::test_checker_rejects_misaligned_identity_phase_or_event[wrong-uid]": "testbenches/int_buffer/tests/test_int_buffer_modelcheck.py::test_checker_rejects_misaligned_identity_phase_or_event[wrong-uid]",
+    "tests/test_int_buffer_modelcheck.py::test_checker_rejects_missing_pin_field_at_consumption_point": "testbenches/int_buffer/tests/test_int_buffer_modelcheck.py::test_checker_rejects_missing_pin_field_at_consumption_point",
+    "tests/test_int_buffer_modelcheck.py::test_checker_rejects_wrong_actual_output_without_reseeding_expected": "testbenches/int_buffer/tests/test_int_buffer_modelcheck.py::test_checker_rejects_wrong_actual_output_without_reseeding_expected",
+    "tests/test_int_buffer_modelcheck.py::test_data_changes_and_falling_edge_hold_previous_sample": "testbenches/int_buffer/tests/test_int_buffer_modelcheck.py::test_data_changes_and_falling_edge_hold_previous_sample",
+    "tests/test_int_buffer_modelcheck.py::test_model_predictions_do_not_read_declared_expectations": "testbenches/int_buffer/tests/test_int_buffer_modelcheck.py::test_model_predictions_do_not_read_declared_expectations",
+    "tests/test_int_buffer_modelcheck.py::test_model_rejects_invalid_events_without_mutating_history": "testbenches/int_buffer/tests/test_int_buffer_modelcheck.py::test_model_rejects_invalid_events_without_mutating_history",
+    "tests/test_int_buffer_modelcheck.py::test_model_requires_explicit_reset_and_binary_post_reset_state": "testbenches/int_buffer/tests/test_int_buffer_modelcheck.py::test_model_requires_explicit_reset_and_binary_post_reset_state",
+    "tests/test_int_buffer_modelcheck.py::test_reset_release_holds_zero_and_first_edge_samples_immediately": "testbenches/int_buffer/tests/test_int_buffer_modelcheck.py::test_reset_release_holds_zero_and_first_edge_samples_immediately",
+    "tests/test_int_buffer_modelcheck.py::test_separate_reset_assertion_clears_without_clock_edge": "testbenches/int_buffer/tests/test_int_buffer_modelcheck.py::test_separate_reset_assertion_clears_without_clock_edge"
+  },
+  "run": "results/20261226T215742Z-27b65bdd",
+  "verdict": "INCOMPLETE",
+  "lineage": [
+    {
+      "task": "task-000005",
+      "summary_sha256": "9eb4de04ddab89f286b1428e1461fe66e77575e81d914f9eb287bf3bd2fbe1b6",
+      "verdict": "INCOMPLETE",
+      "baseline": "public-292ba8ef6",
+      "historical_pr": 6,
+      "commit": "a2079dc0d0e6af1411fbf4dca3dadb8372e6e368",
+      "manifest": "manifest/int_buffer-ucagent.json",
+      "manifest_sha256": "b101d84a2633c4e8454e8cee732088e196d8744749cdfd9c50bcffbde570c63c"
+    },
+    {
+      "task": "task-000049",
+      "summary_sha256": "3214a60e6142c28274fe46d01723e246e7010c8885824b3a5610aef565bed385",
+      "verdict": "INCOMPLETE",
+      "report_sha256": "94f360cd2cc6fef6a932c32248f52f2fe10e2188bd46eb74085f3e4e7bc96cc9",
+      "run": "results/20261226T215742Z-27b65bdd",
+      "baseline": "public-9b0eeb0a5"
+    }
+  ],
+  "evidence": {
+    "line": [
+      10,
+      12,
+      83.33333333333333
+    ],
+    "functional": 100.0,
+    "tests": {
+      "PASS": 32
+    },
+    "raw": {
+      "results/20261226T215742Z-27b65bdd/cases.json": "1bc459dd8240bc576011b832eb2c0b17683979bbe82c11a21989066187a470f0",
+      "results/20261226T215742Z-27b65bdd/junit.xml": "559073e76291e0b7cf15d49d7ab83141a58f2da066453d33645cdab3930ce594",
+      "results/20261226T215742Z-27b65bdd/manifest.json": "27350b3eb50be93808603436f7999ce83301f0526b9327e265a5e68a56aa0d50",
+      "results/20261226T215742Z-27b65bdd/receipt.json": "ad48ad8197b26836ddd3e307510ea0bdd26135c472780a3e9f7ff81e82bb0af8",
+      "results/20261226T215742Z-27b65bdd/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results/20261226T215742Z-27b65bdd/stdout.log": "2d49f4036d8ea400054aff6deb419e35811c83ad451e6ebbabe31858e5879ce6"
+    },
+    "rtl": {
+      "IntBuffer.sv": "d317ae2322b50f7e8499c1c0a5a97afab344f3d1f7433a26c60d38e3246d8fdf"
+    },
+    "unconfirmed": [
+      "IB-SAMPLE",
+      "IB-HOLD",
+      "IB-RESET-ASSERT",
+      "IB-RESET-PRIORITY",
+      "IB-RESET-RELEASE",
+      "IB-RESET-FIRST-SAMPLE",
+      "IB-OPEN-INPUT-DOMAIN",
+      "IB-OPEN-RESET-TIMING",
+      "IB-OPEN-STARTUP",
+      "IB-OPEN-INTEGRATION"
+    ],
+    "execution": "completed",
+    "outcome": "succeeded",
+    "evidence": "accepted",
+    "new_nodes": [
+      "tests/test_env_selfcheck.py::test_checker_rejects_wrong_actual_output",
+      "tests/test_int_buffer_modelcheck.py::test_asserted_reset_has_priority_over_high_input_on_rising_edge",
+      "tests/test_int_buffer_modelcheck.py::test_checker_accepts_exactly_ordered_before_after_observations",
+      "tests/test_int_buffer_modelcheck.py::test_checker_enforces_completion_obligations_and_rejects_duplicates",
+      "tests/test_int_buffer_modelcheck.py::test_checker_rejects_each_wrong_pin_field[auto_in_0]",
+      "tests/test_int_buffer_modelcheck.py::test_checker_rejects_each_wrong_pin_field[auto_out_0]",
+      "tests/test_int_buffer_modelcheck.py::test_checker_rejects_each_wrong_pin_field[clock]",
+      "tests/test_int_buffer_modelcheck.py::test_checker_rejects_each_wrong_pin_field[reset]",
+      "tests/test_int_buffer_modelcheck.py::test_checker_rejects_misaligned_identity_phase_or_event[wrong-event]",
+      "tests/test_int_buffer_modelcheck.py::test_checker_rejects_misaligned_identity_phase_or_event[wrong-phase]",
+      "tests/test_int_buffer_modelcheck.py::test_checker_rejects_misaligned_identity_phase_or_event[wrong-uid]",
+      "tests/test_int_buffer_modelcheck.py::test_checker_rejects_missing_pin_field_at_consumption_point",
+      "tests/test_int_buffer_modelcheck.py::test_checker_rejects_wrong_actual_output_without_reseeding_expected",
+      "tests/test_int_buffer_modelcheck.py::test_data_changes_and_falling_edge_hold_previous_sample",
+      "tests/test_int_buffer_modelcheck.py::test_model_predictions_do_not_read_declared_expectations",
+      "tests/test_int_buffer_modelcheck.py::test_model_rejects_invalid_events_without_mutating_history",
+      "tests/test_int_buffer_modelcheck.py::test_model_requires_explicit_reset_and_binary_post_reset_state",
+      "tests/test_int_buffer_modelcheck.py::test_reset_release_holds_zero_and_first_edge_samples_immediately"
+    ],
+    "line_fields": [
+      "hit",
+      "found",
+      "percent"
+    ]
+  },
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "plic",
+    "dut": "int_buffer",
+    "module_id": "M-16ca140ffe10",
+    "top": "IntBuffer",
+    "baseline": {
+      "name": "public-9b0eeb0a5",
+      "commit": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/int_buffer",
+      "design_spec": "docs/spec/design/int_buffer.md",
+      "verification_spec": "docs/spec/verification/int_buffer.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_complete": true,
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "lineage_path": "lineage",
+    "node_mapping_path": "current_to_schema2",
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "The mapping covers every node in the signed 9b0eeb0a5 full run. The 292ba8ef6 selection is separately inventoried. Structural acceptance does not certify equivalence across baselines or close unresolved requirements."
+  },
+  "historical_node_delta": {
+    "same_id": [
+      "tests/test_env_selfcheck.py::test_bundle_ownership",
+      "tests/test_env_selfcheck.py::test_environment_phase_delivery",
+      "tests/test_env_selfcheck.py::test_environment_rejects_invalid_event_operations",
+      "tests/test_env_selfcheck.py::test_environment_rejects_malformed_delivery",
+      "tests/test_env_selfcheck.py::test_environment_rejects_wrong_expected_output",
+      "tests/test_env_selfcheck.py::test_reset_asserted_at_first_evaluation",
+      "tests/test_env_selfcheck.py::test_transaction_contract_rejects_malformed_values",
+      "tests/test_int_buffer_api.py::test_adjacent_rising_edges_sample_binary_input",
+      "tests/test_int_buffer_api.py::test_asserted_reset_wins_across_rising_edges",
+      "tests/test_int_buffer_api.py::test_first_rising_edge_after_release_samples_current_input",
+      "tests/test_int_buffer_api.py::test_reset_assertion_clears_without_clock_edge",
+      "tests/test_int_buffer_api.py::test_reset_release_preserves_cleared_output_in_both_phases",
+      "tests/test_int_buffer_api.py::test_static_and_falling_edge_windows_hold_last_sample",
+      "tests/test_int_buffer_modelcheck.py::test_separate_reset_assertion_clears_without_clock_edge"
+    ],
+    "prior_only": [
+      "tests/test_int_buffer_modelcheck.py::test_data_changes_and_falling_edge_hold_last_rising_sample",
+      "tests/test_int_buffer_modelcheck.py::test_first_rising_edge_after_separate_release_samples_current_input",
+      "tests/test_int_buffer_modelcheck.py::test_model_requires_explicit_reset_and_separate_clock_phases",
+      "tests/test_int_buffer_modelcheck.py::test_reset_release_does_not_sample_or_restore_output",
+      "tests/test_int_buffer_modelcheck.py::test_sampling_is_visible_after_rising_edge_not_data_change",
+      "tests/test_int_buffer_modelcheck.py::test_stable_asserted_reset_has_priority_over_high_input_on_rising_edge"
+    ],
+    "current_only": [
+      "tests/test_env_selfcheck.py::test_checker_rejects_wrong_actual_output",
+      "tests/test_int_buffer_modelcheck.py::test_asserted_reset_has_priority_over_high_input_on_rising_edge",
+      "tests/test_int_buffer_modelcheck.py::test_checker_accepts_exactly_ordered_before_after_observations",
+      "tests/test_int_buffer_modelcheck.py::test_checker_enforces_completion_obligations_and_rejects_duplicates",
+      "tests/test_int_buffer_modelcheck.py::test_checker_rejects_each_wrong_pin_field[auto_in_0]",
+      "tests/test_int_buffer_modelcheck.py::test_checker_rejects_each_wrong_pin_field[auto_out_0]",
+      "tests/test_int_buffer_modelcheck.py::test_checker_rejects_each_wrong_pin_field[clock]",
+      "tests/test_int_buffer_modelcheck.py::test_checker_rejects_each_wrong_pin_field[reset]",
+      "tests/test_int_buffer_modelcheck.py::test_checker_rejects_misaligned_identity_phase_or_event[wrong-event]",
+      "tests/test_int_buffer_modelcheck.py::test_checker_rejects_misaligned_identity_phase_or_event[wrong-phase]",
+      "tests/test_int_buffer_modelcheck.py::test_checker_rejects_misaligned_identity_phase_or_event[wrong-uid]",
+      "tests/test_int_buffer_modelcheck.py::test_checker_rejects_missing_pin_field_at_consumption_point",
+      "tests/test_int_buffer_modelcheck.py::test_checker_rejects_wrong_actual_output_without_reseeding_expected",
+      "tests/test_int_buffer_modelcheck.py::test_data_changes_and_falling_edge_hold_previous_sample",
+      "tests/test_int_buffer_modelcheck.py::test_model_predictions_do_not_read_declared_expectations",
+      "tests/test_int_buffer_modelcheck.py::test_model_rejects_invalid_events_without_mutating_history",
+      "tests/test_int_buffer_modelcheck.py::test_model_requires_explicit_reset_and_binary_post_reset_state",
+      "tests/test_int_buffer_modelcheck.py::test_reset_release_holds_zero_and_first_edge_samples_immediately"
+    ],
+    "scope": "Exact node IDs across independent baseline runs. No equivalence is claimed for renamed, split, or retired tests. Only the current full selection maps to this schema2 testbench."
+  },
+  "integration_notes": [
+    "Native package and fixture names follow the suite bindings. The original UCAgent verdict and unresolved requirements remain in force."
+  ]
+}

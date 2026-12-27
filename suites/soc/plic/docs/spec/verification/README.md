@@ -16,7 +16,7 @@
 | `plic_source` / `LazyModule` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](plic_source.md) | [实现、用例与命令](../../../testbenches/plic_source/README.md) |
 | `plic_fan_in` / `PLICFanIn` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](plic_fan_in.md) | [实现、用例与命令](../../../testbenches/plic_fan_in/README.md) |
 | `level_gateway` / `LevelGateway` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](level_gateway.md) | [实现、用例与命令](../../../testbenches/level_gateway/README.md) |
-| `int_buffer` / `IntBuffer` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](int_buffer.md) | [实现、用例与命令](../../../testbenches/int_buffer/README.md) |
+| `int_buffer` / `IntBuffer` | 接入状态未登记；查合同与运行证据 | [范围、工作与完成条件](int_buffer.md) | [实现、用例与命令](../../../testbenches/int_buffer/README.md) |
 
 <!-- ucv:work-index:end -->
 
