@@ -469,18 +469,18 @@
       "testbench": "rxreq",
       "design_spec": "docs/spec/design/rxreq.md",
       "verification_spec": "docs/spec/verification/rxreq.md",
-      "environment": "testbenches/rxreq/env.py",
+      "environment": "testbenches/rxreq/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/openLLC/chi/RXREQ.scala"
       ],
       "tests": [
         "testbenches/rxreq/tests"
       ],
-      "smoke": "testbenches/rxreq/tests/test_rxreq_smoke.py::test_smoke",
+      "smoke": "testbenches/rxreq/tests/test_api.py::test_single_read_not_shared_dirty_identity",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "RXREQ",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.chi_openllc_opt.slices_0.rxreqUp",
         "direct_parents": [
@@ -495,7 +495,8 @@
           "line": 26
         }
       },
-      "module_id": "M-538d5e65bba0"
+      "module_id": "M-538d5e65bba0",
+      "source_manifest": "manifest/rxreq.json"
     },
     "txsnp": {
       "testbench": "txsnp",

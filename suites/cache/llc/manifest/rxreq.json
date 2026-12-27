@@ -1,0 +1,349 @@
+{
+  "lineage": [
+    {
+      "task": "task-000112",
+      "run": "results/20261216T131824Z-c8699df7",
+      "order": 117,
+      "receipt_sha256": "db4c58976eaf5f623bb805c958285733dd33521326f040d3f69f8855c44b9d8c",
+      "case_sha256": "95eb1fb5efd28d5a9769bd7e420aed699e1c7057d2b7990655ea342f4c8c7720",
+      "manifest_sha256": "44d91a14398bb8013f2458e9feb12098f1e7679594975cafc0cce8dcb57451ae",
+      "baseline": "public-292ba8ef6",
+      "stage": 32
+    },
+    {
+      "task": "project-c61bb6c684aed9ee",
+      "run": "regress-R927Ru",
+      "runner": "UCV direct",
+      "baseline": "public-9b0eeb0a5"
+    }
+  ],
+  "current_to_schema2": {
+    "tests/test_api.py::test_single_read_not_shared_dirty_identity": "testbenches/rxreq/tests/test_api.py::test_single_read_not_shared_dirty_identity",
+    "tests/test_api.py::test_adjacent_ordinary_read_identity_stream": "testbenches/rxreq/tests/test_api.py::test_adjacent_ordinary_read_identity_stream",
+    "tests/test_api.py::test_leaf_handoff_matches_both_channel_events": "testbenches/rxreq/tests/test_api.py::test_leaf_handoff_matches_both_channel_events",
+    "tests/test_api.py::test_held_request_hands_off_once_after_release": "testbenches/rxreq/tests/test_api.py::test_held_request_hands_off_once_after_release",
+    "tests/test_api.py::test_fixed_bank_address_fields_reconstruct_source_byte_address": "testbenches/rxreq/tests/test_api.py::test_fixed_bank_address_fields_reconstruct_source_byte_address",
+    "tests/test_api.py::test_legal_replayed_address_bit20_and_bit21_vectors": "testbenches/rxreq/tests/test_api.py::test_legal_replayed_address_bit20_and_bit21_vectors",
+    "tests/test_api.py::test_cold_acquireblock_ntot_and_get_opcode_vectors": "testbenches/rxreq/tests/test_api.py::test_cold_acquireblock_ntot_and_get_opcode_vectors",
+    "tests/test_api.py::test_writebackfull_replacement_and_cbo_flush_allocate": "testbenches/rxreq/tests/test_api.py::test_writebackfull_replacement_and_cbo_flush_allocate",
+    "tests/test_api.py::test_writebackfull_second_source_allocate_flip_is_rejected": "testbenches/rxreq/tests/test_api.py::test_writebackfull_second_source_allocate_flip_is_rejected",
+    "tests/test_api.py::test_named_request_attributes_map_independently_of_address_offset": "testbenches/rxreq/tests/test_api.py::test_named_request_attributes_map_independently_of_address_offset",
+    "tests/test_api.py::test_local_request_id_counts_accepts_through_wrap[adjacent]": "testbenches/rxreq/tests/test_api.py::test_local_request_id_counts_accepts_through_wrap[adjacent]",
+    "tests/test_api.py::test_local_request_id_counts_accepts_through_wrap[with-gap]": "testbenches/rxreq/tests/test_api.py::test_local_request_id_counts_accepts_through_wrap[with-gap]",
+    "tests/test_api.py::test_off_edge_reset_clears_local_id_and_restarts_accept_count": "testbenches/rxreq/tests/test_api.py::test_off_edge_reset_clears_local_id_and_restarts_accept_count",
+    "tests/test_api.py::test_reset_high_interface_tracks_settled_inputs_without_delivery": "testbenches/rxreq/tests/test_api.py::test_reset_high_interface_tracks_settled_inputs_without_delivery",
+    "tests/test_api.py::test_isolated_bitpatterns_distinguish_field_swaps_and_truncation": "testbenches/rxreq/tests/test_api.py::test_isolated_bitpatterns_distinguish_field_swaps_and_truncation",
+    "tests/test_api.py::test_checked_wrap_pairs_classify_adjacent_and_gapped_accepts[adjacent]": "testbenches/rxreq/tests/test_api.py::test_checked_wrap_pairs_classify_adjacent_and_gapped_accepts[adjacent]",
+    "tests/test_api.py::test_checked_wrap_pairs_classify_adjacent_and_gapped_accepts[with-gap]": "testbenches/rxreq/tests/test_api.py::test_checked_wrap_pairs_classify_adjacent_and_gapped_accepts[with-gap]",
+    "tests/test_api.py::test_isolated_address_acceptance_edges": "testbenches/rxreq/tests/test_api.py::test_isolated_address_acceptance_edges",
+    "tests/test_api.py::test_isolated_interleaved_wrap[same-bank]": "testbenches/rxreq/tests/test_api.py::test_isolated_interleaved_wrap[same-bank]",
+    "tests/test_api.py::test_isolated_interleaved_wrap[cross-bank]": "testbenches/rxreq/tests/test_api.py::test_isolated_interleaved_wrap[cross-bank]",
+    "tests/test_api.py::test_isolated_payload_acceptance_edges": "testbenches/rxreq/tests/test_api.py::test_isolated_payload_acceptance_edges",
+    "tests/test_api.py::test_isolated_fields_across_stalls_and_id_wrap": "testbenches/rxreq/tests/test_api.py::test_isolated_fields_across_stalls_and_id_wrap",
+    "tests/test_coverage_selftest.py::test_ordinary_observation_uses_each_ports_handshake": "testbenches/rxreq/tests/test_coverage_selftest.py::test_ordinary_observation_uses_each_ports_handshake",
+    "tests/test_coverage_selftest.py::test_address_rejects_manual_flags_and_unaccepted_witnesses": "testbenches/rxreq/tests/test_coverage_selftest.py::test_address_rejects_manual_flags_and_unaccepted_witnesses",
+    "tests/test_coverage_selftest.py::test_identity_samples_require_a_routed_eligible_transaction": "testbenches/rxreq/tests/test_coverage_selftest.py::test_identity_samples_require_a_routed_eligible_transaction",
+    "tests/test_coverage_selftest.py::test_wrap_requires_two_checked_same_bank_events_in_one_reset_window[unchecked]": "testbenches/rxreq/tests/test_coverage_selftest.py::test_wrap_requires_two_checked_same_bank_events_in_one_reset_window[unchecked]",
+    "tests/test_coverage_selftest.py::test_wrap_requires_two_checked_same_bank_events_in_one_reset_window[wrong-transition]": "testbenches/rxreq/tests/test_coverage_selftest.py::test_wrap_requires_two_checked_same_bank_events_in_one_reset_window[wrong-transition]",
+    "tests/test_coverage_selftest.py::test_wrap_requires_two_checked_same_bank_events_in_one_reset_window[cross-bank]": "testbenches/rxreq/tests/test_coverage_selftest.py::test_wrap_requires_two_checked_same_bank_events_in_one_reset_window[cross-bank]",
+    "tests/test_coverage_selftest.py::test_wrap_requires_two_checked_same_bank_events_in_one_reset_window[cross-reset]": "testbenches/rxreq/tests/test_coverage_selftest.py::test_wrap_requires_two_checked_same_bank_events_in_one_reset_window[cross-reset]",
+    "tests/test_env_selftest.py::test_handoff_wait_and_off_edge_reset": "testbenches/rxreq/tests/test_env_selftest.py::test_handoff_wait_and_off_edge_reset",
+    "tests/test_env_selftest.py::test_wrong_expected_task_field_is_rejected": "testbenches/rxreq/tests/test_env_selftest.py::test_wrong_expected_task_field_is_rejected",
+    "tests/test_env_selftest.py::test_handshake_first_error_keeps_reached_without_checked_credit": "testbenches/rxreq/tests/test_env_selftest.py::test_handshake_first_error_keeps_reached_without_checked_credit",
+    "tests/test_env_selftest.py::test_first_dual_fire_requires_checked_handoff[explicit]": "testbenches/rxreq/tests/test_env_selftest.py::test_first_dual_fire_requires_checked_handoff[explicit]",
+    "tests/test_env_selftest.py::test_first_dual_fire_requires_checked_handoff[context-exit]": "testbenches/rxreq/tests/test_env_selftest.py::test_first_dual_fire_requires_checked_handoff[context-exit]",
+    "tests/test_env_selftest.py::test_first_dual_fire_requires_checked_handoff[drained]": "testbenches/rxreq/tests/test_env_selftest.py::test_first_dual_fire_requires_checked_handoff[drained]",
+    "tests/test_env_selftest.py::test_finish_reports_an_unaccepted_uid": "testbenches/rxreq/tests/test_env_selftest.py::test_finish_reports_an_unaccepted_uid",
+    "tests/test_env_selftest.py::test_context_exit_with_fixed_bank_backpressure[pending]": "testbenches/rxreq/tests/test_env_selftest.py::test_context_exit_with_fixed_bank_backpressure[pending]",
+    "tests/test_env_selftest.py::test_context_exit_with_fixed_bank_backpressure[drained]": "testbenches/rxreq/tests/test_env_selftest.py::test_context_exit_with_fixed_bank_backpressure[drained]",
+    "tests/test_env_selftest.py::test_context_exit_with_fixed_bank_backpressure[body-error]": "testbenches/rxreq/tests/test_env_selftest.py::test_context_exit_with_fixed_bank_backpressure[body-error]",
+    "tests/test_env_selftest.py::test_rejects_missing_binding_and_duplicate_claim": "testbenches/rxreq/tests/test_env_selftest.py::test_rejects_missing_binding_and_duplicate_claim",
+    "tests/test_env_selftest.py::test_only_frozen_witnesses_qualify_production_credit": "testbenches/rxreq/tests/test_env_selftest.py::test_only_frozen_witnesses_qualify_production_credit",
+    "tests/test_env_selftest.py::test_spaced_requires_fresh_prefix[address]": "testbenches/rxreq/tests/test_env_selftest.py::test_spaced_requires_fresh_prefix[address]",
+    "tests/test_env_selftest.py::test_spaced_requires_fresh_prefix[opcode]": "testbenches/rxreq/tests/test_env_selftest.py::test_spaced_requires_fresh_prefix[opcode]",
+    "tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[early-address]": "testbenches/rxreq/tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[early-address]",
+    "tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[early-opcode]": "testbenches/rxreq/tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[early-opcode]",
+    "tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[late-address]": "testbenches/rxreq/tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[late-address]",
+    "tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[late-opcode]": "testbenches/rxreq/tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[late-opcode]",
+    "tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[cross-address]": "testbenches/rxreq/tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[cross-address]",
+    "tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[cross-opcode]": "testbenches/rxreq/tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[cross-opcode]",
+    "tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[reset-address]": "testbenches/rxreq/tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[reset-address]",
+    "tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[reset-opcode]": "testbenches/rxreq/tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[reset-opcode]",
+    "tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[interrupt-address]": "testbenches/rxreq/tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[interrupt-address]",
+    "tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[interrupt-opcode]": "testbenches/rxreq/tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[interrupt-opcode]",
+    "tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[missing-address]": "testbenches/rxreq/tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[missing-address]",
+    "tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[missing-opcode]": "testbenches/rxreq/tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[missing-opcode]",
+    "tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[replay-address]": "testbenches/rxreq/tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[replay-address]",
+    "tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[replay-opcode]": "testbenches/rxreq/tests/test_env_selftest.py::test_spaced_pair_admission_and_recovery[replay-opcode]",
+    "tests/test_env_selftest.py::test_spaced_context_exit_requires_second_uid": "testbenches/rxreq/tests/test_env_selftest.py::test_spaced_context_exit_requires_second_uid",
+    "tests/test_env_selftest.py::test_adjacent_context_exit_requires_second_uid": "testbenches/rxreq/tests/test_env_selftest.py::test_adjacent_context_exit_requires_second_uid",
+    "tests/test_invalid_bits.py::test_invalid_bits_do_not_allocate[quiet]": "testbenches/rxreq/tests/test_invalid_bits.py::test_invalid_bits_do_not_allocate[quiet]",
+    "tests/test_invalid_bits.py::test_invalid_bits_do_not_allocate[without_src]": "testbenches/rxreq/tests/test_invalid_bits.py::test_invalid_bits_do_not_allocate[without_src]",
+    "tests/test_invalid_bits.py::test_invalid_bits_do_not_allocate[all]": "testbenches/rxreq/tests/test_invalid_bits.py::test_invalid_bits_do_not_allocate[all]",
+    "tests/test_model_selftest.py::test_fixed_identities_follow_the_accepted_uid": "testbenches/rxreq/tests/test_model_selftest.py::test_fixed_identities_follow_the_accepted_uid",
+    "tests/test_model_selftest.py::test_wrong_identity_rule_is_rejected[swapped-node-ids]": "testbenches/rxreq/tests/test_model_selftest.py::test_wrong_identity_rule_is_rejected[swapped-node-ids]",
+    "tests/test_model_selftest.py::test_wrong_identity_rule_is_rejected[truncated-tgt-id]": "testbenches/rxreq/tests/test_model_selftest.py::test_wrong_identity_rule_is_rejected[truncated-tgt-id]",
+    "tests/test_model_selftest.py::test_wrong_identity_rule_is_rejected[truncated-src-id]": "testbenches/rxreq/tests/test_model_selftest.py::test_wrong_identity_rule_is_rejected[truncated-src-id]",
+    "tests/test_model_selftest.py::test_wrong_identity_rule_is_rejected[truncated-txn-id]": "testbenches/rxreq/tests/test_model_selftest.py::test_wrong_identity_rule_is_rejected[truncated-txn-id]",
+    "tests/test_model_selftest.py::test_identity_from_previous_uid_is_rejected": "testbenches/rxreq/tests/test_model_selftest.py::test_identity_from_previous_uid_is_rejected",
+    "tests/test_model_selftest.py::test_stream_second_txn_id_cannot_come_from_previous_request": "testbenches/rxreq/tests/test_model_selftest.py::test_stream_second_txn_id_cannot_come_from_previous_request",
+    "tests/test_model_selftest.py::test_acceptance_without_qualification_skips_identity[no-producer-support]": "testbenches/rxreq/tests/test_model_selftest.py::test_acceptance_without_qualification_skips_identity[no-producer-support]",
+    "tests/test_model_selftest.py::test_acceptance_without_qualification_skips_identity[txn-id-inapplicable]": "testbenches/rxreq/tests/test_model_selftest.py::test_acceptance_without_qualification_skips_identity[txn-id-inapplicable]",
+    "tests/test_model_selftest.py::test_qualified_offer_waits_for_actual_acceptance": "testbenches/rxreq/tests/test_model_selftest.py::test_qualified_offer_waits_for_actual_acceptance",
+    "tests/test_model_selftest.py::test_address_credit_requires_checked_source[witness]": "testbenches/rxreq/tests/test_model_selftest.py::test_address_credit_requires_checked_source[witness]",
+    "tests/test_model_selftest.py::test_address_credit_requires_checked_source[same-bits]": "testbenches/rxreq/tests/test_model_selftest.py::test_address_credit_requires_checked_source[same-bits]",
+    "tests/test_model_selftest.py::test_address_credit_requires_checked_source[unqualified-bit5]": "testbenches/rxreq/tests/test_model_selftest.py::test_address_credit_requires_checked_source[unqualified-bit5]",
+    "tests/test_model_selftest.py::test_address_credit_requires_checked_source[unqualified-bit47]": "testbenches/rxreq/tests/test_model_selftest.py::test_address_credit_requires_checked_source[unqualified-bit47]",
+    "tests/test_model_selftest.py::test_miswired_payload_observations_are_rejected": "testbenches/rxreq/tests/test_model_selftest.py::test_miswired_payload_observations_are_rejected",
+    "tests/test_model_selftest.py::test_isolated_and_reset_high_observations_skip_identity": "testbenches/rxreq/tests/test_model_selftest.py::test_isolated_and_reset_high_observations_skip_identity",
+    "tests/test_model_selftest.py::test_isolated_edge_faults_do_not_retire": "testbenches/rxreq/tests/test_model_selftest.py::test_isolated_edge_faults_do_not_retire",
+    "tests/test_native_smoke.py::test_native_fixture_smoke": "testbenches/rxreq/tests/test_native_smoke.py::test_native_fixture_smoke"
+  },
+  "specs": {
+    "design": {
+      "source_sha256": "56bb06ef978bef90861fba8905e90ffe8d344a19fe28f897cbee12f37bf1949b",
+      "migrated_sha256": "cc332f54d3af73fe25d551dade51dd1db6fc492ec13eeb9bd6ec366cd02d5c3c"
+    },
+    "verification": {
+      "source_sha256": "b13f084ff268cb0ccb1c3535179e1364c65b6fdcfc069ea15012078ddf796cd8",
+      "migrated_sha256": "6b8e51fe07828bf613a97d67c4c4f17ab99b9065f1717d267de7707192f91cca"
+    }
+  },
+  "historical_reference_sha256": {
+    "../../../results/rxreq-runs.json": "4e62c14fbf386459cec2c54bada8cea523d74ec255385e6f47e3da3b010fc964",
+    "../../../../operator_inputs/ordinary-chi-private-cache-20261211/review.md": "9785ae837c69c70a8162248fa5d15602817e4a1a46924f1712abffd0d9233af4",
+    "../../../../operator_inputs/ordinary-chi-private-cache-20261211/witness.sha256": "461721c917efadcf2c14b228e6ab314bb2901af9f112f8f1a444d075ef4ebea9",
+    "../../../../operator_inputs/ordinary-chi-private-cache-20261211/release-rtl.sha256": "4bb87d9d5875deb8da2770336fb4b44846674cf4eef3cad62d10de2407615ad5",
+    "../../../../operator_inputs/ordinary-chi-private-cache-20261211/emitted.fst": "002e48ff3963213b4147f703dc0292d2b418d5c4a83dcfb66cec17affb69e7bf",
+    "../../../../operator_inputs/ordinary-chi-private-cache-20261211/allocation.log": "aafd94e84854885d9e4f71c452ff8249f53e27fefb88abd4eed8b9316b806d86",
+    "../../../../operator_inputs/ordinary-chi-private-cache-20261211/emit.json": "3adbd4eb455ce927999b3a17ac6cc16b5800abbffa6a569e030b1ef7b99c377e",
+    "../../../../operator_inputs/ordinary-chi-private-cache-20261211/replay.sv": "c9527e60dc14b42a4e84c5abe3bc6013a1cb68ba13feaae9df307417c843808d",
+    "../../../../operator_inputs/ordinary-chi-private-cache-20261211/replay-run.log": "7e66738b76d774f50e8c2a9b2505ab030d6c4e88fe805a9e0fb8074a0d3e0d5b",
+    "../../../../inputs/docs/rxreq-chi-identity.md": "5b978a49dbaea3cd4a60726af109d39d7e74923c5915c7e416514e740d56774f",
+    "../../../transactions.py": "cf20133d126bf419e81ea003e6003993b835c5ddfc24774286e42769acda5a1d",
+    "../../../env/agent.py": "2724b6f9b1292fdc465aaa3b3908cf761b9adf65d4c9e2cb1f116bb1f0224259",
+    "../../../../operator_inputs/ordinary-chi-stream-20261211/review.md": "f2f39a0fed160eb4f7401eacf5ac8dd95013393c0e590786fb396f969900d48b",
+    "../../../../operator_inputs/ordinary-chi-stream-20261211/SHA256SUMS": "100321d55988f5d36471654c9dbb4415774f8e8d7fccf8de943021aa70cab143",
+    "../../../../operator_inputs/ordinary-chi-stream-20261211/rtl.sha256": "4f640419b843df6cbe097301fd2c8d568e1dea4b7ac684ef8ad1e0a1629bbf27",
+    "../../../../operator_inputs/ordinary-chi-stream-20261211/producer.fst": "a13ccd171db87e105b0eb87baf281c7e138e2a5af43ca3e30d2c5ded9fd2fc80",
+    "../../../../operator_inputs/ordinary-chi-stream-20261211/producer-fst-check.log": "7c390f352be5cc4e7aa8c13c541adb17837643c1e5f87b105c306509d06fe606",
+    "../../../../operator_inputs/ordinary-chi-stream-20261211/stream.json": "2e1018761ca6570fcdc66de43eabaaa14ca4a6608eeadaa5b41f8c8b7d50315f",
+    "../../../../operator_inputs/ordinary-chi-stream-20261211/replay-clocked-positive.log": "403339c5c41e17611065aa077d389b5c975daf6e31ffb67d4d8973d12b8401ab",
+    "../../../../operator_inputs/ordinary-chi-stream-20261211/replay-clocked-negative.log": "8fd45c4b9aedaf82814d8f0c12cd72965c348c94fcc54fdb9fc00d3b695e37eb",
+    "../../reviews/rxreq-stage-evidence.md": "bb642ceb48316d07eef52b4c2f162ef106fa1e469727a4631263ba74116fd7ed",
+    "../../../results/": null
+  },
+  "rtl": {
+    "prior_task": "task-000112",
+    "same_rtl": true,
+    "added": [],
+    "removed": [],
+    "changed": [],
+    "formatting_only": [],
+    "old_sha256": {
+      "RXREQ.sv": "9426a94d8d866a7c59e0d11fcdee3b751fc4c04e6e49f1c2e122bc59ae55e085"
+    },
+    "new_sha256": {
+      "RXREQ.sv": "4b048b05e9603c9a3d7ad39493290619952cda9b4c3569d110aa7a4a7333cc65"
+    }
+  },
+  "repository_regression": {
+    "suite": "llc",
+    "dut": "rxreq",
+    "run": "regress-R927Ru",
+    "status": "PASS",
+    "source_stable": true,
+    "source_sha256": "944fbcbb1d196efde55df4fce222a19b38542fc0db0f555e386e391fa93a8d9c",
+    "counts": {
+      "PASS": 80
+    },
+    "native": {
+      "branch": {
+        "hit": 4,
+        "found": 4,
+        "coverage": 100.0
+      },
+      "toggle": {
+        "hit": 926,
+        "found": 930,
+        "coverage": 99.56989247311827
+      },
+      "line": {
+        "hit": 11,
+        "found": 13,
+        "coverage": 84.61538461538461
+      }
+    },
+    "functional_groups": 8,
+    "seed": 1,
+    "workers": 1,
+    "completed_at": "2026-12-27T14:38:23.512953+00:00",
+    "build": "f243c768a1df005e532f345fea63919afcd9cd80a6df8a1b2d075ad441fc4ff1",
+    "hashes": {
+      "run.json": "26f746eb52416cf5197aabbe95f27eb6e8f6ab8a6d6f56910b217ef27bc58564",
+      "summary.json": "329924d1bca26643a18d51080bf7d2f691ae8998b47d603a48f49ab74358dc55",
+      "llc-builds.json": "f37cd8e3111603d473eee060d1bb50d2b3f4712c7cebd14f04b8f31f9aec4731",
+      "cases/llc/cases.json": "122c978d19cd05be82435e82a0f39d2dcaae04aa7a4e05bc85c793e6bf254aa4",
+      "llc/manifest.json": "5fe8ed84f41cb1128f86a4ea6bc3261f608215126838c2bbb89595d082b68af9",
+      "llc/native/f243c768a1df005e532f345fea63919afcd9cd80a6df8a1b2d075ad441fc4ff1/coverage.dat": "c2e99c52928432a3e795cb24db0b55d9a38fd3fd6d17ec6707bcb0bebbb69c12",
+      "logs/llc.log": "140ebf22f5b7cac585a9ed3d968bdc7a1ac736d1841d6f04144344d184128650"
+    }
+  },
+  "stage32_review": {
+    "original_stage": 32,
+    "original_task": "task-000112",
+    "original_full": "results/20261216T131824Z-c8699df7",
+    "receipt_sha256": "db4c58976eaf5f623bb805c958285733dd33521326f040d3f69f8855c44b9d8c",
+    "original_functional_sha256": "589f2cc4f551c7d35d087f0638273f5b244c7235c79f073a808aacb16c5e8679",
+    "retained_receipts": 53,
+    "original_node_count": 79,
+    "new_nodes": [
+      "tests/test_api.py::test_isolated_fields_across_stalls_and_id_wrap"
+    ],
+    "retained_nodes": 79,
+    "functional_coverage": 84.9905303030303,
+    "current_coverage_html_sha256": "5abdb0cb939199fa9a7e1ccb859f6e921bcf7074c56bba6224a7c516242437a3",
+    "error_code": "UT_FUNCTIONAL_COVERAGE_INCOMPLETE",
+    "remaining": [
+      {
+        "group": "rxreq.address",
+        "point": "addr_bit_5",
+        "bin": "set"
+      },
+      {
+        "group": "rxreq.address",
+        "point": "addr_bit_47",
+        "bin": "set"
+      },
+      {
+        "group": "rxreq.chi_identity",
+        "point": "tgtID_msb",
+        "bin": "set"
+      },
+      {
+        "group": "rxreq.chi_identity",
+        "point": "srcID_msb",
+        "bin": "set"
+      },
+      {
+        "group": "rxreq.chi_identity",
+        "point": "txnID_msb",
+        "bin": "set"
+      },
+      {
+        "group": "rxreq.payload",
+        "point": "isolated_field_change",
+        "bin": "allowRetry"
+      },
+      {
+        "group": "rxreq.payload",
+        "point": "isolated_field_change",
+        "bin": "expCompAck"
+      },
+      {
+        "group": "rxreq.payload",
+        "point": "isolated_field_change",
+        "bin": "memAttr_cacheable"
+      },
+      {
+        "group": "rxreq.payload",
+        "point": "isolated_field_change",
+        "bin": "memAttr_device"
+      },
+      {
+        "group": "rxreq.payload",
+        "point": "isolated_field_change",
+        "bin": "memAttr_ewa"
+      },
+      {
+        "group": "rxreq.payload",
+        "point": "isolated_field_change",
+        "bin": "order"
+      },
+      {
+        "group": "rxreq.payload",
+        "point": "isolated_field_change",
+        "bin": "pCrdType"
+      },
+      {
+        "group": "rxreq.payload",
+        "point": "isolated_field_change",
+        "bin": "size"
+      },
+      {
+        "group": "rxreq.payload",
+        "point": "isolated_field_change",
+        "bin": "snpAttr"
+      },
+      {
+        "group": "rxreq.payload",
+        "point": "size_by_off_relation",
+        "bin": "equal"
+      }
+    ],
+    "matching_group_schemas": true
+  },
+  "prior_attempts": [
+    {
+      "run": "regress-ykf5Fu",
+      "status": "FAIL",
+      "counts": {
+        "PASS": 76,
+        "ERROR": 3
+      },
+      "sha256": "1743829a1e05c6b4600712b482fc803219baf52367ae7298c7917bf30181b5ff"
+    },
+    {
+      "run": "regress-8d7EBN",
+      "status": "PASS",
+      "counts": {
+        "PASS": 79
+      },
+      "sha256": "b4781bc0911862a67116d3d7f32f3743e1629e77b1019b5764c35e1ab97a1c9d"
+    }
+  ],
+  "non_pass": {},
+  "source_files": {
+    "checker.py": "ce9bb52cb1b04ae91992300cdede4a766c92833513359f2f18d7c1db60bc2648",
+    "conftest.py": "1432c9d876521fd7522523ed3565c59cfcee69d9e53c4c1633eaf550742afca0",
+    "coverage.py": "00c826f0aa224d5e32e15ee7779dc09e9d662299a3eedb259e781551f54c1357",
+    "env/__init__.py": "f305213234ab1a78a573847b6743af28e4b857f2806d9cab429f92a8a9e8a36f",
+    "env/agent.py": "2724b6f9b1292fdc465aaa3b3908cf761b9adf65d4c9e2cb1f116bb1f0224259",
+    "model.py": "3a53504b21f80dc93b0e6d08a07ed3859a88b3a5c56360f8eebd32f279bc5df5",
+    "tests/test_api.py": "fd6286c0d3c011cdba4d25e546f10cb82424eb69ef5734447e63be65b3cd3ac5",
+    "tests/test_coverage_selftest.py": "5fdd9fd68ca95f1c0a961ebb4901405074f966c62df7de826f2062abbddabad4",
+    "tests/test_env_selftest.py": "732d08068d72fe78c7b738927a6f6ff5ee955e8022a6180ea297fbc7e9904b12",
+    "tests/test_invalid_bits.py": "c2a0526e663c493780ca6a3fb80dc4fd47af26f66ed2bc9781032f6a331c057f",
+    "tests/test_model_selftest.py": "cda6c4be5c8455e8152bb33b0a02a5989cb56f35c8bcec9dadbf70a981fc52a3",
+    "tests/test_native_smoke.py": "6126eda13ff204e41c5da2819afd84ff971a943b709f1f8ab1ecc30d4bdc7090",
+    "transactions.py": "cf20133d126bf419e81ea003e6003993b835c5ddfc24774286e42769acda5a1d"
+  },
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "llc",
+    "dut": "rxreq",
+    "module_id": "M-538d5e65bba0",
+    "top": "RXREQ",
+    "baseline": {
+      "name": "public-9b0eeb0a5",
+      "commit": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/rxreq",
+      "design_spec": "docs/spec/design/rxreq.md",
+      "verification_spec": "docs/spec/verification/rxreq.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_complete": true,
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "lineage_path": "lineage",
+    "node_mapping_path": "current_to_schema2",
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "UCV packaging and provenance. Original stage 32 remains blocked by uncovered functional bins. Leaf diagnostics are not producer or integration evidence."
+  }
+}

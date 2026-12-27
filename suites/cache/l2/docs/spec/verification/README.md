@@ -19,7 +19,7 @@
 | `request_buffer` / `RequestBuffer` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](request_buffer.md) | [实现、用例与命令](../../../testbenches/request_buffer/README.md) |
 | `arbiter` / `Arbiter16_CHIDAT` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](arbiter.md) | [实现、用例与命令](../../../testbenches/arbiter/README.md) |
 | `sink_c` / `SinkC` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](sink_c.md) | [实现、用例与命令](../../../testbenches/sink_c/README.md) |
-| `grant_buffer` / `GrantBuffer` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](grant_buffer.md) | [实现、用例与命令](../../../testbenches/grant_buffer/README.md) |
+| `grant_buffer` / `GrantBuffer` | 接入状态未登记；查合同与运行证据 | [范围、工作与完成条件](grant_buffer.md) | [实现、用例与命令](../../../testbenches/grant_buffer/README.md) |
 | `p_best_offset_prefetch` / `PBestOffsetPrefetch` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](p_best_offset_prefetch.md) | [实现、用例与命令](../../../testbenches/p_best_offset_prefetch/README.md) |
 | `txdat` / `TXDAT` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](txdat.md) | [实现、用例与命令](../../../testbenches/txdat/README.md) |
 | `cdp_prefetcher` / `CDPPrefetcher` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](cdp_prefetcher.md) | [实现、用例与命令](../../../testbenches/cdp_prefetcher/README.md) |
@@ -31,7 +31,7 @@
 | `spec_miss_a_buffer` / `SpecMissABuffer` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](spec_miss_a_buffer.md) | [实现、用例与命令](../../../testbenches/spec_miss_a_buffer/README.md) |
 | `decoupled2_l_credit` / `Decoupled2LCredit` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](decoupled2_l_credit.md) | [实现、用例与命令](../../../testbenches/decoupled2_l_credit/README.md) |
 | `sink_a` / `SinkA` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](sink_a.md) | [实现、用例与命令](../../../testbenches/sink_a/README.md) |
-| `rxdat` / `RXDAT` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](rxdat.md) | [实现、用例与命令](../../../testbenches/rxdat/README.md) |
+| `rxdat` / `RXDAT` | 接入状态未登记；查合同与运行证据 | [范围、工作与完成条件](rxdat.md) | [实现、用例与命令](../../../testbenches/rxdat/README.md) |
 | `stash_prefetcher` / `StashPrefetcher` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](stash_prefetcher.md) | [实现、用例与命令](../../../testbenches/stash_prefetcher/README.md) |
 | `queue` / `Queue4_PrefetchTrain` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](queue.md) | [实现、用例与命令](../../../testbenches/queue/README.md) |
 | `l_credit2_decoupled` / `LCredit2Decoupled` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](l_credit2_decoupled.md) | [实现、用例与命令](../../../testbenches/l_credit2_decoupled/README.md) |

@@ -1,0 +1,384 @@
+{
+  "lineage": [
+    {
+      "task": "task-000103",
+      "run": "results/20261224T055121Z-6a42d33d",
+      "order": 135,
+      "receipt_sha256": "326f04d965aa724dd9b6e644477d11a4c088165351edb1fc29a09ec14cedb78a",
+      "case_sha256": "a9d52527927cb19218748e8b87877c4fe25cc635936b4441ac3e1d915325cc4f",
+      "manifest_sha256": "3e1247880ec6dc7040607c26658afc48bca46d9d16ea02c2f5705518ab48216b",
+      "baseline": "public-292ba8ef6",
+      "stage": 32
+    },
+    {
+      "task": "project-ce9a87693c2f6dcb",
+      "run": "regress-xUvDMD",
+      "runner": "UCV direct",
+      "baseline": "public-9b0eeb0a5"
+    }
+  ],
+  "current_to_schema2": {
+    "tests/test_rxdat_api.py::test_minimum_low_half": "testbenches/rxdat/tests/test_rxdat_api.py::test_minimum_low_half",
+    "tests/test_rxdat_api.py::test_consecutive_halves": "testbenches/rxdat/tests/test_rxdat_api.py::test_consecutive_halves",
+    "tests/test_rxdat_api.py::test_zero_mask_leaf_diagnostic[datid-01]": "testbenches/rxdat/tests/test_rxdat_api.py::test_zero_mask_leaf_diagnostic[datid-01]",
+    "tests/test_rxdat_api.py::test_zero_mask_leaf_diagnostic[datid-11]": "testbenches/rxdat/tests/test_rxdat_api.py::test_zero_mask_leaf_diagnostic[datid-11]",
+    "tests/test_rxdat_api.py::test_startup_padding[0]": "testbenches/rxdat/tests/test_rxdat_api.py::test_startup_padding[0]",
+    "tests/test_rxdat_api.py::test_startup_padding[1]": "testbenches/rxdat/tests/test_rxdat_api.py::test_startup_padding[1]",
+    "tests/test_rxdat_api.py::test_startup_padding[2]": "testbenches/rxdat/tests/test_rxdat_api.py::test_startup_padding[2]",
+    "tests/test_rxdat_bundle.py::test_native_binding_and_claim": "testbenches/rxdat/tests/test_rxdat_bundle.py::test_native_binding_and_claim",
+    "tests/test_rxdat_bundle.py::test_reject_incorrect_native_shape[missing]": "testbenches/rxdat/tests/test_rxdat_bundle.py::test_reject_incorrect_native_shape[missing]",
+    "tests/test_rxdat_bundle.py::test_reject_incorrect_native_shape[width]": "testbenches/rxdat/tests/test_rxdat_bundle.py::test_reject_incorrect_native_shape[width]",
+    "tests/test_rxdat_bundle.py::test_reject_incorrect_native_shape[direction]": "testbenches/rxdat/tests/test_rxdat_bundle.py::test_reject_incorrect_native_shape[direction]",
+    "tests/test_rxdat_bundle.py::test_reject_incorrect_native_shape[alias]": "testbenches/rxdat/tests/test_rxdat_bundle.py::test_reject_incorrect_native_shape[alias]",
+    "tests/test_rxdat_environment.py::test_adjacent_windows_capture_both_lanes": "testbenches/rxdat/tests/test_rxdat_environment.py::test_adjacent_windows_capture_both_lanes",
+    "tests/test_rxdat_environment.py::test_checker_rejects_single_observation_fault[misaligned]": "testbenches/rxdat/tests/test_rxdat_environment.py::test_checker_rejects_single_observation_fault[misaligned]",
+    "tests/test_rxdat_environment.py::test_checker_rejects_single_observation_fault[stale-input]": "testbenches/rxdat/tests/test_rxdat_environment.py::test_checker_rejects_single_observation_fault[stale-input]",
+    "tests/test_rxdat_environment.py::test_checker_rejects_single_observation_fault[missing-response]": "testbenches/rxdat/tests/test_rxdat_environment.py::test_checker_rejects_single_observation_fault[missing-response]",
+    "tests/test_rxdat_environment.py::test_checker_rejects_single_observation_fault[extra-response]": "testbenches/rxdat/tests/test_rxdat_environment.py::test_checker_rejects_single_observation_fault[extra-response]",
+    "tests/test_rxdat_environment.py::test_checker_rejects_single_observation_fault[missing-refill]": "testbenches/rxdat/tests/test_rxdat_environment.py::test_checker_rejects_single_observation_fault[missing-refill]",
+    "tests/test_rxdat_environment.py::test_checker_rejects_single_observation_fault[extra-refill]": "testbenches/rxdat/tests/test_rxdat_environment.py::test_checker_rejects_single_observation_fault[extra-refill]",
+    "tests/test_rxdat_environment.py::test_checker_rejects_single_observation_fault[changed-parity-result]": "testbenches/rxdat/tests/test_rxdat_environment.py::test_checker_rejects_single_observation_fault[changed-parity-result]",
+    "tests/test_rxdat_environment.py::test_checker_rejects_single_observation_fault[wrong-refill-half]": "testbenches/rxdat/tests/test_rxdat_environment.py::test_checker_rejects_single_observation_fault[wrong-refill-half]",
+    "tests/test_rxdat_environment.py::test_outside_normal_subset_requires_structural_mode[data-id-01]": "testbenches/rxdat/tests/test_rxdat_environment.py::test_outside_normal_subset_requires_structural_mode[data-id-01]",
+    "tests/test_rxdat_environment.py::test_outside_normal_subset_requires_structural_mode[data-id-11]": "testbenches/rxdat/tests/test_rxdat_environment.py::test_outside_normal_subset_requires_structural_mode[data-id-11]",
+    "tests/test_rxdat_environment.py::test_outside_normal_subset_requires_structural_mode[exok]": "testbenches/rxdat/tests/test_rxdat_environment.py::test_outside_normal_subset_requires_structural_mode[exok]",
+    "tests/test_rxdat_environment.py::test_outside_normal_subset_requires_structural_mode[derr]": "testbenches/rxdat/tests/test_rxdat_environment.py::test_outside_normal_subset_requires_structural_mode[derr]",
+    "tests/test_rxdat_environment.py::test_outside_normal_subset_requires_structural_mode[nderr]": "testbenches/rxdat/tests/test_rxdat_environment.py::test_outside_normal_subset_requires_structural_mode[nderr]",
+    "tests/test_rxdat_environment.py::test_rejects_invalid_transaction_arguments_without_opening_window": "testbenches/rxdat/tests/test_rxdat_environment.py::test_rejects_invalid_transaction_arguments_without_opening_window",
+    "tests/test_rxdat_environment.py::test_finish_requires_explicit_withdrawal": "testbenches/rxdat/tests/test_rxdat_environment.py::test_finish_requires_explicit_withdrawal",
+    "tests/test_rxdat_environment.py::test_checker_rejects_missing_window_and_duplicate_observation": "testbenches/rxdat/tests/test_rxdat_environment.py::test_checker_rejects_missing_window_and_duplicate_observation",
+    "tests/test_rxdat_environment.py::test_coverage_uses_real_comparison_without_formal_credit": "testbenches/rxdat/tests/test_rxdat_environment.py::test_coverage_uses_real_comparison_without_formal_credit",
+    "tests/test_rxdat_environment.py::test_cleanup_releases_execution_and_preserves_body_error": "testbenches/rxdat/tests/test_rxdat_environment.py::test_cleanup_releases_execution_and_preserves_body_error",
+    "tests/test_rxdat_environment.py::test_unverified_protocol_credit_is_atomic": "testbenches/rxdat/tests/test_rxdat_environment.py::test_unverified_protocol_credit_is_atomic",
+    "tests/test_rxdat_environment.py::test_ordinary_history_observations": "testbenches/rxdat/tests/test_rxdat_environment.py::test_ordinary_history_observations",
+    "tests/test_rxdat_environment.py::test_replay_identity_cannot_authorize_leaf_coverage": "testbenches/rxdat/tests/test_rxdat_environment.py::test_replay_identity_cannot_authorize_leaf_coverage",
+    "tests/test_rxdat_environment.py::test_gap10_protocol_qualification_rejects_mismatches": "testbenches/rxdat/tests/test_rxdat_environment.py::test_gap10_protocol_qualification_rejects_mismatches",
+    "tests/test_rxdat_environment.py::test_writeback_overlap_history": "testbenches/rxdat/tests/test_rxdat_environment.py::test_writeback_overlap_history",
+    "tests/test_rxdat_environment.py::test_asymmetric_refill_history[ordered]": "testbenches/rxdat/tests/test_rxdat_environment.py::test_asymmetric_refill_history[ordered]",
+    "tests/test_rxdat_environment.py::test_asymmetric_refill_history[swapped]": "testbenches/rxdat/tests/test_rxdat_environment.py::test_asymmetric_refill_history[swapped]",
+    "tests/test_rxdat_environment.py::test_gap10_link_probe_histories": "testbenches/rxdat/tests/test_rxdat_environment.py::test_gap10_link_probe_histories",
+    "tests/test_rxdat_environment.py::test_early_ack_parent_history[76]": "testbenches/rxdat/tests/test_rxdat_environment.py::test_early_ack_parent_history[76]",
+    "tests/test_rxdat_environment.py::test_early_ack_parent_history[83]": "testbenches/rxdat/tests/test_rxdat_environment.py::test_early_ack_parent_history[83]",
+    "tests/test_rxdat_model.py::test_chi_line_placement_via_leaf_candidates[low-first]": "testbenches/rxdat/tests/test_rxdat_model.py::test_chi_line_placement_via_leaf_candidates[low-first]",
+    "tests/test_rxdat_model.py::test_chi_line_placement_via_leaf_candidates[high-first]": "testbenches/rxdat/tests/test_rxdat_model.py::test_chi_line_placement_via_leaf_candidates[high-first]",
+    "tests/test_rxdat_model.py::test_chi_odd_parity_and_single_bit_controls[datid-00]": "testbenches/rxdat/tests/test_rxdat_model.py::test_chi_odd_parity_and_single_bit_controls[datid-00]",
+    "tests/test_rxdat_model.py::test_chi_odd_parity_and_single_bit_controls[datid-10]": "testbenches/rxdat/tests/test_rxdat_model.py::test_chi_odd_parity_and_single_bit_controls[datid-10]",
+    "tests/test_rxdat_model.py::test_chi_parity_byte_position_signatures[index-bit-0]": "testbenches/rxdat/tests/test_rxdat_model.py::test_chi_parity_byte_position_signatures[index-bit-0]",
+    "tests/test_rxdat_model.py::test_chi_parity_byte_position_signatures[index-bit-1]": "testbenches/rxdat/tests/test_rxdat_model.py::test_chi_parity_byte_position_signatures[index-bit-1]",
+    "tests/test_rxdat_model.py::test_chi_parity_byte_position_signatures[index-bit-2]": "testbenches/rxdat/tests/test_rxdat_model.py::test_chi_parity_byte_position_signatures[index-bit-2]",
+    "tests/test_rxdat_model.py::test_chi_parity_byte_position_signatures[index-bit-3]": "testbenches/rxdat/tests/test_rxdat_model.py::test_chi_parity_byte_position_signatures[index-bit-3]",
+    "tests/test_rxdat_model.py::test_chi_parity_byte_position_signatures[index-bit-4]": "testbenches/rxdat/tests/test_rxdat_model.py::test_chi_parity_byte_position_signatures[index-bit-4]",
+    "tests/test_rxdat_model.py::test_fixed_codeword_rejects_wrong_rule[even-parity]": "testbenches/rxdat/tests/test_rxdat_model.py::test_fixed_codeword_rejects_wrong_rule[even-parity]",
+    "tests/test_rxdat_model.py::test_fixed_codeword_rejects_wrong_rule[swapped-bytes-0-and-1]": "testbenches/rxdat/tests/test_rxdat_model.py::test_fixed_codeword_rejects_wrong_rule[swapped-bytes-0-and-1]",
+    "tests/test_rxdat_model.py::test_chi_poison_region_and_leaf_summary[bytes-0-7]": "testbenches/rxdat/tests/test_rxdat_model.py::test_chi_poison_region_and_leaf_summary[bytes-0-7]",
+    "tests/test_rxdat_model.py::test_chi_poison_region_and_leaf_summary[bytes-8-15]": "testbenches/rxdat/tests/test_rxdat_model.py::test_chi_poison_region_and_leaf_summary[bytes-8-15]",
+    "tests/test_rxdat_model.py::test_chi_poison_region_and_leaf_summary[bytes-16-23]": "testbenches/rxdat/tests/test_rxdat_model.py::test_chi_poison_region_and_leaf_summary[bytes-16-23]",
+    "tests/test_rxdat_model.py::test_chi_poison_region_and_leaf_summary[bytes-24-31]": "testbenches/rxdat/tests/test_rxdat_model.py::test_chi_poison_region_and_leaf_summary[bytes-24-31]",
+    "tests/test_rxdat_model.py::test_fixed_poison_region_rejects_adjacent_swap": "testbenches/rxdat/tests/test_rxdat_model.py::test_fixed_poison_region_rejects_adjacent_swap",
+    "tests/test_rxdat_model.py::test_chi_resperr_meaning_and_check_applicability[ok]": "testbenches/rxdat/tests/test_rxdat_model.py::test_chi_resperr_meaning_and_check_applicability[ok]",
+    "tests/test_rxdat_model.py::test_chi_resperr_meaning_and_check_applicability[exok-conditional]": "testbenches/rxdat/tests/test_rxdat_model.py::test_chi_resperr_meaning_and_check_applicability[exok-conditional]",
+    "tests/test_rxdat_model.py::test_chi_resperr_meaning_and_check_applicability[derr]": "testbenches/rxdat/tests/test_rxdat_model.py::test_chi_resperr_meaning_and_check_applicability[derr]",
+    "tests/test_rxdat_model.py::test_chi_resperr_meaning_and_check_applicability[nderr]": "testbenches/rxdat/tests/test_rxdat_model.py::test_chi_resperr_meaning_and_check_applicability[nderr]",
+    "tests/test_rxdat_scenarios.py::test_line_position_by_data_id[low-first]": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_line_position_by_data_id[low-first]",
+    "tests/test_rxdat_scenarios.py::test_line_position_by_data_id[high-first]": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_line_position_by_data_id[high-first]",
+    "tests/test_rxdat_scenarios.py::test_native_port_shape_against_captured_interface": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_native_port_shape_against_captured_interface",
+    "tests/test_rxdat_scenarios.py::test_full_txn_id_to_both_leaf_indexes[datid-00]": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_full_txn_id_to_both_leaf_indexes[datid-00]",
+    "tests/test_rxdat_scenarios.py::test_full_txn_id_to_both_leaf_indexes[datid-10]": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_full_txn_id_to_both_leaf_indexes[datid-10]",
+    "tests/test_rxdat_scenarios.py::test_chi_odd_parity_on_presented_bytes[datid-00]": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_chi_odd_parity_on_presented_bytes[datid-00]",
+    "tests/test_rxdat_scenarios.py::test_chi_odd_parity_on_presented_bytes[datid-10]": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_chi_odd_parity_on_presented_bytes[datid-10]",
+    "tests/test_rxdat_scenarios.py::test_chi_poison_by_source_region[datid-00]": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_chi_poison_by_source_region[datid-00]",
+    "tests/test_rxdat_scenarios.py::test_chi_poison_by_source_region[datid-10]": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_chi_poison_by_source_region[datid-10]",
+    "tests/test_rxdat_scenarios.py::test_check_pin_byte_signatures_and_isolated_poison[datid-00]": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_check_pin_byte_signatures_and_isolated_poison[datid-00]",
+    "tests/test_rxdat_scenarios.py::test_check_pin_byte_signatures_and_isolated_poison[datid-10]": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_check_pin_byte_signatures_and_isolated_poison[datid-10]",
+    "tests/test_rxdat_scenarios.py::test_normal_ok_response_with_applicability": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_normal_ok_response_with_applicability",
+    "tests/test_rxdat_scenarios.py::test_resperr_four_leaf_codes_and_recovery[datid-00]": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_resperr_four_leaf_codes_and_recovery[datid-00]",
+    "tests/test_rxdat_scenarios.py::test_resperr_four_leaf_codes_and_recovery[datid-10]": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_resperr_four_leaf_codes_and_recovery[datid-10]",
+    "tests/test_rxdat_scenarios.py::test_corrupt_three_sources_and_clearing[derr-datid-00]": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_corrupt_three_sources_and_clearing[derr-datid-00]",
+    "tests/test_rxdat_scenarios.py::test_corrupt_three_sources_and_clearing[derr-datid-10]": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_corrupt_three_sources_and_clearing[derr-datid-10]",
+    "tests/test_rxdat_scenarios.py::test_corrupt_three_sources_and_clearing[nderr-datid-00]": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_corrupt_three_sources_and_clearing[nderr-datid-00]",
+    "tests/test_rxdat_scenarios.py::test_corrupt_three_sources_and_clearing[nderr-datid-10]": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_corrupt_three_sources_and_clearing[nderr-datid-10]",
+    "tests/test_rxdat_scenarios.py::test_valid_matrix_and_changed_idle": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_valid_matrix_and_changed_idle",
+    "tests/test_rxdat_scenarios.py::test_mixed_contiguous_leaf_windows": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_mixed_contiguous_leaf_windows",
+    "tests/test_rxdat_scenarios.py::test_metadata_one_field_at_a_time[datid-00]": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_metadata_one_field_at_a_time[datid-00]",
+    "tests/test_rxdat_scenarios.py::test_metadata_one_field_at_a_time[datid-10]": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_metadata_one_field_at_a_time[datid-10]",
+    "tests/test_rxdat_scenarios.py::test_refill_data_boundaries": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_refill_data_boundaries",
+    "tests/test_rxdat_scenarios.py::test_seeded_line_payload_and_two_positions": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_seeded_line_payload_and_two_positions",
+    "tests/test_rxdat_scenarios.py::test_ordinary_read_projection": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_ordinary_read_projection",
+    "tests/test_rxdat_scenarios.py::test_writeback_overlap_read_projection": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_writeback_overlap_read_projection",
+    "tests/test_rxdat_scenarios.py::test_writeback_overlap_ok_response": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_writeback_overlap_ok_response",
+    "tests/test_rxdat_scenarios.py::test_writeback_overlap_clean_datacheck": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_writeback_overlap_clean_datacheck",
+    "tests/test_rxdat_scenarios.py::test_writeback_overlap_poison_clear": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_writeback_overlap_poison_clear",
+    "tests/test_rxdat_scenarios.py::test_writeback_overlap_datacheck_link_fault": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_writeback_overlap_datacheck_link_fault",
+    "tests/test_rxdat_scenarios.py::test_check_poison_and_identity_boundaries[0]": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_check_poison_and_identity_boundaries[0]",
+    "tests/test_rxdat_scenarios.py::test_check_poison_and_identity_boundaries[1]": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_check_poison_and_identity_boundaries[1]",
+    "tests/test_rxdat_scenarios.py::test_check_poison_and_identity_boundaries[2]": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_check_poison_and_identity_boundaries[2]",
+    "tests/test_rxdat_scenarios.py::test_check_poison_and_identity_boundaries[3]": "testbenches/rxdat/tests/test_rxdat_scenarios.py::test_check_poison_and_identity_boundaries[3]"
+  },
+  "specs": {
+    "design": {
+      "source_sha256": "a8de52f1a1deec4e72eae3e2f6508a127180b60ee511a86095e1a03ffb580e6d",
+      "migrated_sha256": "2d9b18b45b73756e060362c77acdcf0844ad86f3304777fa7780e417e803a589"
+    },
+    "verification": {
+      "source_sha256": "1942a6dcbd2630124b74e1d8184936f54b1db71c6013aad2b9ab68616fc6edc1",
+      "migrated_sha256": "039bf50f22e150f3b2464a5e751e3e1faf618bf380b8c7d60eb4cd7f6ac32cc4"
+    }
+  },
+  "historical_reference_sha256": {
+    "../../../../workspace.json": "3b1d76511aee0f359e3dfe9a8ce0eb4610f75cb0b4cad8af62d81adcc4fa0d49",
+    "../../../../inputs/context/assignment.md": "a86c1a61d81f7f063d2d2d33e799da37d89bdba91c2049a58aedb12c2e24b78b",
+    "../../../../inputs/context/baseline.json": "1102fc506aba60c5ad65471e5ff0218ebff2852f5eddda58f36c8339449131f8",
+    "../../../workspace.json": "5f183fcb143808b743c0840edac478b1b368dcfa546026dda999ad8d005cc5db",
+    "../../../results/input_inventory.json": "6903b288e43dd709cf89a79d6224cba25434488041f605d9a9ffcbbc16de1174",
+    "../../../../inputs/context/current_testbench_README.md": "5faeeceec89199c25e2b2ddd2bf7b8d4f6243ef0281cb96917670b2edcdfc73f",
+    "../../../../ucagent-ut.yaml": null,
+    "../../../../inputs/rtl/RXDAT.sv": "6ecd3b777e5f9a579d2de1d50ab369eb3417fa1d83ef6e5c5983fc21294cb53a",
+    "../../../../inputs/rtl2spec/evidence/manifest.json": "23318b6962edb092cb96534f6695539fce19578296fcfe24d04e2e922b632ee3",
+    "../../../../inputs/context/current_design_spec.md": "89766d75a9add5013354b9c36a0b09905e2b2e59efaf3f2506b5196a35a35ce9",
+    "../../../../inputs/docs/rxdat-chi-eb.md": "035e68410300767d470b357f902c4d1d48ed127cae4bd9fec08d4fa92c401c77",
+    "../../../../inputs/rtl2spec/RXDAT_design_document_zh.md": "aadfc5431c9b4490189dd976ce207c46c7252b95bff7d2422428f198080f61fe",
+    "../../../../inputs/rtl2spec/RXDAT_document_quality_review.md": "b20850f88dd874f8a3b5bde1a400194c7ba51e3c79a07ebf049df3fc69f6de9e",
+    "../../../../inputs/context/current_verification_spec.md": "4943b33bd8471520f4bf60acff8e56291d3aff6dfb8c70c019ca53a882d6ba8f",
+    "../../../../inputs/rtl2spec/evidence/": null,
+    "../../../../inputs/rtl2spec/semantic_review.json": "8a6a1c757bb19059b201092fa4e6975fdf71c64b56e8339fbee38bc9e663a55a",
+    "../../../../INPUT-PROVENANCE.md": "5816223368cb591e979e3d4520e1422e33f37ab4f8e598d7d28fe17969b27594",
+    "../../../../INPUT-PROVENANCE.json": "fc64dca62ace2a0976d4d31345f11524ec18a68c2416af989d34fc5ef1be2f10",
+    "../../../../inputs/rtl2spec/validation.json": "497c3b9513d91fc3282f8d135a5522d6100c2b689db5b1b5a8a381a7cda38341",
+    "../../../../inputs/rtl2spec/evidence/ports.csv": "447942c4dc439c7389f45359cf226da0856ffd873755078fe5dbbec2ddb09d45",
+    "../../../../COVERAGE-POLICY.json": "8b953a10942b256b5cd51a91fe26a5b6a2c1969d0dcf1fe838ac75fa8a3eeb51",
+    "../../../../Guide_Doc/ut-coverage.md": "181e37236a857494742d25e1d5af2a2f00b03624a455d80903b9a66a2612042d",
+    "../verification/rxdat-line-map.md": "5816d8d753a05ba089e6b39f39c925a22574ddd791f5bd67e80aa0fe85cd48fd",
+    "../../../../operator_inputs/llc-ordinary-dat-20261211/review.md": "b454bfcd826eeb66b3fa375fd501e1907690cacfefc10185945eae4b272cf8a7",
+    "../../../../operator_inputs/rxdat-wb-overlap-20261218/llc-overlap/gap-10.log": "65a6c45f133163864319ec105f5f53f278f3cc17aebf9abf162a4e89904a6570",
+    "../../../../operator_inputs/rxdat-chi-pages-20261218/pages/211.txt": "951087703d13356046fa6c65361a2f578244e9813973e37f2cecb54a96f2d399",
+    "../../../../operator_inputs/rxdat-chi-pages-20261218/pages/338.txt": "3ef4f84586caaca1430b96f5fa30db096fd0b229227e0596b3e3b74f6fdade27",
+    "../../../../operator_inputs/rxdat-chi-pages-20261218/pages/100.txt": "ff3493bbc26b3cc8ba6380b09b929760b54cede3fcd27604a603654bd83ade93",
+    "rxdat-line-map.md": "5816d8d753a05ba089e6b39f39c925a22574ddd791f5bd67e80aa0fe85cd48fd",
+    "../../../../operator_inputs/rxdat-cold-20261218/cold.log": "b63107931a1da879ec95605344d888b8dc14bce658512e87baab623f2a1ff4c6",
+    "../../../tests/test_rxdat_scenarios.py": "40e656e60c1f072cda422e5e491a92ada0e1c525ad77d141f51947141cb839f7",
+    "../../../../operator_inputs/rxdat-chi-pages-20261218/BUILD-PARAMETERS.json": "264a9823f331d17e79ae61da961e560113d411cbccb0e69154d77720f1edcc7a",
+    "../../reviews/rxdat-stage-evidence.md": "f3b6db3c45e1d1c37e5d60cd19383497a9e2f884d888dddbf9136be6b63a21db",
+    "../../../../operator_inputs/llc-ordinary-dat-20261211/run.log": "3ec700b763d349532b88488543c2915e4232cebb04e04a97f179b2a3172550fa",
+    "../../../tests/test_rxdat_api.py": "bd59ccece91b58c08edc0e32a352f0540fc1c533d01cff492953ad7e233a35e0",
+    "../../../results/20261209T060755Z-902a61a1/receipt.json": "42e4c86a35aa0cb589faa686187c056482d4dd52f4a30bbf49cd30738faaa954",
+    "../../../results/20261209T060755Z-902a61a1/cases.json": "f9c61ff8f0a5d38d4578fb216ce789edcd92956674c366701980d89be6c1fd51",
+    "../../../results/20261209T060755Z-902a61a1/manifest.json": "afdb306657773832ce1804536c37e9799aa43f3b726098dc7cf9f7c64b32623d",
+    "../../../results/20261209T055643Z-7fedbedf/receipt.json": "0630340d2a16f764b40c47a013130bdd11ba5fa45bb664bfb866d7eddc01c69a"
+  },
+  "rtl": {
+    "prior_task": "task-000103",
+    "same_rtl": true,
+    "added": [],
+    "removed": [],
+    "changed": [],
+    "formatting_only": [],
+    "old_sha256": {
+      "RXDAT.sv": "6ecd3b777e5f9a579d2de1d50ab369eb3417fa1d83ef6e5c5983fc21294cb53a"
+    },
+    "new_sha256": {
+      "RXDAT.sv": "f62bc6046fca2b9a7c8794b96609266695b36e2c558065ea54a6c6187b2c6a86"
+    }
+  },
+  "repository_regression": {
+    "suite": "l2",
+    "dut": "rxdat",
+    "run": "regress-xUvDMD",
+    "status": "PASS",
+    "source_stable": true,
+    "source_sha256": "313647ceca790210b52633809f09e3cfffc82f631db6c281376fad6e3b3d551b",
+    "counts": {
+      "PASS": 95
+    },
+    "native": {
+      "branch": {
+        "hit": 0,
+        "found": 0,
+        "coverage": null
+      },
+      "toggle": {
+        "hit": 1584,
+        "found": 1596,
+        "coverage": 99.24812030075188
+      },
+      "line": {
+        "hit": 3,
+        "found": 5,
+        "coverage": 60.0
+      }
+    },
+    "functional_groups": 4,
+    "seed": 1,
+    "workers": 1,
+    "completed_at": "2026-12-27T14:39:17.347462+00:00",
+    "build": "f8346bd6d4c710f6721153ef20f30f265f5336b87ac2168001b0d48197778d1c",
+    "hashes": {
+      "run.json": "295c757780f9e816ab9ca2069912330086dec523d99aabbd333528b5fd83a0f9",
+      "summary.json": "e05435cc74182d3f627b356b8842a4099d54fc346540835f8d07fb16449783bb",
+      "l2-builds.json": "2bbb2f7bdee1cd58282ef183cd9a6bf4646eecbf4f3ce4543a61f5fd9a534f39",
+      "cases/l2/cases.json": "913d1d1d8d853086368b08d67c3cdce0482495230196136c5766b7ecce20db10",
+      "l2/manifest.json": "2462d553a9a1084e414328e45a05b3bb42d25f5f8820af8b896634a9832ed090",
+      "l2/native/f8346bd6d4c710f6721153ef20f30f265f5336b87ac2168001b0d48197778d1c/coverage.dat": "8989064b4ef36bb138efd383ea04b1fb232bed420360b0763ce797886f78eb47",
+      "logs/l2.log": "e70bf60b4d4ecc1746effca08f415778c091447abef0eb79f290f21c9516a4d5"
+    }
+  },
+  "stage32_review": {
+    "original_stage": 32,
+    "original_task": "task-000103",
+    "original_full": "results/20261224T055121Z-6a42d33d",
+    "receipt_sha256": "326f04d965aa724dd9b6e644477d11a4c088165351edb1fc29a09ec14cedb78a",
+    "original_functional_sha256": "eca6669c0eb767ce0d0a2e74583222c283ad7fab49f6be2f83268075fa0a076b",
+    "retained_receipts": 28,
+    "original_node_count": 91,
+    "new_nodes": [
+      "tests/test_rxdat_scenarios.py::test_check_poison_and_identity_boundaries[0]",
+      "tests/test_rxdat_scenarios.py::test_check_poison_and_identity_boundaries[1]",
+      "tests/test_rxdat_scenarios.py::test_check_poison_and_identity_boundaries[2]",
+      "tests/test_rxdat_scenarios.py::test_check_poison_and_identity_boundaries[3]"
+    ],
+    "retained_nodes": 91,
+    "functional_coverage": 59.79166666666667,
+    "current_coverage_html_sha256": "e29e7d2116cd87819d43913e71fca83b569c2ada801d2d760df15bcf425f0c12",
+    "error_code": "UT_FUNCTIONAL_COVERAGE_INCOMPLETE",
+    "remaining": [
+      {
+        "group": "G-BEAT",
+        "point": "CP-ENDPOINT-DOMAIN",
+        "bin": "authorized"
+      },
+      {
+        "group": "G-BEAT",
+        "point": "CP-ENDPOINT-DOMAIN",
+        "bin": "open"
+      },
+      {
+        "group": "G-BEAT",
+        "point": "CP-PARENT-ACCEPT",
+        "bin": "accepted"
+      },
+      {
+        "group": "G-BEAT",
+        "point": "CP-PARENT-RESP",
+        "bin": "completed"
+      },
+      {
+        "group": "G-META",
+        "point": "CP-ID-CONTRACT",
+        "bin": "proven"
+      },
+      {
+        "group": "G-META",
+        "point": "CP-WIDTH-CONTRACT",
+        "bin": "proven"
+      },
+      {
+        "group": "G-CHECK",
+        "point": "CP-CHI-POISON",
+        "bin": "applicable_marked"
+      },
+      {
+        "group": "G-CHECK",
+        "point": "CP-CHI-RESPERR",
+        "bin": "DERR"
+      },
+      {
+        "group": "G-CHECK",
+        "point": "CP-CHI-RESPERR",
+        "bin": "EXOK"
+      },
+      {
+        "group": "G-CHECK",
+        "point": "CP-CHI-RESPERR",
+        "bin": "NDERR"
+      },
+      {
+        "group": "G-CHECK",
+        "point": "CP-CHECK-BINDING",
+        "bin": "proven"
+      },
+      {
+        "group": "G-CHECK",
+        "point": "CP-CORRUPT-CONTRACT",
+        "bin": "proven"
+      },
+      {
+        "group": "G-CHECK",
+        "point": "X-CORRUPT-APPLICABLE-SOURCES",
+        "bin": "check_and_poison"
+      },
+      {
+        "group": "G-CHECK",
+        "point": "X-CORRUPT-APPLICABLE-SOURCES",
+        "bin": "poison_only"
+      },
+      {
+        "group": "G-REFILL",
+        "point": "CP-PARENT-WRITE",
+        "bin": "written"
+      },
+      {
+        "group": "G-REFILL",
+        "point": "CP-PARENT-ZERO",
+        "bin": "accepted"
+      }
+    ],
+    "matching_group_schemas": true
+  },
+  "prior_attempts": [
+    {
+      "run": "regress-4s1Eks",
+      "status": "PASS",
+      "counts": {
+        "PASS": 91
+      },
+      "sha256": "d68aae3ac4899c9c5044c443aa4959fb5dc1e842e068b6683a5547eb4be77e87"
+    }
+  ],
+  "non_pass": {},
+  "source_files": {
+    "checker.py": "b4a6164e707f805ce4cca9d54b9964f6a1d7c1ce93f513e7fdeb326531870327",
+    "conftest.py": "6e29edd06395d5bbf2cd2eb19977b4dcd65b87c9990dc2013bfbff8626455af5",
+    "coverage.py": "a06dd906e8d5116f3fa31baea7acbd80c5cab6921c369477a3bdbda51a41a722",
+    "env/__init__.py": "a0d4b8f5bc3d961b21f2c24c935fb13e856d0e8b626d037d777e3ce3a00753b5",
+    "env/agent.py": "996c11435217f2551d11f7d1044028691d14606d08f53943a34c818bf8c589de",
+    "env/binding_controls.py": "987da38ec125a2bd9cdd6ca0c0f16c33af02edf8edda9c7f05c02108d8453036",
+    "env/bundle.py": "a8cd000f08b60c9a7c414bd391613f437b8c24cbd34678c40c757293f0518cca",
+    "env/driver.py": "afe89d4bef52a279431ffd64ed2652197c57e31c5623fac75f84b55e8e354b10",
+    "env/monitor.py": "8b21e928b9da233a4f6f90f4368eda93ef52ea061732bb0ec73f077a577851fa",
+    "env/replay.py": "c4d3889937208feb18cbf59ff581b4bc0685c3ec741caac67387472165291ffb",
+    "model.py": "47582f109ea6fe335545ade131ae9080960578cc5595e491b566dc6a4a16c2aa",
+    "tests/test_rxdat_api.py": "bd59ccece91b58c08edc0e32a352f0540fc1c533d01cff492953ad7e233a35e0",
+    "tests/test_rxdat_bundle.py": "b8bfa74abaf4903cbcb93c33be4b0a592dfef5e083bdc4e0931e2fb264543f38",
+    "tests/test_rxdat_environment.py": "267a321855986ff0f0b36c593b2da726d451077df1923bd2a573eb233809fa52",
+    "tests/test_rxdat_model.py": "2908ce6f12ebb1e7c6c70a6aa7bda0e2849005038f1cfe77bd5421adbba664d6",
+    "tests/test_rxdat_scenarios.py": "40e656e60c1f072cda422e5e491a92ada0e1c525ad77d141f51947141cb839f7",
+    "transactions.py": "ffa49dd8b1300b44a51b66ddc4030e9910c4540eb6e7ec37dd48dea12ac95e47"
+  },
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "l2",
+    "dut": "rxdat",
+    "module_id": "M-8fbfe12c21db",
+    "top": "RXDAT",
+    "baseline": {
+      "name": "public-9b0eeb0a5",
+      "commit": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/rxdat",
+      "design_spec": "docs/spec/design/rxdat.md",
+      "verification_spec": "docs/spec/verification/rxdat.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_complete": true,
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "lineage_path": "lineage",
+    "node_mapping_path": "current_to_schema2",
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "UCV packaging and provenance. Original stage 32 remains blocked by uncovered functional bins. Leaf diagnostics are not producer or integration evidence."
+  }
+}

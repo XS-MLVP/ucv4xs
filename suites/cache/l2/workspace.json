@@ -296,18 +296,18 @@
       "testbench": "grant_buffer",
       "design_spec": "docs/spec/design/grant_buffer.md",
       "verification_spec": "docs/spec/verification/grant_buffer.md",
-      "environment": "testbenches/grant_buffer/env.py",
+      "environment": "testbenches/grant_buffer/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/GrantBuffer.scala"
       ],
       "tests": [
         "testbenches/grant_buffer/tests"
       ],
-      "smoke": "testbenches/grant_buffer/tests/test_grant_buffer_smoke.py::test_smoke",
+      "smoke": "testbenches/grant_buffer/tests/test_api.py::test_minimum_legal_grant_and_obligation_settlement",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "GrantBuffer",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.slices_0.grantBuf",
         "direct_parents": [
@@ -337,7 +337,8 @@
           "line": 59
         }
       },
-      "module_id": "M-e00805948183"
+      "module_id": "M-e00805948183",
+      "source_manifest": "manifest/grant_buffer.json"
     },
     "p_best_offset_prefetch": {
       "testbench": "p_best_offset_prefetch",
@@ -785,18 +786,18 @@
       "testbench": "rxdat",
       "design_spec": "docs/spec/design/rxdat.md",
       "verification_spec": "docs/spec/verification/rxdat.md",
-      "environment": "testbenches/rxdat/env.py",
+      "environment": "testbenches/rxdat/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/RXDAT.scala"
       ],
       "tests": [
         "testbenches/rxdat/tests"
       ],
-      "smoke": "testbenches/rxdat/tests/test_rxdat_smoke.py::test_smoke",
+      "smoke": "testbenches/rxdat/tests/test_rxdat_api.py::test_minimum_low_half",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "RXDAT",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.slices_0.rxdat",
         "direct_parents": [
@@ -826,7 +827,8 @@
           "line": 27
         }
       },
-      "module_id": "M-8fbfe12c21db"
+      "module_id": "M-8fbfe12c21db",
+      "source_manifest": "manifest/rxdat.json"
     },
     "stash_prefetcher": {
       "testbench": "stash_prefetcher",

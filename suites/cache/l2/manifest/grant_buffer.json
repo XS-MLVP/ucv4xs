@@ -1,0 +1,339 @@
+{
+  "lineage": [
+    {
+      "task": "task-000010",
+      "run": "results/20261224T051701Z-3a1f54ac",
+      "order": 245,
+      "receipt_sha256": "9901e16f45891500ad18c0e53ed864a1f26d71e1fdb1e52b8d368482a6da9a45",
+      "case_sha256": "119c31187a917c3d24dc5ae414c397f33cdbc0de8368f08e7f6390b917ed60cf",
+      "manifest_sha256": "35ba0d728a74928ec4a7f1d6fc37d91d21c57229717a617d0e90128005957ff1",
+      "baseline": "public-292ba8ef6",
+      "stage": 32
+    },
+    {
+      "task": "project-81296f6a19544a92",
+      "run": "regress-HVoiRB",
+      "runner": "UCV direct",
+      "baseline": "public-9b0eeb0a5"
+    }
+  ],
+  "current_to_schema2": {
+    "tests/test_api.py::test_transaction_api_rejects_malformed_inputs": "testbenches/grant_buffer/tests/test_api.py::test_transaction_api_rejects_malformed_inputs",
+    "tests/test_api.py::test_minimum_legal_grant_and_obligation_settlement": "testbenches/grant_buffer/tests/test_api.py::test_minimum_legal_grant_and_obligation_settlement",
+    "tests/test_bundle_selftest.py::test_native_bundle_and_claim": "testbenches/grant_buffer/tests/test_bundle_selftest.py::test_native_bundle_and_claim",
+    "tests/test_bundle_selftest.py::test_native_export_rejects_mismatched_schema[missing-field]": "testbenches/grant_buffer/tests/test_bundle_selftest.py::test_native_export_rejects_mismatched_schema[missing-field]",
+    "tests/test_bundle_selftest.py::test_native_export_rejects_mismatched_schema[width]": "testbenches/grant_buffer/tests/test_bundle_selftest.py::test_native_export_rejects_mismatched_schema[width]",
+    "tests/test_bundle_selftest.py::test_native_export_rejects_mismatched_schema[direction]": "testbenches/grant_buffer/tests/test_bundle_selftest.py::test_native_export_rejects_mismatched_schema[direction]",
+    "tests/test_bundle_selftest.py::test_native_export_rejects_mismatched_schema[duplicate-alias]": "testbenches/grant_buffer/tests/test_bundle_selftest.py::test_native_export_rejects_mismatched_schema[duplicate-alias]",
+    "tests/test_env_selftest.py::test_idle_environment": "testbenches/grant_buffer/tests/test_env_selftest.py::test_idle_environment",
+    "tests/test_env_selftest.py::test_grant_environment": "testbenches/grant_buffer/tests/test_env_selftest.py::test_grant_environment",
+    "tests/test_env_selftest.py::test_rejects_corrupt_transfer_sample[d_source]": "testbenches/grant_buffer/tests/test_env_selftest.py::test_rejects_corrupt_transfer_sample[d_source]",
+    "tests/test_env_selftest.py::test_rejects_corrupt_transfer_sample[e_sink_upper_bit]": "testbenches/grant_buffer/tests/test_env_selftest.py::test_rejects_corrupt_transfer_sample[e_sink_upper_bit]",
+    "tests/test_env_selftest.py::test_grant_data_hold_and_completion": "testbenches/grant_buffer/tests/test_env_selftest.py::test_grant_data_hold_and_completion",
+    "tests/test_grant_histories.py::test_reuse_middle_slot_on_unrelated_ack": "testbenches/grant_buffer/tests/test_grant_histories.py::test_reuse_middle_slot_on_unrelated_ack",
+    "tests/test_grant_histories.py::test_slice_get_release_overlap": "testbenches/grant_buffer/tests/test_grant_histories.py::test_slice_get_release_overlap",
+    "tests/test_grant_histories.py::test_release_ack_d_boundary": "testbenches/grant_buffer/tests/test_grant_histories.py::test_release_ack_d_boundary",
+    "tests/test_grant_histories.py::test_two_pending_acks_isolate_e_pressure": "testbenches/grant_buffer/tests/test_grant_histories.py::test_two_pending_acks_isolate_e_pressure",
+    "tests/test_grant_histories.py::test_b_query_independent_of_e_pressure": "testbenches/grant_buffer/tests/test_grant_histories.py::test_b_query_independent_of_e_pressure",
+    "tests/test_grant_histories.py::test_parked_reply_normal_drain": "testbenches/grant_buffer/tests/test_grant_histories.py::test_parked_reply_normal_drain",
+    "tests/test_grant_histories.py::test_isolated_busy_reset_and_sink_reuse": "testbenches/grant_buffer/tests/test_grant_histories.py::test_isolated_busy_reset_and_sink_reuse",
+    "tests/test_grant_histories.py::test_reply_exchange_across_grant_ack[d_runs]": "testbenches/grant_buffer/tests/test_grant_histories.py::test_reply_exchange_across_grant_ack[d_runs]",
+    "tests/test_grant_histories.py::test_reply_exchange_across_grant_ack[d_waits]": "testbenches/grant_buffer/tests/test_grant_histories.py::test_reply_exchange_across_grant_ack[d_waits]",
+    "tests/test_grant_histories.py::test_held_tail_fifo_balance[14]": "testbenches/grant_buffer/tests/test_grant_histories.py::test_held_tail_fifo_balance[14]",
+    "tests/test_grant_histories.py::test_held_tail_fifo_balance[15]": "testbenches/grant_buffer/tests/test_grant_histories.py::test_held_tail_fifo_balance[15]",
+    "tests/test_grant_histories.py::test_reuse_across_grant_data_tail[during-low_high]": "testbenches/grant_buffer/tests/test_grant_histories.py::test_reuse_across_grant_data_tail[during-low_high]",
+    "tests/test_grant_histories.py::test_reuse_across_grant_data_tail[during-high_low]": "testbenches/grant_buffer/tests/test_grant_histories.py::test_reuse_across_grant_data_tail[during-high_low]",
+    "tests/test_grant_histories.py::test_reuse_across_grant_data_tail[after-low_high]": "testbenches/grant_buffer/tests/test_grant_histories.py::test_reuse_across_grant_data_tail[after-low_high]",
+    "tests/test_grant_histories.py::test_reuse_across_grant_data_tail[after-high_low]": "testbenches/grant_buffer/tests/test_grant_histories.py::test_reuse_across_grant_data_tail[after-high_low]",
+    "tests/test_grant_histories.py::test_first_ack_across_second_grant[same]": "testbenches/grant_buffer/tests/test_grant_histories.py::test_first_ack_across_second_grant[same]",
+    "tests/test_grant_histories.py::test_first_ack_across_second_grant[next]": "testbenches/grant_buffer/tests/test_grant_histories.py::test_first_ack_across_second_grant[next]",
+    "tests/test_leaf_pressure.py::test_isolated_resource_feedback_and_release[D-16]": "testbenches/grant_buffer/tests/test_leaf_pressure.py::test_isolated_resource_feedback_and_release[D-16]",
+    "tests/test_leaf_pressure.py::test_isolated_resource_feedback_and_release[E-16]": "testbenches/grant_buffer/tests/test_leaf_pressure.py::test_isolated_resource_feedback_and_release[E-16]",
+    "tests/test_leaf_pressure.py::test_isolated_resource_feedback_and_release[H-10]": "testbenches/grant_buffer/tests/test_leaf_pressure.py::test_isolated_resource_feedback_and_release[H-10]",
+    "tests/test_model_selftest.py::test_input_model_first_d_and_measured_sink_grant_ack": "testbenches/grant_buffer/tests/test_model_selftest.py::test_input_model_first_d_and_measured_sink_grant_ack",
+    "tests/test_model_selftest.py::test_modelcheck_rejects_e_without_prior_accepted_d": "testbenches/grant_buffer/tests/test_model_selftest.py::test_modelcheck_rejects_e_without_prior_accepted_d",
+    "tests/test_model_selftest.py::test_modelcheck_distinguishes_response_faults[wrong_sink-^E UID 11 full sink: expected]": "testbenches/grant_buffer/tests/test_model_selftest.py::test_modelcheck_distinguishes_response_faults[wrong_sink-^E UID 11 full sink: expected]",
+    "tests/test_model_selftest.py::test_modelcheck_distinguishes_response_faults[omitted_d-^D valid: expected]": "testbenches/grant_buffer/tests/test_model_selftest.py::test_modelcheck_distinguishes_response_faults[omitted_d-^D valid: expected]",
+    "tests/test_model_selftest.py::test_modelcheck_distinguishes_response_faults[duplicate_d-^D valid: expected]": "testbenches/grant_buffer/tests/test_model_selftest.py::test_modelcheck_distinguishes_response_faults[duplicate_d-^D valid: expected]",
+    "tests/test_model_selftest.py::test_resource_feedback_faults_on_pending_acks": "testbenches/grant_buffer/tests/test_model_selftest.py::test_resource_feedback_faults_on_pending_acks",
+    "tests/test_model_selftest.py::test_held_query_faults[none-low_high]": "testbenches/grant_buffer/tests/test_model_selftest.py::test_held_query_faults[none-low_high]",
+    "tests/test_model_selftest.py::test_held_query_faults[none-high_low]": "testbenches/grant_buffer/tests/test_model_selftest.py::test_held_query_faults[none-high_low]",
+    "tests/test_model_selftest.py::test_held_query_faults[other-low_high]": "testbenches/grant_buffer/tests/test_model_selftest.py::test_held_query_faults[other-low_high]",
+    "tests/test_model_selftest.py::test_held_query_faults[other-high_low]": "testbenches/grant_buffer/tests/test_model_selftest.py::test_held_query_faults[other-high_low]",
+    "tests/test_model_selftest.py::test_held_query_faults[same-low_high]": "testbenches/grant_buffer/tests/test_model_selftest.py::test_held_query_faults[same-low_high]",
+    "tests/test_model_selftest.py::test_held_query_faults[same-high_low]": "testbenches/grant_buffer/tests/test_model_selftest.py::test_held_query_faults[same-high_low]",
+    "tests/test_model_selftest.py::test_model_held_delivery_across_e[False-169-217]": "testbenches/grant_buffer/tests/test_model_selftest.py::test_model_held_delivery_across_e[False-169-217]",
+    "tests/test_model_selftest.py::test_model_held_delivery_across_e[True-217-169]": "testbenches/grant_buffer/tests/test_model_selftest.py::test_model_held_delivery_across_e[True-217-169]",
+    "tests/test_model_selftest.py::test_model_rejects_stale_ack_on_reuse": "testbenches/grant_buffer/tests/test_model_selftest.py::test_model_rejects_stale_ack_on_reuse",
+    "tests/test_model_selftest.py::test_model_hint_debt_advances_only_on_fire": "testbenches/grant_buffer/tests/test_model_selftest.py::test_model_hint_debt_advances_only_on_fire",
+    "tests/test_model_selftest.py::test_checker_reply_exchange_faults[missing_h]": "testbenches/grant_buffer/tests/test_model_selftest.py::test_checker_reply_exchange_faults[missing_h]",
+    "tests/test_model_selftest.py::test_checker_reply_exchange_faults[duplicate_h]": "testbenches/grant_buffer/tests/test_model_selftest.py::test_checker_reply_exchange_faults[duplicate_h]",
+    "tests/test_model_selftest.py::test_checker_reply_exchange_faults[consumed_d]": "testbenches/grant_buffer/tests/test_model_selftest.py::test_checker_reply_exchange_faults[consumed_d]",
+    "tests/test_model_selftest.py::test_reused_tail_faults[low_high]": "testbenches/grant_buffer/tests/test_model_selftest.py::test_reused_tail_faults[low_high]",
+    "tests/test_model_selftest.py::test_reused_tail_faults[high_low]": "testbenches/grant_buffer/tests/test_model_selftest.py::test_reused_tail_faults[high_low]",
+    "tests/test_parent_cbo_clean.py::test_quiet_cboclean_completes_new_generation": "testbenches/grant_buffer/tests/test_parent_cbo_clean.py::test_quiet_cboclean_completes_new_generation",
+    "tests/test_parent_grant_flight.py::test_controlled_dual_beat_grant_flight[flight0]": "testbenches/grant_buffer/tests/test_parent_grant_flight.py::test_controlled_dual_beat_grant_flight[flight0]",
+    "tests/test_parent_grant_flight.py::test_controlled_dual_beat_grant_flight[flight1]": "testbenches/grant_buffer/tests/test_parent_grant_flight.py::test_controlled_dual_beat_grant_flight[flight1]",
+    "tests/test_parent_h_projection.py::test_vbop_h_parent_projection[bank-0]": "testbenches/grant_buffer/tests/test_parent_h_projection.py::test_vbop_h_parent_projection[bank-0]",
+    "tests/test_parent_h_projection.py::test_vbop_h_parent_projection[bank-1]": "testbenches/grant_buffer/tests/test_parent_h_projection.py::test_vbop_h_parent_projection[bank-1]",
+    "tests/test_parent_h_projection.py::test_vbop_h_parent_projection[bank-2]": "testbenches/grant_buffer/tests/test_parent_h_projection.py::test_vbop_h_parent_projection[bank-2]",
+    "tests/test_parent_h_projection.py::test_vbop_h_parent_projection[bank-3]": "testbenches/grant_buffer/tests/test_parent_h_projection.py::test_vbop_h_parent_projection[bank-3]",
+    "tests/test_parent_h_projection.py::test_vbop_parent_identity_controls": "testbenches/grant_buffer/tests/test_parent_h_projection.py::test_vbop_parent_identity_controls",
+    "tests/test_parent_h_projection.py::test_h_competition_projection[burst3-bank3]": "testbenches/grant_buffer/tests/test_parent_h_projection.py::test_h_competition_projection[burst3-bank3]",
+    "tests/test_parent_h_projection.py::test_h_competition_projection[pressure1-bank2]": "testbenches/grant_buffer/tests/test_parent_h_projection.py::test_h_competition_projection[pressure1-bank2]",
+    "tests/test_parent_h_projection.py::test_h_multibank_projection[many2]": "testbenches/grant_buffer/tests/test_parent_h_projection.py::test_h_multibank_projection[many2]",
+    "tests/test_parent_h_projection.py::test_h_multibank_projection[many5]": "testbenches/grant_buffer/tests/test_parent_h_projection.py::test_h_multibank_projection[many5]",
+    "tests/test_parent_h_projection.py::test_h_hot8_parent_projection": "testbenches/grant_buffer/tests/test_parent_h_projection.py::test_h_hot8_parent_projection",
+    "tests/test_resource_sampling_selftest.py::test_resource_prefix[release]": "testbenches/grant_buffer/tests/test_resource_sampling_selftest.py::test_resource_prefix[release]",
+    "tests/test_resource_sampling_selftest.py::test_resource_prefix[ack]": "testbenches/grant_buffer/tests/test_resource_sampling_selftest.py::test_resource_prefix[ack]",
+    "tests/test_resource_sampling_selftest.py::test_resource_prefix[exchange]": "testbenches/grant_buffer/tests/test_resource_sampling_selftest.py::test_resource_prefix[exchange]",
+    "tests/test_resource_sampling_selftest.py::test_resource_prefix[bypass]": "testbenches/grant_buffer/tests/test_resource_sampling_selftest.py::test_resource_prefix[bypass]",
+    "tests/test_resource_sampling_selftest.py::test_tail_capacity_faults[14]": "testbenches/grant_buffer/tests/test_resource_sampling_selftest.py::test_tail_capacity_faults[14]",
+    "tests/test_resource_sampling_selftest.py::test_tail_capacity_faults[15]": "testbenches/grant_buffer/tests/test_resource_sampling_selftest.py::test_tail_capacity_faults[15]",
+    "tests/test_resource_sampling_selftest.py::test_first_ack_sampling[same]": "testbenches/grant_buffer/tests/test_resource_sampling_selftest.py::test_first_ack_sampling[same]",
+    "tests/test_resource_sampling_selftest.py::test_first_ack_sampling[next]": "testbenches/grant_buffer/tests/test_resource_sampling_selftest.py::test_first_ack_sampling[next]",
+    "tests/test_scenario_templates.py::test_ingress_paths": "testbenches/grant_buffer/tests/test_scenario_templates.py::test_ingress_paths",
+    "tests/test_scenario_templates.py::test_merge_field_selection": "testbenches/grant_buffer/tests/test_scenario_templates.py::test_merge_field_selection",
+    "tests/test_scenario_templates.py::test_d_error_bit_mapping": "testbenches/grant_buffer/tests/test_scenario_templates.py::test_d_error_bit_mapping",
+    "tests/test_scenario_templates.py::test_d_fifo_order_and_wraparound": "testbenches/grant_buffer/tests/test_scenario_templates.py::test_d_fifo_order_and_wraparound",
+    "tests/test_scenario_templates.py::test_d_waiting_head_stability": "testbenches/grant_buffer/tests/test_scenario_templates.py::test_d_waiting_head_stability",
+    "tests/test_scenario_templates.py::test_stalled_head_and_reverse_grant_acks": "testbenches/grant_buffer/tests/test_scenario_templates.py::test_stalled_head_and_reverse_grant_acks",
+    "tests/test_scenario_templates.py::test_e_after_first_accepted_d_beat": "testbenches/grant_buffer/tests/test_scenario_templates.py::test_e_after_first_accepted_d_beat",
+    "tests/test_scenario_templates.py::test_grant_data_held_beat_baseline": "testbenches/grant_buffer/tests/test_scenario_templates.py::test_grant_data_held_beat_baseline",
+    "tests/test_scenario_templates.py::test_same_uid_e_during_held_beat[low_high]": "testbenches/grant_buffer/tests/test_scenario_templates.py::test_same_uid_e_during_held_beat[low_high]",
+    "tests/test_scenario_templates.py::test_same_uid_e_during_held_beat[high_low]": "testbenches/grant_buffer/tests/test_scenario_templates.py::test_same_uid_e_during_held_beat[high_low]",
+    "tests/test_scenario_templates.py::test_no_e_during_held_beat[low_high]": "testbenches/grant_buffer/tests/test_scenario_templates.py::test_no_e_during_held_beat[low_high]",
+    "tests/test_scenario_templates.py::test_no_e_during_held_beat[high_low]": "testbenches/grant_buffer/tests/test_scenario_templates.py::test_no_e_during_held_beat[high_low]",
+    "tests/test_scenario_templates.py::test_other_uid_e_during_held_beat[low_high]": "testbenches/grant_buffer/tests/test_scenario_templates.py::test_other_uid_e_during_held_beat[low_high]",
+    "tests/test_scenario_templates.py::test_other_uid_e_during_held_beat[high_low]": "testbenches/grant_buffer/tests/test_scenario_templates.py::test_other_uid_e_during_held_beat[high_low]",
+    "tests/test_scenario_templates.py::test_e_slot_allocation_and_reuse": "testbenches/grant_buffer/tests/test_scenario_templates.py::test_e_slot_allocation_and_reuse",
+    "tests/test_scenario_templates.py::test_block_query_full_address_match": "testbenches/grant_buffer/tests/test_scenario_templates.py::test_block_query_full_address_match",
+    "tests/test_scenario_templates.py::test_prefetch_h_event_flow": "testbenches/grant_buffer/tests/test_scenario_templates.py::test_prefetch_h_event_flow",
+    "tests/test_scenario_templates.py::test_local_hintack_after_idle_reset": "testbenches/grant_buffer/tests/test_scenario_templates.py::test_local_hintack_after_idle_reset",
+    "tests/test_scenario_templates.py::test_capacity_feedback_by_occupancy_class": "testbenches/grant_buffer/tests/test_scenario_templates.py::test_capacity_feedback_by_occupancy_class",
+    "tests/test_scenario_templates.py::test_pipe_channel_class_contributions": "testbenches/grant_buffer/tests/test_scenario_templates.py::test_pipe_channel_class_contributions",
+    "tests/test_scenario_templates.py::test_hot_acquire_isolated_late_a_stages": "testbenches/grant_buffer/tests/test_scenario_templates.py::test_hot_acquire_isolated_late_a_stages",
+    "tests/test_scenario_templates.py::test_pipe_stage4_c_bit2_isolated_after_two_hot_gets": "testbenches/grant_buffer/tests/test_scenario_templates.py::test_pipe_stage4_c_bit2_isolated_after_two_hot_gets",
+    "tests/test_scenario_templates.py::test_late_c_after_overlapping_hot_a_history": "testbenches/grant_buffer/tests/test_scenario_templates.py::test_late_c_after_overlapping_hot_a_history",
+    "tests/test_scenario_templates.py::test_reset_cancels_old_epoch_and_allows_new_uid": "testbenches/grant_buffer/tests/test_scenario_templates.py::test_reset_cancels_old_epoch_and_allows_new_uid"
+  },
+  "specs": {
+    "design": {
+      "source_sha256": "422d13c4fac67d09ecb3ff73c7269f2f9d776d9b97b890a763970b9281315f58",
+      "migrated_sha256": "269f0c7e72e166206606862924377aed3e921cf3692bac646beb9f127de4f600"
+    },
+    "verification": {
+      "source_sha256": "81d15f0d90b6adcfecfe31412e7be59e5069683ac72198e73421789ed9cb3cab",
+      "migrated_sha256": "40a236999cfa63bb8d5498aa0a61b8493eec25c4f141f7b00e88113e0d9b562a"
+    }
+  },
+  "historical_reference_sha256": {
+    "../verification/grant_buffer-line-map.md": "98e4e5db53388cf70c69dc124db34bef414ca24630f9d6a8d885cfecb65b8186",
+    "grant_buffer-line-map.md": "98e4e5db53388cf70c69dc124db34bef414ca24630f9d6a8d885cfecb65b8186",
+    "../../../../inputs/docs/grant_buffer.md": "7279970acc46a72137a7b5e2d8d45cc07532fdca9deae31cd3914b9bf4fb3747",
+    "../../../../operator_inputs/legacy-handoff/grant-buffer-tilelink-handoff-2026-12-11.md": "5be3ddd4ad3839d3b419a77ba1d2c69e0b239a2c2d3eb6bc0b120bd73dbcda2c",
+    "../../../../operator_inputs/grant-buffer-parent-and-tilelink-evidence-public-292ba8ef6.md": "29989f653e59a2ca311e608708d6a36ab3d328bd8950c278e3a1e9eb458fe9e8",
+    "../../../../operator_inputs/slice-grant-buffer-probe/isolated-s5/two-get-a1-c1-leaf-ingress.log": "a1501dd1a0f6584919a83e9205dfa5fd962db6e8c058f95d08351e702015068c",
+    "../../../../operator_inputs/slice-grant-buffer-probe/isolated-s5/leaf-ingress-probe.sv": "afbadfe0a321c919984e412e11974a806189aaeac7995bfc2ee9e5e993c208c3",
+    "../../../../operator_inputs/vbop-h-path-20261216/review.md": "584c6e5131a7aac1e2040c992ac3bdd5d89ce366bc3b0ea0b5d1edef88ef4692",
+    "../../../tests/test_parent_h_projection.py": "a62da5c0114fa23e79e1adbfaa56357763781064a6bbda1c708bd32b303cb1bf",
+    "../../reviews/grant_buffer-stage-evidence.md": "c685a88dae600ac15ae6f4d62ff743f1b4bcbe9b8d2befafb3c763ce17ddc7ef",
+    "../../../../operator_inputs/legacy-handoff/8800-handoff-contract-notes-2026-12-11.md": "71d5430e27b21eb739332bc7bded3eaf8d0d06b0ae1115b35c73d422a9d3e63b",
+    "../../../../COVERAGE-POLICY.json": "ed4a6cef5d33d30dbe6b4f8fad0833852e80a155266188babc0f11d196049bed",
+    "../../../coverage.py": "05984456cd800a0a6ea7060983df467c910976936bf25907f71762f2dbb6ef73"
+  },
+  "rtl": {
+    "prior_task": "task-000010",
+    "same_rtl": true,
+    "added": [],
+    "removed": [],
+    "changed": [],
+    "formatting_only": [
+      "GrantBuffer.sv"
+    ],
+    "old_sha256": {
+      "Queue16_GrantQueueData.sv": "59c6aefcfa3c5138c2e052a758d053363716fb8dd684ad10ee2ce2db7a47150b",
+      "ram_16x26.sv": "b282515a2cfa47905c1199632ceb0e0215d2882185cba82a3b518567b4243a77",
+      "Queue16_GrantQueueTask.sv": "8a53f24f6b0896465939129f990acfbd4c78dd4aa6dc195f91723c3b010fd114",
+      "GrantBuffer.sv": "8c1f95fb3fcf36e7063456d55e72e4397368d62dd8f64e6eb04c8e92d267066c",
+      "Queue10_GrantBuffer_Anon.sv": "41301ca9e989d56635235b5a9d613ae0f5b516c7cae8e24988b2631612bc188f",
+      "ram_16x256.sv": "7c837f02ce4df067b4a65f2baa310c5616ddb9df087028feb18debf9991ab630"
+    },
+    "new_sha256": {
+      "GrantBuffer.sv": "77c9cc1e69db67bcaa46e7a8a7f916cc914f5ea84bffd4e8b8909ce5d7383e4f",
+      "Queue10_GrantBuffer_Anon.sv": "a712b3d4238752adafd8181abc0480538fd623d82ec7e66ea67db06c69c85173",
+      "Queue16_GrantQueueData.sv": "a13a6fde6b8ca26607f7fdafb298104060aa8fb69b6d0c8fcf9bebc64605dfc2",
+      "Queue16_GrantQueueTask.sv": "28ff5828059f92df17f2d570ef5f449f20f4831091f3c95ac7d2ef47671bed57",
+      "ram_16x256.sv": "c4f3278910dfffe0464390eaf28cb943aa6a19da72ff98c05394582df2e95750",
+      "ram_16x26.sv": "36e9e5e385dcbfd9ff6f0a99248a8415eb9d51f3cedfad59738ae770b735019f"
+    }
+  },
+  "repository_regression": {
+    "suite": "l2",
+    "dut": "grant_buffer",
+    "run": "regress-HVoiRB",
+    "status": "UNCERTAIN",
+    "source_stable": true,
+    "source_sha256": "313647ceca790210b52633809f09e3cfffc82f631db6c281376fad6e3b3d551b",
+    "counts": {
+      "PASS": 97,
+      "UNCERTAIN": 1
+    },
+    "native": {
+      "branch": {
+        "hit": 126,
+        "found": 130,
+        "coverage": 96.92307692307692
+      },
+      "toggle": {
+        "hit": 5374,
+        "found": 10716,
+        "coverage": 50.149309443822325
+      },
+      "line": {
+        "hit": 315,
+        "found": 317,
+        "coverage": 99.36908517350157
+      }
+    },
+    "functional_groups": 8,
+    "seed": 1,
+    "workers": 1,
+    "completed_at": "2026-12-27T14:39:08.262079+00:00",
+    "build": "0be8437a9aa3fc9f8b5fbc5f661c4a1a0e00750cf77d9e15dd818c15d8d5c5bd",
+    "hashes": {
+      "run.json": "5a18915a69888f614b599e219bf901f7ad152f798e78bd67b818b6b768f4fe76",
+      "summary.json": "0e7afd7c910a6e07d997c8907361e90155e00facb8bff035dba7cfcfc022f9b0",
+      "l2-builds.json": "641317d144cb8fc406b71b5c8baded060df2655825a94997bc530dbee13a7cc2",
+      "cases/l2/cases.json": "3517e09377574c3a10802b006e4ce505a3ee390c644c9432b8c1539edf3c5e25",
+      "l2/manifest.json": "c943e19c58e872d9904b9f6c10218a984354f5077e902bdc76f41eb4142042dc",
+      "l2/native/0be8437a9aa3fc9f8b5fbc5f661c4a1a0e00750cf77d9e15dd818c15d8d5c5bd/coverage.dat": "9bfc9fa764fe9ebf4b2b0ccea86db07c13709eb4e24de60a00d2989e3cfc6323",
+      "logs/l2.log": "af4ba5bf87df456b91b26512a4fdc14dd31112f0fc4969f6b95569efe04579c6"
+    }
+  },
+  "stage32_review": {
+    "original_stage": 32,
+    "original_task": "task-000010",
+    "original_full": "results/20261224T051701Z-3a1f54ac",
+    "receipt_sha256": "9901e16f45891500ad18c0e53ed864a1f26d71e1fdb1e52b8d368482a6da9a45",
+    "original_functional_sha256": "c7a156f79289bd271784d64e201ce153fe1b15f1e8863a57ca43770f4153c0a4",
+    "retained_receipts": 38,
+    "original_node_count": 95,
+    "new_nodes": [
+      "tests/test_leaf_pressure.py::test_isolated_resource_feedback_and_release[D-16]",
+      "tests/test_leaf_pressure.py::test_isolated_resource_feedback_and_release[E-16]",
+      "tests/test_leaf_pressure.py::test_isolated_resource_feedback_and_release[H-10]"
+    ],
+    "retained_nodes": 95,
+    "functional_coverage": 97.75641025641026,
+    "current_coverage_html_sha256": "3cbd746bd24885b0754e6b8a8dfdab27b628cf0125ac0ed1527e27ac6a916995",
+    "error_code": "UT_FUNCTIONAL_COVERAGE_INCOMPLETE",
+    "remaining": [
+      {
+        "group": "grant_buffer.resource",
+        "point": "ordinary_d",
+        "bin": "above"
+      },
+      {
+        "group": "grant_buffer.resource",
+        "point": "ordinary_e",
+        "bin": "above"
+      },
+      {
+        "group": "grant_buffer.resource",
+        "point": "ordinary_h",
+        "bin": "above"
+      },
+      {
+        "group": "grant_buffer.resource",
+        "point": "ordinary_h",
+        "bin": "below"
+      },
+      {
+        "group": "grant_buffer.resource",
+        "point": "ordinary_h",
+        "bin": "equal"
+      },
+      {
+        "group": "grant_buffer.resource",
+        "point": "mshr_h",
+        "bin": "above"
+      },
+      {
+        "group": "grant_buffer.resource",
+        "point": "mshr_h",
+        "bin": "equal"
+      }
+    ],
+    "matching_group_schemas": true
+  },
+  "prior_attempts": [
+    {
+      "run": "regress-nOnfCL",
+      "status": "UNCERTAIN",
+      "counts": {
+        "PASS": 94,
+        "UNCERTAIN": 1
+      },
+      "sha256": "b1dc5b13b81cd67029acb36a924d89e8fee7f16dc4dc3831583dfb595ed9b97b"
+    }
+  ],
+  "non_pass": {
+    "testbenches/grant_buffer/tests/test_scenario_templates.py::test_capacity_feedback_by_occupancy_class": "UNCERTAIN"
+  },
+  "source_files": {
+    "checker.py": "3be17c5c2f0d76afb8330336059acd3e01613f62d77bf8ea2e1a4fd05f1c276a",
+    "conftest.py": "0bc5a8c172c8945c9de33453580e0b057e5743e2ccc126cd0b904b1c33ec24cc",
+    "coverage.py": "05984456cd800a0a6ea7060983df467c910976936bf25907f71762f2dbb6ef73",
+    "env/__init__.py": "3a0a0f08f9830ad9a0f6e3cf5e59b6958758a4b4adeff4e135b8b29cbfa32526",
+    "env/agent.py": "bb8f91bdbada93cc281cb7dc0320ce1c74716dcbb828c5e22719f9876d6e2010",
+    "env/backend.py": "200b054b64a46b46b74d54ad588ea1e6ed2c5d16e4e5fc8a14ed32092f47bcc7",
+    "env/bundle.py": "62539bf9c7166ca0e4263f6e70549f7f17b143a9576ba982dcb6ae1cb2b90e23",
+    "env/driver.py": "4be251dd18865e3789f64332582df32a70780fa63aabdb0d0bedc8bf57907043",
+    "env/monitor.py": "14063a6958a59cba0afa37877a049083fca30439528e009256aeb6feb09041be",
+    "env/parent_cbo_clean.py": "56049655b217b8a05c17b8f7a91dfefce36c54a9f28904e07498099582152625",
+    "env/parent_grant_flight.py": "f2e95383a3ba3c9f4a2b854643c8345b8cf4b710351f577ae659f85978cef62b",
+    "env/parent_h_trace.py": "683bb9227ae55e46a9fd9c06750adb0aca48238cfc5aa0c128f59f8323debfdb",
+    "env/parent_multibank.py": "ebc3a20be9508a387d713f295bd451401124941c5d5fc1b65ba5ccf1b8a298aa",
+    "model.py": "3816200b5553eceed980b7e550a81fde54071584ab2c0828cf5d936b57c6308c",
+    "tests/test_api.py": "b05a991ab74d3acc6e65d6b79900c256b292bc15ae66ca6997d85bda220f7a86",
+    "tests/test_bundle_selftest.py": "5ee032aa818d87dde7187ae3dd31471cbe14a82b9e414bae7218e5e94029323f",
+    "tests/test_env_selftest.py": "cde0708206fc03a988498675d6bf3399b86689c6b95607aec5d5e5d984509c8d",
+    "tests/test_grant_histories.py": "70d6e15b874fba35c0c87176cf0ed1c977ca1372c013e9b7b7243a871da04992",
+    "tests/test_model_selftest.py": "bf8a5bbc8d99709b826a0beaeda91763d05d909f90767942f43c335274e51138",
+    "tests/test_parent_cbo_clean.py": "67aec7c77ad2e5d98e35629f9ca787d84f147f230f75f9182bbe56bd762e16cd",
+    "tests/test_parent_grant_flight.py": "ea0d3b26a5c81d8975ce1f499500329e9859fdf12c2ae326b2db34c4a0fd40d3",
+    "tests/test_parent_h_projection.py": "a62da5c0114fa23e79e1adbfaa56357763781064a6bbda1c708bd32b303cb1bf",
+    "tests/test_resource_sampling_selftest.py": "4a666bf61d31c55e843c804c320120ed19d21f21ba5c46d030ae8ab29c9cc606",
+    "tests/test_scenario_templates.py": "e02def9f8222ec2255ae1545b7a05782b0f2ee5da143b0f8e9f6891ac3246bea",
+    "transactions.py": "1e2d464803b0d5390a51a2e71fd76df17c10b7249e90192321d4788e147dc354"
+  },
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "l2",
+    "dut": "grant_buffer",
+    "module_id": "M-e00805948183",
+    "top": "GrantBuffer",
+    "baseline": {
+      "name": "public-9b0eeb0a5",
+      "commit": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/grant_buffer",
+      "design_spec": "docs/spec/design/grant_buffer.md",
+      "verification_spec": "docs/spec/verification/grant_buffer.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_complete": true,
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "lineage_path": "lineage",
+    "node_mapping_path": "current_to_schema2",
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "UCV packaging and provenance. Original stage 32 remains blocked by uncovered functional bins. Leaf diagnostics are not producer or integration evidence."
+  }
+}
