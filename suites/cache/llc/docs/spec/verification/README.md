@@ -17,7 +17,7 @@
 | `rn_xbar` / `RNXbar` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](rn_xbar.md) | [实现、用例与命令](../../../testbenches/rn_xbar/README.md) |
 | `mem_unit` / `MemUnit` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](mem_unit.md) | [实现、用例与命令](../../../testbenches/mem_unit/README.md) |
 | `mmio_diverger` / `MMIODiverger` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](mmio_diverger.md) | [实现、用例与命令](../../../testbenches/mmio_diverger/README.md) |
-| `response_unit` / `ResponseUnit` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](response_unit.md) | [实现、用例与命令](../../../testbenches/response_unit/README.md) |
+| `response_unit` / `ResponseUnit` | 接入状态未登记；查合同与运行证据 | [范围、工作与完成条件](response_unit.md) | [实现、用例与命令](../../../testbenches/response_unit/README.md) |
 | `mmio_merger` / `MMIOMerger` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](mmio_merger.md) | [实现、用例与命令](../../../testbenches/mmio_merger/README.md) |
 | `sn_xbar` / `SNXbar` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](sn_xbar.md) | [实现、用例与命令](../../../testbenches/sn_xbar/README.md) |
 | `transmitter_link_monitor` / `TransmitterLinkMonitor` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](transmitter_link_monitor.md) | [实现、用例与命令](../../../testbenches/transmitter_link_monitor/README.md) |
