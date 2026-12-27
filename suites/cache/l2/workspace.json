@@ -832,18 +832,18 @@
       "testbench": "stash_prefetcher",
       "design_spec": "docs/spec/design/stash_prefetcher.md",
       "verification_spec": "docs/spec/verification/stash_prefetcher.md",
-      "environment": "testbenches/stash_prefetcher/env.py",
+      "environment": "testbenches/stash_prefetcher/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/prefetch/StashPrefetcher.scala"
       ],
       "tests": [
         "testbenches/stash_prefetcher/tests"
       ],
-      "smoke": "testbenches/stash_prefetcher/tests/test_stash_prefetcher_smoke.py::test_smoke",
+      "smoke": "testbenches/stash_prefetcher/tests/test_api.py::test_isolated_hint_request_response",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "StashPrefetcher",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.prefetcher.stashPrefetcher",
         "direct_parents": [
@@ -858,7 +858,8 @@
           "line": 98
         }
       },
-      "module_id": "M-6b67f0e62d76"
+      "module_id": "M-6b67f0e62d76",
+      "source_manifest": "manifest/stash_prefetcher.json"
     },
     "queue": {
       "testbench": "queue",
