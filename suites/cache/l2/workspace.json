@@ -934,18 +934,18 @@
       "testbench": "rxrsp",
       "design_spec": "docs/spec/design/rxrsp.md",
       "verification_spec": "docs/spec/verification/rxrsp.md",
-      "environment": "testbenches/rxrsp/env.py",
+      "environment": "testbenches/rxrsp/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/RXRSP.scala"
       ],
       "tests": [
         "testbenches/rxrsp/tests"
       ],
-      "smoke": "testbenches/rxrsp/tests/test_rxrsp_smoke.py::test_smoke",
+      "smoke": "testbenches/rxrsp/tests/test_api.py::test_first_stable_response_for_fixed_history[H1-valid-transitions]",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "RXRSP",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.slices_0.rxrsp",
         "direct_parents": [
@@ -975,7 +975,8 @@
           "line": 27
         }
       },
-      "module_id": "M-e71f932aaf22"
+      "module_id": "M-e71f932aaf22",
+      "source_manifest": "manifest/rxrsp.json"
     },
     "prefetch_controller": {
       "testbench": "prefetch_controller",
