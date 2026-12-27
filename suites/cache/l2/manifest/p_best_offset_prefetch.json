@@ -1,0 +1,522 @@
+{
+  "lineage": [
+    {
+      "task": "task-000080",
+      "scope": "earlier engineering assets"
+    },
+    {
+      "task": "task-000063",
+      "stage_at_handoff": 31,
+      "receipt_sha256": {
+        "results/20261227T143930Z-b778fe0a/receipt.json": "4913112ad4bdb1e5387ccfa4f22756e96dde53714dc7caeea29f492bc0cb99dc",
+        "results/20261227T150451Z-faba95b5/receipt.json": "fa7eed00c211cd8d826536545985d648343cb4f8aa14a410151bbecf84ba8c7b",
+        "results/20261227T145711Z-a8713b45/receipt.json": "011b97cfd6780d1335614127379a57dfaca8a7256846c76d22164fb942669624",
+        "results/20261227T145839Z-8d83ee19/receipt.json": "1b1a110253a01cdbe1ec76b1dd17c5786efba8a345f309a8fa38ae61a0bb4c1b",
+        "results/20261227T145745Z-d7f4db9e/receipt.json": "51c2383e767b0119924a12f4451cc6d7ca6dc56d9b7b85fb5a49b2912c3ecbb4",
+        "results/20261227T145648Z-24d10832/receipt.json": "ee82fb0678fa4c243ff1994582175c0ce7ec7612062830ae7c0843dbe648db34",
+        "results/20261227T145527Z-d565eb53/receipt.json": "d389dc16e8f231fec57763175a9bb6246f5a120ea20ddc3f766e97a8cca02715",
+        "results/20261227T144347Z-7357cccd/receipt.json": "0e294511528cc804e074742965d67dfa002c34c07ef539f86a0228342dedd7b0",
+        "results/20261227T145816Z-e15484b8/receipt.json": "ba07fcdc2cf63f869537bcf6a003e82ed62723eb4233cced7bd73d1a89187539",
+        "results/20261227T145856Z-cbfdf934/receipt.json": "515da706047d9d99fbd2ad3703e67d6a3fc2a2eac58d42af84c9baf513c5503f",
+        "results/20261227T150705Z-27b8f54f/receipt.json": "a2ed19d1c7376ec744a5729a013742e8226aace6bb0c0b2ac926f398bf380195",
+        "results/20261227T142939Z-45d17303/receipt.json": "56f82efbf5e8ce9d46c5f500434d47e98de57fb2e28eb66b579e629535dabfe6",
+        "results/20261227T145616Z-c11c9c18/receipt.json": "9ae3912211ed184d52af098b902561e28f37e350d6be0696f08cc032e8baedde",
+        "results/20261227T143812Z-e2ec1122/receipt.json": "35458a55b61c682c88e7f9e79db3d1ed5dbfa3be1a8c9d0d26fa955d32b96257",
+        "results/20261227T144940Z-527e51a3/receipt.json": "7963c3644af3c9aa104ca8524b910632e231984dc201908b093b58b8ad6d563e"
+      }
+    },
+    {
+      "task": "project-048ec3ff7322f4ee",
+      "run": "regress-lL3YmN",
+      "runner": "UCV direct",
+      "status": "PASS"
+    }
+  ],
+  "current_to_schema2": {
+    "tests/test_api.py::test_train_accepts_with_sending_disabled": "testbenches/p_best_offset_prefetch/tests/test_api.py::test_train_accepts_with_sending_disabled",
+    "tests/test_api.py::test_idle_reset_releases_into_new_train_epoch": "testbenches/p_best_offset_prefetch/tests/test_api.py::test_idle_reset_releases_into_new_train_epoch",
+    "tests/test_api.py::test_student_partial_mask_returns_on_e_plus_one": "testbenches/p_best_offset_prefetch/tests/test_api.py::test_student_partial_mask_returns_on_e_plus_one",
+    "tests/test_bundle.py::test_native_bundle_contract": "testbenches/p_best_offset_prefetch/tests/test_bundle.py::test_native_bundle_contract",
+    "tests/test_bundle.py::test_bundle_rejects_invalid_mapping[change0-missing=.*absent_train_tag]": "testbenches/p_best_offset_prefetch/tests/test_bundle.py::test_bundle_rejects_invalid_mapping[change0-missing=.*absent_train_tag]",
+    "tests/test_bundle.py::test_bundle_rejects_invalid_mapping[change1-expected 31 bits]": "testbenches/p_best_offset_prefetch/tests/test_bundle.py::test_bundle_rejects_invalid_mapping[change1-expected 31 bits]",
+    "tests/test_bundle.py::test_bundle_rejects_invalid_mapping[change2-expected DUT output]": "testbenches/p_best_offset_prefetch/tests/test_bundle.py::test_bundle_rejects_invalid_mapping[change2-expected DUT output]",
+    "tests/test_bundle.py::test_bundle_rejects_invalid_mapping[change3-duplicate pin]": "testbenches/p_best_offset_prefetch/tests/test_bundle.py::test_bundle_rejects_invalid_mapping[change3-duplicate pin]",
+    "tests/test_coverage_definition.py::test_coverage_definition_traceability": "testbenches/p_best_offset_prefetch/tests/test_coverage_definition.py::test_coverage_definition_traceability",
+    "tests/test_coverage_definition.py::test_local_cover_group_does_not_capture": "testbenches/p_best_offset_prefetch/tests/test_coverage_definition.py::test_local_cover_group_does_not_capture",
+    "tests/test_coverage_definition.py::test_local_monitor_hooks_require_observation_and_deduplicate": "testbenches/p_best_offset_prefetch/tests/test_coverage_definition.py::test_local_monitor_hooks_require_observation_and_deduplicate",
+    "tests/test_coverage_definition.py::test_local_bore_hooks_use_return_phase_and_distinguishable_writes": "testbenches/p_best_offset_prefetch/tests/test_coverage_definition.py::test_local_bore_hooks_use_return_phase_and_distinguishable_writes",
+    "tests/test_coverage_definition.py::test_reset_sweep_collects_two_independent_readbacks_once": "testbenches/p_best_offset_prefetch/tests/test_coverage_definition.py::test_reset_sweep_collects_two_independent_readbacks_once",
+    "tests/test_env.py::test_train_monitor_phase_and_coverage": "testbenches/p_best_offset_prefetch/tests/test_env.py::test_train_monitor_phase_and_coverage",
+    "tests/test_env.py::test_bore_read_phase": "testbenches/p_best_offset_prefetch/tests/test_env.py::test_bore_read_phase",
+    "tests/test_env.py::test_dft_api_checks_history_before_drive": "testbenches/p_best_offset_prefetch/tests/test_env.py::test_dft_api_checks_history_before_drive",
+    "tests/test_env.py::test_duplicate_claim_rejected": "testbenches/p_best_offset_prefetch/tests/test_env.py::test_duplicate_claim_rejected",
+    "tests/test_env.py::test_bore_wrong_expected_word_rejected": "testbenches/p_best_offset_prefetch/tests/test_env.py::test_bore_wrong_expected_word_rejected",
+    "tests/test_env.py::test_missing_retirement_rejected": "testbenches/p_best_offset_prefetch/tests/test_env.py::test_missing_retirement_rejected",
+    "tests/test_env.py::test_unaccepted_offer_not_issued_by_finish": "testbenches/p_best_offset_prefetch/tests/test_env.py::test_unaccepted_offer_not_issued_by_finish",
+    "tests/test_index_startup.py::test_index_startup[0]": "testbenches/p_best_offset_prefetch/tests/test_index_startup.py::test_index_startup[0]",
+    "tests/test_index_startup.py::test_index_startup[1]": "testbenches/p_best_offset_prefetch/tests/test_index_startup.py::test_index_startup[1]",
+    "tests/test_index_startup.py::test_index_startup[2]": "testbenches/p_best_offset_prefetch/tests/test_index_startup.py::test_index_startup[2]",
+    "tests/test_model.py::test_page_translation[positive-in-page]": "testbenches/p_best_offset_prefetch/tests/test_model.py::test_page_translation[positive-in-page]",
+    "tests/test_model.py::test_page_translation[positive-cross-page]": "testbenches/p_best_offset_prefetch/tests/test_model.py::test_page_translation[positive-cross-page]",
+    "tests/test_model.py::test_page_translation[negative-in-page]": "testbenches/p_best_offset_prefetch/tests/test_model.py::test_page_translation[negative-in-page]",
+    "tests/test_model.py::test_page_translation[negative-cross-page]": "testbenches/p_best_offset_prefetch/tests/test_model.py::test_page_translation[negative-cross-page]",
+    "tests/test_model.py::test_page_translation_distinguishes_wrong_units": "testbenches/p_best_offset_prefetch/tests/test_model.py::test_page_translation_distinguishes_wrong_units",
+    "tests/test_model.py::test_student_mask_and_physical_row": "testbenches/p_best_offset_prefetch/tests/test_model.py::test_student_mask_and_physical_row",
+    "tests/test_model.py::test_student_disabled_writes_keep_known_word[deselected]": "testbenches/p_best_offset_prefetch/tests/test_model.py::test_student_disabled_writes_keep_known_word[deselected]",
+    "tests/test_model.py::test_student_disabled_writes_keep_known_word[unselected-bank-bit]": "testbenches/p_best_offset_prefetch/tests/test_model.py::test_student_disabled_writes_keep_known_word[unselected-bank-bit]",
+    "tests/test_model.py::test_student_disabled_writes_keep_known_word[zero-mask]": "testbenches/p_best_offset_prefetch/tests/test_model.py::test_student_disabled_writes_keep_known_word[zero-mask]",
+    "tests/test_model.py::test_student_disabled_writes_keep_known_word[write-hold]": "testbenches/p_best_offset_prefetch/tests/test_model.py::test_student_disabled_writes_keep_known_word[write-hold]",
+    "tests/test_model.py::test_rrt_whole_word_with_zero_mask_and_select_bit": "testbenches/p_best_offset_prefetch/tests/test_model.py::test_rrt_whole_word_with_zero_mask_and_select_bit",
+    "tests/test_model.py::test_student_unknown_history_and_clear": "testbenches/p_best_offset_prefetch/tests/test_model.py::test_student_unknown_history_and_clear",
+    "tests/test_model.py::test_dft_return_changes_on_e_plus_one": "testbenches/p_best_offset_prefetch/tests/test_model.py::test_dft_return_changes_on_e_plus_one",
+    "tests/test_model.py::test_dft_wrong_return_phase_rejected[early-E]": "testbenches/p_best_offset_prefetch/tests/test_model.py::test_dft_wrong_return_phase_rejected[early-E]",
+    "tests/test_model.py::test_dft_wrong_return_phase_rejected[late-E-plus-1]": "testbenches/p_best_offset_prefetch/tests/test_model.py::test_dft_wrong_return_phase_rejected[late-E-plus-1]",
+    "tests/test_model.py::test_train_issued_accepted_and_uid_epoch": "testbenches/p_best_offset_prefetch/tests/test_model.py::test_train_issued_accepted_and_uid_epoch",
+    "tests/test_model.py::test_train_wrong_epoch_rejected": "testbenches/p_best_offset_prefetch/tests/test_model.py::test_train_wrong_epoch_rejected",
+    "tests/test_model.py::test_req_backpressure_then_retirement": "testbenches/p_best_offset_prefetch/tests/test_model.py::test_req_backpressure_then_retirement",
+    "tests/test_model.py::test_reset_cancels_only_explicit_pending_request": "testbenches/p_best_offset_prefetch/tests/test_model.py::test_reset_cancels_only_explicit_pending_request",
+    "tests/test_model.py::test_stalled_req_valid_cannot_drop": "testbenches/p_best_offset_prefetch/tests/test_model.py::test_stalled_req_valid_cannot_drop",
+    "tests/test_model.py::test_stalled_req_cannot_switch_to_younger_payload": "testbenches/p_best_offset_prefetch/tests/test_model.py::test_stalled_req_cannot_switch_to_younger_payload",
+    "tests/test_model.py::test_req_never_ready_does_not_retire": "testbenches/p_best_offset_prefetch/tests/test_model.py::test_req_never_ready_does_not_retire",
+    "tests/test_model.py::test_duplicate_req_after_retirement_rejected": "testbenches/p_best_offset_prefetch/tests/test_model.py::test_duplicate_req_after_retirement_rejected",
+    "tests/test_model.py::test_younger_req_deadline_checked_while_older_waits": "testbenches/p_best_offset_prefetch/tests/test_model.py::test_younger_req_deadline_checked_while_older_waits",
+    "tests/test_native_dut_fixture.py::test_native_dut_fixture": "testbenches/p_best_offset_prefetch/tests/test_native_dut_fixture.py::test_native_dut_fixture",
+    "tests/test_rrt_commit_boundary.py::test_rrt_commit_read_and_student_response[hit]": "testbenches/p_best_offset_prefetch/tests/test_rrt_commit_boundary.py::test_rrt_commit_read_and_student_response[hit]",
+    "tests/test_rrt_commit_boundary.py::test_rrt_commit_read_and_student_response[wrong-tag]": "testbenches/p_best_offset_prefetch/tests/test_rrt_commit_boundary.py::test_rrt_commit_read_and_student_response[wrong-tag]",
+    "tests/test_rrt_commit_boundary.py::test_rrt_commit_read_and_student_response[idle]": "testbenches/p_best_offset_prefetch/tests/test_rrt_commit_boundary.py::test_rrt_commit_read_and_student_response[idle]",
+    "tests/test_scenarios.py::test_generation_at_page_boundary": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_generation_at_page_boundary",
+    "tests/test_scenarios.py::test_request_slot_waits_and_drains_in_order": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_request_slot_waits_and_drains_in_order",
+    "tests/test_scenarios.py::test_request_fields_on_empty_and_stored_paths": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_request_fields_on_empty_and_stored_paths",
+    "tests/test_scenarios.py::test_send_control_feedback_matrix": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_send_control_feedback_matrix",
+    "tests/test_scenarios.py::test_reset_revokes_two_pending_requests": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_reset_revokes_two_pending_requests",
+    "tests/test_scenarios.py::test_reset_sweeps_rrt_and_preserves_student_words": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_reset_sweeps_rrt_and_preserves_student_words",
+    "tests/test_scenarios.py::test_one_reset_sweep_hold_preserves_only_target_row": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_one_reset_sweep_hold_preserves_only_target_row",
+    "tests/test_scenarios.py::test_bore_select_and_read_address_across_nine_groups": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_bore_select_and_read_address_across_nine_groups",
+    "tests/test_scenarios.py::test_bore_write_guards_and_read_with_hold": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_bore_write_guards_and_read_with_hold",
+    "tests/test_scenarios.py::test_history_delay_and_full_fifo": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_history_delay_and_full_fifo",
+    "tests/test_scenarios.py::test_rrt_word_identity_and_conflict": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_rrt_word_identity_and_conflict",
+    "tests/test_scenarios.py::test_generation_ownership_on_wait_and_replacement": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_generation_ownership_on_wait_and_replacement",
+    "tests/test_scenarios.py::test_teacher_commits_then_publishes[no-hits]": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_teacher_commits_then_publishes[no-hits]",
+    "tests/test_scenarios.py::test_teacher_commits_then_publishes[last-hit-new-winner]": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_teacher_commits_then_publishes[last-hit-new-winner]",
+    "tests/test_scenarios.py::test_student_query_updates_and_empty_busy": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_student_query_updates_and_empty_busy",
+    "tests/test_scenarios.py::test_reset_filters_an_accepted_rrt_read": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_reset_filters_an_accepted_rrt_read",
+    "tests/test_scenarios.py::test_student_full_pool_and_each_bank_query": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_student_full_pool_and_each_bank_query",
+    "tests/test_scenarios.py::test_generation_confidence_boundary": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_generation_confidence_boundary",
+    "tests/test_scenarios.py::test_teacher_all_candidate_scores_and_student_denominator[early-count]": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_teacher_all_candidate_scores_and_student_denominator[early-count]",
+    "tests/test_scenarios.py::test_teacher_all_candidate_scores_and_student_denominator[late-count]": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_teacher_all_candidate_scores_and_student_denominator[late-count]",
+    "tests/test_scenarios.py::test_history_writes_complementary_addresses_at_each_slot": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_history_writes_complementary_addresses_at_each_slot",
+    "tests/test_scenarios.py::test_request_complementary_fields_through_stored_slot": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_request_complementary_fields_through_stored_slot",
+    "tests/test_scenarios.py::test_bore_complementary_data_hold_and_auxiliary_fields": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_bore_complementary_data_hold_and_auxiliary_fields",
+    "tests/test_scenarios.py::test_student_all_rows_and_signed_bit_writes[positive-first]": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_student_all_rows_and_signed_bit_writes[positive-first]",
+    "tests/test_scenarios.py::test_student_all_rows_and_signed_bit_writes[negative-first]": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_student_all_rows_and_signed_bit_writes[negative-first]",
+    "tests/test_scenarios.py::test_student_rank_uses_wide_covered_counts": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_student_rank_uses_wide_covered_counts",
+    "tests/test_scenarios.py::test_student_rank_distinguishes_bank_histories[left]": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_student_rank_distinguishes_bank_histories[left]",
+    "tests/test_scenarios.py::test_student_rank_distinguishes_bank_histories[right]": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_student_rank_distinguishes_bank_histories[right]",
+    "tests/test_scenarios.py::test_student_confidence_phase[V0]": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_student_confidence_phase[V0]",
+    "tests/test_scenarios.py::test_student_confidence_phase[V3]": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_student_confidence_phase[V3]",
+    "tests/test_scenarios.py::test_student_confidence_phase[V4]": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_student_confidence_phase[V4]",
+    "tests/test_scenarios.py::test_student_confidence_phase[V6]": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_student_confidence_phase[V6]",
+    "tests/test_scenarios.py::test_student_confidence_phase[V7]": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_student_confidence_phase[V7]",
+    "tests/test_scenarios.py::test_student_confidence_transport": "testbenches/p_best_offset_prefetch/tests/test_scenarios.py::test_student_confidence_transport",
+    "tests/test_student_absolute_offset.py::test_student_best_pair_retains_absolute_offset_bit_5": "testbenches/p_best_offset_prefetch/tests/test_student_absolute_offset.py::test_student_best_pair_retains_absolute_offset_bit_5",
+    "tests/test_student_previous_coverage.py::test_student_victim_carries_previous_coverage": "testbenches/p_best_offset_prefetch/tests/test_student_previous_coverage.py::test_student_victim_carries_previous_coverage"
+  },
+  "specs": {
+    "design": {
+      "source_sha256": "e2a0c343f6d3322a21fc1dd719f158dd2882cd2ac506d370ec790c7c5ee92067",
+      "migrated_sha256": "00ed160af561e373da8a5fe7fd6f022ae67c31cb6ab1413910ad4ad93caa2738"
+    },
+    "verification": {
+      "source_sha256": "4d8c6140366116dd0f248b8566a36fcc8a7eec21df42469e6861addb8721a7e3",
+      "migrated_sha256": "08831470423e83b7a6a2807c7bc2f43a22c8410da7ce85ad850481346822b2fc"
+    }
+  },
+  "historical_reference_sha256": {
+    "../verification/p_best_offset_prefetch-line-map.md": "42a53a36777062fdaae6903bdce995708a5648cadccbf4619bf24725070db04d",
+    "../../../../baseline.json": "a6e4184eed614766e3dc75073bfec231dd217f7935609df88551b9dc041a4975",
+    "../../../../rtl-delta.json": "4c88df8f4b853d931136811385d27158605b442574472524d6c290660c604a6a",
+    "../../../results/input_inventory.json": "ef035225375347bfb9e713fb5c8d25a5b571c5976d401a36186bae58064ed63a",
+    "p_best_offset_prefetch-line-map.md": "42a53a36777062fdaae6903bdce995708a5648cadccbf4619bf24725070db04d",
+    "../../../../previous_project/docs/delivery-summary.json": "70f422a71935d3f33b60c10800480ebbfb9bf4cf2c8f82f3c781a38fc063447c",
+    "../../../../previous_project/docs/spec/verification/p_best_offset_prefetch.md": "77f246afd35d4c0155bc0662ba9f20e70f7cf73626c336ea69a565358684c3c3",
+    "../../reviews/p_best_offset_prefetch-static-review.md": "b6d0f162e025d7486fab018c924f180d6245b9d428df3c21d29df460fdfd8a69",
+    "../../../coverage.py": "42911767f9b33099d3dd1a5fb69181dcd19817b3b3c6d1a95c25bf176546c660"
+  },
+  "rtl": {
+    "prior_task": "task-000080",
+    "same_rtl": false,
+    "added": [],
+    "removed": [],
+    "changed": [
+      "OffsetScoreTable.sv",
+      "PBestOffsetPrefetch.sv",
+      "StudentCoverageLearner.sv",
+      "StudentFilterTable.sv"
+    ],
+    "formatting_only": [],
+    "old_sha256": {
+      "DelayQueue.sv": "515ca95b6e93cb43bffa360213ee545d96b308c192240bb846f6652ff5fea6f8",
+      "array_32x64.sv": "70cc9132e791c6ac2b5ea277d8636e26275fbd0ff1418d7ae0d00111a3cd1280",
+      "StudentCoverageLearner.sv": "0532998b172626c52167ee1bc2757261cb601b50e3b76fcc7e1d45dc4e14d474",
+      "SRAMTemplate_310.sv": "6a668e40a853a66c0a1bc2febac6f0f10a14da9b257165a4168901c6e28978a5",
+      "SRAMTemplate_308.sv": "996dce253fcc0b8436636aa690237dc93411bc97e8b1a4d214f47cf0f02189fa",
+      "SelectByFn.sv": "51df3b00ea1b51e1805e70b8f3a6af672504a9bb2c7df05ea5f5638eb4d6cc8b",
+      "SRAMTemplate_316.sv": "99596ce36f3c3397266a89c006b36eb8014bbc51851a283ae083115f113b8359",
+      "array_256x13.sv": "f7079063920b7cf22b921bc94c51a142dd2dd74e2da52f3cf4ada90cfa67077b",
+      "PBestOffsetPrefetch.sv": "95c9e1074f030aca692fab2ada11aef8214cff1618d2d807ad7a4db31b8ab7ff",
+      "OffsetScoreTable.sv": "7193a905aab4c73f4f2f5b3c036362a567a5b3e34d88a89c0c47ab84dce2aaec",
+      "Queue1_PBestOffsetReq.sv": "4272e4489f4e815c7114a2882838a63733aa83a87454f73d7331cf75403a786a",
+      "SelectByFn_2.sv": "d9370e94dc72cc7cf519c7344a04aa0a927afe39b35e3913cb8a428cc170ee98",
+      "SRAMTemplate_312.sv": "4fe384b6519710aea9b782ee1572b23d3f3a8cda9fd223a8f589384a0cee5a9b",
+      "RecentRequestTable.sv": "fbed5851d207af172234a05216c3ff4358126751d27f97d69bb3802db92d528f",
+      "StudentFilterTable.sv": "35fe99382e917d38d599bff0890c91ff7332766d14a4394148675fce6fb66962",
+      "sram_array_1p32x64m1s1h0l1b_l2_pftch.sv": "64d75f8d168839b31a96fc71a9b3c4ed7facff70d67ed0f8c4579df59a548b82",
+      "SRAMTemplate_309.sv": "331cca4142b3ead17017b217d7fd30bb7c583f89fad7a4f377f215d9e1676e19",
+      "SelectByFn_1.sv": "948ced0f2108bf5c518a64f3628e2ef718c7b1545658ec82afe648ca712d0559",
+      "sram_array_1p256x13m13s1h0l1b_l2_pftch_rrt.sv": "3f995aa9cfeec243bb5ef7dffe7d498e9552602c628907fb05e76e552b9187f3"
+    },
+    "new_sha256": {
+      "DelayQueue.sv": "f66ab66ccf4acde5044ebbb5bad98989427de55b8e6ad2f575250e9cfe148e0f",
+      "OffsetScoreTable.sv": "561fb6e368303c1cc48a4cfe172a8a91581509992e0c63cf3e2c70e9bcd83b4f",
+      "PBestOffsetPrefetch.sv": "1d124a67aaf051a282b95133cb3e2a9fddf59ad171c30cae0d8ba8e77e2d100f",
+      "Queue1_PBestOffsetReq.sv": "78adc5c50b9b5472c15247ecf19fa9b254be7d69731031842e6ddc9bc13234db",
+      "RecentRequestTable.sv": "ad141ba7b743c1ea9463af9718a60ad3fb60b552b82b028c56d39f45e072b5bc",
+      "SRAMTemplate_308.sv": "b70b5a75fd1b5b4d86818653dba7c76ed8614b4a629b2cea403692b0e729ed7f",
+      "SRAMTemplate_309.sv": "41918779ec6dea8525c02df47a187816664cbf61af7e5d3af63a4b576b5eb271",
+      "SRAMTemplate_310.sv": "8c913ff53634f3d9f98e469f28d4b3c2f15d659a0ab45539a898f1948fca28f1",
+      "SRAMTemplate_312.sv": "35faff031dcda89ee606e384464db7f9853f496311f0b0a73e045fa0de3c47e3",
+      "SRAMTemplate_316.sv": "a4e61f4dc3ec35b618672300c41dd0887662b92844cb96259070fef72cabffcf",
+      "SelectByFn.sv": "61b0eb9caf457d6b01b37f9b48ab632c17ffbed9353870cd18851a559e6d716b",
+      "SelectByFn_1.sv": "85f2545651338117d0bdb816326aaf8d2c5ba5006a4698d1ab0951b22daccf16",
+      "SelectByFn_2.sv": "306ad5f012e43bf308a20699d220cec80fe8046dc4cffa9e0110285b1926e725",
+      "StudentCoverageLearner.sv": "6579c31fbeb6029baa61dbe52944c133fc19588c632afb20f94a2acab8da0afc",
+      "StudentFilterTable.sv": "c4a7d50c2bd73b847cab1dbb4cc01f0bc6836ae6e9f9aabc5e30bcbef4548606",
+      "array_256x13.sv": "00546aaf81815449f5d6201baaa96446eb23f4a929986eef2e5d5ff01eda515f",
+      "array_32x64.sv": "de647052bc9820328cabead33a107ad529ed19c391a346ed3e4067c5915fe5bf",
+      "sram_array_1p256x13m13s1h0l1b_l2_pftch_rrt.sv": "3beab6a8ebd58df1f1d284d759fcf7c8fe0463c8273227c04e7761503af4c6ba",
+      "sram_array_1p32x64m1s1h0l1b_l2_pftch.sv": "ae044912b19d258bfbc4ff44d39d75ca98fc605487de2812075a77a786a2aecf"
+    }
+  },
+  "source_files": {
+    "transactions.py": "7062fcd6310af695047aea87cd82625533df4fe5900aefaef5d84ce92c3bad00",
+    "checker.py": "36393c66f600c144f162a783415f67db08295c7d6f9d59ea6f2335aa59c25c74",
+    "model.py": "7acc0388e5457679665056f68a82ebdc51a74ffadf5ac698c6e2c32c046a4f8f",
+    "coverage.py": "42911767f9b33099d3dd1a5fb69181dcd19817b3b3c6d1a95c25bf176546c660",
+    "conftest.py": "5529d60ac5563c945da9fa6f823769b7d08d9422fcd74810bbe48066bc32f954",
+    "env/__init__.py": "251acf53c1ea784d160d4a3c9d56df7894d99d2834474d11625cb2ee058590f3",
+    "env/backend.py": "e6fcc8a5e7907aa722ddd67270c762ea4c9212e493102a391e30cf86e0056ff3",
+    "env/driver.py": "dc8dd2264a0a60ff35e61d52a4e163d72243f17e3d4ce4b768c85058052f2be0",
+    "env/bundle.py": "5f05e9e48257c861f9c3cd6c0b751b75e24d48d0ceea6a763be53c49d0b3b6e6",
+    "env/monitor.py": "e97405d58f8d0c4873de4e42d82217739b5a320518b829962a9642ce38383242",
+    "tests/test_model.py": "375e1473a90cd96b499b88ad3835c6d95befd65bd54e02b8a806f3993ea854e0",
+    "tests/test_coverage_definition.py": "c27816f191ea0f7da9eaf77a187292fc419582a86f0432b886d23a5d6f4472d0",
+    "tests/test_rrt_commit_boundary.py": "1103a5cd86e935457f60f205cf5925778e34e4c3f326c9cd66ba4f62725aa91d",
+    "tests/test_student_previous_coverage.py": "24508a96092077cb8cc707e6d77162e4657c4558e7ebdb88daaac123cd612f59",
+    "tests/test_env.py": "0729178d4add09ce13df57254558dd5ccd39caaec694c7415205605e76982715",
+    "tests/test_scenarios.py": "cea3deab67bf931471f3bd5fc14c333d8658512109ba1f968d56a0a8319c0c4f",
+    "tests/test_index_startup.py": "15ada0a80b6c6121a17f263db6171b782dfe751f4b340364d03c2f75783b976e",
+    "tests/test_api.py": "73bffd381f8c86b0c209f80d629e63d09c4411f46d001bf1e65481e7990f7e40",
+    "tests/test_native_dut_fixture.py": "ece72957ffd7a5e4a6484785dd38d5271a37c8ddd887a4562ca253f7d5d56ccc",
+    "tests/test_student_absolute_offset.py": "4aaa261556486b9ab8d6af181e8c5ccae9bc89c855c6ef523ea3fd1e4f2abef2",
+    "tests/test_bundle.py": "ca0be508c652140f8a87fbeba220ec7b3d3d9c926799267afa4777ed2e19c9d3"
+  },
+  "repository_regression": {
+    "suite": "l2",
+    "dut": "p_best_offset_prefetch",
+    "run": "regress-lL3YmN",
+    "status": "PASS",
+    "source_stable": true,
+    "source_sha256": "a7147248e0cc8f14841e0340a67302efdad63bf363461a144b501cffdb0642ef",
+    "counts": {
+      "PASS": 87
+    },
+    "native": {
+      "branch": {
+        "hit": 679,
+        "found": 716,
+        "coverage": 94.83240223463687
+      },
+      "toggle": {
+        "hit": 30950,
+        "found": 32788,
+        "coverage": 94.3942905941198
+      },
+      "line": {
+        "hit": 1384,
+        "found": 1423,
+        "coverage": 97.25931131412509
+      }
+    },
+    "functional_groups": 10,
+    "seed": 1,
+    "workers": 4,
+    "completed_at": "2026-12-27T16:33:52.003524+00:00",
+    "build": "dac5809beffa99228a6f252ac974478cded259bfb05e8f8410b1ffe67296241a",
+    "hashes": {
+      "run.json": "40b75f2f24416a1fe1421ce8c9c8fd90f3e858e32ebc16fa3163f09a73245fed",
+      "summary.json": "1fe80a1ce87e43b8720c3bce2aeb4788e92735da59df2a3ea35075623c8dd1da",
+      "l2-builds.json": "6c682b2733fcbd019123d41f2d834f4a627bf9b0b4a5b2c507525df003104be5",
+      "cases/l2/cases.json": "bd2eb0852647cc00b0a30fad8df091cc66dfccb1e0ee47651d55afaf578aa64c",
+      "l2/manifest.json": "20688ff9c37d4fa546040fcc6a0383fdc4f3c736fa55f1db30de57b6e6497aca",
+      "l2/native/dac5809beffa99228a6f252ac974478cded259bfb05e8f8410b1ffe67296241a/coverage.dat": "e962200180be6a96dda6771f0bfd431cf99b7634882e2c65b4d90b01bd32953b",
+      "logs/l2.log": "cff5287d25204a7e7605c2583b5f07c042b090d6765bd802b651ee79d2a892e2"
+    }
+  },
+  "prior_attempts": [
+    {
+      "run": "regress-LBmfUM",
+      "status": "FAIL",
+      "case_receipt": true,
+      "counts": {
+        "PASS": 84,
+        "FAIL": 3
+      },
+      "sha256": "030ae42c60bf2aed33aed93bd302ecc0db32dc26b898451041b94620094d1580"
+    }
+  ],
+  "functional_coverage": {
+    "coverage": 92.77669552669553,
+    "covered": false,
+    "groups": [
+      {
+        "instance": "p_best_offset_prefetch.ingress",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "40372740e4aca516f7b71750e5e7371419d312fed9e8a244961c8a113274dcf8"
+      },
+      {
+        "instance": "p_best_offset_prefetch.generation",
+        "coverage": 93.33333333333333,
+        "goal": 100.0,
+        "goal_met": false,
+        "items_goal_met": false,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "dcbfb53949d37c50a510229d5fb0dec7364e993da76d912258964b99e9b53bf7"
+      },
+      {
+        "instance": "p_best_offset_prefetch.retirement",
+        "coverage": 66.66666666666667,
+        "goal": 100.0,
+        "goal_met": false,
+        "items_goal_met": false,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "2d80db97bbd98fcd1fab8ba5db262b3a53726cc34ef0ffad3f1746b454536c78"
+      },
+      {
+        "instance": "p_best_offset_prefetch.control",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "7ed3780ee3c58d5679f7cc5a0e1af53beb39c4ea2560dc30f4a8e5a8713f2b4d"
+      },
+      {
+        "instance": "p_best_offset_prefetch.history",
+        "coverage": 87.5,
+        "goal": 100.0,
+        "goal_met": false,
+        "items_goal_met": false,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "c32aee7cf6f0db268d2b5faa484f58e66f4ff90375a6fb7f2dc4565c90d04877"
+      },
+      {
+        "instance": "p_best_offset_prefetch.rrt",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "874730ef05b4d28ba560b3c15b32b080d64bafe60efbe0611d58734f562c5707"
+      },
+      {
+        "instance": "p_best_offset_prefetch.teacher",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "fd78d3bd7468682ae0252541847720f167b2c24b0c994e134de3083531e7007a"
+      },
+      {
+        "instance": "p_best_offset_prefetch.student",
+        "coverage": 90.58441558441558,
+        "goal": 100.0,
+        "goal_met": false,
+        "items_goal_met": false,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "e16f48a53b70c70d327b2e7799c52e0df8ea7c0302ec72aeea71d3eac24c3b3a"
+      },
+      {
+        "instance": "p_best_offset_prefetch.reset",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "ee96215414bb7731f95bbe52974e427f7cd92721609bdcd81201da2aee38fb01"
+      },
+      {
+        "instance": "p_best_offset_prefetch.dft",
+        "coverage": 89.68253968253968,
+        "goal": 100.0,
+        "goal_met": false,
+        "items_goal_met": false,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "d2a0bb9986c7fa3b2f953f8f42a2f814d6ca8549eb3761f23263eb539524d4c4"
+      }
+    ],
+    "unhit": [
+      [
+        "p_best_offset_prefetch.generation",
+        "gen_gate",
+        "publish_edge_uses_old_conf"
+      ],
+      [
+        "p_best_offset_prefetch.retirement",
+        "req_mask",
+        "closed_internal_consume"
+      ],
+      [
+        "p_best_offset_prefetch.retirement",
+        "req_mask",
+        "closed_retained_then_visible"
+      ],
+      [
+        "p_best_offset_prefetch.history",
+        "hist_fifo",
+        "full_release_and_drop"
+      ],
+      [
+        "p_best_offset_prefetch.student",
+        "stud_query",
+        "count_wrap"
+      ],
+      [
+        "p_best_offset_prefetch.student",
+        "stud_select",
+        "at_threshold_boundary"
+      ],
+      [
+        "p_best_offset_prefetch.student",
+        "stud_select",
+        "below_threshold_boundary"
+      ],
+      [
+        "p_best_offset_prefetch.dft",
+        "dft_write",
+        "concurrent_write"
+      ],
+      [
+        "p_best_offset_prefetch.dft",
+        "dft_read",
+        "concurrent_read"
+      ]
+    ],
+    "report_sha256": "66ce1c234f50d1b12e7c1a5c3bdd65bb994c1e0573de81867c53b65ea84d89d0"
+  },
+  "non_pass": {},
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "l2",
+    "dut": "p_best_offset_prefetch",
+    "module_id": "M-8af4b636f75e",
+    "top": "PBestOffsetPrefetch",
+    "baseline": {
+      "name": "public-9b0eeb0a5",
+      "commit": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/p_best_offset_prefetch",
+      "design_spec": "docs/spec/design/p_best_offset_prefetch.md",
+      "verification_spec": "docs/spec/verification/p_best_offset_prefetch.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_complete": true,
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "lineage_path": "lineage",
+    "node_mapping_path": "current_to_schema2",
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "Canonical schema2 ownership, artifact integrity and source traceability. Functional goals, open contracts and observed failures are reported separately."
+  },
+  "native_metadata": {
+    "original": {
+      "config_sha256": "6e69ad4fcbcde39d90171c69d7673cb94eb9f24b22073a71a090dcceda500f3a",
+      "entries": {
+        "rrTable.io_r_req_bits_testOffset": {
+          "signal": "p_best_offset_prefetch_top.PBestOffsetPrefetch.rrTable.io_r_req_bits_testOffset",
+          "available": false,
+          "width": null
+        },
+        "scoreTable.io_test_req_bits_testOffset": {
+          "signal": "p_best_offset_prefetch_top.PBestOffsetPrefetch.scoreTable.io_test_req_bits_testOffset",
+          "available": false,
+          "width": null
+        },
+        "rrTable.io_r_req_bits_addr": {
+          "signal": "p_best_offset_prefetch_top.PBestOffsetPrefetch.rrTable.io_r_req_bits_addr",
+          "available": false,
+          "width": null
+        },
+        "rrTable.rrTable.io_r_req_ready": {
+          "signal": "p_best_offset_prefetch_top.PBestOffsetPrefetch.rrTable.rrTable.io_r_req_ready",
+          "available": false,
+          "width": null
+        },
+        "scoreTable.ptr": {
+          "signal": "p_best_offset_prefetch_top.PBestOffsetPrefetch.scoreTable.ptr",
+          "available": true,
+          "width": 6
+        }
+      }
+    },
+    "ucv": {
+      "config_sha256": "b77f54d1ef9edf3046c74a1c3f44127d7c1431bdc12b3ddad9d3a94750f97d22",
+      "entries": {
+        "rrTable.io_r_req_bits_testOffset": {
+          "signal": "PBestOffsetPrefetchDut_top.PBestOffsetPrefetch.rrTable.io_r_req_bits_testOffset",
+          "available": true,
+          "width": 7
+        },
+        "scoreTable.io_test_req_bits_testOffset": {
+          "signal": "PBestOffsetPrefetchDut_top.PBestOffsetPrefetch.scoreTable.io_test_req_bits_testOffset",
+          "available": true,
+          "width": 7
+        },
+        "rrTable.io_r_req_bits_addr": {
+          "signal": "PBestOffsetPrefetchDut_top.PBestOffsetPrefetch.rrTable.io_r_req_bits_addr",
+          "available": true,
+          "width": 48
+        },
+        "rrTable.rrTable.io_r_req_ready": {
+          "signal": "PBestOffsetPrefetchDut_top.PBestOffsetPrefetch.rrTable.rrTable.io_r_req_ready",
+          "available": true,
+          "width": 1
+        },
+        "scoreTable.ptr": {
+          "signal": "PBestOffsetPrefetchDut_top.PBestOffsetPrefetch.scoreTable.ptr",
+          "available": true,
+          "width": 6
+        }
+      }
+    }
+  }
+}

@@ -343,18 +343,18 @@
       "testbench": "p_best_offset_prefetch",
       "design_spec": "docs/spec/design/p_best_offset_prefetch.md",
       "verification_spec": "docs/spec/verification/p_best_offset_prefetch.md",
-      "environment": "testbenches/p_best_offset_prefetch/env.py",
+      "environment": "testbenches/p_best_offset_prefetch/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/prefetch/BestOffsetPrefetch.scala"
       ],
       "tests": [
         "testbenches/p_best_offset_prefetch/tests"
       ],
-      "smoke": "testbenches/p_best_offset_prefetch/tests/test_p_best_offset_prefetch_smoke.py::test_smoke",
+      "smoke": "testbenches/p_best_offset_prefetch/tests/test_api.py::test_train_accepts_with_sending_disabled",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "PBestOffsetPrefetch",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.prefetcher.pbop",
         "direct_parents": [
@@ -369,7 +369,8 @@
           "line": 1209
         }
       },
-      "module_id": "M-8af4b636f75e"
+      "module_id": "M-8af4b636f75e",
+      "source_manifest": "manifest/p_best_offset_prefetch.json"
     },
     "txdat": {
       "testbench": "txdat",
@@ -1092,18 +1093,18 @@
       "testbench": "coupled_l2",
       "design_spec": "docs/spec/design/coupled_l2.md",
       "verification_spec": "docs/spec/verification/coupled_l2.md",
-      "environment": "testbenches/coupled_l2/env.py",
+      "environment": "testbenches/coupled_l2/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/CoupledL2.scala"
       ],
       "tests": [
         "testbenches/coupled_l2/tests"
       ],
-      "smoke": "testbenches/coupled_l2/tests/test_coupled_l2_smoke.py::test_smoke",
+      "smoke": "testbenches/coupled_l2/tests/test_native_dut_fixture.py::test_native_dut_starts_quiescent",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "CoupledL2",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache",
         "direct_parents": [
@@ -1118,24 +1119,25 @@
           "line": 425
         }
       },
-      "module_id": "M-618e2a53f4bf"
+      "module_id": "M-618e2a53f4bf",
+      "source_manifest": "manifest/coupled_l2.json"
     },
     "l2top": {
       "testbench": "l2top",
       "design_spec": "docs/spec/design/l2top.md",
       "verification_spec": "docs/spec/verification/l2top.md",
-      "environment": "testbenches/l2top/env.py",
+      "environment": "testbenches/l2top/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/L2Top.scala"
       ],
       "tests": [
         "testbenches/l2top/tests"
       ],
-      "smoke": "testbenches/l2top/tests/test_l2top_smoke.py::test_smoke",
+      "smoke": "testbenches/l2top/tests/test_irq_api.py::test_nmi_0_level_transaction",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "L2Top",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top",
         "direct_parents": [
@@ -1150,7 +1152,8 @@
           "line": 416
         }
       },
-      "module_id": "M-1f51ba548479"
+      "module_id": "M-1f51ba548479",
+      "source_manifest": "manifest/l2top.json"
     },
     "slice0": {
       "testbench": "slice0",
@@ -1284,7 +1287,7 @@
       "testbench": "reri_error_adapter",
       "design_spec": "docs/spec/design/reri_error_adapter.md",
       "verification_spec": "docs/spec/verification/reri_error_adapter.md",
-      "environment": "testbenches/reri_error_adapter/env.py",
+      "environment": "testbenches/reri_error_adapter/env/__init__.py",
       "chisel": [
         "src/main/scala/device/reri/RERIErrorAdapter.scala",
         "src/main/scala/xiangshan/L2Top.scala"
@@ -1292,12 +1295,12 @@
       "tests": [
         "testbenches/reri_error_adapter/tests"
       ],
-      "smoke": "testbenches/reri_error_adapter/tests/test_reri_error_adapter_smoke.py::test_smoke",
+      "smoke": "testbenches/reri_error_adapter/tests/test_basic_api.py::test_basic_read_checks_acceptance_and_first_response",
       "module_id": "M-d334deac2642",
       "binding": {
         "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "TLRERIErrorAdapter",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_reri",
         "direct_parents": [
@@ -1310,7 +1313,8 @@
           "path": "src/main/scala/device/reri/RERIErrorAdapter.scala",
           "line": 112
         }
-      }
+      },
+      "source_manifest": "manifest/reri_error_adapter.json"
     }
   }
 }

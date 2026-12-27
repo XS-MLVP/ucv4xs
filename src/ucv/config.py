@@ -128,6 +128,20 @@ class Project:
             raise UcvError('Mixed baselines rejected before execution: ' + ', '.join(s.name+'='+s.baseline['name'] for s in suites))
         return suites
 
+    def native_options(self, suite, dut):
+        """Resolve the Verilator arguments also used to identify the native cache."""
+        options = dict(self.config.get('build_options', {}))
+        probes = options.pop('public_flat_rw', [])
+        if not isinstance(probes, list) or any(
+            not isinstance(key, str) or not re.fullmatch(r'\w+/\w+', key) for key in probes
+        ):
+            raise UcvError('build_options.public_flat_rw must be a list of suite/dut names')
+        if f'{suite.name}/{dut}' in probes:
+            flags = options.get('vflag', '--no-coverage-expr --no-coverage-fsm')
+            if '--public-flat-rw' not in flags.split():
+                options['vflag'] = (flags + ' --public-flat-rw').strip()
+        return options
+
     def cache_key(self, suite, dut, options=None):
         # Keep the null slot in the existing SoC cache format. Generation never
         # injects Scala sources; the suite recipe change invalidates old BPU DUTs.
@@ -137,7 +151,7 @@ class Project:
         return digest({'baseline':suite.baseline_key, 'suite':suite.name, 'dut':dut,
                        'recipe':suite.recipe, 'tools':self.tools, 'options':options or {},
                         'pipeline_version':3,
-                       'build_options':self.config.get('build_options',{}),
+                       'build_options':self.native_options(suite, dut),
                        'machine':host.machine(),
                        'system':host.system(),
                        'overlay':None})

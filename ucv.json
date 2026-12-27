@@ -128,6 +128,7 @@
   },
   "build_options": {
     "vflag": "--no-coverage-expr --no-coverage-fsm",
+    "public_flat_rw": ["l2/p_best_offset_prefetch", "l2/coupled_l2", "l2/l2top"],
     "access": "mem_direct",
     "native_line_coverage": true
   },

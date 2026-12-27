@@ -142,7 +142,7 @@ def build(project, suite, dut, jobs=4, rtl_source='auto', archive=None):
             command = [project.root/'.tools/bin/picker','export',spec['top']+'.sv','--fs','filelist.f',
                        '--sname',spec['top'],'--tname',spec['export_name'],'--tdir',package,
                        '--rw','mem_direct','-w','memory-direct.fst','-c',
-                       '--vflag='+project.config.get('build_options',{}).get('vflag','--no-coverage-expr --no-coverage-fsm'),'--lang','python',
+                       '--vflag='+project.native_options(suite, dut).get('vflag','--no-coverage-expr --no-coverage-fsm'),'--lang','python',
                        '--cp_lib','1','--autobuild','true','-j',str(jobs)]
             execute(command,cwd=base/'rtl',env=env,log=base/'build.log')
             tname=spec['export_name']

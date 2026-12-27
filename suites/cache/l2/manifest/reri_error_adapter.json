@@ -1,0 +1,766 @@
+{
+  "lineage": [
+    {
+      "task": "task-000057",
+      "stage_at_handoff": 32,
+      "receipt_sha256": {
+        "results/20261227T135728Z-df8ba18e/receipt.json": "c996b7c065c9ff54700386ec9a077d7c04e34e523c08ab49b7a3949bf37b0da2",
+        "results/20261227T132245Z-f5439cce/receipt.json": "a56ca97775ddd4b74705408d26f829cdc519433f8a685fce78456974c56923a5",
+        "results/20261227T121120Z-4f0b45a7/receipt.json": "9c2580d4963324c0508591db7290aaf44410985e84bf2e5c5ed8436b8eeea652",
+        "results/20261227T135841Z-c9e4c162/receipt.json": "61f3fc924a91ed360b7156e880303296ac02041e15ea19154942f5e0d5dea745",
+        "results/20261227T123046Z-ab8d9ecd/receipt.json": "22a6f594fd11ccde339bb307e5bb525570de2cc93937357e2ba588d43fc222a7",
+        "results/20261227T135821Z-bf266e0f/receipt.json": "55ae7c253a6335e06a43ea608a187fe534e2258a767f68b515401cb43a92d78c",
+        "results/20261227T122357Z-9cf3f062/receipt.json": "4921e9c6285382906448685b842834769f4d534dd286e2091eadc3d9dd6d1236",
+        "results/20261227T135925Z-79ee477d/receipt.json": "d59ca4cb84ea59c7870df8940c702748510cc6133d042917d870b304c28367cb",
+        "results/20261227T140221Z-fb1353c2/receipt.json": "08a991c6175436d65991d41183dc28364c8fa8d21b333f3889d2fe7ba84e0cb1"
+      }
+    },
+    {
+      "task": "project-8ca4016260320976",
+      "run": "regress-ZlKRvY",
+      "runner": "UCV direct",
+      "status": "FAIL"
+    }
+  ],
+  "current_to_schema2": {
+    "tests/test_basic_api.py::test_basic_read_checks_acceptance_and_first_response": "testbenches/reri_error_adapter/tests/test_basic_api.py::test_basic_read_checks_acceptance_and_first_response",
+    "tests/test_basic_api.py::test_basic_masked_write_then_readback": "testbenches/reri_error_adapter/tests/test_basic_api.py::test_basic_masked_write_then_readback",
+    "tests/test_basic_api.py::test_basic_backpressured_write_has_no_side_effect": "testbenches/reri_error_adapter/tests/test_basic_api.py::test_basic_backpressured_write_has_no_side_effect",
+    "tests/test_coverage_contract.py::test_formal_coverage_contract_keeps_normal_bins_and_no_cross_exclusions": "testbenches/reri_error_adapter/tests/test_coverage_contract.py::test_formal_coverage_contract_keeps_normal_bins_and_no_cross_exclusions",
+    "tests/test_coverage_contract.py::test_coverage_traceability_and_real_sampling": "testbenches/reri_error_adapter/tests/test_coverage_contract.py::test_coverage_traceability_and_real_sampling",
+    "tests/test_environment_bundle.py::test_bundle_binds_exact_real_port_inventory": "testbenches/reri_error_adapter/tests/test_environment_bundle.py::test_bundle_binds_exact_real_port_inventory",
+    "tests/test_environment_bundle.py::test_bundle_rejects_incomplete_or_changed_port_inventory[<lambda>-missing DUT ports.*io_nmi]": "testbenches/reri_error_adapter/tests/test_environment_bundle.py::test_bundle_rejects_incomplete_or_changed_port_inventory[<lambda>-missing DUT ports.*io_nmi]",
+    "tests/test_environment_bundle.py::test_bundle_rejects_incomplete_or_changed_port_inventory[<lambda>-unexpected DUT ports.*unexpected_port]": "testbenches/reri_error_adapter/tests/test_environment_bundle.py::test_bundle_rejects_incomplete_or_changed_port_inventory[<lambda>-unexpected DUT ports.*unexpected_port]",
+    "tests/test_environment_bundle.py::test_bundle_rejects_incomplete_or_changed_port_inventory[<lambda>-auto_in_a_bits_address width mismatch]": "testbenches/reri_error_adapter/tests/test_environment_bundle.py::test_bundle_rejects_incomplete_or_changed_port_inventory[<lambda>-auto_in_a_bits_address width mismatch]",
+    "tests/test_environment_bundle.py::test_bundle_rejects_incomplete_or_changed_port_inventory[<lambda>-auto_in_d_bits_source direction mismatch]": "testbenches/reri_error_adapter/tests/test_environment_bundle.py::test_bundle_rejects_incomplete_or_changed_port_inventory[<lambda>-auto_in_d_bits_source direction mismatch]",
+    "tests/test_environment_bundle.py::test_driver_ownership_partition_and_conflicts": "testbenches/reri_error_adapter/tests/test_environment_bundle.py::test_driver_ownership_partition_and_conflicts",
+    "tests/test_environment_fixture.py::test_env_fixture_observes_real_tl_cycle": "testbenches/reri_error_adapter/tests/test_environment_fixture.py::test_env_fixture_observes_real_tl_cycle",
+    "tests/test_environment_selftest.py::test_envcheck_checker_accepts_valid_control": "testbenches/reri_error_adapter/tests/test_environment_selftest.py::test_envcheck_checker_accepts_valid_control",
+    "tests/test_environment_selftest.py::test_envcheck_rejects_wrong_payload_field": "testbenches/reri_error_adapter/tests/test_environment_selftest.py::test_envcheck_rejects_wrong_payload_field",
+    "tests/test_environment_selftest.py::test_envcheck_rejects_wrong_response_identity": "testbenches/reri_error_adapter/tests/test_environment_selftest.py::test_envcheck_rejects_wrong_response_identity",
+    "tests/test_environment_selftest.py::test_envcheck_rejects_request_encoding_error": "testbenches/reri_error_adapter/tests/test_environment_selftest.py::test_envcheck_rejects_request_encoding_error",
+    "tests/test_environment_selftest.py::test_envcheck_zero_acceptance_is_not_a_completion_obligation": "testbenches/reri_error_adapter/tests/test_environment_selftest.py::test_envcheck_zero_acceptance_is_not_a_completion_obligation",
+    "tests/test_environment_selftest.py::test_envcheck_lost_response_blocks_finish": "testbenches/reri_error_adapter/tests/test_environment_selftest.py::test_envcheck_lost_response_blocks_finish",
+    "tests/test_environment_selftest.py::test_envcheck_duplicate_response_is_rejected": "testbenches/reri_error_adapter/tests/test_environment_selftest.py::test_envcheck_duplicate_response_is_rejected",
+    "tests/test_environment_selftest.py::test_env_fixture_captures_all_channels_same_cycle": "testbenches/reri_error_adapter/tests/test_environment_selftest.py::test_env_fixture_captures_all_channels_same_cycle",
+    "tests/test_native_fixture.py::test_native_fixture_uses_real_dut": "testbenches/reri_error_adapter/tests/test_native_fixture.py::test_native_fixture_uses_real_dut",
+    "tests/test_open_domain_probes.py::test_open_address_alignment_and_alias_candidate_probes": "testbenches/reri_error_adapter/tests/test_open_domain_probes.py::test_open_address_alignment_and_alias_candidate_probes",
+    "tests/test_open_domain_probes.py::test_open_reserved_illegal_opcode_and_mask_zero_probes": "testbenches/reri_error_adapter/tests/test_open_domain_probes.py::test_open_reserved_illegal_opcode_and_mask_zero_probes",
+    "tests/test_open_domain_probes.py::test_open_reset_cancellation_candidate_probes": "testbenches/reri_error_adapter/tests/test_open_domain_probes.py::test_open_reset_cancellation_candidate_probes",
+    "tests/test_reference_model_selftest.py::test_model_contract_records_configuration_identity_and_basis": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_model_contract_records_configuration_identity_and_basis",
+    "tests/test_reference_model_selftest.py::test_reference_model_fixture_binds_fresh_checker_without_dut": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_reference_model_fixture_binds_fresh_checker_without_dut",
+    "tests/test_reference_model_selftest.py::test_reference_model_fixture_does_not_leak_mutated_state": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_reference_model_fixture_does_not_leak_mutated_state",
+    "tests/test_reference_model_selftest.py::test_reference_model_fixture_starts_clean_in_next_case": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_reference_model_fixture_starts_clean_in_next_case",
+    "tests/test_reference_model_selftest.py::test_model_reset_state_and_candidate_address_map": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_model_reset_state_and_candidate_address_map",
+    "tests/test_reference_model_selftest.py::test_address_decode_marks_open_alias_candidate_without_confirming_it": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_address_decode_marks_open_alias_candidate_without_confirming_it",
+    "tests/test_reference_model_selftest.py::test_byte_mask_merge_matches_fixed_answers_and_model_write_history": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_byte_mask_merge_matches_fixed_answers_and_model_write_history",
+    "tests/test_reference_model_selftest.py::test_control_candidate_mask_retains_srdp_sinv_and_applies_side_effect": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_control_candidate_mask_retains_srdp_sinv_and_applies_side_effect",
+    "tests/test_reference_model_selftest.py::test_tl_handshake_backpressure_and_response_identity_are_request_derived": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_tl_handshake_backpressure_and_response_identity_are_request_derived",
+    "tests/test_reference_model_selftest.py::test_candidate_routing_formula_maps_seven_supported_source_slots[0-1-0]": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_candidate_routing_formula_maps_seven_supported_source_slots[0-1-0]",
+    "tests/test_reference_model_selftest.py::test_candidate_routing_formula_maps_seven_supported_source_slots[0-0-1]": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_candidate_routing_formula_maps_seven_supported_source_slots[0-0-1]",
+    "tests/test_reference_model_selftest.py::test_candidate_routing_formula_maps_seven_supported_source_slots[1-1-2]": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_candidate_routing_formula_maps_seven_supported_source_slots[1-1-2]",
+    "tests/test_reference_model_selftest.py::test_candidate_routing_formula_maps_seven_supported_source_slots[1-0-3]": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_candidate_routing_formula_maps_seven_supported_source_slots[1-0-3]",
+    "tests/test_reference_model_selftest.py::test_candidate_routing_formula_maps_seven_supported_source_slots[2-None-4]": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_candidate_routing_formula_maps_seven_supported_source_slots[2-None-4]",
+    "tests/test_reference_model_selftest.py::test_candidate_routing_formula_maps_seven_supported_source_slots[3-0-6]": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_candidate_routing_formula_maps_seven_supported_source_slots[3-0-6]",
+    "tests/test_reference_model_selftest.py::test_candidate_routing_formula_maps_seven_supported_source_slots[3-1-7]": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_candidate_routing_formula_maps_seven_supported_source_slots[3-1-7]",
+    "tests/test_reference_model_selftest.py::test_event_filter_requires_nonzero_severity_and_control_enable": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_event_filter_requires_nonzero_severity_and_control_enable",
+    "tests/test_reference_model_selftest.py::test_severity_history_upgrades_overwrite_and_downgrades_preserve_address": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_severity_history_upgrades_overwrite_and_downgrades_preserve_address",
+    "tests/test_reference_model_selftest.py::test_ce_count_saturates_and_rejects_wrong_wrapping_algorithm": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_ce_count_saturates_and_rejects_wrong_wrapping_algorithm",
+    "tests/test_reference_model_selftest.py::test_disabled_ce_count_holds_while_other_status_bits_can_update": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_disabled_ce_count_holds_while_other_status_bits_can_update",
+    "tests/test_reference_model_selftest.py::test_interrupt_aggregation_is_computed_from_status_and_control_state": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_interrupt_aggregation_is_computed_from_status_and_control_state",
+    "tests/test_reference_model_selftest.py::test_eid_decrement_and_completion_remain_explicitly_open": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_eid_decrement_and_completion_remain_explicitly_open",
+    "tests/test_reference_model_selftest.py::test_model_checker_accepts_request_derived_prediction_and_checks_state_read": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_model_checker_accepts_request_derived_prediction_and_checks_state_read",
+    "tests/test_reference_model_selftest.py::test_model_checker_rejects_single_output_fault[tl_overrides0-d_opcode]": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_model_checker_rejects_single_output_fault[tl_overrides0-d_opcode]",
+    "tests/test_reference_model_selftest.py::test_model_checker_rejects_single_output_fault[tl_overrides1-d_size]": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_model_checker_rejects_single_output_fault[tl_overrides1-d_size]",
+    "tests/test_reference_model_selftest.py::test_model_checker_rejects_single_output_fault[tl_overrides2-d_source]": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_model_checker_rejects_single_output_fault[tl_overrides2-d_source]",
+    "tests/test_reference_model_selftest.py::test_model_checker_rejects_single_output_fault[tl_overrides3-d_data]": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_model_checker_rejects_single_output_fault[tl_overrides3-d_data]",
+    "tests/test_reference_model_selftest.py::test_model_checker_rejects_single_output_fault[tl_overrides4-a_ready]": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_model_checker_rejects_single_output_fault[tl_overrides4-a_ready]",
+    "tests/test_reference_model_selftest.py::test_model_checker_rejects_single_output_fault[tl_overrides5-d_valid]": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_model_checker_rejects_single_output_fault[tl_overrides5-d_valid]",
+    "tests/test_reference_model_selftest.py::test_model_checker_rejects_wrong_interrupt_and_wrong_driven_input": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_model_checker_rejects_wrong_interrupt_and_wrong_driven_input",
+    "tests/test_reference_model_selftest.py::test_model_checker_accepts_and_checks_same_edge_event_snapshot": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_model_checker_accepts_and_checks_same_edge_event_snapshot",
+    "tests/test_reference_model_selftest.py::test_open_priority_and_reset_cancel_domains_are_not_guessed": "testbenches/reri_error_adapter/tests/test_reference_model_selftest.py::test_open_priority_and_reset_cancel_domains_are_not_guessed",
+    "tests/test_scenario_templates.py::test_template_tl_valid_ready_read_write_matrix": "testbenches/reri_error_adapter/tests/test_scenario_templates.py::test_template_tl_valid_ready_read_write_matrix",
+    "tests/test_scenario_templates.py::test_template_tl_backpressure_hold_release_and_idle": "testbenches/reri_error_adapter/tests/test_scenario_templates.py::test_template_tl_backpressure_hold_release_and_idle",
+    "tests/test_scenario_templates.py::test_template_tl_all_byte_masks_and_readback": "testbenches/reri_error_adapter/tests/test_scenario_templates.py::test_template_tl_all_byte_masks_and_readback",
+    "tests/test_scenario_templates.py::test_template_tl_read_map_mapped_reserved_and_outside_window": "testbenches/reri_error_adapter/tests/test_scenario_templates.py::test_template_tl_read_map_mapped_reserved_and_outside_window",
+    "tests/test_scenario_templates.py::test_template_csr_read_map_full_record_and_boundary_traversal": "testbenches/reri_error_adapter/tests/test_scenario_templates.py::test_template_csr_read_map_full_record_and_boundary_traversal",
+    "tests/test_scenario_templates.py::test_template_csr_write_map_targets_and_isolation_readback": "testbenches/reri_error_adapter/tests/test_scenario_templates.py::test_template_csr_write_map_targets_and_isolation_readback",
+    "tests/test_scenario_templates.py::test_template_csr_control_fields_masks_and_event_side_effect": "testbenches/reri_error_adapter/tests/test_scenario_templates.py::test_template_csr_control_fields_masks_and_event_side_effect",
+    "tests/test_scenario_templates.py::test_template_csr_status_empty_and_occupied_write_semantics": "testbenches/reri_error_adapter/tests/test_scenario_templates.py::test_template_csr_status_empty_and_occupied_write_semantics",
+    "tests/test_scenario_templates.py::test_template_csr_address_timestamp_empty_and_occupied_writes": "testbenches/reri_error_adapter/tests/test_scenario_templates.py::test_template_csr_address_timestamp_empty_and_occupied_writes",
+    "tests/test_scenario_templates.py::test_template_csr_eid_load_decrement_completion_and_occupied_reload": "testbenches/reri_error_adapter/tests/test_scenario_templates.py::test_template_csr_eid_load_decrement_completion_and_occupied_reload",
+    "tests/test_scenario_templates.py::test_template_error_filter_valid_severity_and_enable_controls": "testbenches/reri_error_adapter/tests/test_scenario_templates.py::test_template_error_filter_valid_severity_and_enable_controls",
+    "tests/test_scenario_templates.py::test_template_error_single_source_routing_topology": "testbenches/reri_error_adapter/tests/test_scenario_templates.py::test_template_error_single_source_routing_topology",
+    "tests/test_scenario_templates.py::test_template_error_severity_upgrade_downgrade_and_same_rank_history": "testbenches/reri_error_adapter/tests/test_scenario_templates.py::test_template_error_severity_upgrade_downgrade_and_same_rank_history",
+    "tests/test_scenario_templates.py::test_template_error_ce_saturating_count_and_overflow_history": "testbenches/reri_error_adapter/tests/test_scenario_templates.py::test_template_error_ce_saturating_count_and_overflow_history",
+    "tests/test_scenario_templates.py::test_template_irq_aggregate_ce_ued_uec_and_multi_slot_hold": "testbenches/reri_error_adapter/tests/test_scenario_templates.py::test_template_irq_aggregate_ce_ued_uec_and_multi_slot_hold",
+    "tests/test_scenario_templates.py::test_template_irq_clear_control_disable_status_write_and_reset": "testbenches/reri_error_adapter/tests/test_scenario_templates.py::test_template_irq_clear_control_disable_status_write_and_reset",
+    "tests/test_scenario_templates.py::test_template_reset_state_async_clear_and_first_post_reset_access": "testbenches/reri_error_adapter/tests/test_scenario_templates.py::test_template_reset_state_async_clear_and_first_post_reset_access",
+    "tests/test_scenario_templates.py::test_template_address_canonical_window_and_alignment_boundaries": "testbenches/reri_error_adapter/tests/test_scenario_templates.py::test_template_address_canonical_window_and_alignment_boundaries",
+    "tests/test_transaction_api.py::test_tl_request_requires_every_field_and_rejects_unknown_fields": "testbenches/reri_error_adapter/tests/test_transaction_api.py::test_tl_request_requires_every_field_and_rejects_unknown_fields",
+    "tests/test_transaction_api.py::test_tl_request_rejects_width_and_type_errors[opcode--1-outside unsigned 4-bit]": "testbenches/reri_error_adapter/tests/test_transaction_api.py::test_tl_request_rejects_width_and_type_errors[opcode--1-outside unsigned 4-bit]",
+    "tests/test_transaction_api.py::test_tl_request_rejects_width_and_type_errors[size-4-outside unsigned 2-bit]": "testbenches/reri_error_adapter/tests/test_transaction_api.py::test_tl_request_rejects_width_and_type_errors[size-4-outside unsigned 2-bit]",
+    "tests/test_transaction_api.py::test_tl_request_rejects_width_and_type_errors[source-32-outside unsigned 5-bit]": "testbenches/reri_error_adapter/tests/test_transaction_api.py::test_tl_request_rejects_width_and_type_errors[source-32-outside unsigned 5-bit]",
+    "tests/test_transaction_api.py::test_tl_request_rejects_width_and_type_errors[address-1073741824-outside unsigned 30-bit]": "testbenches/reri_error_adapter/tests/test_transaction_api.py::test_tl_request_rejects_width_and_type_errors[address-1073741824-outside unsigned 30-bit]",
+    "tests/test_transaction_api.py::test_tl_request_rejects_width_and_type_errors[mask-256-outside unsigned 8-bit]": "testbenches/reri_error_adapter/tests/test_transaction_api.py::test_tl_request_rejects_width_and_type_errors[mask-256-outside unsigned 8-bit]",
+    "tests/test_transaction_api.py::test_tl_request_rejects_width_and_type_errors[data-18446744073709551616-outside unsigned 64-bit]": "testbenches/reri_error_adapter/tests/test_transaction_api.py::test_tl_request_rejects_width_and_type_errors[data-18446744073709551616-outside unsigned 64-bit]",
+    "tests/test_transaction_api.py::test_tl_request_rejects_width_and_type_errors[d_ready-2-outside unsigned 1-bit]": "testbenches/reri_error_adapter/tests/test_transaction_api.py::test_tl_request_rejects_width_and_type_errors[d_ready-2-outside unsigned 1-bit]",
+    "tests/test_transaction_api.py::test_tl_request_rejects_width_and_type_errors[d_ready-True-must be an integer]": "testbenches/reri_error_adapter/tests/test_transaction_api.py::test_tl_request_rejects_width_and_type_errors[d_ready-True-must be an integer]",
+    "tests/test_transaction_api.py::test_tl_request_enforces_documented_minimal_domain[overrides0-outside the minimal API domain]": "testbenches/reri_error_adapter/tests/test_transaction_api.py::test_tl_request_enforces_documented_minimal_domain[overrides0-outside the minimal API domain]",
+    "tests/test_transaction_api.py::test_tl_request_enforces_documented_minimal_domain[overrides1-not 8-byte aligned]": "testbenches/reri_error_adapter/tests/test_transaction_api.py::test_tl_request_enforces_documented_minimal_domain[overrides1-not 8-byte aligned]",
+    "tests/test_transaction_api.py::test_tl_request_enforces_documented_minimal_domain[overrides2-sets bits \\\\[29:12\\\\]]": "testbenches/reri_error_adapter/tests/test_transaction_api.py::test_tl_request_enforces_documented_minimal_domain[overrides2-sets bits \\\\[29:12\\\\]]",
+    "tests/test_transaction_api.py::test_tl_request_enforces_documented_minimal_domain[overrides3-read mask]": "testbenches/reri_error_adapter/tests/test_transaction_api.py::test_tl_request_enforces_documented_minimal_domain[overrides3-read mask]",
+    "tests/test_transaction_api.py::test_tl_request_enforces_documented_minimal_domain[overrides4-canonical read requests require data=0]": "testbenches/reri_error_adapter/tests/test_transaction_api.py::test_tl_request_enforces_documented_minimal_domain[overrides4-canonical read requests require data=0]",
+    "tests/test_transaction_api.py::test_tl_factories_and_independent_expected_identity": "testbenches/reri_error_adapter/tests/test_transaction_api.py::test_tl_factories_and_independent_expected_identity",
+    "tests/test_transaction_api.py::test_error_event_requires_conditional_source_identity": "testbenches/reri_error_adapter/tests/test_transaction_api.py::test_error_event_requires_conditional_source_identity",
+    "tests/test_transaction_api.py::test_tl_observation_distinguishes_offer_acceptance_response_and_completion": "testbenches/reri_error_adapter/tests/test_transaction_api.py::test_tl_observation_distinguishes_offer_acceptance_response_and_completion",
+    "tests/test_transaction_api.py::test_response_oracle_checks_opcode_not_only_payload": "testbenches/reri_error_adapter/tests/test_transaction_api.py::test_response_oracle_checks_opcode_not_only_payload",
+    "tests/test_transaction_api.py::test_checker_counts_backpressured_response_without_completion": "testbenches/reri_error_adapter/tests/test_transaction_api.py::test_checker_counts_backpressured_response_without_completion",
+    "tests/test_transaction_api.py::test_normal_api_rejects_missing_response_offer": "testbenches/reri_error_adapter/tests/test_transaction_api.py::test_normal_api_rejects_missing_response_offer",
+    "tests/test_transaction_api.py::test_env_backpressure_keeps_response_and_completion_distinct": "testbenches/reri_error_adapter/tests/test_transaction_api.py::test_env_backpressure_keeps_response_and_completion_distinct",
+    "tests/test_transaction_api.py::test_env_rejects_expected_completion_on_backpressured_offer": "testbenches/reri_error_adapter/tests/test_transaction_api.py::test_env_rejects_expected_completion_on_backpressured_offer"
+  },
+  "specs": {
+    "design": {
+      "source_sha256": "5425a753d1d17c10dcc59a6244139f9ec93aca44156a371a12f3fdb3b5fea2a5",
+      "migrated_sha256": "16285ccddcb2457b1a75dc3a2ff3ad09dc9047ea03ab424f9aafb187c64e41aa"
+    },
+    "verification": {
+      "source_sha256": "9410ca4b978b771da54b0fcdaef7279d1d35768f3106494711469ef7f6a79c32",
+      "migrated_sha256": "287c41b654ac5957bd12e79164521ca1b0d11b55852b292008f347e593ede72b"
+    }
+  },
+  "historical_reference_sha256": {},
+  "rtl": {
+    "prior_task": null,
+    "same_rtl": false,
+    "added": [
+      "ErrorRecordHead.sv",
+      "ErrorRecordInfo.sv",
+      "ErrorRecordInfo_1.sv",
+      "ErrorRecordInfo_2.sv",
+      "ErrorRecordInfo_3.sv",
+      "ErrorRecordInfo_4.sv",
+      "ErrorRecordInfo_5.sv",
+      "ErrorRecordInfo_6.sv",
+      "ErrorRecordInfo_7.sv",
+      "ErrorRecordInterface.sv",
+      "RERIAddressInfo_dcachedataModule.sv",
+      "RERIAddressInfo_dcachetagModule.sv",
+      "RERIAddressInfo_icachedataModule.sv",
+      "RERIAddressInfo_icachetagModule.sv",
+      "RERIAddressInfo_l2cachedataModule.sv",
+      "RERIAddressInfo_l2cachetagModule.sv",
+      "RERIAddressInfo_uncachecorruptModule.sv",
+      "RERIAddressInfo_uncachedeniedModule.sv",
+      "RERIControl_dcachedataModule.sv",
+      "RERIControl_dcachetagModule.sv",
+      "RERIControl_icachedataModule.sv",
+      "RERIControl_icachetagModule.sv",
+      "RERIControl_l2cachedataModule.sv",
+      "RERIControl_l2cachetagModule.sv",
+      "RERIControl_uncachecorruptModule.sv",
+      "RERIControl_uncachedeniedModule.sv",
+      "RERIErrorAdapter.sv",
+      "RERIStatus_dcachedataModule.sv",
+      "RERIStatus_dcachetagModule.sv",
+      "RERIStatus_icachedataModule.sv",
+      "RERIStatus_icachetagModule.sv",
+      "RERIStatus_l2cachedataModule.sv",
+      "RERIStatus_l2cachetagModule.sv",
+      "RERIStatus_uncachecorruptModule.sv",
+      "RERIStatus_uncachedeniedModule.sv",
+      "RERITimestamp_dcachedataModule.sv",
+      "RERITimestamp_dcachetagModule.sv",
+      "RERITimestamp_icachedataModule.sv",
+      "RERITimestamp_icachetagModule.sv",
+      "RERITimestamp_l2cachedataModule.sv",
+      "RERITimestamp_l2cachetagModule.sv",
+      "RERITimestamp_uncachecorruptModule.sv",
+      "RERITimestamp_uncachedeniedModule.sv",
+      "TLRERIErrorAdapter.sv"
+    ],
+    "removed": [],
+    "changed": [],
+    "formatting_only": [],
+    "old_sha256": {},
+    "new_sha256": {
+      "ErrorRecordHead.sv": "a8754cff843b326edacf9a4fc73b65a29d4583b0f58dbc673347756c8198b6d1",
+      "ErrorRecordInfo.sv": "09293c502de7401d234621566261b12948068e43db6cfe0698802e900f5a6abf",
+      "ErrorRecordInfo_1.sv": "d8cd4fcf8037e808e178315ac1c7698d734a9ba2ae2b1ebc42882bbe050bd605",
+      "ErrorRecordInfo_2.sv": "fc1b4ccf1525a2580be3e309ed1905c19b8f6626372ffa95868edeaccac700bc",
+      "ErrorRecordInfo_3.sv": "42b64e8bf27d835398111997c9b7a28c728a9296d9063bbde0f4f58ebebef6fb",
+      "ErrorRecordInfo_4.sv": "c9f5713b6d7713a6a6e25962f98f1c90e090c853368d778a56fb8e015774b723",
+      "ErrorRecordInfo_5.sv": "7400dedc9140e3fd80930bfe75e49db93cfb5692c1bbccbdd9e5bf32f2c75b34",
+      "ErrorRecordInfo_6.sv": "4dd3f5f00266a31c8f1810581b1c5eb5e37a00351b9d83a31436b8c458e04281",
+      "ErrorRecordInfo_7.sv": "676eca53c9eb4ab37dba80e2d88ef9712cc31ca55086d6b6c1d6f2223a7699cc",
+      "ErrorRecordInterface.sv": "4b41878ac22ced2072493bd0bc92306f36317bc3ac976cd95b4f38368b97593f",
+      "RERIAddressInfo_dcachedataModule.sv": "7dd2329fe9ccb5ddd5e9bb2a4f34e1d587cbe7b193472c4beca28d8b3d31fbab",
+      "RERIAddressInfo_dcachetagModule.sv": "4eea3b63d3657698e576d43b2370ccda257b58daa3d149cd8e121f71d707692a",
+      "RERIAddressInfo_icachedataModule.sv": "c41322919a93b62ff02ad4e8f0b15d264f3df320f7b382f546db6929e11569cb",
+      "RERIAddressInfo_icachetagModule.sv": "9b3c4d674e5291948ea7e5794e88b87fe1ad2b688290ff5a0f3e32f4b17a43e7",
+      "RERIAddressInfo_l2cachedataModule.sv": "10d9e73d06a61547020bb82d6858d833f1d477c324fabc93e0f93e26d0548223",
+      "RERIAddressInfo_l2cachetagModule.sv": "f0fd0c7caeb4f6e989b9dd8f7f67f3663702088c59df9b9bf62fd2fac092a295",
+      "RERIAddressInfo_uncachecorruptModule.sv": "f4f59f1a0e8fa6f0d82f01b19cac9df4c6b768953f1ebf677edfde2f3d1a6a16",
+      "RERIAddressInfo_uncachedeniedModule.sv": "8fea71f6891945db773f500cb44d36b989a0254a84b57b642354205d73e85580",
+      "RERIControl_dcachedataModule.sv": "80aede9573142aaabca0ab9a8b2cd340a2fc7836019d676c9aeeec5d4e4efb6f",
+      "RERIControl_dcachetagModule.sv": "f0f839e7b321181dd10bbbc172a26328cda85c4ff4079526a3a6401efe217ab5",
+      "RERIControl_icachedataModule.sv": "2eb01cf2e8acc3074f5796ccf564b3f68d606342e0892f32812dc0ed791ed0d3",
+      "RERIControl_icachetagModule.sv": "c07bd9cc6d0af28c69c1a222684235e2512d1efde8673d2316a12c7e6cbecd44",
+      "RERIControl_l2cachedataModule.sv": "fe3c1de9ec0c435f955b02f3d4ffceb9302ede3bb63a075afba1b1e043160bcb",
+      "RERIControl_l2cachetagModule.sv": "55124828a094336550382954c6bce3be15c6f5e01c905af9672d9758eeee258d",
+      "RERIControl_uncachecorruptModule.sv": "b0d6e18d73e4357e9291319734e77d9e1723da6e9e0f4a7f92376d662377c9f3",
+      "RERIControl_uncachedeniedModule.sv": "47fc9c9ec80fd5869ec0b6bcab13ba3729b262cf96e4ed547868e3b46fee7a3c",
+      "RERIErrorAdapter.sv": "70e012e0b68700847f1f5bd0f52cd9322fc9be8cb44c7dde1195226ce2604996",
+      "RERIStatus_dcachedataModule.sv": "62e05720cd2a210c48188017b220fc05fb2864f55ff2c8ceaad7eff9ddcc372d",
+      "RERIStatus_dcachetagModule.sv": "16dbdb3f894f4c1351171938c9b0307aca2a55b3fcf19d0f4b5bd7cd99ed2ac6",
+      "RERIStatus_icachedataModule.sv": "f944d10a566d825379cd148f9db4f6c2ca1206ff302551c5bb7a58eb7534e7c0",
+      "RERIStatus_icachetagModule.sv": "ba4bd43950cfb5f6adf0bea779cfc33570dd36fd04786dd0525f80000369d9b6",
+      "RERIStatus_l2cachedataModule.sv": "9e52133028d80478d316eacc5b32d73dee7032363ac0d41d62bcdde24934f8fb",
+      "RERIStatus_l2cachetagModule.sv": "5c278b36e1fbc97975b0c850bd159264e3e5552bb631a0bdc16306c7981c9958",
+      "RERIStatus_uncachecorruptModule.sv": "7d6fd6839c9453a1f24e8a85daf56f7d48e2c5d4226d79df8f2fc594241fba4e",
+      "RERIStatus_uncachedeniedModule.sv": "4d95b2befdfe118b7bc030eaebcd7ba2823bdb8c02e6c19bc624362b02c63205",
+      "RERITimestamp_dcachedataModule.sv": "1fe515af417b4bf0fbda3ad64889bea8e32e57ec2aaf0f7aeea53f51136a4060",
+      "RERITimestamp_dcachetagModule.sv": "f1bd4675822af3538efd4e52fd3e253736a2316e6d31e091948da5e5ea1ade26",
+      "RERITimestamp_icachedataModule.sv": "35b4fe95ac438e1675c1a43819630fe2e5716477549329d138e711f5b2d95aa9",
+      "RERITimestamp_icachetagModule.sv": "440b9f9f302e407c8fb150e7259dc02c770beb4e69ee43365e8c199c915e58b9",
+      "RERITimestamp_l2cachedataModule.sv": "467e9fe829493b8a010ce0efb4745f5accfa0e0ab7d23f99fb09c50f10bbdb1a",
+      "RERITimestamp_l2cachetagModule.sv": "60c101ae696e04634a7a75606e9097bddb6942edb203288085a6d7d799bed3dd",
+      "RERITimestamp_uncachecorruptModule.sv": "4677ba818d61415e6372cda5d2ac3af8dcebc843f9e130e5629c0b90adfd67cd",
+      "RERITimestamp_uncachedeniedModule.sv": "ad9f1fed0213e53fbdcc0f899688c506f8f10bde221d013adec16a38484598ac",
+      "TLRERIErrorAdapter.sv": "2d3dcb65659f5456a0fbc35795184abe23b7d5e0da8b6dfef514dff04ab8b236"
+    }
+  },
+  "source_files": {
+    "transactions.py": "e3d98f28484448688e5702e1080994c6f8f46d679f4058e6716aa1d20d16ffc2",
+    "checker.py": "9d124f6e5b1f39bfe1cf721ec697f238733844c99c0912c595f5567a4564819c",
+    "model.py": "28474ba44b046dac9166da616aa980128ddfdabeb82f18dd7157c85eac442e35",
+    "coverage.py": "134045a8a7e8d96ffcb799317a6fcd4e8b71ed0609e16edaafc3169b8616699d",
+    "conftest.py": "d3bb72fae1e91b473612368475375b41014325fd96443d6ee90d182445eb8965",
+    "env/__init__.py": "a276c038ff3f5338b72763beecc10aab27bbe8397019815a4bc421f61aec07cd",
+    "env/driver.py": "ecf7e9369f0f9417aa942af078c67a50dea922b59646475daf4a5bd826c37e31",
+    "env/bundle.py": "6258212b9abaa185681991bc7a967c0b707754dba3108b3dd39a86831e25bb31",
+    "env/monitor.py": "8d0d6adabbfa416c749297e5a5593e3e2f01d60b0212481c142b628e86e26051",
+    "tests/test_transaction_api.py": "6cf5c52506d0aff2cf15f56c5ac6cf5051579469dd113a9b10389d94926cc20b",
+    "tests/test_environment_fixture.py": "0fbc89a068841ba40d48892acc2abc0bb2a1cf4841df735dbfbafd47dfd44076",
+    "tests/test_open_domain_probes.py": "1c3254c277a04ee317f71630ea20b63a4c4980e35b41027bd8847352ba6690bb",
+    "tests/test_reference_model_selftest.py": "41c1549c9b0f89c6e27f51d0956b3089c5e7ae1b3571d5a04e86fe41d96fc653",
+    "tests/test_scenario_templates.py": "d6f832ac786d0b963c72893196a4c2b7e9fcefbd52298779aaf796eaf1620cf6",
+    "tests/test_environment_selftest.py": "b66d2432f646037f6347812718599203f728c4aa0b2afb2fb3005674a336f902",
+    "tests/test_basic_api.py": "05b8f59e927bf2ffd5a3354d4bf597f0de0d67785d5c84297df64ad915b348b2",
+    "tests/test_coverage_contract.py": "f59dedca11733f263530dd68f05ea682f08472d211717857473d8da091f24416",
+    "tests/test_native_fixture.py": "cd0648cb529a6698d10267eaac5fa31877d7538efa781e163a4cd492d77a91ca",
+    "tests/test_environment_bundle.py": "36314e130871aa25f8675634cb1639ce5047e26e205e083aef0f75a0faf0b3cf"
+  },
+  "repository_regression": {
+    "suite": "l2",
+    "dut": "reri_error_adapter",
+    "run": "regress-ZlKRvY",
+    "status": "FAIL",
+    "source_stable": true,
+    "source_sha256": "8b90c3e8489f05e62db7068e9e4c3fb5d7e66beed17f6d953b9b38ea76508b0f",
+    "counts": {
+      "PASS": 91,
+      "UNCERTAIN": 3,
+      "FAIL": 2
+    },
+    "native": {
+      "branch": {
+        "hit": 589,
+        "found": 666,
+        "coverage": 88.43843843843844
+      },
+      "toggle": {
+        "hit": 13714,
+        "found": 23486,
+        "coverage": 58.39223367112322
+      },
+      "line": {
+        "hit": 1836,
+        "found": 1874,
+        "coverage": 97.97225186766275
+      }
+    },
+    "functional_groups": 16,
+    "seed": 1,
+    "workers": 1,
+    "completed_at": "2026-12-27T16:44:09.039942+00:00",
+    "build": "9279282c96c9ffb72df168621a18215fbb848ab82106095076f16b0b268607d2",
+    "hashes": {
+      "run.json": "37878306ef6dc5a24cbeb03bd5d9b42b5e6745d02c987d52434bcfffd19dda60",
+      "summary.json": "9561c7a186b8f5f2ad196b8df6cb6a289642fc68d50547a1d148b38f108af46b",
+      "l2-builds.json": "8243c40ee97e0dea1d371a08b180c0d0ba12cb4d897a9237f1a42a8798ac55a2",
+      "cases/l2/cases.json": "b69f26154defd9b73cf397ff6ddf9104b6512258afd363bd004abffc234f9ca5",
+      "l2/manifest.json": "6d439c4ee0032c0bb7c753662134057378aea2e859937f151700e7979ac347c5",
+      "l2/native/9279282c96c9ffb72df168621a18215fbb848ab82106095076f16b0b268607d2/coverage.dat": "ac8a6c61e1ba668a40561a780edfe19f8fce8021c026125656681837f1773f8d",
+      "logs/l2.log": "533bec3b73407a22d6593143f85d1dcfe00c838016e79c3d8296c3f1bf794f55"
+    }
+  },
+  "prior_attempts": [
+    {
+      "run": "regress-RzABXB",
+      "status": "FAIL",
+      "case_receipt": true,
+      "counts": {
+        "PASS": 90,
+        "FAIL": 3,
+        "UNCERTAIN": 3
+      },
+      "sha256": "8d92769992fc0b3684d0db41fe483f89ca58269f1b3f9302be0fc0acb8311786"
+    }
+  ],
+  "functional_coverage": {
+    "coverage": 94.24479166666667,
+    "covered": false,
+    "groups": [
+      {
+        "instance": "reri_error_adapter.G-TL-INTERFACE.channel",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "08c02e9732446f38620cfc8719a91a186922767e24acfcdde89b52a047213afa"
+      },
+      {
+        "instance": "reri_error_adapter.G-TL-INTERFACE.decode",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "6359c269afcc6964d9fa104406ff43ed4e426fe4c609ce2571b5638baa9eb03b"
+      },
+      {
+        "instance": "reri_error_adapter.G-TL-INTERFACE.write",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "52c38d0683b05b3473063061cf0825456c12b8f00c4d6ad88cd880e58183abe5"
+      },
+      {
+        "instance": "reri_error_adapter.G-ERR-EVENT.enable",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "61029eab225d9310c2bf3ef2444dc11e4c7677512595326bc233d3cc6b88d539"
+      },
+      {
+        "instance": "reri_error_adapter.G-ERR-EVENT.route",
+        "coverage": 97.91666666666667,
+        "goal": 100.0,
+        "goal_met": false,
+        "items_goal_met": false,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "4eadbd8739264422a472c976472030dbded2cebe0cd4a0ba49f618dbd63fc71c"
+      },
+      {
+        "instance": "reri_error_adapter.G-ERR-EVENT.priority",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "0adf118991fe0786ba08875df04e31b59869818cf0a537d98b04cdd57d17c2e6"
+      },
+      {
+        "instance": "reri_error_adapter.G-ERR-EVENT.count",
+        "coverage": 86.66666666666666,
+        "goal": 100.0,
+        "goal_met": false,
+        "items_goal_met": false,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "66be7fe5e461d3698f5c5f85d3f51ef725d7b6f548151f0496f5b9523da59835"
+      },
+      {
+        "instance": "reri_error_adapter.G-RECORD-CSR.map",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "63191c09a221f9d8509567740b9ec2a1912b730a1268c1d9fb18c894a75bf169"
+      },
+      {
+        "instance": "reri_error_adapter.G-RECORD-CSR.fields",
+        "coverage": 40.0,
+        "goal": 100.0,
+        "goal_met": false,
+        "items_goal_met": false,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "317dfb6ba9de64e664f4682d412f11a3dcdddd392b7190696ada44cef37f222d"
+      },
+      {
+        "instance": "reri_error_adapter.G-RECORD-CSR.inject",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "d4c6482e2aeaf77aa7c05db38a67c2091609449b4b5ac0bc1afc063943043ab2"
+      },
+      {
+        "instance": "reri_error_adapter.G-NOTIFY.output",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "b68be8995e27cdb5a0fc4aec2c23c0f712ed46351264f667ed0072815b5c3641"
+      },
+      {
+        "instance": "reri_error_adapter.G-RESET.state",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "7fc21b7a4a327b36496526d0f65b6934ac809fa307e0f72822bbb043d84d0ca2"
+      },
+      {
+        "instance": "reri_error_adapter.G-RESET.cancel",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "bbca984ab45d280fd135a8764a65b03bec1ad6408907fc1cf7f3efc9e6ce9952"
+      },
+      {
+        "instance": "reri_error_adapter.G-ACCESS-BOUNDARY.canonical",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "3e0d575bce0db5ca7dc27352d390f3849c4900f7a78e76593ed4412e0968618b"
+      },
+      {
+        "instance": "reri_error_adapter.G-ACCESS-BOUNDARY.alias",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "a8b81fc708fcb41c39d0f5855fe252d5bfed5908afb3ecfb69156fa2da2f25e7"
+      },
+      {
+        "instance": "reri_error_adapter.G-ACCESS-BOUNDARY.reserved",
+        "coverage": 83.33333333333333,
+        "goal": 100.0,
+        "goal_met": false,
+        "items_goal_met": false,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "d9396874e37ec9e5ce8a4c612c9aac010062932bf6028d8bd9321be19a1362ae"
+      }
+    ],
+    "unhit": [
+      [
+        "reri_error_adapter.G-ERR-EVENT.route",
+        "routed_slot",
+        "slot_5"
+      ],
+      [
+        "reri_error_adapter.G-ERR-EVENT.count",
+        "count_bucket",
+        "post_saturation"
+      ],
+      [
+        "reri_error_adapter.G-ERR-EVENT.count",
+        "overflow",
+        "high"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field",
+        "address"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field",
+        "status"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field",
+        "timestamp"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "pattern",
+        "all_ones"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "pattern",
+        "other"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "pattern",
+        "reserved_pattern"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "pattern",
+        "walking_one"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "write_outcome",
+        "ignored_due_v1"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"address\",\"all_ones\",\"v0\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"address\",\"all_ones\",\"v1\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"address\",\"other\",\"v0\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"address\",\"other\",\"v1\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"address\",\"reserved_pattern\",\"v0\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"address\",\"reserved_pattern\",\"v1\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"address\",\"walking_one\",\"v0\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"address\",\"walking_one\",\"v1\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"address\",\"zero\",\"v0\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"address\",\"zero\",\"v1\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"control\",\"all_ones\",\"v0\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"control\",\"all_ones\",\"v1\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"control\",\"other\",\"v0\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"control\",\"other\",\"v1\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"control\",\"reserved_pattern\",\"v0\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"control\",\"reserved_pattern\",\"v1\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"control\",\"walking_one\",\"v0\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"control\",\"walking_one\",\"v1\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"status\",\"all_ones\",\"v0\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"status\",\"all_ones\",\"v1\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"status\",\"other\",\"v0\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"status\",\"other\",\"v1\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"status\",\"reserved_pattern\",\"v0\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"status\",\"reserved_pattern\",\"v1\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"status\",\"walking_one\",\"v0\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"status\",\"walking_one\",\"v1\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"status\",\"zero\",\"v0\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"status\",\"zero\",\"v1\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"timestamp\",\"all_ones\",\"v0\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"timestamp\",\"all_ones\",\"v1\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"timestamp\",\"other\",\"v0\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"timestamp\",\"other\",\"v1\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"timestamp\",\"reserved_pattern\",\"v0\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"timestamp\",\"reserved_pattern\",\"v1\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"timestamp\",\"walking_one\",\"v0\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"timestamp\",\"walking_one\",\"v1\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"timestamp\",\"zero\",\"v0\"]"
+      ],
+      [
+        "reri_error_adapter.G-RECORD-CSR.fields",
+        "field_x_pattern_x_occupancy",
+        "[\"timestamp\",\"zero\",\"v1\"]"
+      ],
+      [
+        "reri_error_adapter.G-ACCESS-BOUNDARY.reserved",
+        "response_class",
+        "error_response"
+      ]
+    ],
+    "report_sha256": "ed45976213d5fc807312750f3d347b338188065678c23af544ac9fe1f04088a6"
+  },
+  "non_pass": {
+    "testbenches/reri_error_adapter/tests/test_open_domain_probes.py::test_open_address_alignment_and_alias_candidate_probes": "UNCERTAIN",
+    "testbenches/reri_error_adapter/tests/test_open_domain_probes.py::test_open_reserved_illegal_opcode_and_mask_zero_probes": "UNCERTAIN",
+    "testbenches/reri_error_adapter/tests/test_open_domain_probes.py::test_open_reset_cancellation_candidate_probes": "UNCERTAIN",
+    "testbenches/reri_error_adapter/tests/test_scenario_templates.py::test_template_csr_control_fields_masks_and_event_side_effect": "FAIL",
+    "testbenches/reri_error_adapter/tests/test_scenario_templates.py::test_template_error_ce_saturating_count_and_overflow_history": "FAIL"
+  },
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "l2",
+    "dut": "reri_error_adapter",
+    "module_id": "M-d334deac2642",
+    "top": "TLRERIErrorAdapter",
+    "baseline": {
+      "name": "public-9b0eeb0a5",
+      "commit": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/reri_error_adapter",
+      "design_spec": "docs/spec/design/reri_error_adapter.md",
+      "verification_spec": "docs/spec/verification/reri_error_adapter.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_complete": true,
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "lineage_path": "lineage",
+    "node_mapping_path": "current_to_schema2",
+    "semantic_verdict": "FAIL",
+    "scope": "Canonical schema2 ownership, artifact integrity and source traceability. Functional goals, open contracts and observed failures are reported separately."
+  }
+}

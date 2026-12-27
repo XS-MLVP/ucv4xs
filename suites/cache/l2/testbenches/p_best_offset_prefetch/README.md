@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/p_best_offset_prefetch.md](../../docs/spec/design/p_best_offset_prefetch.md)
 - 验证合同与计划：[docs/spec/verification/p_best_offset_prefetch.md](../../docs/spec/verification/p_best_offset_prefetch.md)
-- 公开环境：[testbenches/p_best_offset_prefetch/env.py](env.py)
+- 公开环境：[testbenches/p_best_offset_prefetch/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/p_best_offset_prefetch/tests](tests)
-- 实现职责：[testbenches/p_best_offset_prefetch/transactions.py](transactions.py)
+- 实现职责：[testbenches/p_best_offset_prefetch/transactions.py](transactions.py) · [testbenches/p_best_offset_prefetch/model.py](model.py) · [testbenches/p_best_offset_prefetch/checker.py](checker.py) · [testbenches/p_best_offset_prefetch/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info l2 --dut p_best_offset_prefetch
 ./scripts/ucv run l2 --dut p_best_offset_prefetch --collect-only --workers 1
-./scripts/ucv run l2 --dut p_best_offset_prefetch --workers 1 -- testbenches/p_best_offset_prefetch/tests/test_p_best_offset_prefetch_smoke.py::test_smoke
+./scripts/ucv run l2 --dut p_best_offset_prefetch --workers 1 -- testbenches/p_best_offset_prefetch/tests/test_api.py::test_train_accepts_with_sending_disabled
 ./scripts/ucv report
 ```
 

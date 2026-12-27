@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/reri_error_adapter.md](../../docs/spec/design/reri_error_adapter.md)
 - 验证合同与计划：[docs/spec/verification/reri_error_adapter.md](../../docs/spec/verification/reri_error_adapter.md)
-- 公开环境：[testbenches/reri_error_adapter/env.py](env.py)
+- 公开环境：[testbenches/reri_error_adapter/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/reri_error_adapter/tests](tests)
-- 实现职责：[testbenches/reri_error_adapter/transactions.py](transactions.py)
+- 实现职责：[testbenches/reri_error_adapter/transactions.py](transactions.py) · [testbenches/reri_error_adapter/model.py](model.py) · [testbenches/reri_error_adapter/checker.py](checker.py) · [testbenches/reri_error_adapter/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info l2 --dut reri_error_adapter
 ./scripts/ucv run l2 --dut reri_error_adapter --collect-only --workers 1
-./scripts/ucv run l2 --dut reri_error_adapter --workers 1 -- testbenches/reri_error_adapter/tests/test_reri_error_adapter_smoke.py::test_smoke
+./scripts/ucv run l2 --dut reri_error_adapter --workers 1 -- testbenches/reri_error_adapter/tests/test_basic_api.py::test_basic_read_checks_acceptance_and_first_response
 ./scripts/ucv report
 ```
 

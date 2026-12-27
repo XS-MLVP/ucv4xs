@@ -1,0 +1,1378 @@
+{
+  "lineage": [
+    {
+      "task": "task-000079",
+      "stage_at_handoff": 32,
+      "receipt_sha256": {
+        "results/20261215T100536Z-3a632ec6/receipt.json": "a6c6802cfb0c6d533f5f74a614debb948b636d4a17e615627a3508c1470581cf",
+        "results/20261209T024236Z-c2d4d7f0/receipt.json": "e15996d4ac6a55d5000a1f325d9fba6fbda7c4044da6cc802457ee388c8ceb22",
+        "results/20261207T042523Z-d2298744/receipt.json": "747409b43f836238397b0bd09444a69864ff0844d6d522dd3836f9a9d1a68e2d",
+        "results/20261215T100438Z-d7feac4c/receipt.json": "47bc19ccba1b80d17b951fd5ffadaef01c0644f0b83d496c0a7c73ff4948609d",
+        "results/20261207T040652Z-78b3ce05/receipt.json": "5adba7738ce9db288fc948a4a191685ad293bf382834e3904cc5b5e8bcdce6d5",
+        "results/20261215T100326Z-b7d51cc9/receipt.json": "5fc361e0d9b39d7117876aeba38d79c0fa0c7187b6022d3f74cef8e9f7166986",
+        "results/20261215T084649Z-6c00f940/receipt.json": "e81fd509bd233ca424a7b2e422e7d42301db1dd6ffd0b662236c6699e7edba2d",
+        "results/20261209T023027Z-28d3ad01/receipt.json": "d2951ee4dfd4f6ae2560758f9764968029ba1b32d646443f5f487a0be9c2512d",
+        "results/20261211T021642Z-c0c5b10f/receipt.json": "c41b1f20dd638ba067c89c4a97bca9aa91f03705e1aaf2e93595795d66505adb",
+        "results/20261207T041524Z-7215721c/receipt.json": "eca82d584b5e3b08499759f48b38040a58ef08446bb43bbb33bd9c8169662ccd",
+        "results/20261227T125237Z-b632d6bb/receipt.json": "ee5f6e5198a3b204769221cae9afd1ea95dfc13cdfc5e2e7fcc1d321c6e03186",
+        "results/20261211T023026Z-21d1b4e5/receipt.json": "8d0ae9f9716fd97e8114e77acbf241636248ad9e56282da6cb12682b8bfe2e5d",
+        "results/20261207T040939Z-935d96f8/receipt.json": "42165d93024a7c443cb17fa7038c3bce2a84d00741c5acc8e792f0890e062b29"
+      }
+    },
+    {
+      "task": "project-1c61d752ae36ac38",
+      "run": "regress-yyC6S0",
+      "runner": "UCV direct",
+      "status": "PASS"
+    }
+  ],
+  "current_to_schema2": {
+    "tests/test_api_idle.py::test_production_idle_re_we": "testbenches/mbist_pipe_l2_prefetcher/tests/test_api_idle.py::test_production_idle_re_we",
+    "tests/test_api_idle.py::test_idle_checker_rejects_frozen_lane16_we": "testbenches/mbist_pipe_l2_prefetcher/tests/test_api_idle.py::test_idle_checker_rejects_frozen_lane16_we",
+    "tests/test_api_reset.py::test_ordinary_reset_quiet_enable_boundary": "testbenches/mbist_pipe_l2_prefetcher/tests/test_api_reset.py::test_ordinary_reset_quiet_enable_boundary",
+    "tests/test_api_reset.py::test_reset_quiet_checker_rejects_frozen_lane16_we": "testbenches/mbist_pipe_l2_prefetcher/tests/test_api_reset.py::test_reset_quiet_checker_rejects_frozen_lane16_we",
+    "tests/test_coverage.py::test_checkpoint_scenarios_match_contract": "testbenches/mbist_pipe_l2_prefetcher/tests/test_coverage.py::test_checkpoint_scenarios_match_contract",
+    "tests/test_coverage.py::test_native_facility_observations_do_not_hit_functional_bins": "testbenches/mbist_pipe_l2_prefetcher/tests/test_coverage.py::test_native_facility_observations_do_not_hit_functional_bins",
+    "tests/test_coverage.py::test_reset_first_edge_requires_qualified_history[unqualified-assertion]": "testbenches/mbist_pipe_l2_prefetcher/tests/test_coverage.py::test_reset_first_edge_requires_qualified_history[unqualified-assertion]",
+    "tests/test_coverage.py::test_reset_first_edge_requires_qualified_history[unqualified-release]": "testbenches/mbist_pipe_l2_prefetcher/tests/test_coverage.py::test_reset_first_edge_requires_qualified_history[unqualified-release]",
+    "tests/test_coverage.py::test_reset_first_edge_requires_qualified_history[both-qualified]": "testbenches/mbist_pipe_l2_prefetcher/tests/test_coverage.py::test_reset_first_edge_requires_qualified_history[both-qualified]",
+    "tests/test_environment.py::test_command_requires_known_complete_width_checked_fields": "testbenches/mbist_pipe_l2_prefetcher/tests/test_environment.py::test_command_requires_known_complete_width_checked_fields",
+    "tests/test_environment.py::test_producer_offer_is_blocked_before_port_probe": "testbenches/mbist_pipe_l2_prefetcher/tests/test_environment.py::test_producer_offer_is_blocked_before_port_probe",
+    "tests/test_environment.py::test_native_snapshot_and_phases": "testbenches/mbist_pipe_l2_prefetcher/tests/test_environment.py::test_native_snapshot_and_phases",
+    "tests/test_environment.py::test_expected_return_bit_at_same_monitor_comparison[matching]": "testbenches/mbist_pipe_l2_prefetcher/tests/test_environment.py::test_expected_return_bit_at_same_monitor_comparison[matching]",
+    "tests/test_environment.py::test_expected_return_bit_at_same_monitor_comparison[wrong-bit]": "testbenches/mbist_pipe_l2_prefetcher/tests/test_environment.py::test_expected_return_bit_at_same_monitor_comparison[wrong-bit]",
+    "tests/test_environment.py::test_bundle_rejects_missing_fields_and_claim_conflicts": "testbenches/mbist_pipe_l2_prefetcher/tests/test_environment.py::test_bundle_rejects_missing_fields_and_claim_conflicts",
+    "tests/test_identity.py::test_registered_dut_identity_binding": "testbenches/mbist_pipe_l2_prefetcher/tests/test_identity.py::test_registered_dut_identity_binding",
+    "tests/test_identity.py::test_loaded_native_identity": "testbenches/mbist_pipe_l2_prefetcher/tests/test_identity.py::test_loaded_native_identity",
+    "tests/test_model.py::test_fixture_plan_against_fixed_frames[matching]": "testbenches/mbist_pipe_l2_prefetcher/tests/test_model.py::test_fixture_plan_against_fixed_frames[matching]",
+    "tests/test_model.py::test_fixture_plan_against_fixed_frames[wrong-physical-lane]": "testbenches/mbist_pipe_l2_prefetcher/tests/test_model.py::test_fixture_plan_against_fixed_frames[wrong-physical-lane]",
+    "tests/test_model.py::test_fixture_plan_against_fixed_frames[narrow-return]": "testbenches/mbist_pipe_l2_prefetcher/tests/test_model.py::test_fixture_plan_against_fixed_frames[narrow-return]",
+    "tests/test_model.py::test_fixture_plan_against_fixed_frames[narrow-mask]": "testbenches/mbist_pipe_l2_prefetcher/tests/test_model.py::test_fixture_plan_against_fixed_frames[narrow-mask]",
+    "tests/test_model.py::test_fixture_plan_against_fixed_frames[missing-lane]": "testbenches/mbist_pipe_l2_prefetcher/tests/test_model.py::test_fixture_plan_against_fixed_frames[missing-lane]",
+    "tests/test_model.py::test_fixture_plan_against_fixed_frames[skipped-event]": "testbenches/mbist_pipe_l2_prefetcher/tests/test_model.py::test_fixture_plan_against_fixed_frames[skipped-event]",
+    "tests/test_model.py::test_fixture_plan_against_fixed_frames[extra-edge]": "testbenches/mbist_pipe_l2_prefetcher/tests/test_model.py::test_fixture_plan_against_fixed_frames[extra-edge]",
+    "tests/test_model.py::test_fixture_plan_against_fixed_frames[unstable-clock]": "testbenches/mbist_pipe_l2_prefetcher/tests/test_model.py::test_fixture_plan_against_fixed_frames[unstable-clock]",
+    "tests/test_model.py::test_completion_uses_caller_counts_and_keeps_product_obligations_open": "testbenches/mbist_pipe_l2_prefetcher/tests/test_model.py::test_completion_uses_caller_counts_and_keeps_product_obligations_open"
+  },
+  "specs": {
+    "design": {
+      "source_sha256": "7130c8091d055db7768e179cd340ab82c9de5da9d65850d89d16f08a2f5bbd69",
+      "migrated_sha256": "85aa41c6ad8d7285ad2257f73f6e9b181d590b60a66bff2ef87518ebd7e775bd"
+    },
+    "verification": {
+      "source_sha256": "972c0a02688ea62573c8921804efaee92ec8d30e55746e38a92bc2050225bfda",
+      "migrated_sha256": "7439c78ec8252c3ab59e9572a57f4f99cf993743cad6c35e9a4eaa70d7232889"
+    }
+  },
+  "historical_reference_sha256": {
+    "../../../results/input_inventory.json": "29995a00d3e2b9d777f2f048b42af22314062653246c794080d4d4cd133b9058",
+    "../../../../INPUT-PROVENANCE.md": "5816223368cb591e979e3d4520e1422e33f37ab4f8e598d7d28fe17969b27594",
+    "../../../../INPUT-PROVENANCE.json": "c9351705fc44f34b2d8acc9f3c05323cd96ddabfff4e2d6999bf52baf4abce56",
+    "../../../../operator_inputs/mbist-prefetcher-current-binding.md": "773bed77ff15b68814aa5e8977f935500653f8940e94c0bb7192272b22bd2c99",
+    "../../../../inputs/rtl/MbistPipeL2Prefetcher.sv": "0d63e9bb99b99afcf68f0726b806f68cb526e64c0df24f40414dd304661ef8bd",
+    "../../../../inputs/rtl2spec/evidence/ports.csv": "f7ea792559046f08b6b00910c8eaf7911b756c2eadac7f04b69a3652ea44975a",
+    "../../../../inputs/rtl2spec/MbistPipeL2Prefetcher_design_document_zh.md": "c06d1cde9e7b36eeef1f6b96336b866841939783c0526d5c1173ab3d68b159f2",
+    "../../../../inputs/rtl2spec/MbistPipeL2Prefetcher_document_quality_review.md": "a6aea026a750d2940d6ebccd48323b58a3733c3452a65fc92c243d78d2f64712",
+    "../../../../operator_inputs/parent-binding-20261215/binding.json": "9edbb287f1a8fff8b3b0a5a4b90374d370cf9f31014dafd3809f3ab175d4b3cc",
+    "../verification/mbist_pipe_l2_prefetcher-line-map.md": "653434ae305dc003025cb02a54133098682cd86d26701e5578fd87f667598d6a",
+    "mbist_pipe_l2_prefetcher-line-map.md": "653434ae305dc003025cb02a54133098682cd86d26701e5578fd87f667598d6a",
+    "../../../../Guide_Doc/ut-contracts.md": "1ff94078e4334bacd946ee4262e3e28ce4bd1beffccf6c8b4b642fc250419c4d",
+    "../../../../inputs/context/assignment.md": "939382c34242e07900ff0e0024f3a037cbc667e4c7c09f88d39776ab3f13faa9",
+    "../../../../inputs/rtl2spec/validation.json": "e0576f882447d79ce960d074cc93c09dfc9994e9a1f190bb9c1b192cb65244d6",
+    "../../../../inputs/context/current_design_spec.md": "27ed11caff82b9f62b663a79d54332f392bdcdda59e2b551761903c827338bb4",
+    "../../../../inputs/context/current_verification_spec.md": "b096552f834a1d3fdbe71e34f1e32a7100c42c84cd737f9dd411f9f6078aa174",
+    "../../../results/build-20261207T032225Z-c00eb3c3/build.json": "8589bd7ff6d769da99d285ae2c27eae6c6c834573244e154ba841ec2cc2babe7",
+    "../../../tests/test_environment.py": "015bc3435f566b9b2d934d726a11bb2d85e7fb2bde890747e8e716eef094816e",
+    "../../../results/20261207T040939Z-935d96f8/receipt.json": "42165d93024a7c443cb17fa7038c3bce2a84d00741c5acc8e792f0890e062b29",
+    "../../reviews/mbist_pipe_l2_prefetcher-static-review.md": "b60b5a70c77c741f08954f78012fc1d62c61fce0fbe0fd7dd160e50a7edc48f3",
+    "../../../../COVERAGE-POLICY.json": "58ef33d0909845e1b4508668f99322971157351e02d1920b914674497523bee8",
+    "../../../conftest.py": "57cfe74b75e6f6b285a76abc07592b37eba7a327d8027bd919550b394a929b20",
+    "../../../model.py": "db7eb5ba8ac77c976b81ed7751d8eec9f45e8b32407bb828bb032b9dd609a3d6",
+    "../../../transactions.py": "bfcecd447e942f23808cb1a4aaca610e5b2e2a8ab58b8f5a76d5035ac3ba7550",
+    "../../../env/driver.py": "473f3f7245c3844254fa350844fa41e3a5615d080d1fa919a818e2da89760cea",
+    "../../../checker.py": "2dc7b638b0561c8df3bd2da4633b2621d8314cabea7cefbefd51c880f08b57ae",
+    "../../../env/agent.py": "9147153213b0bcc47b977f33d796ef03d9539d0aca648bc6e839c9a9aee8e64e",
+    "../../../env/monitor.py": "ead10913052158eec92ff64cb3bb8d317cd941dd4fbfd2672873c9c69c5801ca",
+    "../../../tests/test_model.py": "4cc16c89b94d5f0d514ade40d0e784ac19d4ebdd41d8f58b5e40d4387576c4d5",
+    "../../../results/20261209T023027Z-28d3ad01/receipt.json": "d2951ee4dfd4f6ae2560758f9764968029ba1b32d646443f5f487a0be9c2512d",
+    "../../../results/20261209T023027Z-28d3ad01/cases.json": "8db33c32547b497effb79899c6cbcc0118a67488d9f377ea1354513202634033",
+    "../../../results/20261209T023027Z-28d3ad01/manifest.json": "dd5aec9bec09a622b22cda5acc7bcbfd175ca5dee068c9cce3579537d97dd81c",
+    "../../../results/20261207T042523Z-d2298744/receipt.json": "747409b43f836238397b0bd09444a69864ff0844d6d522dd3836f9a9d1a68e2d",
+    "../../../results/20261207T040652Z-78b3ce05/stdout.log": "9c5afcdc00060e000dd2b37a98a0523386661e69e2ca11bae9605e51775f26ab",
+    "../../../../operator_inputs/mbist-prefetcher-production-ingress.md": "302f48b16aeeee1a8c2ac710f58bf0957e5ae517e31c94d1cfe2e50cedf79058",
+    "../../../results/20261207T040448Z-9f73b727/stderr.log": "e146f21396cab51b05c8144f049e1a1725a4468c767dfd443b7cbfebb065047b",
+    "../../../coverage.py": "2cf09d5a3d5dbeafaeb0eee95b8ecd70e7b0540546e0389070135100e24bf5c4",
+    "../../../../operator_inputs/parent-binding-20261215/BUILD-PARAMETERS.json": "264a9823f331d17e79ae61da961e560113d411cbccb0e69154d77720f1edcc7a",
+    "../../../../operator_inputs/parent-binding-20261215/source.json": "6cac05c29d45f0d3ff29d06150a7bdafd24a2d76e54fb4335ae6ca879d068751"
+  },
+  "rtl": {
+    "prior_task": "task-000079",
+    "same_rtl": true,
+    "added": [],
+    "removed": [],
+    "changed": [],
+    "formatting_only": [],
+    "old_sha256": {
+      "MbistPipeL2Prefetcher.sv": "0d63e9bb99b99afcf68f0726b806f68cb526e64c0df24f40414dd304661ef8bd"
+    },
+    "new_sha256": {
+      "MbistPipeL2Prefetcher.sv": "5cc460a0e07552a2e8777ff19cd7a6c3961636b3b5bf976b04c9c2e4df597ab2"
+    }
+  },
+  "source_files": {
+    "transactions.py": "bfcecd447e942f23808cb1a4aaca610e5b2e2a8ab58b8f5a76d5035ac3ba7550",
+    "checker.py": "2dc7b638b0561c8df3bd2da4633b2621d8314cabea7cefbefd51c880f08b57ae",
+    "model.py": "db7eb5ba8ac77c976b81ed7751d8eec9f45e8b32407bb828bb032b9dd609a3d6",
+    "coverage.py": "2cf09d5a3d5dbeafaeb0eee95b8ecd70e7b0540546e0389070135100e24bf5c4",
+    "conftest.py": "57cfe74b75e6f6b285a76abc07592b37eba7a327d8027bd919550b394a929b20",
+    "env/__init__.py": "8b162fde2a14a2ecbda49de0f6b666ea4f95d3e458358b762fa0a4d9263edaa7",
+    "env/driver.py": "473f3f7245c3844254fa350844fa41e3a5615d080d1fa919a818e2da89760cea",
+    "env/bundle.py": "4ae8d878e3d4cca4cc59219d12569dc2c4c824fe0d55a0064aa09db559e658fd",
+    "env/agent.py": "9147153213b0bcc47b977f33d796ef03d9539d0aca648bc6e839c9a9aee8e64e",
+    "env/monitor.py": "ead10913052158eec92ff64cb3bb8d317cd941dd4fbfd2672873c9c69c5801ca",
+    "tests/test_api_idle.py": "ff799a586bb6c3bc3b3166e93d7c1b0e4d6275a97c2339c600d5c3bb0e64b874",
+    "tests/test_api_reset.py": "cda72bfb3537ec4eb63577a7aade0732b2c2c576acbb28f6d7157480a8fe4730",
+    "tests/test_model.py": "4cc16c89b94d5f0d514ade40d0e784ac19d4ebdd41d8f58b5e40d4387576c4d5",
+    "tests/test_coverage.py": "26efa5c197f697d35c39fded8d2e23663d642994f21b7ee06badc1a484f41cfa",
+    "tests/test_environment.py": "015bc3435f566b9b2d934d726a11bb2d85e7fb2bde890747e8e716eef094816e",
+    "tests/test_identity.py": "9b5a676933e1812791be2fd4ab74fb68bbc481931adf05c321189ad51903e51b"
+  },
+  "repository_regression": {
+    "suite": "mbist",
+    "dut": "mbist_pipe_l2_prefetcher",
+    "run": "regress-yyC6S0",
+    "status": "PASS",
+    "source_stable": true,
+    "source_sha256": "a33bbae069efb9b9378fef1b9db7528c5150d0dceb6d92df66c182f249778765",
+    "counts": {
+      "PASS": 26
+    },
+    "native": {
+      "branch": {
+        "hit": 41,
+        "found": 80,
+        "coverage": 51.25
+      },
+      "toggle": {
+        "hit": 312,
+        "found": 27680,
+        "coverage": 1.1271676300578035
+      },
+      "line": {
+        "hit": 65,
+        "found": 75,
+        "coverage": 86.66666666666667
+      }
+    },
+    "functional_groups": 7,
+    "seed": 1,
+    "workers": 1,
+    "completed_at": "2026-12-27T15:27:01.829865+00:00",
+    "build": "0ef619c3c9b7579f62b26b1309bd2a586064891b311546148c8396688af215a0",
+    "hashes": {
+      "run.json": "ffd59879b9ce13c8a6a7af033f3d47cd93ff10af050d358bc638d0f62d989bb6",
+      "summary.json": "126759500224c51c492f32b8c0618c09d7984a63f60d25f2707c2d2aaa3d53d0",
+      "mbist-builds.json": "8966d12f3e3d3c3aef7b8ac3dc50799f70f57e01a586b62e43b08956b903f20c",
+      "cases/mbist/cases.json": "5dbe12820a220fe49fadc03f69615e9f3f0e6029866552fb2c827ac4e5a0ad6c",
+      "mbist/manifest.json": "6f439147c36b00386fbfd3a6075d0392b3cd754e11cb8e389fe8346c04db5992",
+      "mbist/native/0ef619c3c9b7579f62b26b1309bd2a586064891b311546148c8396688af215a0/coverage.dat": "21279da372e9f72e78c9cbeb6a558898b167846eeabedcfc6466618951306c94",
+      "logs/mbist.log": "f6b713abdbe7120641f8c40864e1aaf8eee0e94990cd9006a485498ef8c5654a"
+    }
+  },
+  "prior_attempts": [
+    {
+      "run": "regress-JJJmUz",
+      "status": "FAIL",
+      "case_receipt": true,
+      "counts": {
+        "PASS": 24,
+        "FAIL": 2
+      },
+      "sha256": "5722370cff0bda2c75e378546c0d1cc6b75cd03e7022d9639c12fee252da30b0"
+    },
+    {
+      "run": "regress-WMRJDh",
+      "status": "PASS",
+      "case_receipt": true,
+      "counts": {
+        "PASS": 26
+      },
+      "sha256": "afff199b7c97aff0514ce300b7f94261fa2191e306731110f166377fda7d0132"
+    }
+  ],
+  "functional_coverage": {
+    "coverage": 14.285714285714286,
+    "covered": false,
+    "groups": [
+      {
+        "instance": "mbist.identity",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "95fcb6cfd60788319b4372ef2b409dccc7f0a2e453f04ed7c30a5c65c947e989"
+      },
+      {
+        "instance": "mbist.ingress",
+        "coverage": 0.0,
+        "goal": 100.0,
+        "goal_met": false,
+        "items_goal_met": false,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "df5e04dc1b722a42a5bd15005de95515719009769fc89ae44f8e3823c2dfdc68"
+      },
+      {
+        "instance": "mbist.capture",
+        "coverage": 0.0,
+        "goal": 100.0,
+        "goal_met": false,
+        "items_goal_met": false,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "cc34eca456b2cdacf029bda3edde82e98c867701d4bea35cf1a3fbd1af89e756"
+      },
+      {
+        "instance": "mbist.egress",
+        "coverage": 0.0,
+        "goal": 100.0,
+        "goal_met": false,
+        "items_goal_met": false,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "dcb7dc8221c6007bc88be94f62d7ac94852a8eb0ae6ceb118c44e5477d5a5f3b"
+      },
+      {
+        "instance": "mbist.field_precision",
+        "coverage": 0.0,
+        "goal": 100.0,
+        "goal_met": false,
+        "items_goal_met": false,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "9e504ba5bb121a04914eb9543dcba1d49ed8cf6369abad9ee61377a677d5f2f8"
+      },
+      {
+        "instance": "mbist.read_return",
+        "coverage": 0.0,
+        "goal": 100.0,
+        "goal_met": false,
+        "items_goal_met": false,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "5599c93a2b41845c319dfeff13c793e4e165362b8208dfbccda2dc967c931eaf"
+      },
+      {
+        "instance": "mbist.reset",
+        "coverage": 0.0,
+        "goal": 100.0,
+        "goal_met": false,
+        "items_goal_met": false,
+        "has_illegal": false,
+        "collection_complete": true,
+        "schema_digest": "20196ed4dc67598768e5fe52f38b62f5e0e8c8e3a85bd761742b17361b2f571f"
+      }
+    ],
+    "unhit": [
+      [
+        "mbist.ingress",
+        "req_transition",
+        "00"
+      ],
+      [
+        "mbist.ingress",
+        "req_transition",
+        "01"
+      ],
+      [
+        "mbist.ingress",
+        "req_transition",
+        "10"
+      ],
+      [
+        "mbist.ingress",
+        "req_transition",
+        "11"
+      ],
+      [
+        "mbist.ingress",
+        "ack_count",
+        "0"
+      ],
+      [
+        "mbist.ingress",
+        "ack_count",
+        "18"
+      ],
+      [
+        "mbist.ingress",
+        "boundary_code",
+        "0"
+      ],
+      [
+        "mbist.ingress",
+        "boundary_code",
+        "16"
+      ],
+      [
+        "mbist.ingress",
+        "boundary_code",
+        "17"
+      ],
+      [
+        "mbist.ingress",
+        "boundary_code",
+        "31"
+      ],
+      [
+        "mbist.ingress",
+        "history_joint",
+        "broadcast:high"
+      ],
+      [
+        "mbist.ingress",
+        "history_joint",
+        "broadcast:low"
+      ],
+      [
+        "mbist.ingress",
+        "history_joint",
+        "single:high"
+      ],
+      [
+        "mbist.ingress",
+        "history_joint",
+        "single:low"
+      ],
+      [
+        "mbist.ingress",
+        "permit_joint",
+        "no_req_broadcast:low"
+      ],
+      [
+        "mbist.ingress",
+        "permit_joint",
+        "unmatched:high:high"
+      ],
+      [
+        "mbist.ingress",
+        "permit_joint",
+        "unmatched:low:high"
+      ],
+      [
+        "mbist.capture",
+        "operation",
+        "both"
+      ],
+      [
+        "mbist.capture",
+        "operation",
+        "idle"
+      ],
+      [
+        "mbist.capture",
+        "operation",
+        "read"
+      ],
+      [
+        "mbist.capture",
+        "operation",
+        "write"
+      ],
+      [
+        "mbist.capture",
+        "prior_drive",
+        "broadcast"
+      ],
+      [
+        "mbist.capture",
+        "prior_drive",
+        "single"
+      ],
+      [
+        "mbist.capture",
+        "update_joint",
+        "both:replace"
+      ],
+      [
+        "mbist.capture",
+        "update_joint",
+        "noop:hold"
+      ],
+      [
+        "mbist.capture",
+        "update_joint",
+        "read:replace"
+      ],
+      [
+        "mbist.capture",
+        "update_joint",
+        "unmatched:hold"
+      ],
+      [
+        "mbist.capture",
+        "update_joint",
+        "withdraw:hold"
+      ],
+      [
+        "mbist.capture",
+        "update_joint",
+        "write:replace"
+      ],
+      [
+        "mbist.capture",
+        "hold_history_joint",
+        "broadcast:unmatched"
+      ],
+      [
+        "mbist.capture",
+        "hold_history_joint",
+        "broadcast:withdraw"
+      ],
+      [
+        "mbist.capture",
+        "hold_history_joint",
+        "single:unmatched"
+      ],
+      [
+        "mbist.capture",
+        "hold_history_joint",
+        "single:withdraw"
+      ],
+      [
+        "mbist.egress",
+        "single_lane",
+        "0"
+      ],
+      [
+        "mbist.egress",
+        "single_lane",
+        "1"
+      ],
+      [
+        "mbist.egress",
+        "single_lane",
+        "10"
+      ],
+      [
+        "mbist.egress",
+        "single_lane",
+        "11"
+      ],
+      [
+        "mbist.egress",
+        "single_lane",
+        "12"
+      ],
+      [
+        "mbist.egress",
+        "single_lane",
+        "13"
+      ],
+      [
+        "mbist.egress",
+        "single_lane",
+        "14"
+      ],
+      [
+        "mbist.egress",
+        "single_lane",
+        "15"
+      ],
+      [
+        "mbist.egress",
+        "single_lane",
+        "16"
+      ],
+      [
+        "mbist.egress",
+        "single_lane",
+        "2"
+      ],
+      [
+        "mbist.egress",
+        "single_lane",
+        "3"
+      ],
+      [
+        "mbist.egress",
+        "single_lane",
+        "4"
+      ],
+      [
+        "mbist.egress",
+        "single_lane",
+        "5"
+      ],
+      [
+        "mbist.egress",
+        "single_lane",
+        "6"
+      ],
+      [
+        "mbist.egress",
+        "single_lane",
+        "7"
+      ],
+      [
+        "mbist.egress",
+        "single_lane",
+        "8"
+      ],
+      [
+        "mbist.egress",
+        "single_lane",
+        "9"
+      ],
+      [
+        "mbist.egress",
+        "drive_extent",
+        "broadcast"
+      ],
+      [
+        "mbist.egress",
+        "drive_extent",
+        "single"
+      ],
+      [
+        "mbist.egress",
+        "ack_drive_joint",
+        "high:broadcast"
+      ],
+      [
+        "mbist.egress",
+        "ack_drive_joint",
+        "high:single"
+      ],
+      [
+        "mbist.egress",
+        "ack_drive_joint",
+        "low:broadcast"
+      ],
+      [
+        "mbist.egress",
+        "ack_drive_joint",
+        "low:single"
+      ],
+      [
+        "mbist.egress",
+        "selected_extent",
+        "1"
+      ],
+      [
+        "mbist.egress",
+        "selected_extent",
+        "17"
+      ],
+      [
+        "mbist.egress",
+        "broadcast_joint",
+        "matching:high"
+      ],
+      [
+        "mbist.egress",
+        "broadcast_joint",
+        "matching:low"
+      ],
+      [
+        "mbist.egress",
+        "broadcast_joint",
+        "unmatched:high"
+      ],
+      [
+        "mbist.egress",
+        "broadcast_joint",
+        "unmatched:low"
+      ],
+      [
+        "mbist.field_precision",
+        "address_boundary",
+        "addr:6:above"
+      ],
+      [
+        "mbist.field_precision",
+        "address_boundary",
+        "addr:6:retained"
+      ],
+      [
+        "mbist.field_precision",
+        "address_boundary",
+        "addr:7:above"
+      ],
+      [
+        "mbist.field_precision",
+        "address_boundary",
+        "addr:7:retained"
+      ],
+      [
+        "mbist.field_precision",
+        "address_boundary",
+        "addr:9:retained"
+      ],
+      [
+        "mbist.field_precision",
+        "address_boundary",
+        "addr_rd:6:above"
+      ],
+      [
+        "mbist.field_precision",
+        "address_boundary",
+        "addr_rd:6:retained"
+      ],
+      [
+        "mbist.field_precision",
+        "address_boundary",
+        "addr_rd:7:above"
+      ],
+      [
+        "mbist.field_precision",
+        "address_boundary",
+        "addr_rd:7:retained"
+      ],
+      [
+        "mbist.field_precision",
+        "address_boundary",
+        "addr_rd:9:retained"
+      ],
+      [
+        "mbist.field_precision",
+        "payload_boundary",
+        "array:1:above"
+      ],
+      [
+        "mbist.field_precision",
+        "payload_boundary",
+        "array:1:retained"
+      ],
+      [
+        "mbist.field_precision",
+        "payload_boundary",
+        "array:2:above"
+      ],
+      [
+        "mbist.field_precision",
+        "payload_boundary",
+        "array:2:retained"
+      ],
+      [
+        "mbist.field_precision",
+        "payload_boundary",
+        "array:3:above"
+      ],
+      [
+        "mbist.field_precision",
+        "payload_boundary",
+        "array:3:retained"
+      ],
+      [
+        "mbist.field_precision",
+        "payload_boundary",
+        "array:4:above"
+      ],
+      [
+        "mbist.field_precision",
+        "payload_boundary",
+        "array:4:retained"
+      ],
+      [
+        "mbist.field_precision",
+        "payload_boundary",
+        "array:5:retained"
+      ],
+      [
+        "mbist.field_precision",
+        "payload_boundary",
+        "wdata:100:above"
+      ],
+      [
+        "mbist.field_precision",
+        "payload_boundary",
+        "wdata:100:retained"
+      ],
+      [
+        "mbist.field_precision",
+        "payload_boundary",
+        "wdata:13:above"
+      ],
+      [
+        "mbist.field_precision",
+        "payload_boundary",
+        "wdata:13:retained"
+      ],
+      [
+        "mbist.field_precision",
+        "payload_boundary",
+        "wdata:256:retained"
+      ],
+      [
+        "mbist.field_precision",
+        "payload_boundary",
+        "wdata:64:above"
+      ],
+      [
+        "mbist.field_precision",
+        "payload_boundary",
+        "wdata:64:retained"
+      ],
+      [
+        "mbist.field_precision",
+        "payload_boundary",
+        "wmask:1:above"
+      ],
+      [
+        "mbist.field_precision",
+        "payload_boundary",
+        "wmask:1:retained"
+      ],
+      [
+        "mbist.field_precision",
+        "payload_boundary",
+        "wmask:4:above"
+      ],
+      [
+        "mbist.field_precision",
+        "payload_boundary",
+        "wmask:4:retained"
+      ],
+      [
+        "mbist.field_precision",
+        "payload_boundary",
+        "wmask:64:retained"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "0:driven"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "0:quiet"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "10:driven"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "10:quiet"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "11:driven"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "11:quiet"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "12:driven"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "12:quiet"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "13:driven"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "13:quiet"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "14:driven"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "14:quiet"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "15:driven"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "15:quiet"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "16:driven"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "16:quiet"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "1:driven"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "1:quiet"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "2:driven"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "2:quiet"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "3:driven"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "3:quiet"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "4:driven"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "4:quiet"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "5:driven"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "5:quiet"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "6:driven"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "6:quiet"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "7:driven"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "7:quiet"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "8:driven"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "8:quiet"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "9:driven"
+      ],
+      [
+        "mbist.field_precision",
+        "lane_drive_joint",
+        "9:quiet"
+      ],
+      [
+        "mbist.field_precision",
+        "lane9_field",
+        "addr"
+      ],
+      [
+        "mbist.field_precision",
+        "lane9_field",
+        "addr_rd"
+      ],
+      [
+        "mbist.field_precision",
+        "lane9_field",
+        "array"
+      ],
+      [
+        "mbist.field_precision",
+        "lane9_field",
+        "wdata"
+      ],
+      [
+        "mbist.field_precision",
+        "lane9_field",
+        "wmask"
+      ],
+      [
+        "mbist.read_return",
+        "perturbed_lane",
+        "0"
+      ],
+      [
+        "mbist.read_return",
+        "perturbed_lane",
+        "1"
+      ],
+      [
+        "mbist.read_return",
+        "perturbed_lane",
+        "10"
+      ],
+      [
+        "mbist.read_return",
+        "perturbed_lane",
+        "11"
+      ],
+      [
+        "mbist.read_return",
+        "perturbed_lane",
+        "12"
+      ],
+      [
+        "mbist.read_return",
+        "perturbed_lane",
+        "13"
+      ],
+      [
+        "mbist.read_return",
+        "perturbed_lane",
+        "14"
+      ],
+      [
+        "mbist.read_return",
+        "perturbed_lane",
+        "15"
+      ],
+      [
+        "mbist.read_return",
+        "perturbed_lane",
+        "16"
+      ],
+      [
+        "mbist.read_return",
+        "perturbed_lane",
+        "2"
+      ],
+      [
+        "mbist.read_return",
+        "perturbed_lane",
+        "3"
+      ],
+      [
+        "mbist.read_return",
+        "perturbed_lane",
+        "4"
+      ],
+      [
+        "mbist.read_return",
+        "perturbed_lane",
+        "5"
+      ],
+      [
+        "mbist.read_return",
+        "perturbed_lane",
+        "6"
+      ],
+      [
+        "mbist.read_return",
+        "perturbed_lane",
+        "7"
+      ],
+      [
+        "mbist.read_return",
+        "perturbed_lane",
+        "8"
+      ],
+      [
+        "mbist.read_return",
+        "perturbed_lane",
+        "9"
+      ],
+      [
+        "mbist.read_return",
+        "return_width",
+        "100"
+      ],
+      [
+        "mbist.read_return",
+        "return_width",
+        "13"
+      ],
+      [
+        "mbist.read_return",
+        "return_width",
+        "256"
+      ],
+      [
+        "mbist.read_return",
+        "return_width",
+        "64"
+      ],
+      [
+        "mbist.read_return",
+        "perturb_effect",
+        "changed"
+      ],
+      [
+        "mbist.read_return",
+        "perturb_effect",
+        "stable"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "0:changed"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "0:stable"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "10:changed"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "10:stable"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "11:changed"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "11:stable"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "12:changed"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "12:stable"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "13:changed"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "13:stable"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "14:changed"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "14:stable"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "15:changed"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "15:stable"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "16:changed"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "16:stable"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "1:changed"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "1:stable"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "2:changed"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "2:stable"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "3:changed"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "3:stable"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "4:changed"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "4:stable"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "5:changed"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "5:stable"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "6:changed"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "6:stable"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "7:changed"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "7:stable"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "8:changed"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "8:stable"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "9:changed"
+      ],
+      [
+        "mbist.read_return",
+        "lane_effect_joint",
+        "9:stable"
+      ],
+      [
+        "mbist.read_return",
+        "drive_effect_joint",
+        "broadcast:changed"
+      ],
+      [
+        "mbist.read_return",
+        "drive_effect_joint",
+        "broadcast:stable"
+      ],
+      [
+        "mbist.read_return",
+        "drive_effect_joint",
+        "single:changed"
+      ],
+      [
+        "mbist.read_return",
+        "drive_effect_joint",
+        "single:stable"
+      ],
+      [
+        "mbist.read_return",
+        "selection_history_joint",
+        "broadcast:zero"
+      ],
+      [
+        "mbist.read_return",
+        "selection_history_joint",
+        "matched:hold"
+      ],
+      [
+        "mbist.read_return",
+        "selection_history_joint",
+        "recover:nonzero"
+      ],
+      [
+        "mbist.read_return",
+        "selection_history_joint",
+        "unmatched:hold"
+      ],
+      [
+        "mbist.reset",
+        "phase",
+        "assert"
+      ],
+      [
+        "mbist.reset",
+        "phase",
+        "first_edge"
+      ],
+      [
+        "mbist.reset",
+        "phase",
+        "held_edge"
+      ],
+      [
+        "mbist.reset",
+        "phase",
+        "release"
+      ],
+      [
+        "mbist.reset",
+        "first_edge_class",
+        "matching"
+      ],
+      [
+        "mbist.reset",
+        "first_edge_class",
+        "unmatched"
+      ],
+      [
+        "mbist.reset",
+        "reset_read_effect",
+        "lane0:changed"
+      ],
+      [
+        "mbist.reset",
+        "reset_read_effect",
+        "other:stable"
+      ]
+    ],
+    "report_sha256": "863b111d5ab907387b7ad453af788556527c8f84637d96506f8a7eb478bc9c7c"
+  },
+  "non_pass": {},
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "mbist",
+    "dut": "mbist_pipe_l2_prefetcher",
+    "module_id": "M-5159a0e4adcc",
+    "top": "MbistPipeL2Prefetcher",
+    "baseline": {
+      "name": "public-9b0eeb0a5",
+      "commit": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/mbist_pipe_l2_prefetcher",
+      "design_spec": "docs/spec/design/mbist_pipe_l2_prefetcher.md",
+      "verification_spec": "docs/spec/verification/mbist_pipe_l2_prefetcher.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_complete": true,
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "lineage_path": "lineage",
+    "node_mapping_path": "current_to_schema2",
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "Canonical schema2 ownership, artifact integrity and source traceability. Functional goals, open contracts and observed failures are reported separately."
+  },
+  "repository_regression_after_monitor_refactor": {
+    "suite": "mbist",
+    "dut": "mbist_pipe_l2_prefetcher",
+    "run": "regress-WMRJDh",
+    "status": "PASS",
+    "source_stable": true,
+    "source_sha256": "910e02fd8fff99da57d1d9c34f7ab0064859bc761c011c445c2ff6c659be6299",
+    "counts": {
+      "PASS": 26
+    },
+    "native": {
+      "branch": {
+        "hit": 41,
+        "found": 80,
+        "coverage": 51.25
+      },
+      "toggle": {
+        "hit": 312,
+        "found": 27680,
+        "coverage": 1.1271676300578035
+      },
+      "line": {
+        "hit": 65,
+        "found": 75,
+        "coverage": 86.66666666666667
+      }
+    },
+    "functional_groups": 7,
+    "seed": 1,
+    "workers": 1,
+    "completed_at": "2026-12-27T17:10:28.135136+00:00",
+    "build": "0ef619c3c9b7579f62b26b1309bd2a586064891b311546148c8396688af215a0",
+    "hashes": {
+      "run.json": "afff199b7c97aff0514ce300b7f94261fa2191e306731110f166377fda7d0132",
+      "summary.json": "aea647dab39aaff950bb489bc08885010755761da14731f522999f6161d19113",
+      "mbist-builds.json": "8966d12f3e3d3c3aef7b8ac3dc50799f70f57e01a586b62e43b08956b903f20c",
+      "cases/mbist/cases.json": "78609cd76ceb83372880500c8fabc274300c4a4d73466b745739642ca58b8e74",
+      "mbist/manifest.json": "da635fea232d77d02c9eb455f075bfb5914a56c0521c1646e7e4f5c41c357e1c",
+      "mbist/native/0ef619c3c9b7579f62b26b1309bd2a586064891b311546148c8396688af215a0/coverage.dat": "21279da372e9f72e78c9cbeb6a558898b167846eeabedcfc6466618951306c94",
+      "logs/mbist.log": "ad47ee674ff3b4c5752b32b01c2105c3e11fc29d0e263e43613e3f3e55cf2aea"
+    }
+  }
+}

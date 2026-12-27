@@ -166,18 +166,18 @@
       "testbench": "mbist_pipe_l2_prefetcher",
       "design_spec": "docs/spec/design/mbist_pipe_l2_prefetcher.md",
       "verification_spec": "docs/spec/verification/mbist_pipe_l2_prefetcher.md",
-      "environment": "testbenches/mbist_pipe_l2_prefetcher/env.py",
+      "environment": "testbenches/mbist_pipe_l2_prefetcher/env/__init__.py",
       "chisel": [
         "utility/src/main/scala/utility/mbist/MbistPipeline.scala"
       ],
       "tests": [
         "testbenches/mbist_pipe_l2_prefetcher/tests"
       ],
-      "smoke": "testbenches/mbist_pipe_l2_prefetcher/tests/test_mbist_pipe_l2_prefetcher_smoke.py::test_smoke",
+      "smoke": "testbenches/mbist_pipe_l2_prefetcher/tests/test_api_idle.py::test_production_idle_re_we",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "MbistPipeL2Prefetcher",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.prefetcher.mbistPl",
         "direct_parents": [
@@ -192,7 +192,8 @@
           "line": 164
         }
       },
-      "module_id": "M-5159a0e4adcc"
+      "module_id": "M-5159a0e4adcc",
+      "source_manifest": "manifest/mbist_pipe_l2_prefetcher.json"
     },
     "l2_cache_pipeline": {
       "testbench": "l2_cache_pipeline",

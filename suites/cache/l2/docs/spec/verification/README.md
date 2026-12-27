@@ -20,7 +20,7 @@
 | `arbiter` / `Arbiter16_CHIDAT` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](arbiter.md) | [实现、用例与命令](../../../testbenches/arbiter/README.md) |
 | `sink_c` / `SinkC` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](sink_c.md) | [实现、用例与命令](../../../testbenches/sink_c/README.md) |
 | `grant_buffer` / `GrantBuffer` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](grant_buffer.md) | [实现、用例与命令](../../../testbenches/grant_buffer/README.md) |
-| `p_best_offset_prefetch` / `PBestOffsetPrefetch` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](p_best_offset_prefetch.md) | [实现、用例与命令](../../../testbenches/p_best_offset_prefetch/README.md) |
+| `p_best_offset_prefetch` / `PBestOffsetPrefetch` | 接入状态未登记；查合同与运行证据 | [范围、工作与完成条件](p_best_offset_prefetch.md) | [实现、用例与命令](../../../testbenches/p_best_offset_prefetch/README.md) |
 | `txdat` / `TXDAT` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](txdat.md) | [实现、用例与命令](../../../testbenches/txdat/README.md) |
 | `cdp_prefetcher` / `CDPPrefetcher` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](cdp_prefetcher.md) | [实现、用例与命令](../../../testbenches/cdp_prefetcher/README.md) |
 | `v_best_offset_prefetch` / `VBestOffsetPrefetch` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](v_best_offset_prefetch.md) | [实现、用例与命令](../../../testbenches/v_best_offset_prefetch/README.md) |
@@ -39,13 +39,13 @@
 | `prefetch_controller` / `PrefetchController` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](prefetch_controller.md) | [实现、用例与命令](../../../testbenches/prefetch_controller/README.md) |
 | `mshr_buffer` / `MSHRBuffer` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](mshr_buffer.md) | [实现、用例与命令](../../../testbenches/mshr_buffer/README.md) |
 | `prefetch_receiver` / `PrefetchReceiver` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](prefetch_receiver.md) | [实现、用例与命令](../../../testbenches/prefetch_receiver/README.md) |
-| `coupled_l2` / `CoupledL2` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](coupled_l2.md) | [实现、用例与命令](../../../testbenches/coupled_l2/README.md) |
-| `l2top` / `L2Top` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](l2top.md) | [实现、用例与命令](../../../testbenches/l2top/README.md) |
+| `coupled_l2` / `CoupledL2` | 接入状态未登记；查合同与运行证据 | [范围、工作与完成条件](coupled_l2.md) | [实现、用例与命令](../../../testbenches/coupled_l2/README.md) |
+| `l2top` / `L2Top` | 接入状态未登记；查合同与运行证据 | [范围、工作与完成条件](l2top.md) | [实现、用例与命令](../../../testbenches/l2top/README.md) |
 | `slice0` / `Slice` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](slice0.md) | [实现、用例与命令](../../../testbenches/slice0/README.md) |
 | `slice1` / `Slice_1` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](slice1.md) | [实现、用例与命令](../../../testbenches/slice1/README.md) |
 | `slice2` / `Slice_2` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](slice2.md) | [实现、用例与命令](../../../testbenches/slice2/README.md) |
 | `slice3` / `Slice_3` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](slice3.md) | [实现、用例与命令](../../../testbenches/slice3/README.md) |
-| `reri_error_adapter` / `TLRERIErrorAdapter` | 骨架；合同与环境待实现 | [范围、工作与完成条件](reri_error_adapter.md) | [实现、用例与命令](../../../testbenches/reri_error_adapter/README.md) |
+| `reri_error_adapter` / `TLRERIErrorAdapter` | 接入状态未登记；查合同与运行证据 | [范围、工作与完成条件](reri_error_adapter.md) | [实现、用例与命令](../../../testbenches/reri_error_adapter/README.md) |
 
 <!-- ucv:work-index:end -->
 

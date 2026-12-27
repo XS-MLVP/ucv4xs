@@ -185,3 +185,20 @@ def test_runtime_path_defaults_follow_current_root_baseline(project, monkeypatch
     # moves; resolving a path must not create a checkout or generated result.
     assert resolve('a') == original
     assert not (project.root/'.cache').exists()
+
+
+def test_public_flat_probe_is_scoped_and_invalidates_only_one_cache(project):
+    suite = project.suite('bpu')
+    other = project.suite('lsq')
+    original = [project.cache_key(s, 'unit') for s in (suite, other)]
+    project.config['build_options'] = {'public_flat_rw': ['bpu/unit']}
+    assert project.native_options(suite, 'unit')['vflag'].split() == [
+        '--no-coverage-expr', '--no-coverage-fsm', '--public-flat-rw']
+    assert project.native_options(suite, 'neighbor') == {}
+    assert project.cache_key(suite, 'unit') != original[0]
+    assert project.cache_key(other, 'unit') == original[1]
+    project.config['build_options']['vflag'] = '--timing --public-flat-rw'
+    assert project.native_options(suite, 'unit')['vflag'] == '--timing --public-flat-rw'
+    project.config['build_options']['public_flat_rw'] = 'bpu/unit'
+    with pytest.raises(UcvError, match='suite/dut'):
+        project.cache_key(suite, 'unit')

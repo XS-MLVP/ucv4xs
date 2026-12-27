@@ -1,0 +1,786 @@
+{
+  "build_sha256": "0827f857a2d87b6658e3ddc0999303dde9208a0b2262aa82c6eea5f248b34a49",
+  "response_sha256": "3ec700b763d349532b88488543c2915e4232cebb04e04a97f179b2a3172550fa",
+  "train_count": 130,
+  "pointer": "0x8000004fc0",
+  "pmp_deny": false,
+  "events": [
+    {
+      "cycle": 1056,
+      "event": "chi_req",
+      "addr": "0x80000000",
+      "opcode": "0x26",
+      "flit": "0x803a04000080000000c9800000000000000e"
+    },
+    {
+      "cycle": 1062,
+      "event": "chi_rxdat",
+      "address": "0x80000000",
+      "flit": "0x127dffd40040c0810181c20246c7484a0a8c3fc004554cc0014282ac73bff8062eb70040bfffffffc000000000108008000010000"
+    },
+    {
+      "cycle": 1063,
+      "event": "chi_rxdat",
+      "address": "0x80000000",
+      "flit": "0x3ad861fbf7f9fe00c0c30f5b9fe2bf029ffc448d195fa79c1527dff6eb7a2d1090024023fffffffc000100000108008000010000"
+    },
+    {
+      "cycle": 1072,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1089,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1106,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1123,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1140,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1157,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1174,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1191,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1208,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1225,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1242,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1259,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1276,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1293,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1310,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1327,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1344,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1361,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1378,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1395,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1412,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1429,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1446,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1463,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1480,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1497,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1514,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1531,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1548,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1565,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1582,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1599,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1616,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1633,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1650,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1667,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1684,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1701,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1718,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1735,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1752,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1769,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1786,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1803,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1820,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1837,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1854,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1871,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1888,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1905,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1922,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1939,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1956,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1973,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 1990,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2007,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2024,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2041,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2058,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2075,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2092,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2109,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2126,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2143,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2160,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2177,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2194,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2211,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2228,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2245,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2262,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2279,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2296,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2313,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2330,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2347,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2364,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2381,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2398,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2415,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2432,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2449,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2466,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2483,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2500,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2517,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2534,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2551,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2568,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2585,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2602,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2619,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2636,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2653,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2670,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2687,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2704,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2721,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2738,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2755,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2772,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2789,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2806,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2823,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2840,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2857,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2874,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2891,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2908,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2925,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2942,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2959,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2976,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 2993,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 3010,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 3027,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 3044,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 3061,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 3078,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 3095,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 3112,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 3129,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 3146,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 3163,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 3180,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 3197,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 3214,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 3231,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 3248,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 3265,
+      "event": "dcache_a",
+      "phase": "train"
+    },
+    {
+      "cycle": 3282,
+      "event": "dcache_a",
+      "phase": "pointer"
+    },
+    {
+      "cycle": 3288,
+      "event": "chi_req",
+      "addr": "0x80020000",
+      "opcode": "0x26",
+      "flit": "0x803a04000080020000c9800000000000000e"
+    },
+    {
+      "cycle": 3294,
+      "event": "chi_rxdat",
+      "address": "0x80020000",
+      "flit": "0x3ffffffb40000000000000000000000000000000000000000000000000000020000013f03fffffffc000000000108008000010000"
+    },
+    {
+      "cycle": 3295,
+      "event": "chi_rxdat",
+      "address": "0x80020000",
+      "flit": "0x3fffffffc0000000000000000000000000000000000000000000000000000000000000003fffffffc000100000108008000010000"
+    },
+    {
+      "cycle": 3303,
+      "event": "pointer_grant",
+      "data": "0x8000004fc0"
+    },
+    {
+      "cycle": 3309,
+      "event": "tlb_req",
+      "vaddr": "0x8000004fc0"
+    },
+    {
+      "cycle": 3310,
+      "event": "tlb_response",
+      "vaddr": "0x8000004fc0",
+      "paddr": "0x80008fc0"
+    },
+    {
+      "cycle": 3310,
+      "event": "tlb_req",
+      "vaddr": "0x8000005000"
+    },
+    {
+      "cycle": 3311,
+      "event": "tlb_response",
+      "vaddr": "0x8000005000",
+      "paddr": "0x80009000"
+    },
+    {
+      "cycle": 3320,
+      "event": "chi_req",
+      "addr": "0x80008fc0",
+      "opcode": "0x26",
+      "flit": "0x803a04000080008fc0c9800000180000000e"
+    },
+    {
+      "cycle": 3321,
+      "event": "chi_req",
+      "addr": "0x80009000",
+      "opcode": "0x26",
+      "flit": "0x803a04000080009000c9800000000000000e"
+    },
+    {
+      "cycle": 3322,
+      "event": "chi_req",
+      "addr": "0x80009040",
+      "opcode": "0x26",
+      "flit": "0x803a04000080009040c9800000080000000e"
+    },
+    {
+      "cycle": 3326,
+      "event": "chi_rxdat",
+      "address": "0x80008fc0",
+      "flit": "0x3fffffffc0000000000000000000000000000000000000000000000000000000000000003fffffffc000000000108009800010000"
+    },
+    {
+      "cycle": 3327,
+      "event": "chi_rxdat",
+      "address": "0x80008fc0",
+      "flit": "0x3fffffffc0000000000000000000000000000000000000000000000000000000000000003fffffffc000100000108009800010000"
+    },
+    {
+      "cycle": 3328,
+      "event": "chi_rxdat",
+      "address": "0x80009000",
+      "flit": "0x3fffffffc0000000000000000000000000000000000000000000000000000000000000003fffffffc000000000108008000010000"
+    },
+    {
+      "cycle": 3329,
+      "event": "chi_rxdat",
+      "address": "0x80009000",
+      "flit": "0x3fffffffc0000000000000000000000000000000000000000000000000000000000000003fffffffc000100000108008000010000"
+    },
+    {
+      "cycle": 3330,
+      "event": "chi_rxdat",
+      "address": "0x80009040",
+      "flit": "0x3fffffffc0000000000000000000000000000000000000000000000000000000000000003fffffffc000000000108008800010000"
+    },
+    {
+      "cycle": 3331,
+      "event": "chi_rxdat",
+      "address": "0x80009040",
+      "flit": "0x3fffffffc0000000000000000000000000000000000000000000000000000000000000003fffffffc000100000108008800010000"
+    }
+  ]
+}
