@@ -1,0 +1,213 @@
+{
+  "dut": "mbist/l2_slice1_pipeline",
+  "baseline": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+  "source_links": {},
+  "specs": {
+    "design": {
+      "source_sha256": "b350adf5558691d08857c813cbc21f0a42e5759f2a79a354e27a9614303c575a",
+      "migrated_sha256": "b350adf5558691d08857c813cbc21f0a42e5759f2a79a354e27a9614303c575a",
+      "prior_sha256": "45940bc9ed2ddfe3a7a1d5b7c5da9fcf1e5b63855a5692745b5da119a8c3342a"
+    },
+    "verification": {
+      "source_sha256": "9704ed1aa84e29d73550bbec91dac6c7e0ac454223d8d35239c829df59f1953e",
+      "migrated_sha256": "9704ed1aa84e29d73550bbec91dac6c7e0ac454223d8d35239c829df59f1953e",
+      "prior_sha256": "8f62fda61848759fd97ed366585bc5c80088655f36277faa0120279d32f50e6b"
+    }
+  },
+  "prior_task": "task-000006",
+  "current_task": "task-000046",
+  "previous_to_current": {},
+  "current_to_schema2": {
+    "tests/test_basic_api.py::test_d0_after_asserted_start[asserted]": "testbenches/l2_slice1_pipeline/tests/test_basic_api.py::test_d0_after_asserted_start[asserted]",
+    "tests/test_basic_api.py::test_d0_single_write_api": "testbenches/l2_slice1_pipeline/tests/test_basic_api.py::test_d0_single_write_api",
+    "tests/test_basic_api.py::test_public_api_rejects_bad_admission_before_time": "testbenches/l2_slice1_pipeline/tests/test_basic_api.py::test_public_api_rejects_bad_admission_before_time",
+    "tests/test_environment.py::test_bundle_binds_accepted_export": "testbenches/l2_slice1_pipeline/tests/test_environment.py::test_bundle_binds_accepted_export",
+    "tests/test_environment.py::test_bundle_rejects_duplicate_claim": "testbenches/l2_slice1_pipeline/tests/test_environment.py::test_bundle_rejects_duplicate_claim",
+    "tests/test_environment.py::test_bundle_rejects_incompatible_export[alias-toNextPipeline_0_all: inconsistent native pin binding]": "testbenches/l2_slice1_pipeline/tests/test_environment.py::test_bundle_rejects_incompatible_export[alias-toNextPipeline_0_all: inconsistent native pin binding]",
+    "tests/test_environment.py::test_bundle_rejects_incompatible_export[wrong direction-mbist_ack: expected output]": "testbenches/l2_slice1_pipeline/tests/test_environment.py::test_bundle_rejects_incompatible_export[wrong direction-mbist_ack: expected output]",
+    "tests/test_environment.py::test_bundle_rejects_incompatible_export[wrong width-mbist_addr: expected width 13, got 12]": "testbenches/l2_slice1_pipeline/tests/test_environment.py::test_bundle_rejects_incompatible_export[wrong width-mbist_addr: expected width 13, got 12]",
+    "tests/test_environment.py::test_bundle_rejects_missing_field": "testbenches/l2_slice1_pipeline/tests/test_environment.py::test_bundle_rejects_missing_field",
+    "tests/test_environment.py::test_first_rise_discriminators[early-sample]": "testbenches/l2_slice1_pipeline/tests/test_environment.py::test_first_rise_discriminators[early-sample]",
+    "tests/test_environment.py::test_first_rise_discriminators[none]": "testbenches/l2_slice1_pipeline/tests/test_environment.py::test_first_rise_discriminators[none]",
+    "tests/test_environment.py::test_first_rise_discriminators[short-address]": "testbenches/l2_slice1_pipeline/tests/test_environment.py::test_first_rise_discriminators[short-address]",
+    "tests/test_environment.py::test_first_rise_discriminators[short-data]": "testbenches/l2_slice1_pipeline/tests/test_environment.py::test_first_rise_discriminators[short-data]",
+    "tests/test_environment.py::test_missing_completion_detected_at_finish": "testbenches/l2_slice1_pipeline/tests/test_environment.py::test_missing_completion_detected_at_finish",
+    "tests/test_environment.py::test_phased_positive_control": "testbenches/l2_slice1_pipeline/tests/test_environment.py::test_phased_positive_control",
+    "tests/test_environment.py::test_wrong_old_domain_detected_at_return_compare": "testbenches/l2_slice1_pipeline/tests/test_environment.py::test_wrong_old_domain_detected_at_return_compare",
+    "tests/test_model.py::test_broadcast_single_write_projections": "testbenches/l2_slice1_pipeline/tests/test_model.py::test_broadcast_single_write_projections",
+    "tests/test_model.py::test_d0_single_write_and_unknown_startup": "testbenches/l2_slice1_pipeline/tests/test_model.py::test_d0_single_write_and_unknown_startup",
+    "tests/test_model.py::test_live_ack_is_gated_by_sampled_request": "testbenches/l2_slice1_pipeline/tests/test_model.py::test_live_ack_is_gated_by_sampled_request",
+    "tests/test_model.py::test_model_fixture_starts_with_isolated_history[active]": "testbenches/l2_slice1_pipeline/tests/test_model.py::test_model_fixture_starts_with_isolated_history[active]",
+    "tests/test_model.py::test_model_fixture_starts_with_isolated_history[held-reset]": "testbenches/l2_slice1_pipeline/tests/test_model.py::test_model_fixture_starts_with_isolated_history[held-reset]",
+    "tests/test_model.py::test_rejected_predictions_preserve_history": "testbenches/l2_slice1_pipeline/tests/test_model.py::test_rejected_predictions_preserve_history",
+    "tests/test_model.py::test_reset_preserves_known_readback_until_active_held_reset_edge": "testbenches/l2_slice1_pipeline/tests/test_model.py::test_reset_preserves_known_readback_until_active_held_reset_edge",
+    "tests/test_model.py::test_switch_reads_previous_domain_and_zero_extends_d1": "testbenches/l2_slice1_pipeline/tests/test_model.py::test_switch_reads_previous_domain_and_zero_extends_d1",
+    "tests/test_random_scenarios.py::test_random_payload_capture_and_hold": "testbenches/l2_slice1_pipeline/tests/test_random_scenarios.py::test_random_payload_capture_and_hold",
+    "tests/test_random_scenarios.py::test_random_return_uses_previous_domain": "testbenches/l2_slice1_pipeline/tests/test_random_scenarios.py::test_random_return_uses_previous_domain",
+    "tests/test_scenarios.py::test_ack_truth_table_and_stable_exchange_paths": "testbenches/l2_slice1_pipeline/tests/test_scenarios.py::test_ack_truth_table_and_stable_exchange_paths",
+    "tests/test_scenarios.py::test_adjacent_route_switches_capture_edge_specific_old_target_data": "testbenches/l2_slice1_pipeline/tests/test_scenarios.py::test_adjacent_route_switches_capture_edge_specific_old_target_data",
+    "tests/test_scenarios.py::test_all_select_captures_all_payload_fields_for_each_enable": "testbenches/l2_slice1_pipeline/tests/test_scenarios.py::test_all_select_captures_all_payload_fields_for_each_enable",
+    "tests/test_scenarios.py::test_all_select_captures_but_data_only_and_miss_windows_hold": "testbenches/l2_slice1_pipeline/tests/test_scenarios.py::test_all_select_captures_but_data_only_and_miss_windows_hold",
+    "tests/test_scenarios.py::test_all_select_in_each_region_and_withdrawal": "testbenches/l2_slice1_pipeline/tests/test_scenarios.py::test_all_select_in_each_region_and_withdrawal",
+    "tests/test_scenarios.py::test_all_select_single_write_isolated_payload_contrasts": "testbenches/l2_slice1_pipeline/tests/test_scenarios.py::test_all_select_single_write_isolated_payload_contrasts",
+    "tests/test_scenarios.py::test_empty_old_domain_holds_nonzero_then_writes_zero": "testbenches/l2_slice1_pipeline/tests/test_scenarios.py::test_empty_old_domain_holds_nonzero_then_writes_zero",
+    "tests/test_scenarios.py::test_high_reset_preserve_and_clear_histories_then_recover[clear]": "testbenches/l2_slice1_pipeline/tests/test_scenarios.py::test_high_reset_preserve_and_clear_histories_then_recover[clear]",
+    "tests/test_scenarios.py::test_high_reset_preserve_and_clear_histories_then_recover[preserve]": "testbenches/l2_slice1_pipeline/tests/test_scenarios.py::test_high_reset_preserve_and_clear_histories_then_recover[preserve]",
+    "tests/test_scenarios.py::test_low_request_holds_when_the_same_command_would_select_on_high": "testbenches/l2_slice1_pipeline/tests/test_scenarios.py::test_low_request_holds_when_the_same_command_would_select_on_high",
+    "tests/test_scenarios.py::test_misses_hold_empty_and_selected_history[above-all]": "testbenches/l2_slice1_pipeline/tests/test_scenarios.py::test_misses_hold_empty_and_selected_history[above-all]",
+    "tests/test_scenarios.py::test_misses_hold_empty_and_selected_history[above-empty]": "testbenches/l2_slice1_pipeline/tests/test_scenarios.py::test_misses_hold_empty_and_selected_history[above-empty]",
+    "tests/test_scenarios.py::test_misses_hold_empty_and_selected_history[above-single]": "testbenches/l2_slice1_pipeline/tests/test_scenarios.py::test_misses_hold_empty_and_selected_history[above-single]",
+    "tests/test_scenarios.py::test_misses_hold_empty_and_selected_history[below-all]": "testbenches/l2_slice1_pipeline/tests/test_scenarios.py::test_misses_hold_empty_and_selected_history[below-all]",
+    "tests/test_scenarios.py::test_misses_hold_empty_and_selected_history[below-empty]": "testbenches/l2_slice1_pipeline/tests/test_scenarios.py::test_misses_hold_empty_and_selected_history[below-empty]",
+    "tests/test_scenarios.py::test_misses_hold_empty_and_selected_history[below-single]": "testbenches/l2_slice1_pipeline/tests/test_scenarios.py::test_misses_hold_empty_and_selected_history[below-single]",
+    "tests/test_scenarios.py::test_payload_holds_across_non_capture_windows_and_route_changes": "testbenches/l2_slice1_pipeline/tests/test_scenarios.py::test_payload_holds_across_non_capture_windows_and_route_changes",
+    "tests/test_scenarios.py::test_sampled_request_tracks_edges_independent_of_selection": "testbenches/l2_slice1_pipeline/tests/test_scenarios.py::test_sampled_request_tracks_edges_independent_of_selection",
+    "tests/test_scenarios.py::test_selected_target_zero_looks_like_empty_domain_zero[d0]": "testbenches/l2_slice1_pipeline/tests/test_scenarios.py::test_selected_target_zero_looks_like_empty_domain_zero[d0]",
+    "tests/test_scenarios.py::test_selected_target_zero_looks_like_empty_domain_zero[d1]": "testbenches/l2_slice1_pipeline/tests/test_scenarios.py::test_selected_target_zero_looks_like_empty_domain_zero[d1]",
+    "tests/test_scenarios.py::test_single_domain_boundary_and_interior_samples": "testbenches/l2_slice1_pipeline/tests/test_scenarios.py::test_single_domain_boundary_and_interior_samples"
+  },
+  "run": "results/20261226T231023Z-95d10111",
+  "verdict": "INCOMPLETE",
+  "integration_notes": [
+    "The same Drive instance is registered through Toffee Agent for the repository Execution API. Clock phases, observation, checking and coverage are unchanged."
+  ],
+  "lineage": [
+    {
+      "task": "task-000006",
+      "summary_sha256": "6c015f9e0da757349b5ed25dea297074b6db1b8c22d796a1609274d63284c14a",
+      "verdict": "INCOMPLETE"
+    },
+    {
+      "task": "task-000046",
+      "summary_sha256": "be580d39472d9cbf15dede4038934923c303a9a095d74f96952a69319cd6b3f2",
+      "verdict": "INCOMPLETE",
+      "report_sha256": "3e40005c46094b0cd31e74189444542210af06683671b3effcb4e0436829e17b",
+      "run": "results/20261226T231023Z-95d10111"
+    }
+  ],
+  "evidence": {
+    "line": [
+      47,
+      49,
+      95.91836734693878
+    ],
+    "functional": 100.0,
+    "tests": {
+      "PASS": 47
+    },
+    "raw": {
+      "results/20261226T231023Z-95d10111/cases.json": "89e0e44ab7acfe8c1a1ec691524d55b41181409dff118c053906891172dbb137",
+      "results/20261226T231023Z-95d10111/junit.xml": "eaa760dd5f8399458d53bb3c774ccc2fbaf321c8e3f85197548d5861393242b1",
+      "results/20261226T231023Z-95d10111/manifest.json": "f8cd7f86090724c520e77549b062f4c05186b761b1aa285f1214fa82177051ff",
+      "results/20261226T231023Z-95d10111/receipt.json": "262aa3f5b09933940c98f3f3486d92b15d6b874dacde4c3daf2ee680169d6e9c",
+      "results/20261226T231023Z-95d10111/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results/20261226T231023Z-95d10111/stdout.log": "ac88f6fba202a703e698658b71f12c15989f3ec656008c1de909ee15fa63409e"
+    },
+    "rtl": {
+      "L2Slice_1.sv": "b82e85c467beb3a1f12731ed3f63220c12813683204025f6b4448998d86661cd"
+    },
+    "unconfirmed": [
+      "P-SELECT",
+      "P-PAYLOAD",
+      "P-ACK",
+      "P-RETURN",
+      "P-RESET",
+      "OPEN-SPEC-01",
+      "OPEN-PROTO-01",
+      "OPEN-LOOP-01",
+      "OPEN-OBS-01",
+      "OPEN-RESET-01",
+      "OPEN-XSTATE-01",
+      "OPEN-VERIFY-01"
+    ],
+    "execution": "completed",
+    "outcome": "succeeded",
+    "evidence": "accepted",
+    "new_nodes": [
+      "tests/test_basic_api.py::test_public_api_rejects_bad_admission_before_time"
+    ],
+    "line_fields": [
+      "hit",
+      "found",
+      "percent"
+    ]
+  },
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "mbist",
+    "dut": "l2_slice1_pipeline",
+    "module_id": "M-d4e79a1206d1",
+    "top": "L2Slice_1",
+    "baseline": {
+      "name": "public-9b0eeb0a5",
+      "commit": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/l2_slice1_pipeline",
+      "design_spec": "docs/spec/design/l2_slice1_pipeline.md",
+      "verification_spec": "docs/spec/verification/l2_slice1_pipeline.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_complete": true,
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "lineage_path": "lineage",
+    "node_mapping_path": "current_to_schema2",
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "Schema2 packaging and source traceability. Native evidence comes from the UCAgent workspace. Unconfirmed requirements remain OPEN."
+  },
+  "repository_regression": {
+    "status": "PASS",
+    "hardware_verdict": "PASS",
+    "counts": {
+      "PASS": 47
+    },
+    "selection": "all mapped nodes",
+    "seed": 1,
+    "workers": 1,
+    "source_sha256": "0ddb5902aa8ff8980ce4199e52b9ce52811353109dcdbfedd71a30cfcd81e57a",
+    "completed_at": "2026-12-27T02:42:52.987177+00:00",
+    "sha256": {
+      "regression-2eoi4o56/run/run.json": "bec15631d5c2a0796ffda17c4b1b8030f736e65cc7a71eaeba0e1a164536d45b",
+      "regression-2eoi4o56/run/summary.json": "6a4eb5382cd9fd966eae2c8f771c19921ecd4a475c3352626a515106760ba900",
+      "regression-2eoi4o56/run/mbist-builds.json": "67fd0fc458b9581e5799b2e4a7983d8e1536e735dd922ce33ea02fb0f128c8aa",
+      "regression-2eoi4o56/run/cases/mbist/cases.json": "d617b976f8af88b74e9fa4ae04ecced3f6ee241e421e7c690f075b49133f45cd",
+      "build-yz8yeu1l/execution.log": "5849eaa65abb5f28dde6ce7017b07cd6593ca69dd61243db3b685e9fea623310",
+      "regression-2eoi4o56/execution.log": "2f33b81dafbe0e87d5b1d69e6e9fb98134b44c3bcf129e4f311f0342738e41b8",
+      "regression-2eoi4o56/exit.json": "22e831ce53dfbfc21c386792d26890937a63a01d41dca901268c8c049bbbd20a",
+      "build-yz8yeu1l/exit.json": "0698c65b6610379af3d8253cf357a9936c646d751a5ecd85dd427db8a75bbac0"
+    },
+    "scope": "Repository replay only. The original UCAgent verdict and open requirements remain unchanged."
+  },
+  "repository_replay_history": [
+    {
+      "status": "FAIL",
+      "hardware_verdict": "FAIL",
+      "counts": {
+        "ERROR": 33,
+        "PASS": 14
+      },
+      "selection": "all mapped nodes",
+      "seed": 1,
+      "workers": 1,
+      "source_sha256": "5efe0a4f418407ff4737fd3bdd87464c00ec5b7240ec4b0efa763dad279a1257",
+      "completed_at": "2026-12-27T02:23:49.129032+00:00",
+      "sha256": {
+        "regression-yi4srrqm/run/run.json": "ef534a0b45d13981e7524315a5b54ef552306057a6f028a2dbeb35faa7d2f199",
+        "regression-yi4srrqm/run/summary.json": "02a3dbb2bb455324c1ea8cf31c3a79c94f227ee1de0e98d04b095627f6f1d0d9",
+        "regression-yi4srrqm/run/mbist-builds.json": "67fd0fc458b9581e5799b2e4a7983d8e1536e735dd922ce33ea02fb0f128c8aa",
+        "regression-yi4srrqm/run/cases/mbist/cases.json": "d14a640e62d762dbcc9f89f5a41d57ea9652318a792dbd8b57b919858068e350",
+        "build-sn32c_kr/execution.log": "5849eaa65abb5f28dde6ce7017b07cd6593ca69dd61243db3b685e9fea623310",
+        "regression-yi4srrqm/execution.log": "a4f0989f3a895bebd8233103d911ba0a3e94d6237b7cae8b06f4d6ccf618f86f",
+        "regression-yi4srrqm/exit.json": "6c50b067640bd70970e3636814e940193ee7987314e1ac90f2a4e0456f3944fb",
+        "build-sn32c_kr/exit.json": "67e9dd186332831f6244d0bd6a6c1d5ec302fc81e11d2ea72827befda71e2001"
+      },
+      "scope": "Repository replay only. The original UCAgent verdict and open requirements remain unchanged.",
+      "reason": "The repository Execution API rejected drivers during setup. The same drive instance is now registered through Agent."
+    }
+  ]
+}

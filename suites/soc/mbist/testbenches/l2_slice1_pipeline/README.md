@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/l2_slice1_pipeline.md](../../docs/spec/design/l2_slice1_pipeline.md)
 - 验证合同与计划：[docs/spec/verification/l2_slice1_pipeline.md](../../docs/spec/verification/l2_slice1_pipeline.md)
-- 公开环境：[testbenches/l2_slice1_pipeline/env.py](env.py)
+- 公开环境：[testbenches/l2_slice1_pipeline/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/l2_slice1_pipeline/tests](tests)
-- 实现职责：[testbenches/l2_slice1_pipeline/transactions.py](transactions.py)
+- 实现职责：[testbenches/l2_slice1_pipeline/transactions.py](transactions.py) · [testbenches/l2_slice1_pipeline/model.py](model.py) · [testbenches/l2_slice1_pipeline/checker.py](checker.py) · [testbenches/l2_slice1_pipeline/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info mbist --dut l2_slice1_pipeline
 ./scripts/ucv run mbist --dut l2_slice1_pipeline --collect-only --workers 1
-./scripts/ucv run mbist --dut l2_slice1_pipeline --workers 1 -- testbenches/l2_slice1_pipeline/tests/test_l2_slice1_pipeline_smoke.py::test_smoke
+./scripts/ucv run mbist --dut l2_slice1_pipeline --workers 1 -- testbenches/l2_slice1_pipeline/tests/test_basic_api.py::test_d0_single_write_api
 ./scripts/ucv report
 ```
 
