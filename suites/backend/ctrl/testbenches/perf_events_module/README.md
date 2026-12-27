@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/perf_events_module.md](../../docs/spec/design/perf_events_module.md)
 - 验证合同与计划：[docs/spec/verification/perf_events_module.md](../../docs/spec/verification/perf_events_module.md)
-- 公开环境：[testbenches/perf_events_module/env.py](env.py)
+- 公开环境：[testbenches/perf_events_module/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/perf_events_module/tests](tests)
-- 实现职责：[testbenches/perf_events_module/transactions.py](transactions.py)
+- 实现职责：[testbenches/perf_events_module/transactions.py](transactions.py) · [testbenches/perf_events_module/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info ctrl --dut perf_events_module
 ./scripts/ucv run ctrl --dut perf_events_module --collect-only --workers 1
-./scripts/ucv run ctrl --dut perf_events_module --workers 1 -- testbenches/perf_events_module/tests/test_perf_events_module_smoke.py
+./scripts/ucv run ctrl --dut perf_events_module --workers 1 -- testbenches/perf_events_module/tests/test_api.py::test_hold
 ./scripts/ucv report
 ```
 

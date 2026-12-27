@@ -1,10 +1,20 @@
 """Register testbench-owned fixtures here; keep one suite pytest root."""
-import pytest
-
-pytest_plugins = ("ucv.pytest_selftest",)
-
-
-@pytest.fixture
-def dut_fixture():
-    """Replace with the real owner fixture bound to the generated DUT."""
-    pytest.fail("TODO: bind the generated DUT and register its owner fixture")
+pytest_plugins = (
+    "ucv.pytest_selftest",
+    "suites.backend.int_region.testbenches.connect_variant.tests.fixtures",
+    "suites.backend.int_region.testbenches.connect_variant_1.tests.fixtures",
+    "suites.backend.int_region.testbenches.connect_variant_2.tests.fixtures",
+    "suites.backend.int_region.testbenches.connect_variant_4.tests.fixtures",
+    "suites.backend.int_region.testbenches.connect_variant_6.tests.fixtures",
+    "suites.backend.int_region.testbenches.exu_block.tests.fixtures",
+    "suites.backend.int_region.testbenches.iq_alu_bku_vset.tests.fixtures",
+    "suites.backend.int_region.testbenches.iq_alu_csr_fence_link_brh_njmp.tests.fixtures",
+    "suites.backend.int_region.testbenches.iq_alu_div_brh_njmp.tests.fixtures",
+    "suites.backend.int_region.testbenches.iq_alu_i2f_brh_njmp.tests.fixtures",
+    "suites.backend.int_region.testbenches.iq_alu_mul.tests.fixtures",
+    "suites.backend.int_region.testbenches.iq_ldu.tests.fixtures",
+    "suites.backend.int_region.testbenches.iq_sta_mou.tests.fixtures",
+    "suites.backend.int_region.testbenches.iq_sta_mou_1.tests.fixtures",
+    "suites.backend.int_region.testbenches.iq_std_moud.tests.fixtures",
+    "suites.backend.int_region.testbenches.iq_std_moud_1.tests.fixtures",
+)

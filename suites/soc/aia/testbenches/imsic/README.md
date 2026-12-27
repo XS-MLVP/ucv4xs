@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/imsic.md](../../docs/spec/design/imsic.md)
 - 验证合同与计划：[docs/spec/verification/imsic.md](../../docs/spec/verification/imsic.md)
-- 公开环境：[testbenches/imsic/env.py](env.py)
+- 公开环境：[testbenches/imsic/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/imsic/tests](tests)
-- 实现职责：[testbenches/imsic/transactions.py](transactions.py)
+- 实现职责：[testbenches/imsic/transactions.py](transactions.py) · [testbenches/imsic/checker.py](checker.py) · [testbenches/imsic/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info aia --dut imsic
 ./scripts/ucv run aia --dut imsic --collect-only --workers 1
-./scripts/ucv run aia --dut imsic --workers 1 -- testbenches/imsic/tests/test_imsic_smoke.py::test_smoke
+./scripts/ucv run aia --dut imsic --workers 1 -- testbenches/imsic/tests/test_environment.py::test_priority_comparison
 ./scripts/ucv report
 ```
 

@@ -12,7 +12,7 @@
 
 当前工程基线：`public-9b0eeb0a5`。未复验项不继承历史通过结论。
 
-## 未解决（8）
+## 未解决（10）
 
 | ID | 问题 | 类型 | 本基线结论 | 关闭原因 |
 |---|---|---|---|---|
@@ -21,8 +21,10 @@
 | [L2TLBWRAPPER-MULTI-OUTSTANDING-UNVERIFIED](open/L2TLBWRAPPER-MULTI-OUTSTANDING-UNVERIFIED.md) | wrapper 多 outstanding 覆盖缺口 | verification | 未登记复验 | — |
 | [LLPTW-STAGE2-CACHE-UNVERIFIED](open/LLPTW-STAGE2-CACHE-UNVERIFIED.md) | LLPTW 独立 harness 无法捕获 stage2/cache-retry | verification | 未登记复验 | — |
 | [PTW-FULL-GVPN-GAP](open/PTW-FULL-GVPN-GAP.md) | PTW full_gvpn / normal allStage 覆盖缺口 | verification | 未登记复验 | — |
+| [PTWREPEATER-FENCE-DELAY](open/PTWREPEATER-FENCE-DELAY.md) | PTWRepeaterNB 的 RPT-05 固定一拍与当前配置的两级冲刷延迟冲突 | spec | 未解决 | — |
 | [TLB-GPA-REPLAY-UNVERIFIED](open/TLB-GPA-REPLAY-UNVERIFIED.md) | TLB GPA/getGpa 重放覆盖缺口 | verification | 未登记复验 | — |
-| [TLBFA-LEVEL3-FAKE-PTE-UNREACHABLE](open/TLBFA-LEVEL3-FAKE-PTE-UNREACHABLE.md) | s1 fake PTE + s2 exception 永远选择 s1_level，文档所述 level 3 分支不可达 | rtl | 未登记复验 | — |
+| [TLB-STORAGE-WRAPPER-BACK-TO-BACK-PLRU](open/TLB-STORAGE-WRAPPER-BACK-TO-BACK-PLRU.md) | TlbStorageWrapper 连续回填时使用 touch 更新前的 PLRU victim，覆盖前一条翻译 | rtl | 未解决 | — |
+| [TLBFA-LEVEL3-FAKE-PTE-UNREACHABLE](open/TLBFA-LEVEL3-FAKE-PTE-UNREACHABLE.md) | s1 fake PTE + s2 exception 永远选择 s1_level，文档所述 level 3 分支不可达 | rtl | 未解决 | — |
 | [WRAPPER-PLRU-NO-INVALID-PRIORITY](open/WRAPPER-PLRU-NO-INVALID-PRIORITY.md) | TlbStorageWrapper 的 PLRU 不优先无效 way，冷启动可能淘汰有效项 | rtl | 未登记复验 | — |
 
 ## 已关闭（9）

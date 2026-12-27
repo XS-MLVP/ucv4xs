@@ -1,21 +1,36 @@
-# NfMappedElemIdx — Verification spec
 
-状态：草稿，尚未实现验证。
+# NfMappedElemIdx 验证规格
 
-## 范围与假设
+## 判据与残余
 
-TODO
+全部待测。单热候选域穷举可区分 nf 少加一、末组被舍弃和 128 截成零。另观察零热及多热 96 种端口压力，仅记录确定性，不主张生产合法。算法与查表实现分离，语义仍源于 FC-RANGE 推断。需同版父级编码和消费合同补证，真实运行及逐项比较齐备前保持 INCOMPLETE。
 
-## 要求到验证项
-
-| 设计要求 ID | 场景与合法前态 | 独立预期依据 | 观察与 checker | 用例/覆盖 |
-|---|---|---|---|---|
-
-## 完成条件与缺口
-
-TODO
-## 接入状态（2026-11-16）
-
-`vec_region/nf_mapped_elem_idx` 当前为显式失败骨架，尚未完成真实 DUT 环境、合法激励、独立 oracle、checker 或覆盖。源码和 RTL 的绑定见对应设计规格及 `ucv info`。
-
-本 DUT 负责自身合同，父级负责跨接口协作。参数变体逐一记录实际选择与结果；先审查合同是否一致，再决定完整 testbench 的复用。未执行的构建、冒烟及功能回归保持未验证。
+```yaml
+kind: verification
+dut: NfMappedElemIdx
+scenarios:
+  - id: S-MAP
+    requirement: FC-RANGE
+    stimulus: 代驱上游在 in_nf 取 0..7 时逐一保持 in_eewOH 为 1、2、4、8，穿插极值回切，无前态要求
+    expected: 每组共用区间，跨组相接，末组保留完整跨度，重访相同输入恢复同一结果
+    oracle: 以 128 位除元素位数得容量，从零累加，每步展开字段数个副本至八槽，语义推断待确认
+    completion: 下游每次组合传播稳定后立即取一次八槽快照，逐笔核对输入和全部 from 与 until，无等待沿或剩余事务
+    status: active
+behavior_matrix:
+  - id: M-FROM
+    scenario: S-MAP
+    checkpoint: CK-VECTOR
+    outcome: 八槽起点按组重复并递增
+    status: planned
+  - id: M-UNTIL
+    scenario: S-MAP
+    checkpoint: CK-VECTOR
+    outcome: 八槽排他终点含完整末组及最高位
+    status: planned
+  - id: M-BASIS
+    scenario: S-MAP
+    checkpoint: CK-VECTOR
+    outcome: 生产合法组合及消费语义符合独立合同
+    status: gap
+    reason: 缺同版父级规范，补齐后重审分组和单位
+```

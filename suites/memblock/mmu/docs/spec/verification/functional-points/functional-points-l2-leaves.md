@@ -48,7 +48,7 @@ RPT 的环境、透传期望/checker、覆盖与场景均归该 DUT；其真实 
 | RPT-02 | PTW 响应寄存并保持给 TLB | `recv` 置位后 `tlb_resp_valid` 保持，直到 `tlb_resp_ready` |
 | RPT-03 | 翻译阶段/payload 原样透传 | vpn、s2xlate、s1 entry、s2 entry、PPN 等均不改写 |
 | RPT-04 | 单 outstanding：完成前不接受第二条请求 | 请求相位未完成时 `req_ready=0`，第二次 valid 不改变已锁存 VPN |
-| RPT-05 | flush 取消请求和响应两个相位 | sfence 或 satp/vsatp/hgatp/priv-virt changed 经 1 拍延迟后同时清 sent/recv |
+| RPT-05 | flush 取消请求和响应两个相位 | sfence 或 satp/vsatp/hgatp/priv-virt changed 经实例 FenceDelay 延迟后同时清 sent/recv。public-9b0eeb0a5 的 PTWRepeaterNB 为 2 拍，原一拍预期的失败与采样定义见 [PTWREPEATER-FENCE-DELAY](../../../bugs/open/PTWREPEATER-FENCE-DELAY.md) |
 | RPT-06 | 全 0/全 1 payload 位保持 | 数据位压力测试下响应的 tag/PPN 与驱动值一致 |
 
 ## PTWFilter（Frontend ITLB 的 8 项 PTW 待处理过滤器）

@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/iq_alu_mul.md](../../docs/spec/design/iq_alu_mul.md)
 - 验证合同与计划：[docs/spec/verification/iq_alu_mul.md](../../docs/spec/verification/iq_alu_mul.md)
-- 公开环境：[testbenches/iq_alu_mul/env.py](env.py)
+- 公开环境：[testbenches/iq_alu_mul/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/iq_alu_mul/tests](tests)
-- 实现职责：[testbenches/iq_alu_mul/transactions.py](transactions.py)
+- 实现职责：[testbenches/iq_alu_mul/transactions.py](transactions.py) · [testbenches/iq_alu_mul/model.py](model.py) · [testbenches/iq_alu_mul/checker.py](checker.py) · [testbenches/iq_alu_mul/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info int_region --dut iq_alu_mul
 ./scripts/ucv run int_region --dut iq_alu_mul --collect-only --workers 1
-./scripts/ucv run int_region --dut iq_alu_mul --workers 1 -- testbenches/iq_alu_mul/tests/test_iq_alu_mul_smoke.py::test_smoke
+./scripts/ucv run int_region --dut iq_alu_mul --workers 1 -- testbenches/iq_alu_mul/tests/test_basic_api.py::test_single_mul_issue_payload_and_latency
 ./scripts/ucv report
 ```
 

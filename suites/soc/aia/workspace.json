@@ -198,18 +198,18 @@
       "testbench": "imsic_wrap",
       "design_spec": "docs/spec/design/imsic_wrap.md",
       "verification_spec": "docs/spec/verification/imsic_wrap.md",
-      "environment": "testbenches/imsic_wrap/env.py",
+      "environment": "testbenches/imsic_wrap/env/__init__.py",
       "chisel": [
         "ChiselAIA/src/main/scala/IMSIC.scala"
       ],
       "tests": [
         "testbenches/imsic_wrap/tests"
       ],
-      "smoke": "testbenches/imsic_wrap/tests/test_imsic_wrap_smoke.py::test_smoke",
+      "smoke": "testbenches/imsic_wrap/tests/test_priority.py::test_priority_comparison",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "IMSIC_WRAP",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_intRegion.intExuBlock.exuALU0_AluCsrFenceLink.csr.imsic",
         "direct_parents": [
@@ -230,18 +230,18 @@
       "testbench": "imsic",
       "design_spec": "docs/spec/design/imsic.md",
       "verification_spec": "docs/spec/verification/imsic.md",
-      "environment": "testbenches/imsic/env.py",
+      "environment": "testbenches/imsic/env/__init__.py",
       "chisel": [
         "ChiselAIA/src/main/scala/IMSIC.scala"
       ],
       "tests": [
         "testbenches/imsic/tests"
       ],
-      "smoke": "testbenches/imsic/tests/test_imsic_smoke.py::test_smoke",
+      "smoke": "testbenches/imsic/tests/test_environment.py::test_priority_comparison",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "IMSIC",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_intRegion.intExuBlock.exuALU0_AluCsrFenceLink.csr.imsic.imsic",
         "direct_parents": [

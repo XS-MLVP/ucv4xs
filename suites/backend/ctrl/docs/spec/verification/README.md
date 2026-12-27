@@ -35,9 +35,10 @@
 
 ## 当前工作与认领
 
-各 DUT 待认领，当前均为接入骨架；本基线尚无硬件验收证据。按 rename、dispatch、ROB、
-redirect 等对象的独立合同分工，CtrlBlock 与 Backend 顶层分别承担经评审的组合性质。
-下一步确定每个 DUT 的合法输入、独立预期、观察点和完成条件，再实现环境；同包不等于
+`top_down_gen`、`h_perf_counter`、`perf_events_module` 已接入真实 RTL 测试环境、
+独立 checker/覆盖和正反自检，当前基线定向复跑通过；未确认的父级合同与覆盖边界仍使
+其交付保持 `INCOMPLETE`。其余 DUT 仍为接入骨架。按 rename、dispatch、ROB、redirect
+等对象的独立合同分工，CtrlBlock 与 Backend 顶层分别承担经评审的组合性质；同包不等于
 已有联合环境或统一验收。负责人、下一项要求、阻塞与证据维护在对应 DUT 规格。
 
 按模块维护场景、独立预期、检查、覆盖与完成条件。

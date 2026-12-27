@@ -6,6 +6,8 @@ import pytest
 pytest_plugins = (
     "ucv.pytest_selftest",
     "toffee._pytest_plugin",
+    "suites.backend.vec_region.testbenches.exception_merge.tests.fixtures",
+    "suites.backend.vec_region.testbenches.get_e8_offset_in_vreg.tests.fixtures",
     "suites.backend.vec_region.testbenches.region.tests.fixtures",
     "suites.backend.vec_region.testbenches.pipe_vialu_vimac_vmove_vfcvt_vfmac.tests.fixtures",
     "suites.backend.vec_region.testbenches.iq_vialu.tests.fixtures",
@@ -13,6 +15,7 @@ pytest_plugins = (
     "suites.backend.vec_region.testbenches.iq_vialu_vidiv_vfmac_vfdiv.tests.fixtures",
     "suites.backend.vec_region.testbenches.iq_vialu_vimac_vmove_vfcvt_vfmac.tests.fixtures",
     "suites.backend.vec_region.testbenches.iq_vstd.tests.fixtures",
+    "suites.backend.vec_region.testbenches.nf_mapped_elem_idx.tests.fixtures",
     "suites.backend.vec_region.testbenches.pipe_vialu.tests.fixtures",
     "suites.backend.vec_region.testbenches.pipe_vialu_1.tests.fixtures",
     "suites.backend.vec_region.testbenches.pipe_vialu_vidiv_vfmac_vfdiv.tests.fixtures",
