@@ -1,0 +1,308 @@
+{
+  "dut": "l2/prefetch_controller",
+  "baseline": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+  "source_links": {
+    "baseline.json": {
+      "sha256": "f67d6f369d4e7e7d1b42c5c0a2ab10718544b009bda0a4788d06845b62163e42"
+    },
+    "ut_project/results/input_inventory.json": {
+      "sha256": "2f5151db228ec3d91c9c2830bc7e6fdc6f3cb5fdd13a410af34fbe8d463667e5"
+    },
+    "inputs/rtl/PrefetchController.sv": {
+      "sha256": "ff3ba9529aef781f817da210c9bfac42a41a32d1f4047d8d268db07bfaa7262e"
+    },
+    "ucagent-ut.yaml": {
+      "category": "private run configuration omitted"
+    },
+    "ut_project/workspace.json": {
+      "sha256": "9dcb0b7d3f327029d201ab6fdba9fa3f8f9a607ce5381388a860d43dc2010b9c"
+    },
+    "ut_project/pytest.ini": {
+      "sha256": "fe4c9454d9a920a5abf167f44b3b1c10886b4e58517b816ebbf78e2e1295ace5"
+    },
+    "previous_project/docs/spec/design/prefetch_controller.md": {
+      "sha256": "e51415ba4b33fab3d63af9e10cf57906807febc1458d86b4f83433679f87bdce"
+    },
+    "previous_project/docs/bugs/open/BUG-001-CASE-001-coverage-requirement-consistency/report.md": {
+      "sha256": "471c590b66c8fef246770aaf1e1fdb56f5bfceb3e6cc8a447aac4b52439de925"
+    },
+    "COVERAGE-POLICY.json": {
+      "sha256": "8a77135d7d51d95940ef3b94b2d92a642eeb06c9a7fe5cd004de5ccebdb9cf94"
+    }
+  },
+  "specs": {
+    "design": {
+      "source_sha256": "90159c852b6f8bcb5393d6b001d93c91147b7239d218f50b2b7686fe6061fc0d",
+      "migrated_sha256": "e2d3c72695e4d1274f781141650ff464c796cbedda76d44f805ca5fb6239deb4",
+      "prior_sha256": "e51415ba4b33fab3d63af9e10cf57906807febc1458d86b4f83433679f87bdce"
+    },
+    "verification": {
+      "source_sha256": "fd248ab40f234777c4b350f3e7798fc7b155df8037e1d11c468c636cee3e0603",
+      "migrated_sha256": "dbe89c0857d79a6187340ff1b262cd0c53e3c7a066ffd4996bc6925e69d0fdd0",
+      "prior_sha256": "cb7526cbb47f10882f190fab4164d6d3a835fd1653d34ff53dfa0b863fd44ab3"
+    }
+  },
+  "prior_task": "task-000089",
+  "current_task": "task-000038",
+  "previous_to_current": {
+    "tests/test_prefetch_scenarios.py::test_parent_epoch_bounded_history_template": "tests/test_prefetch_scenarios.py::test_parent_epoch_public_history",
+    "tests/test_prefetch_scenarios.py::test_reset_window[async-vs-no-reset]": "tests/test_prefetch_scenarios.py::test_reset_boundary[async-vs-no-reset]",
+    "tests/test_prefetch_scenarios.py::test_reset_window[one-empty]": "tests/test_prefetch_scenarios.py::test_reset_boundary[one-empty]",
+    "tests/test_prefetch_scenarios.py::test_reset_window[one-lane0-320]": "tests/test_prefetch_scenarios.py::test_reset_boundary[one-lane0-320]",
+    "tests/test_prefetch_scenarios.py::test_reset_window[two-last-empty]": "tests/test_prefetch_scenarios.py::test_reset_boundary[two-last-empty]",
+    "tests/test_prefetch_scenarios.py::test_update_history[demand]": "tests/test_prefetch_scenarios.py::test_update_zero_history[demand]",
+    "tests/test_prefetch_scenarios.py::test_update_history[reset]": "tests/test_prefetch_scenarios.py::test_update_zero_history[reset]",
+    "tests/test_prefetch_scenarios.py::test_update_history[wait]": "tests/test_prefetch_scenarios.py::test_update_zero_history[wait]"
+  },
+  "current_to_schema2": {
+    "tests/test_branch_478_native.py::test_initial_reset_branch_observation[first-high]": "testbenches/prefetch_controller/tests/test_branch_478_native.py::test_initial_reset_branch_observation[first-high]",
+    "tests/test_branch_478_native.py::test_initial_reset_branch_observation[first-low]": "testbenches/prefetch_controller/tests/test_branch_478_native.py::test_initial_reset_branch_observation[first-low]",
+    "tests/test_native_dut_fixture.py::test_native_dut_fixture": "testbenches/prefetch_controller/tests/test_native_dut_fixture.py::test_native_dut_fixture",
+    "tests/test_prefetch_api.py::test_checker_rejects_degree_low_bit[berti]": "testbenches/prefetch_controller/tests/test_prefetch_api.py::test_checker_rejects_degree_low_bit[berti]",
+    "tests/test_prefetch_api.py::test_checker_rejects_degree_low_bit[pbop]": "testbenches/prefetch_controller/tests/test_prefetch_api.py::test_checker_rejects_degree_low_bit[pbop]",
+    "tests/test_prefetch_api.py::test_checker_rejects_degree_low_bit[sms]": "testbenches/prefetch_controller/tests/test_prefetch_api.py::test_checker_rejects_degree_low_bit[sms]",
+    "tests/test_prefetch_api.py::test_checker_rejects_degree_low_bit[stream]": "testbenches/prefetch_controller/tests/test_prefetch_api.py::test_checker_rejects_degree_low_bit[stream]",
+    "tests/test_prefetch_api.py::test_checker_rejects_degree_low_bit[stride]": "testbenches/prefetch_controller/tests/test_prefetch_api.py::test_checker_rejects_degree_low_bit[stride]",
+    "tests/test_prefetch_api.py::test_checker_rejects_degree_low_bit[vbop]": "testbenches/prefetch_controller/tests/test_prefetch_api.py::test_checker_rejects_degree_low_bit[vbop]",
+    "tests/test_prefetch_api.py::test_checker_rejects_missing_degree_field": "testbenches/prefetch_controller/tests/test_prefetch_api.py::test_checker_rejects_missing_degree_field",
+    "tests/test_prefetch_api.py::test_checker_rejects_wrong_feedback_valid": "testbenches/prefetch_controller/tests/test_prefetch_api.py::test_checker_rejects_wrong_feedback_valid",
+    "tests/test_prefetch_api.py::test_seven_event_replay": "testbenches/prefetch_controller/tests/test_prefetch_api.py::test_seven_event_replay",
+    "tests/test_prefetch_bundle.py::test_bundle_rejects_malformed_native_metadata[alias-io_l2PfFbCtrl_pbopDegree: duplicate native pin handle]": "testbenches/prefetch_controller/tests/test_prefetch_bundle.py::test_bundle_rejects_malformed_native_metadata[alias-io_l2PfFbCtrl_pbopDegree: duplicate native pin handle]",
+    "tests/test_prefetch_bundle.py::test_bundle_rejects_malformed_native_metadata[direction-io_l2PfFbCtrl_pbopDegree: expected output direction]": "testbenches/prefetch_controller/tests/test_prefetch_bundle.py::test_bundle_rejects_malformed_native_metadata[direction-io_l2PfFbCtrl_pbopDegree: expected output direction]",
+    "tests/test_prefetch_bundle.py::test_bundle_rejects_malformed_native_metadata[missing-missing.*io_l2PfFbCtrl_pbopDegree]": "testbenches/prefetch_controller/tests/test_prefetch_bundle.py::test_bundle_rejects_malformed_native_metadata[missing-missing.*io_l2PfFbCtrl_pbopDegree]",
+    "tests/test_prefetch_bundle.py::test_bundle_rejects_malformed_native_metadata[width-io_pfFeedbackVec_0_dataRefill_bits_latency: expected width 16]": "testbenches/prefetch_controller/tests/test_prefetch_bundle.py::test_bundle_rejects_malformed_native_metadata[width-io_pfFeedbackVec_0_dataRefill_bits_latency: expected width 16]",
+    "tests/test_prefetch_bundle.py::test_native_port_contract": "testbenches/prefetch_controller/tests/test_prefetch_bundle.py::test_native_port_contract",
+    "tests/test_prefetch_coverage.py::test_auxiliary_coverage_group_records_a_sample": "testbenches/prefetch_controller/tests/test_prefetch_coverage.py::test_auxiliary_coverage_group_records_a_sample",
+    "tests/test_prefetch_coverage.py::test_contract_and_coverage_definitions_agree": "testbenches/prefetch_controller/tests/test_prefetch_coverage.py::test_contract_and_coverage_definitions_agree",
+    "tests/test_prefetch_coverage.py::test_reset_replay_distinguishes_zero_edge_pulse_from_no_reset": "testbenches/prefetch_controller/tests/test_prefetch_coverage.py::test_reset_replay_distinguishes_zero_edge_pulse_from_no_reset",
+    "tests/test_prefetch_coverage.py::test_sample_uses_stable_named_outputs_and_requires_comparison_ledger": "testbenches/prefetch_controller/tests/test_prefetch_coverage.py::test_sample_uses_stable_named_outputs_and_requires_comparison_ledger",
+    "tests/test_prefetch_coverage.py::test_threshold_offsets_require_uninterrupted_observed_prefix": "testbenches/prefetch_controller/tests/test_prefetch_coverage.py::test_threshold_offsets_require_uninterrupted_observed_prefix",
+    "tests/test_prefetch_coverage.py::test_window_cross_uses_physical_neighbors_of_candidate_boundary": "testbenches/prefetch_controller/tests/test_prefetch_coverage.py::test_window_cross_uses_physical_neighbors_of_candidate_boundary",
+    "tests/test_prefetch_coverage.py::test_wrap_history_samples_untruncated_input_sum": "testbenches/prefetch_controller/tests/test_prefetch_coverage.py::test_wrap_history_samples_untruncated_input_sum",
+    "tests/test_prefetch_environment.py::test_budget_rejects_plan_before_replaying": "testbenches/prefetch_controller/tests/test_prefetch_environment.py::test_budget_rejects_plan_before_replaying",
+    "tests/test_prefetch_environment.py::test_checked_replay_observes_async_reset_and_all_channels": "testbenches/prefetch_controller/tests/test_prefetch_environment.py::test_checked_replay_observes_async_reset_and_all_channels",
+    "tests/test_prefetch_environment.py::test_checker_rejects_wrong_degree_in_each_named_channel[berti]": "testbenches/prefetch_controller/tests/test_prefetch_environment.py::test_checker_rejects_wrong_degree_in_each_named_channel[berti]",
+    "tests/test_prefetch_environment.py::test_checker_rejects_wrong_degree_in_each_named_channel[pbop]": "testbenches/prefetch_controller/tests/test_prefetch_environment.py::test_checker_rejects_wrong_degree_in_each_named_channel[pbop]",
+    "tests/test_prefetch_environment.py::test_checker_rejects_wrong_degree_in_each_named_channel[sms]": "testbenches/prefetch_controller/tests/test_prefetch_environment.py::test_checker_rejects_wrong_degree_in_each_named_channel[sms]",
+    "tests/test_prefetch_environment.py::test_checker_rejects_wrong_degree_in_each_named_channel[stream]": "testbenches/prefetch_controller/tests/test_prefetch_environment.py::test_checker_rejects_wrong_degree_in_each_named_channel[stream]",
+    "tests/test_prefetch_environment.py::test_checker_rejects_wrong_degree_in_each_named_channel[stride]": "testbenches/prefetch_controller/tests/test_prefetch_environment.py::test_checker_rejects_wrong_degree_in_each_named_channel[stride]",
+    "tests/test_prefetch_environment.py::test_checker_rejects_wrong_degree_in_each_named_channel[vbop]": "testbenches/prefetch_controller/tests/test_prefetch_environment.py::test_checker_rejects_wrong_degree_in_each_named_channel[vbop]",
+    "tests/test_prefetch_environment.py::test_checker_rejects_wrong_invalid_lane_payload[before]": "testbenches/prefetch_controller/tests/test_prefetch_environment.py::test_checker_rejects_wrong_invalid_lane_payload[before]",
+    "tests/test_prefetch_environment.py::test_checker_rejects_wrong_invalid_lane_payload[edge_inputs]": "testbenches/prefetch_controller/tests/test_prefetch_environment.py::test_checker_rejects_wrong_invalid_lane_payload[edge_inputs]",
+    "tests/test_prefetch_environment.py::test_checker_reports_unsettled_final_obligations": "testbenches/prefetch_controller/tests/test_prefetch_environment.py::test_checker_reports_unsettled_final_obligations",
+    "tests/test_prefetch_environment.py::test_feedback_frame_rejects_invalid_fields[fields0-TypeError-latency]": "testbenches/prefetch_controller/tests/test_prefetch_environment.py::test_feedback_frame_rejects_invalid_fields[fields0-TypeError-latency]",
+    "tests/test_prefetch_environment.py::test_feedback_frame_rejects_invalid_fields[fields1-ValueError-four lane values]": "testbenches/prefetch_controller/tests/test_prefetch_environment.py::test_feedback_frame_rejects_invalid_fields[fields1-ValueError-four lane values]",
+    "tests/test_prefetch_environment.py::test_feedback_frame_rejects_invalid_fields[fields2-ValueError-lane 1 latency]": "testbenches/prefetch_controller/tests/test_prefetch_environment.py::test_feedback_frame_rejects_invalid_fields[fields2-ValueError-lane 1 latency]",
+    "tests/test_prefetch_environment.py::test_feedback_frame_rejects_invalid_fields[fields3-ValueError-lane 3 latency]": "testbenches/prefetch_controller/tests/test_prefetch_environment.py::test_feedback_frame_rejects_invalid_fields[fields3-ValueError-lane 3 latency]",
+    "tests/test_prefetch_environment.py::test_feedback_frame_rejects_invalid_fields[fields4-ValueError-lane 3 latency]": "testbenches/prefetch_controller/tests/test_prefetch_environment.py::test_feedback_frame_rejects_invalid_fields[fields4-ValueError-lane 3 latency]",
+    "tests/test_prefetch_environment.py::test_feedback_frame_rejects_invalid_fields[fields5-ValueError-lane 1 valid]": "testbenches/prefetch_controller/tests/test_prefetch_environment.py::test_feedback_frame_rejects_invalid_fields[fields5-ValueError-lane 1 valid]",
+    "tests/test_prefetch_environment.py::test_feedback_frame_rejects_invalid_fields[fields6-ValueError-training]": "testbenches/prefetch_controller/tests/test_prefetch_environment.py::test_feedback_frame_rejects_invalid_fields[fields6-ValueError-training]",
+    "tests/test_prefetch_environment.py::test_feedback_frame_rejects_invalid_fields[fields7-TypeError-extra]": "testbenches/prefetch_controller/tests/test_prefetch_environment.py::test_feedback_frame_rejects_invalid_fields[fields7-TypeError-extra]",
+    "tests/test_prefetch_environment.py::test_feedback_frame_requires_all_fields": "testbenches/prefetch_controller/tests/test_prefetch_environment.py::test_feedback_frame_requires_all_fields",
+    "tests/test_prefetch_environment.py::test_finish_observes_only_the_queued_events": "testbenches/prefetch_controller/tests/test_prefetch_environment.py::test_finish_observes_only_the_queued_events",
+    "tests/test_prefetch_environment.py::test_invalid_observation_cannot_complete[duplicate-duplicate snapshot uid=2; next uid=3]": "testbenches/prefetch_controller/tests/test_prefetch_environment.py::test_invalid_observation_cannot_complete[duplicate-duplicate snapshot uid=2; next uid=3]",
+    "tests/test_prefetch_environment.py::test_invalid_observation_cannot_complete[missing-uid=3: missing or invalid monitor snapshot]": "testbenches/prefetch_controller/tests/test_prefetch_environment.py::test_invalid_observation_cannot_complete[missing-uid=3: missing or invalid monitor snapshot]",
+    "tests/test_prefetch_environment.py::test_invalid_observation_cannot_complete[phase-uid=3: invalid sampling phase]": "testbenches/prefetch_controller/tests/test_prefetch_environment.py::test_invalid_observation_cannot_complete[phase-uid=3: invalid sampling phase]",
+    "tests/test_prefetch_model.py::test_checker_compares_degrees_by_name[frame-1-stream-stride]": "testbenches/prefetch_controller/tests/test_prefetch_model.py::test_checker_compares_degrees_by_name[frame-1-stream-stride]",
+    "tests/test_prefetch_model.py::test_checker_compares_degrees_by_name[frame-2-stream-vbop]": "testbenches/prefetch_controller/tests/test_prefetch_model.py::test_checker_compares_degrees_by_name[frame-2-stream-vbop]",
+    "tests/test_prefetch_model.py::test_checker_rejects_wrong_async_reset_observations[advance-reset-half-tick]": "testbenches/prefetch_controller/tests/test_prefetch_model.py::test_checker_rejects_wrong_async_reset_observations[advance-reset-half-tick]",
+    "tests/test_prefetch_model.py::test_checker_rejects_wrong_async_reset_observations[clear-feedback-on-reset]": "testbenches/prefetch_controller/tests/test_prefetch_model.py::test_checker_rejects_wrong_async_reset_observations[clear-feedback-on-reset]",
+    "tests/test_prefetch_model.py::test_checker_rejects_wrong_async_reset_observations[reuse-observation-order]": "testbenches/prefetch_controller/tests/test_prefetch_model.py::test_checker_rejects_wrong_async_reset_observations[reuse-observation-order]",
+    "tests/test_prefetch_model.py::test_checker_rejects_wrong_raw_lane_payload[swap-invalid-lanes]": "testbenches/prefetch_controller/tests/test_prefetch_model.py::test_checker_rejects_wrong_raw_lane_payload[swap-invalid-lanes]",
+    "tests/test_prefetch_model.py::test_checker_rejects_wrong_raw_lane_payload[zero-invalid-lane]": "testbenches/prefetch_controller/tests/test_prefetch_model.py::test_checker_rejects_wrong_raw_lane_payload[zero-invalid-lane]",
+    "tests/test_prefetch_model.py::test_checker_reports_final_output_debt_after_arrival": "testbenches/prefetch_controller/tests/test_prefetch_model.py::test_checker_reports_final_output_debt_after_arrival",
+    "tests/test_prefetch_model.py::test_checker_reports_missing_final_event": "testbenches/prefetch_controller/tests/test_prefetch_model.py::test_checker_reports_missing_final_event",
+    "tests/test_prefetch_model.py::test_seven_event_fixed_answers": "testbenches/prefetch_controller/tests/test_prefetch_model.py::test_seven_event_fixed_answers",
+    "tests/test_prefetch_scenarios.py::test_degree_frames": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_degree_frames",
+    "tests/test_prefetch_scenarios.py::test_demand_wait": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_demand_wait",
+    "tests/test_prefetch_scenarios.py::test_demand_window[m0-m1-m7-continuous]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_demand_window[m0-m1-m7-continuous]",
+    "tests/test_prefetch_scenarios.py::test_demand_window[m0-m1-m7-interrupted]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_demand_window[m0-m1-m7-interrupted]",
+    "tests/test_prefetch_scenarios.py::test_demand_window[m1-m7-m0-continuous]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_demand_window[m1-m7-m0-continuous]",
+    "tests/test_prefetch_scenarios.py::test_demand_window[m1-m7-m0-interrupted]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_demand_window[m1-m7-m0-interrupted]",
+    "tests/test_prefetch_scenarios.py::test_demand_window[m7-m0-m1-continuous]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_demand_window[m7-m0-m1-continuous]",
+    "tests/test_prefetch_scenarios.py::test_demand_window[m7-m0-m1-interrupted]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_demand_window[m7-m0-m1-interrupted]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[all-invalid-payloads]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[all-invalid-payloads]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[lane0-single-field-pairs]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[lane0-single-field-pairs]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[lane1-single-field-pairs]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[lane1-single-field-pairs]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[lane2-single-field-pairs]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[lane2-single-field-pairs]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[lane3-single-field-pairs]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[lane3-single-field-pairs]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train0-mask0]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train0-mask0]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train0-mask1]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train0-mask1]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train0-mask2]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train0-mask2]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train0-mask3]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train0-mask3]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train0-mask4]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train0-mask4]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train0-mask5]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train0-mask5]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train0-mask6]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train0-mask6]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train0-mask7]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train0-mask7]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train0-mask8]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train0-mask8]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train0-mask9]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train0-mask9]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train0-maska]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train0-maska]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train0-maskb]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train0-maskb]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train0-maskc]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train0-maskc]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train0-maskd]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train0-maskd]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train0-maske]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train0-maske]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train0-maskf]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train0-maskf]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train1-mask0]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train1-mask0]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train1-mask1]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train1-mask1]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train1-mask2]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train1-mask2]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train1-mask3]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train1-mask3]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train1-mask4]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train1-mask4]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train1-mask5]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train1-mask5]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train1-mask6]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train1-mask6]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train1-mask7]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train1-mask7]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train1-mask8]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train1-mask8]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train1-mask9]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train1-mask9]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train1-maska]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train1-maska]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train1-maskb]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train1-maskb]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train1-maskc]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train1-maskc]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train1-maskd]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train1-maskd]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train1-maske]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train1-maske]",
+    "tests/test_prefetch_scenarios.py::test_feedback_mask[train1-maskf]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_mask[train1-maskf]",
+    "tests/test_prefetch_scenarios.py::test_feedback_threshold[499-400-then-idle]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_threshold[499-400-then-idle]",
+    "tests/test_prefetch_scenarios.py::test_feedback_threshold[499-reset-state]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_threshold[499-reset-state]",
+    "tests/test_prefetch_scenarios.py::test_feedback_threshold[500-400-then-idle]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_threshold[500-400-then-idle]",
+    "tests/test_prefetch_scenarios.py::test_feedback_threshold[500-reset-state]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_threshold[500-reset-state]",
+    "tests/test_prefetch_scenarios.py::test_feedback_threshold[501-400-then-idle]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_threshold[501-400-then-idle]",
+    "tests/test_prefetch_scenarios.py::test_feedback_threshold[501-reset-state]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_feedback_threshold[501-reset-state]",
+    "tests/test_prefetch_scenarios.py::test_latency_half[199]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_latency_half[199]",
+    "tests/test_prefetch_scenarios.py::test_latency_half[200]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_latency_half[200]",
+    "tests/test_prefetch_scenarios.py::test_latency_half[201]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_latency_half[201]",
+    "tests/test_prefetch_scenarios.py::test_latency_mix": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_latency_mix",
+    "tests/test_prefetch_scenarios.py::test_latency_wrap[sum65535]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_latency_wrap[sum65535]",
+    "tests/test_prefetch_scenarios.py::test_latency_wrap[sum65536]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_latency_wrap[sum65536]",
+    "tests/test_prefetch_scenarios.py::test_latency_wrap[sum65537]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_latency_wrap[sum65537]",
+    "tests/test_prefetch_scenarios.py::test_latency_wrap[sum65540]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_latency_wrap[sum65540]",
+    "tests/test_prefetch_scenarios.py::test_multi_epoch_latency_snapshot_history": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_multi_epoch_latency_snapshot_history",
+    "tests/test_prefetch_scenarios.py::test_parent_epoch_public_history": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_parent_epoch_public_history",
+    "tests/test_prefetch_scenarios.py::test_random_degree_sparse_history": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_random_degree_sparse_history",
+    "tests/test_prefetch_scenarios.py::test_random_feedback_lane_payload_pairs": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_random_feedback_lane_payload_pairs",
+    "tests/test_prefetch_scenarios.py::test_reset_boundary[async-vs-no-reset]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_reset_boundary[async-vs-no-reset]",
+    "tests/test_prefetch_scenarios.py::test_reset_boundary[one-empty]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_reset_boundary[one-empty]",
+    "tests/test_prefetch_scenarios.py::test_reset_boundary[one-lane0-320]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_reset_boundary[one-lane0-320]",
+    "tests/test_prefetch_scenarios.py::test_reset_boundary[two-last-empty]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_reset_boundary[two-last-empty]",
+    "tests/test_prefetch_scenarios.py::test_reset_start": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_reset_start",
+    "tests/test_prefetch_scenarios.py::test_update_zero_history[demand]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_update_zero_history[demand]",
+    "tests/test_prefetch_scenarios.py::test_update_zero_history[idle]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_update_zero_history[idle]",
+    "tests/test_prefetch_scenarios.py::test_update_zero_history[reset]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_update_zero_history[reset]",
+    "tests/test_prefetch_scenarios.py::test_update_zero_history[wait]": "testbenches/prefetch_controller/tests/test_prefetch_scenarios.py::test_update_zero_history[wait]"
+  },
+  "run": "results/20261226T160708Z-e22975a5",
+  "verdict": "INCOMPLETE",
+  "lineage": [
+    {
+      "task": "task-000089",
+      "summary_sha256": "dd8f58c93501a9d8a11737bf664c00188e4131cca0805d3074b0bb35cb363bab",
+      "verdict": "INCOMPLETE"
+    },
+    {
+      "task": "task-000038",
+      "summary_sha256": "7ae6ae3cb85e2540a6c9b3847896f40c67280999e8dc5716bb5d1760a4b64bb2",
+      "verdict": "INCOMPLETE",
+      "report_sha256": "96fdd2ef78cf94dabd14a6c5b0fd022a61664b2ec522b1ff616dcc3e55b2fd84",
+      "run": "results/20261226T160708Z-e22975a5"
+    }
+  ],
+  "evidence": {
+    "line": [
+      217,
+      279,
+      77.77777777777777
+    ],
+    "functional": 100.0,
+    "tests": {
+      "PASS": 130
+    },
+    "raw": {
+      "results/20261226T160708Z-e22975a5/cases.json": "32c3c576023c1daa601782c8e57b214ae1ae4321cd3820160f8f856308232a1b",
+      "results/20261226T160708Z-e22975a5/junit.xml": "6bc2b4ddcfb2b826fb0a0d8050c06b136bc603aa1d762794d8a68578875b7cf5",
+      "results/20261226T160708Z-e22975a5/manifest.json": "4092fbf9afa24dea108669ef77af15c3b2874b62dd9656cc81e15c34b57031e1",
+      "results/20261226T160708Z-e22975a5/receipt.json": "0b26580357391d91392f1d533f5c9fb7fdc7a46ed1751320d8b8063ba3df2d99",
+      "results/20261226T160708Z-e22975a5/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results/20261226T160708Z-e22975a5/stdout.log": "57c0b3650fbf7fe4a91aeeff9d462786f6562c46352cd45084657fc67af1a558"
+    },
+    "rtl": {
+      "PrefetchController.sv": "ff3ba9529aef781f817da210c9bfac42a41a32d1f4047d8d268db07bfaa7262e"
+    },
+    "unconfirmed": [
+      "P-RESET",
+      "P-DEMAND",
+      "P-FEEDBACK",
+      "P-LATENCY",
+      "P-UPDATE",
+      "P-DEGREE",
+      "OPEN-PROTOCOL-01",
+      "OPEN-PARENT-BINDING",
+      "OPEN-PHYSICAL-01",
+      "OPEN-POLICY-01",
+      "OPEN-REACH-01",
+      "OPEN-APPLICABILITY-01",
+      "OPEN-OBSERVABILITY-01",
+      "OPEN-ORACLE-01",
+      "OPEN-ENV-01"
+    ],
+    "execution": "completed",
+    "outcome": "succeeded",
+    "evidence": "accepted",
+    "new_nodes": [
+      "tests/test_prefetch_scenarios.py::test_degree_frames",
+      "tests/test_prefetch_scenarios.py::test_multi_epoch_latency_snapshot_history",
+      "tests/test_prefetch_scenarios.py::test_update_zero_history[idle]"
+    ],
+    "line_fields": [
+      "hit",
+      "found",
+      "percent"
+    ]
+  },
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "l2",
+    "dut": "prefetch_controller",
+    "module_id": "M-191b930d279a",
+    "top": "PrefetchController",
+    "baseline": {
+      "name": "public-9b0eeb0a5",
+      "commit": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/prefetch_controller",
+      "design_spec": "docs/spec/design/prefetch_controller.md",
+      "verification_spec": "docs/spec/verification/prefetch_controller.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_complete": true,
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "lineage_path": "lineage",
+    "node_mapping_path": "current_to_schema2",
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "Schema2 packaging and source traceability. Native evidence comes from the UCAgent workspace. Unconfirmed requirements remain OPEN."
+  },
+  "repository_regression": {
+    "status": "PASS",
+    "hardware_verdict": "PASS",
+    "counts": {
+      "PASS": 130
+    },
+    "selection": "all mapped nodes",
+    "seed": 1,
+    "workers": 1,
+    "source_sha256": "a6626956ce37df95759e3ac281d0205455b09bc1b67e6489f97fcc55d0dccd46",
+    "completed_at": "2026-12-26T17:34:44.405304+00:00",
+    "sha256": {
+      "regression-tx6kuusc/run/run.json": "b006dda8af9719d2a7ef676e80593ad5cd128d30948764cb4d2c358e8e50d074",
+      "regression-tx6kuusc/run/summary.json": "b750fc2a818061347f93f494ec80ac2412c787830ac85f5067c425ce98385edf",
+      "regression-tx6kuusc/run/l2-builds.json": "bb7143c45d254a19343a9b4a0bc2486819dd5c5ff7e11d18de6fdc24513b8398",
+      "regression-tx6kuusc/run/cases/l2/cases.json": "98e3f015c4985a6f52b47bf9c196c17d6f098e630876220759dac908f60cf0ad",
+      "build-34s1yoxy/execution.log": "dd331cc0de5360eabdc952c98f428b919b351d3ef21e0e8c8e48e1bb14e142a6",
+      "regression-tx6kuusc/execution.log": "42653e6e75cdcdbedb7ebc2cb47e0e19b7e9a989997ca177111cd6a61759bad4",
+      "regression-tx6kuusc/exit.json": "e3fd7238d8ae7544cc23903925488e522697e76e6929627896a83ec69ce509a9",
+      "build-34s1yoxy/exit.json": "4e53f5424615f123af5a18983f352849a85e210ffc9ee6e54d25f23a3f489677"
+    },
+    "scope": "Repository replay only. The original UCAgent verdict and open requirements remain unchanged."
+  }
+}

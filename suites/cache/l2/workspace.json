@@ -981,18 +981,18 @@
       "testbench": "prefetch_controller",
       "design_spec": "docs/spec/design/prefetch_controller.md",
       "verification_spec": "docs/spec/verification/prefetch_controller.md",
-      "environment": "testbenches/prefetch_controller/env.py",
+      "environment": "testbenches/prefetch_controller/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/prefetch/PrefetchController.scala"
       ],
       "tests": [
         "testbenches/prefetch_controller/tests"
       ],
-      "smoke": "testbenches/prefetch_controller/tests/test_prefetch_controller_smoke.py::test_smoke",
+      "smoke": "testbenches/prefetch_controller/tests/test_prefetch_api.py::test_seven_event_replay",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "PrefetchController",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.prefetcher.prefetchController",
         "direct_parents": [
@@ -1007,7 +1007,8 @@
           "line": 55
         }
       },
-      "module_id": "M-191b930d279a"
+      "module_id": "M-191b930d279a",
+      "source_manifest": "manifest/prefetch_controller.json"
     },
     "mshr_buffer": {
       "testbench": "mshr_buffer",

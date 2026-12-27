@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/prefetch_controller.md](../../docs/spec/design/prefetch_controller.md)
 - 验证合同与计划：[docs/spec/verification/prefetch_controller.md](../../docs/spec/verification/prefetch_controller.md)
-- 公开环境：[testbenches/prefetch_controller/env.py](env.py)
+- 公开环境：[testbenches/prefetch_controller/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/prefetch_controller/tests](tests)
-- 实现职责：[testbenches/prefetch_controller/transactions.py](transactions.py)
+- 实现职责：[testbenches/prefetch_controller/transactions.py](transactions.py) · [testbenches/prefetch_controller/model.py](model.py) · [testbenches/prefetch_controller/checker.py](checker.py) · [testbenches/prefetch_controller/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info l2 --dut prefetch_controller
 ./scripts/ucv run l2 --dut prefetch_controller --collect-only --workers 1
-./scripts/ucv run l2 --dut prefetch_controller --workers 1 -- testbenches/prefetch_controller/tests/test_prefetch_controller_smoke.py::test_smoke
+./scripts/ucv run l2 --dut prefetch_controller --workers 1 -- testbenches/prefetch_controller/tests/test_prefetch_api.py::test_seven_event_replay
 ./scripts/ucv report
 ```
 
