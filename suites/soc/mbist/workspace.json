@@ -102,18 +102,18 @@
       "testbench": "mbist_intf_l2",
       "design_spec": "docs/spec/design/mbist_intf_l2.md",
       "verification_spec": "docs/spec/verification/mbist_intf_l2.md",
-      "environment": "testbenches/mbist_intf_l2/env.py",
+      "environment": "testbenches/mbist_intf_l2/env/__init__.py",
       "chisel": [
         "utility/src/main/scala/utility/mbist/MbistPipeline.scala"
       ],
       "tests": [
         "testbenches/mbist_intf_l2/tests"
       ],
-      "smoke": "testbenches/mbist_intf_l2/tests/test_mbist_intf_l2_smoke.py::test_smoke",
+      "smoke": "testbenches/mbist_intf_l2/tests/test_api.py::test_fixed_vector_a_first_stable_window",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "MbistIntfL2",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.l2MbistIntf",
         "direct_parents": [
@@ -128,7 +128,8 @@
           "line": 52
         }
       },
-      "module_id": "M-f0b261da2e6d"
+      "module_id": "M-f0b261da2e6d",
+      "source_manifest": "manifest/mbist_intf_l2.json"
     },
     "mbist_intf_mem_blk": {
       "testbench": "mbist_intf_mem_blk",
