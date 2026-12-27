@@ -696,18 +696,18 @@
       "testbench": "decoupled2_l_credit",
       "design_spec": "docs/spec/design/decoupled2_l_credit.md",
       "verification_spec": "docs/spec/verification/decoupled2_l_credit.md",
-      "environment": "testbenches/decoupled2_l_credit/env.py",
+      "environment": "testbenches/decoupled2_l_credit/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/xscache/chi/LinkLayer.scala"
       ],
       "tests": [
         "testbenches/decoupled2_l_credit/tests"
       ],
-      "smoke": "testbenches/decoupled2_l_credit/tests/test_decoupled2_l_credit_smoke.py::test_smoke",
+      "smoke": "testbenches/decoupled2_l_credit/tests/test_api.py::test_public_api_one_credit_transaction",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "Decoupled2LCredit",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.linkMonitor_1.Decoupled2LCredit_txreq",
         "direct_parents": [
@@ -732,7 +732,8 @@
           "line": 256
         }
       },
-      "module_id": "M-34fd83a68963"
+      "module_id": "M-34fd83a68963",
+      "source_manifest": "manifest/decoupled2_l_credit.json"
     },
     "sink_a": {
       "testbench": "sink_a",

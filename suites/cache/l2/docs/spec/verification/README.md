@@ -29,7 +29,7 @@
 | `mmio_bridge_entry` / `MMIOBridgeEntry` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](mmio_bridge_entry.md) | [实现、用例与命令](../../../testbenches/mmio_bridge_entry/README.md) |
 | `txrsp` / `TXRSP` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](txrsp.md) | [实现、用例与命令](../../../testbenches/txrsp/README.md) |
 | `spec_miss_a_buffer` / `SpecMissABuffer` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](spec_miss_a_buffer.md) | [实现、用例与命令](../../../testbenches/spec_miss_a_buffer/README.md) |
-| `decoupled2_l_credit` / `Decoupled2LCredit` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](decoupled2_l_credit.md) | [实现、用例与命令](../../../testbenches/decoupled2_l_credit/README.md) |
+| `decoupled2_l_credit` / `Decoupled2LCredit` | 接入状态未登记；查合同与运行证据 | [范围、工作与完成条件](decoupled2_l_credit.md) | [实现、用例与命令](../../../testbenches/decoupled2_l_credit/README.md) |
 | `sink_a` / `SinkA` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](sink_a.md) | [实现、用例与命令](../../../testbenches/sink_a/README.md) |
 | `rxdat` / `RXDAT` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](rxdat.md) | [实现、用例与命令](../../../testbenches/rxdat/README.md) |
 | `stash_prefetcher` / `StashPrefetcher` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](stash_prefetcher.md) | [实现、用例与命令](../../../testbenches/stash_prefetcher/README.md) |
