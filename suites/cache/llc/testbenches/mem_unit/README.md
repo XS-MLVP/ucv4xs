@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/mem_unit.md](../../docs/spec/design/mem_unit.md)
 - 验证合同与计划：[docs/spec/verification/mem_unit.md](../../docs/spec/verification/mem_unit.md)
-- 公开环境：[testbenches/mem_unit/env.py](env.py)
+- 公开环境：[testbenches/mem_unit/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/mem_unit/tests](tests)
-- 实现职责：[testbenches/mem_unit/transactions.py](transactions.py)
+- 实现职责：[testbenches/mem_unit/model.py](model.py) · [testbenches/mem_unit/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info llc --dut mem_unit
 ./scripts/ucv run llc --dut mem_unit --collect-only --workers 1
-./scripts/ucv run llc --dut mem_unit --workers 1 -- testbenches/mem_unit/tests/test_mem_unit_smoke.py::test_smoke
+./scripts/ucv run llc --dut mem_unit --workers 1 -- testbenches/mem_unit/tests/test_basic_api.py::test_alloc_s6_basic_txreq_release
 ./scripts/ucv report
 ```
 
