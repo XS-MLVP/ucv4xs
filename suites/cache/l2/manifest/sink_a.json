@@ -1,0 +1,233 @@
+{
+  "dut": "l2/sink_a",
+  "baseline": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+  "source_links": {
+    "baseline.json": {
+      "sha256": "0cda11b3c957a1d677118d3f501375a7a53b3b8a62999834d3341ab2b7e6bd99"
+    },
+    "inputs/rtl/SinkA.sv": {
+      "sha256": "b4d9ee111bf8d66491c1674862bb42d6ce94aa426f27d351caf20ccbc9ee0226"
+    },
+    "ut_project/results/input_inventory.json": {
+      "sha256": "715ec32f73b9206807c66a6d5da7c5f1d94e6f20cccb06bb311786dc23db6f78"
+    },
+    "ut_project/workspace.json": {
+      "sha256": "1967d9a0956c98e66c5b15d1ea641ed16086889af3c4b9d3ffb47bf1dfeab862"
+    },
+    "ucagent-ut.yaml": {
+      "category": "private run configuration omitted"
+    },
+    "previous_project/docs/spec/design/sink_a.md": {
+      "sha256": "ac406b826806ca0f0b7e82a8ca8dd16dbfabee1aacdfbbafc777dc3cf6cb1c03"
+    },
+    "COVERAGE-POLICY.json": {
+      "sha256": "5f958059373eb0b27b189217a6557a5a57d23040e0c4a741c045e8b4a398d10f"
+    }
+  },
+  "specs": {
+    "design": {
+      "source_sha256": "f89473ff48c91d1b4a1edc8687675063d3c315138d07ba627363a14484f74465",
+      "migrated_sha256": "6853439a8b557690e8bf4b03491bbacbb259b8c93c206f2f55462345536d4ebd",
+      "prior_sha256": "ac406b826806ca0f0b7e82a8ca8dd16dbfabee1aacdfbbafc777dc3cf6cb1c03"
+    },
+    "verification": {
+      "source_sha256": "3b52f730dfae188d4d1caf5e1a22604a7c846c7e8de4b6f88e85b025776c41f5",
+      "migrated_sha256": "6ef956ca119675e1ae71b7237d9bae72d7e9bb61c6618fc694d9f6ac79c57be7",
+      "prior_sha256": "0f74f909fe4082213a52676b87601282c30f0b193aa74a216c595b0db49989b5"
+    }
+  },
+  "prior_task": "task-000107",
+  "current_task": "task-000032",
+  "previous_to_current": {
+    "tests/test_env_bundle.py::test_bundle_rejects_bad_port_metadata[missing]": "tests/test_env_bundle.py::test_bundle_rejects_bad_port_metadata[missing-old-field]"
+  },
+  "current_to_schema2": {
+    "tests/test_api.py::test_a_wait_then_same_window_delivery[isKeyword-0]": "testbenches/sink_a/tests/test_api.py::test_a_wait_then_same_window_delivery[isKeyword-0]",
+    "tests/test_api.py::test_a_wait_then_same_window_delivery[isKeyword-1]": "testbenches/sink_a/tests/test_api.py::test_a_wait_then_same_window_delivery[isKeyword-1]",
+    "tests/test_api.py::test_dual_valid_accepts_only_a_and_returns_first_a_response": "testbenches/sink_a/tests/test_api.py::test_dual_valid_accepts_only_a_and_returns_first_a_response",
+    "tests/test_api.py::test_empty_windows_have_zero_transfers": "testbenches/sink_a/tests/test_api.py::test_empty_windows_have_zero_transfers",
+    "tests/test_api.py::test_payload_api_rejects_missing_unknown_and_out_of_domain_fields[a]": "testbenches/sink_a/tests/test_api.py::test_payload_api_rejects_missing_unknown_and_out_of_domain_fields[a]",
+    "tests/test_api.py::test_payload_api_rejects_missing_unknown_and_out_of_domain_fields[prefetch]": "testbenches/sink_a/tests/test_api.py::test_payload_api_rejects_missing_unknown_and_out_of_domain_fields[prefetch]",
+    "tests/test_api.py::test_payload_api_rejects_missing_unknown_and_out_of_domain_fields[task]": "testbenches/sink_a/tests/test_api.py::test_payload_api_rejects_missing_unknown_and_out_of_domain_fields[task]",
+    "tests/test_api.py::test_prefetch_wait_then_same_window_delivery[after-distinct-candidate]": "testbenches/sink_a/tests/test_api.py::test_prefetch_wait_then_same_window_delivery[after-distinct-candidate]",
+    "tests/test_api.py::test_prefetch_wait_then_same_window_delivery[fresh]": "testbenches/sink_a/tests/test_api.py::test_prefetch_wait_then_same_window_delivery[fresh]",
+    "tests/test_api.py::test_run_rejects_history_without_explicit_terminal_empty_window": "testbenches/sink_a/tests/test_api.py::test_run_rejects_history_without_explicit_terminal_empty_window",
+    "tests/test_api.py::test_transaction_api_rejects_bad_offer_and_window_fields": "testbenches/sink_a/tests/test_api.py::test_transaction_api_rejects_bad_offer_and_window_fields",
+    "tests/test_env_bundle.py::test_bundle_rejects_bad_port_metadata[direction]": "testbenches/sink_a/tests/test_env_bundle.py::test_bundle_rejects_bad_port_metadata[direction]",
+    "tests/test_env_bundle.py::test_bundle_rejects_bad_port_metadata[duplicate]": "testbenches/sink_a/tests/test_env_bundle.py::test_bundle_rejects_bad_port_metadata[duplicate]",
+    "tests/test_env_bundle.py::test_bundle_rejects_bad_port_metadata[extra]": "testbenches/sink_a/tests/test_env_bundle.py::test_bundle_rejects_bad_port_metadata[extra]",
+    "tests/test_env_bundle.py::test_bundle_rejects_bad_port_metadata[missing-a-isKeyword]": "testbenches/sink_a/tests/test_env_bundle.py::test_bundle_rejects_bad_port_metadata[missing-a-isKeyword]",
+    "tests/test_env_bundle.py::test_bundle_rejects_bad_port_metadata[missing-old-field]": "testbenches/sink_a/tests/test_env_bundle.py::test_bundle_rejects_bad_port_metadata[missing-old-field]",
+    "tests/test_env_bundle.py::test_bundle_rejects_bad_port_metadata[missing-task-isKeyword]": "testbenches/sink_a/tests/test_env_bundle.py::test_bundle_rejects_bad_port_metadata[missing-task-isKeyword]",
+    "tests/test_env_bundle.py::test_bundle_rejects_bad_port_metadata[width]": "testbenches/sink_a/tests/test_env_bundle.py::test_bundle_rejects_bad_port_metadata[width]",
+    "tests/test_env_bundle.py::test_driver_claim_survives_env_fixture_setup": "testbenches/sink_a/tests/test_env_bundle.py::test_driver_claim_survives_env_fixture_setup",
+    "tests/test_env_bundle.py::test_input_claim_is_unique_and_revoked": "testbenches/sink_a/tests/test_env_bundle.py::test_input_claim_is_unique_and_revoked",
+    "tests/test_env_bundle.py::test_input_window_is_complete_and_exact": "testbenches/sink_a/tests/test_env_bundle.py::test_input_window_is_complete_and_exact",
+    "tests/test_env_bundle.py::test_native_port_binding": "testbenches/sink_a/tests/test_env_bundle.py::test_native_port_binding",
+    "tests/test_env_history.py::test_a_wait_history[hold]": "testbenches/sink_a/tests/test_env_history.py::test_a_wait_history[hold]",
+    "tests/test_env_history.py::test_a_wait_history[replace]": "testbenches/sink_a/tests/test_env_history.py::test_a_wait_history[replace]",
+    "tests/test_env_history.py::test_a_wait_history[withdraw]": "testbenches/sink_a/tests/test_env_history.py::test_a_wait_history[withdraw]",
+    "tests/test_env_history.py::test_checker_rejects_one_observation_fault[extra_tail_delivery]": "testbenches/sink_a/tests/test_env_history.py::test_checker_rejects_one_observation_fault[extra_tail_delivery]",
+    "tests/test_env_history.py::test_checker_rejects_one_observation_fault[isKeyword_mapping]": "testbenches/sink_a/tests/test_env_history.py::test_checker_rejects_one_observation_fault[isKeyword_mapping]",
+    "tests/test_env_history.py::test_checker_rejects_one_observation_fault[missing_monitor_window]": "testbenches/sink_a/tests/test_env_history.py::test_checker_rejects_one_observation_fault[missing_monitor_window]",
+    "tests/test_env_history.py::test_checker_rejects_one_observation_fault[prefetch_102_bit_hold]": "testbenches/sink_a/tests/test_env_history.py::test_checker_rejects_one_observation_fault[prefetch_102_bit_hold]",
+    "tests/test_env_history.py::test_checker_rejects_one_observation_fault[unfinished_history]": "testbenches/sink_a/tests/test_env_history.py::test_checker_rejects_one_observation_fault[unfinished_history]",
+    "tests/test_env_history.py::test_checker_rejects_one_observation_fault[wrong_delivery_uid]": "testbenches/sink_a/tests/test_env_history.py::test_checker_rejects_one_observation_fault[wrong_delivery_uid]",
+    "tests/test_env_history.py::test_checker_rejects_one_observation_fault[wrong_task_field]": "testbenches/sink_a/tests/test_env_history.py::test_checker_rejects_one_observation_fault[wrong_task_field]",
+    "tests/test_env_history.py::test_local_coverage_uses_each_compared_control_window_once": "testbenches/sink_a/tests/test_env_history.py::test_local_coverage_uses_each_compared_control_window_once",
+    "tests/test_env_history.py::test_prefetch_history_observes_all_channels[preempt_and_resume]": "testbenches/sink_a/tests/test_env_history.py::test_prefetch_history_observes_all_channels[preempt_and_resume]",
+    "tests/test_env_history.py::test_prefetch_history_observes_all_channels[resume_without_a]": "testbenches/sink_a/tests/test_env_history.py::test_prefetch_history_observes_all_channels[resume_without_a]",
+    "tests/test_model.py::test_four_valid_ready_sampling_classes": "testbenches/sink_a/tests/test_model.py::test_four_valid_ready_sampling_classes",
+    "tests/test_model.py::test_repeated_wait_then_one_acceptance": "testbenches/sink_a/tests/test_model.py::test_repeated_wait_then_one_acceptance",
+    "tests/test_model.py::test_replacement_accepts_only_new_identity_y": "testbenches/sink_a/tests/test_model.py::test_replacement_accepts_only_new_identity_y",
+    "tests/test_model.py::test_representative_accounting_faults_are_rejected[duplicate-acceptance]": "testbenches/sink_a/tests/test_model.py::test_representative_accounting_faults_are_rejected[duplicate-acceptance]",
+    "tests/test_model.py::test_representative_accounting_faults_are_rejected[premature-count]": "testbenches/sink_a/tests/test_model.py::test_representative_accounting_faults_are_rejected[premature-count]",
+    "tests/test_model.py::test_representative_accounting_faults_are_rejected[stale-after-withdrawal]": "testbenches/sink_a/tests/test_model.py::test_representative_accounting_faults_are_rejected[stale-after-withdrawal]",
+    "tests/test_model.py::test_representative_accounting_faults_are_rejected[stale-identity]": "testbenches/sink_a/tests/test_model.py::test_representative_accounting_faults_are_rejected[stale-identity]",
+    "tests/test_model.py::test_withdrawal_records_zero_acceptances": "testbenches/sink_a/tests/test_model.py::test_withdrawal_records_zero_acceptances",
+    "tests/test_sink_a_random.py::test_seeded_a_fields_ignore_inactive_prefetch": "testbenches/sink_a/tests/test_sink_a_random.py::test_seeded_a_fields_ignore_inactive_prefetch",
+    "tests/test_sink_a_random.py::test_seeded_prefetch_fields_and_classification": "testbenches/sink_a/tests/test_sink_a_random.py::test_seeded_prefetch_fields_and_classification",
+    "tests/test_sink_a_scenarios.py::test_a_held_offer_delivers_once_on_resume": "testbenches/sink_a/tests/test_sink_a_scenarios.py::test_a_held_offer_delivers_once_on_resume",
+    "tests/test_sink_a_scenarios.py::test_a_mapping_boundaries_and_inactive_prefetch_isolation": "testbenches/sink_a/tests/test_sink_a_scenarios.py::test_a_mapping_boundaries_and_inactive_prefetch_isolation",
+    "tests/test_sink_a_scenarios.py::test_a_replacement_delivers_y_and_retires_unaccepted_x": "testbenches/sink_a/tests/test_sink_a_scenarios.py::test_a_replacement_delivers_y_and_retires_unaccepted_x",
+    "tests/test_sink_a_scenarios.py::test_a_valid_ready_four_cells": "testbenches/sink_a/tests/test_sink_a_scenarios.py::test_a_valid_ready_four_cells",
+    "tests/test_sink_a_scenarios.py::test_a_wait_candidate_is_independent_of_preceding_accepted_offer": "testbenches/sink_a/tests/test_sink_a_scenarios.py::test_a_wait_candidate_is_independent_of_preceding_accepted_offer",
+    "tests/test_sink_a_scenarios.py::test_a_withdrawal_leaves_no_transfer_when_ready_returns": "testbenches/sink_a/tests/test_sink_a_scenarios.py::test_a_withdrawal_leaves_no_transfer_when_ready_returns",
+    "tests/test_sink_a_scenarios.py::test_arbitration_compares_every_two_state_control_cell": "testbenches/sink_a/tests/test_sink_a_scenarios.py::test_arbitration_compares_every_two_state_control_cell",
+    "tests/test_sink_a_scenarios.py::test_icache_get_hold_then_accept_once": "testbenches/sink_a/tests/test_sink_a_scenarios.py::test_icache_get_hold_then_accept_once",
+    "tests/test_sink_a_scenarios.py::test_icache_get_replacement_accepts_only_y": "testbenches/sink_a/tests/test_sink_a_scenarios.py::test_icache_get_replacement_accepts_only_y",
+    "tests/test_sink_a_scenarios.py::test_icache_get_valid_ready_four_cells": "testbenches/sink_a/tests/test_sink_a_scenarios.py::test_icache_get_valid_ready_four_cells",
+    "tests/test_sink_a_scenarios.py::test_icache_get_withdrawal_has_no_acceptance_or_delivery": "testbenches/sink_a/tests/test_sink_a_scenarios.py::test_icache_get_withdrawal_has_no_acceptance_or_delivery",
+    "tests/test_sink_a_scenarios.py::test_prefetch_holds_all_102_bits_through_a_preemption[with-a]": "testbenches/sink_a/tests/test_sink_a_scenarios.py::test_prefetch_holds_all_102_bits_through_a_preemption[with-a]",
+    "tests/test_sink_a_scenarios.py::test_prefetch_holds_all_102_bits_through_a_preemption[without-a]": "testbenches/sink_a/tests/test_sink_a_scenarios.py::test_prefetch_holds_all_102_bits_through_a_preemption[without-a]",
+    "tests/test_sink_a_scenarios.py::test_prefetch_mapping_split_boundaries_and_classification_neighbors": "testbenches/sink_a/tests/test_sink_a_scenarios.py::test_prefetch_mapping_split_boundaries_and_classification_neighbors"
+  },
+  "run": "results/20261226T154009Z-2d8bd07d",
+  "verdict": "INCOMPLETE",
+  "lineage": [
+    {
+      "task": "task-000107",
+      "summary_sha256": "3fb50344e8850fc2f582b08cd53147c32dece2d28033d0d6c355e08b5b0a4976",
+      "verdict": "INCOMPLETE"
+    },
+    {
+      "task": "task-000032",
+      "summary_sha256": "04eac93a62f6dba43a79d3e2da7bb8b38347d215aa120144eb9a9c422c83f1c1",
+      "verdict": "INCOMPLETE",
+      "report_sha256": "a8e4dd37bef291a319195f7912525e72cffdba38fb57291e695547cf6fa37d6e",
+      "run": "results/20261226T154009Z-2d8bd07d"
+    }
+  ],
+  "evidence": {
+    "line": [
+      15,
+      17,
+      88.23529411764706
+    ],
+    "functional": 100.0,
+    "tests": {
+      "PASS": 59
+    },
+    "raw": {
+      "results/20261226T154009Z-2d8bd07d/cases.json": "8f58970f92f1abb82c04135bbd636d77272180732ff5b13d9cdd99ecb9184233",
+      "results/20261226T154009Z-2d8bd07d/junit.xml": "1cc57a85049b7e97f51e64017107afecf856712e7b7edb0b7c2c3fe128cb66cb",
+      "results/20261226T154009Z-2d8bd07d/manifest.json": "d190836aea1344516ed69d507372fd5e85599f32dea032a3921c7f6c28793474",
+      "results/20261226T154009Z-2d8bd07d/receipt.json": "d54d79400581dd3a7f572a031c3b57aa2af84309e05eb5d9aed1c01cd268bf69",
+      "results/20261226T154009Z-2d8bd07d/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results/20261226T154009Z-2d8bd07d/stdout.log": "334d8b620622f702f5bda699af95ef71afa105df5cccb0d31bfd20ba6c276bbc"
+    },
+    "rtl": {
+      "SinkA.sv": "b4d9ee111bf8d66491c1674862bb42d6ce94aa426f27d351caf20ccbc9ee0226"
+    },
+    "unconfirmed": [
+      "SA-A-ACCEPT-01",
+      "SA-A-WITHDRAW-01",
+      "SA-ARBITRATE-01",
+      "SA-COMB-01",
+      "SA-A-MAP-01",
+      "SA-PF-MAP-01",
+      "OPEN-A-ADDR-01",
+      "OPEN-PF-SET-01",
+      "OPEN-PROTOCOL-01",
+      "OPEN-SEMANTICS-01",
+      "OPEN-FOURSTATE-01",
+      "OPEN-CONSUMER-01"
+    ],
+    "execution": "completed",
+    "outcome": "succeeded",
+    "evidence": "accepted",
+    "new_nodes": [
+      "tests/test_api.py::test_a_wait_then_same_window_delivery[isKeyword-0]",
+      "tests/test_api.py::test_a_wait_then_same_window_delivery[isKeyword-1]",
+      "tests/test_api.py::test_dual_valid_accepts_only_a_and_returns_first_a_response",
+      "tests/test_api.py::test_payload_api_rejects_missing_unknown_and_out_of_domain_fields[a]",
+      "tests/test_api.py::test_payload_api_rejects_missing_unknown_and_out_of_domain_fields[prefetch]",
+      "tests/test_api.py::test_payload_api_rejects_missing_unknown_and_out_of_domain_fields[task]",
+      "tests/test_api.py::test_run_rejects_history_without_explicit_terminal_empty_window",
+      "tests/test_api.py::test_transaction_api_rejects_bad_offer_and_window_fields",
+      "tests/test_env_bundle.py::test_bundle_rejects_bad_port_metadata[duplicate]",
+      "tests/test_env_bundle.py::test_bundle_rejects_bad_port_metadata[extra]",
+      "tests/test_env_bundle.py::test_bundle_rejects_bad_port_metadata[missing-a-isKeyword]",
+      "tests/test_env_bundle.py::test_bundle_rejects_bad_port_metadata[missing-task-isKeyword]",
+      "tests/test_env_bundle.py::test_input_window_is_complete_and_exact",
+      "tests/test_env_history.py::test_checker_rejects_one_observation_fault[isKeyword_mapping]",
+      "tests/test_model.py::test_representative_accounting_faults_are_rejected[stale-after-withdrawal]"
+    ],
+    "line_fields": [
+      "hit",
+      "found",
+      "percent"
+    ]
+  },
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "l2",
+    "dut": "sink_a",
+    "module_id": "M-afa00c8416fe",
+    "top": "SinkA",
+    "baseline": {
+      "name": "public-9b0eeb0a5",
+      "commit": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/sink_a",
+      "design_spec": "docs/spec/design/sink_a.md",
+      "verification_spec": "docs/spec/verification/sink_a.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_complete": true,
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "lineage_path": "lineage",
+    "node_mapping_path": "current_to_schema2",
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "Schema2 packaging and source traceability. Native evidence comes from the UCAgent workspace. Unconfirmed requirements remain OPEN."
+  },
+  "repository_regression": {
+    "status": "PASS",
+    "hardware_verdict": "PASS",
+    "counts": {
+      "PASS": 59
+    },
+    "selection": "all mapped nodes",
+    "seed": 1,
+    "workers": 1,
+    "source_sha256": "112b7ee5fe36a85e033a16a2fffa31d0f2ebe38b4df4d15cf67f76dac8ca9bd5",
+    "completed_at": "2026-12-26T17:24:23.600114+00:00",
+    "sha256": {
+      "regression-zkyqdq37/run/run.json": "99bdf18ad069cf9865f75a3a9ea70adf1985feee42047abccc496460766237ce",
+      "regression-zkyqdq37/run/summary.json": "fdae4e80714e64f97b40fed91bd99684cb2e81f4b10b727c897703b549365b07",
+      "regression-zkyqdq37/run/l2-builds.json": "b22adb59e3d3e7217e93c45990ba2a720780a9b5b74de0ddc96f2a5b8b1f2728",
+      "regression-zkyqdq37/run/cases/l2/cases.json": "5adaca780102a5502d5f0b813452906479e86fb3b51c6dd3607557d807bc8a84",
+      "build-qkps3tth/execution.log": "52aaf4f305c06f23b51718411cdb0fc93356150bdd4662330bfe7bb4af0184b8",
+      "regression-zkyqdq37/execution.log": "3457c47b901455233ab5db35eadfc2eb23f69a8614861c2b4077921759e085b2",
+      "regression-zkyqdq37/exit.json": "cf8b4ea603fd51bae3fbce4629f5907b5ec07ee61b9144ea1ad3637a32b38507",
+      "build-qkps3tth/exit.json": "a4d353e1ecc0091fef1ef74a9977c7b64b3925da5f75b076ed98a110358551e2"
+    },
+    "scope": "Repository replay only. The original UCAgent verdict and open requirements remain unchanged."
+  }
+}

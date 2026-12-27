@@ -738,18 +738,18 @@
       "testbench": "sink_a",
       "design_spec": "docs/spec/design/sink_a.md",
       "verification_spec": "docs/spec/verification/sink_a.md",
-      "environment": "testbenches/sink_a/env.py",
+      "environment": "testbenches/sink_a/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/SinkA.scala"
       ],
       "tests": [
         "testbenches/sink_a/tests"
       ],
-      "smoke": "testbenches/sink_a/tests/test_sink_a_smoke.py::test_smoke",
+      "smoke": "testbenches/sink_a/tests/test_api.py::test_dual_valid_accepts_only_a_and_returns_first_a_response",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "SinkA",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.slices_0.sinkA",
         "direct_parents": [
@@ -779,7 +779,8 @@
           "line": 30
         }
       },
-      "module_id": "M-afa00c8416fe"
+      "module_id": "M-afa00c8416fe",
+      "source_manifest": "manifest/sink_a.json"
     },
     "rxdat": {
       "testbench": "rxdat",

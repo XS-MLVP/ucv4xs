@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/sink_a.md](../../docs/spec/design/sink_a.md)
 - 验证合同与计划：[docs/spec/verification/sink_a.md](../../docs/spec/verification/sink_a.md)
-- 公开环境：[testbenches/sink_a/env.py](env.py)
+- 公开环境：[testbenches/sink_a/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/sink_a/tests](tests)
-- 实现职责：[testbenches/sink_a/transactions.py](transactions.py)
+- 实现职责：[testbenches/sink_a/transactions.py](transactions.py) · [testbenches/sink_a/model.py](model.py) · [testbenches/sink_a/checker.py](checker.py) · [testbenches/sink_a/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info l2 --dut sink_a
 ./scripts/ucv run l2 --dut sink_a --collect-only --workers 1
-./scripts/ucv run l2 --dut sink_a --workers 1 -- testbenches/sink_a/tests/test_sink_a_smoke.py::test_smoke
+./scripts/ucv run l2 --dut sink_a --workers 1 -- testbenches/sink_a/tests/test_api.py::test_dual_valid_accepts_only_a_and_returns_first_a_response
 ./scripts/ucv report
 ```
 
