@@ -216,7 +216,7 @@
       "testbench": "arbiter",
       "design_spec": "docs/spec/design/arbiter.md",
       "verification_spec": "docs/spec/verification/arbiter.md",
-      "environment": "testbenches/arbiter/env.py",
+      "environment": "testbenches/arbiter/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/MMIOBridge.scala"
       ],
@@ -225,9 +225,9 @@
       ],
       "smoke": "testbenches/arbiter/tests/test_arbiter_smoke.py::test_smoke",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "Arbiter16_CHIDAT",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.mmioBridge.mmio_txdat_arb",
         "direct_parents": [
@@ -243,7 +243,8 @@
         },
         "source_location_kind": "locked-dependency"
       },
-      "module_id": "M-073bd47f3791"
+      "module_id": "M-073bd47f3791",
+      "source_manifest": "manifest/arbiter.json"
     },
     "sink_c": {
       "testbench": "sink_c",
