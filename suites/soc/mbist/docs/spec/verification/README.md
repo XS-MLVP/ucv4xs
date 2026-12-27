@@ -19,7 +19,7 @@
 | `mbist_intf_mem_blk` / `MbistIntfMemBlk` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](mbist_intf_mem_blk.md) | [实现、用例与命令](../../../testbenches/mbist_intf_mem_blk/README.md) |
 | `mbist_pipe_l2_prefetcher` / `MbistPipeL2Prefetcher` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](mbist_pipe_l2_prefetcher.md) | [实现、用例与命令](../../../testbenches/mbist_pipe_l2_prefetcher/README.md) |
 | `l2_cache_pipeline` / `L2Cache` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](l2_cache_pipeline.md) | [实现、用例与命令](../../../testbenches/l2_cache_pipeline/README.md) |
-| `l2_slice0_pipeline` / `L2Slice` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](l2_slice0_pipeline.md) | [实现、用例与命令](../../../testbenches/l2_slice0_pipeline/README.md) |
+| `l2_slice0_pipeline` / `L2Slice` | 接入状态未登记；查合同与运行证据 | [范围、工作与完成条件](l2_slice0_pipeline.md) | [实现、用例与命令](../../../testbenches/l2_slice0_pipeline/README.md) |
 | `mbist_pipe_sms` / `MbistPipeSms` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](mbist_pipe_sms.md) | [实现、用例与命令](../../../testbenches/mbist_pipe_sms/README.md) |
 | `l2_slice1_pipeline` / `L2Slice_1` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](l2_slice1_pipeline.md) | [实现、用例与命令](../../../testbenches/l2_slice1_pipeline/README.md) |
 | `l2_slice2_pipeline` / `L2Slice_2` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](l2_slice2_pipeline.md) | [实现、用例与命令](../../../testbenches/l2_slice2_pipeline/README.md) |
