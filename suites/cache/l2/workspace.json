@@ -454,18 +454,18 @@
       "testbench": "v_best_offset_prefetch",
       "design_spec": "docs/spec/design/v_best_offset_prefetch.md",
       "verification_spec": "docs/spec/verification/v_best_offset_prefetch.md",
-      "environment": "testbenches/v_best_offset_prefetch/env.py",
+      "environment": "testbenches/v_best_offset_prefetch/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/prefetch/BestOffsetPrefetch.scala"
       ],
       "tests": [
         "testbenches/v_best_offset_prefetch/tests"
       ],
-      "smoke": "testbenches/v_best_offset_prefetch/tests/test_v_best_offset_prefetch_smoke.py::test_smoke",
+      "smoke": "testbenches/v_best_offset_prefetch/tests/test_basic_api.py::test_basic_training_accept_and_first_output",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "VBestOffsetPrefetch",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.prefetcher.vbop",
         "direct_parents": [
@@ -480,7 +480,8 @@
           "line": 1101
         }
       },
-      "module_id": "M-4d8ce75cc034"
+      "module_id": "M-4d8ce75cc034",
+      "source_manifest": "manifest/v_best_offset_prefetch.json"
     },
     "data_storage": {
       "testbench": "data_storage",

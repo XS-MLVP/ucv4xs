@@ -1,0 +1,232 @@
+{
+  "dut": "l2/v_best_offset_prefetch",
+  "baseline": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+  "source_links": {},
+  "specs": {
+    "design": {
+      "source_sha256": "f0486a63066aa21e6ae553f287c4db293a1d2eb72cef99f15556cc4a0ae44b16",
+      "migrated_sha256": "f0486a63066aa21e6ae553f287c4db293a1d2eb72cef99f15556cc4a0ae44b16",
+      "prior_sha256": "bf1f4f68428bf791331b1c79f71fc032f965194a7f538a4112bc31d3649d2864"
+    },
+    "verification": {
+      "source_sha256": "1a3d3622cab803f9679f3a49a4f03c66242b07e0a377f826be8a1db59eec606e",
+      "migrated_sha256": "1a3d3622cab803f9679f3a49a4f03c66242b07e0a377f826be8a1db59eec606e",
+      "prior_sha256": "7a9f037621876505865cb8429a57d4926364f718a72007d1edb06b22878fd190"
+    }
+  },
+  "prior_task": "task-8",
+  "current_task": "task-000033",
+  "previous_to_current": {},
+  "current_to_schema2": {
+    "tests/test_active_batch2.py::test_all_request_slots_direct_payload_identity": "testbenches/v_best_offset_prefetch/tests/test_active_batch2.py::test_all_request_slots_direct_payload_identity",
+    "tests/test_active_batch2.py::test_all_request_slots_tlb_response_and_replay_pressure": "testbenches/v_best_offset_prefetch/tests/test_active_batch2.py::test_all_request_slots_tlb_response_and_replay_pressure",
+    "tests/test_active_batch2.py::test_mbist_binary_complement_data_paths": "testbenches/v_best_offset_prefetch/tests/test_active_batch2.py::test_mbist_binary_complement_data_paths",
+    "tests/test_active_batch2.py::test_reset_active_cancel_new_session_and_recovery": "testbenches/v_best_offset_prefetch/tests/test_active_batch2.py::test_reset_active_cancel_new_session_and_recovery",
+    "tests/test_active_batch2.py::test_reset_scan_clean_wait_boundaries": "testbenches/v_best_offset_prefetch/tests/test_active_batch2.py::test_reset_scan_clean_wait_boundaries",
+    "tests/test_active_batch2.py::test_sram_hold_external_and_business_paths": "testbenches/v_best_offset_prefetch/tests/test_active_batch2.py::test_sram_hold_external_and_business_paths",
+    "tests/test_active_batch2.py::test_student_filter_bit63_and_four_pool_updates": "testbenches/v_best_offset_prefetch/tests/test_active_batch2.py::test_student_filter_bit63_and_four_pool_updates",
+    "tests/test_active_batch2.py::test_student_filter_update_and_clear": "testbenches/v_best_offset_prefetch/tests/test_active_batch2.py::test_student_filter_update_and_clear",
+    "tests/test_active_batch2.py::test_student_pool_insert_duplicate_and_replace": "testbenches/v_best_offset_prefetch/tests/test_active_batch2.py::test_student_pool_insert_duplicate_and_replace",
+    "tests/test_active_batch2.py::test_student_pool_teacher_issue_disabled": "testbenches/v_best_offset_prefetch/tests/test_active_batch2.py::test_student_pool_teacher_issue_disabled",
+    "tests/test_active_batch2.py::test_teacher_all_candidates_saturate_and_commit": "testbenches/v_best_offset_prefetch/tests/test_active_batch2.py::test_teacher_all_candidates_saturate_and_commit",
+    "tests/test_active_batch2.py::test_teacher_phase_tie_saturation_and_round_limit": "testbenches/v_best_offset_prefetch/tests/test_active_batch2.py::test_teacher_phase_tie_saturation_and_round_limit",
+    "tests/test_active_batch2.py::test_tlb_request_identity_ledger": "testbenches/v_best_offset_prefetch/tests/test_active_batch2.py::test_tlb_request_identity_ledger",
+    "tests/test_active_batch2.py::test_training_enable_concurrent_learning_and_issue": "testbenches/v_best_offset_prefetch/tests/test_active_batch2.py::test_training_enable_concurrent_learning_and_issue",
+    "tests/test_active_batch2.py::test_training_reject_hold_has_no_extra_work": "testbenches/v_best_offset_prefetch/tests/test_active_batch2.py::test_training_reject_hold_has_no_extra_work",
+    "tests/test_active_scenarios.py::test_delay_feedback_latency_and_backpressure": "testbenches/v_best_offset_prefetch/tests/test_active_scenarios.py::test_delay_feedback_latency_and_backpressure",
+    "tests/test_active_scenarios.py::test_feedback_depth_gate_and_constant_output": "testbenches/v_best_offset_prefetch/tests/test_active_scenarios.py::test_feedback_depth_gate_and_constant_output",
+    "tests/test_active_scenarios.py::test_issue_address_cross_page": "testbenches/v_best_offset_prefetch/tests/test_active_scenarios.py::test_issue_address_cross_page",
+    "tests/test_active_scenarios.py::test_issue_address_offset_classes[cross-negative-988-1250999896336-cross_page_tlb-negative-M-ISSUE-ADDRESS-CROSS-PAGE]": "testbenches/v_best_offset_prefetch/tests/test_active_scenarios.py::test_issue_address_offset_classes[cross-negative-988-1250999896336-cross_page_tlb-negative-M-ISSUE-ADDRESS-CROSS-PAGE]",
+    "tests/test_active_scenarios.py::test_issue_address_offset_classes[same-negative-988-1250999896624-same_page_direct-negative-M-ISSUE-ADDRESS-SAME-PAGE]": "testbenches/v_best_offset_prefetch/tests/test_active_scenarios.py::test_issue_address_offset_classes[same-negative-988-1250999896624-same_page_direct-negative-M-ISSUE-ADDRESS-SAME-PAGE]",
+    "tests/test_active_scenarios.py::test_issue_address_offset_classes[same-positive-32-1250999896336-same_page_direct-positive-M-ISSUE-ADDRESS-SAME-PAGE]": "testbenches/v_best_offset_prefetch/tests/test_active_scenarios.py::test_issue_address_offset_classes[same-positive-32-1250999896336-same_page_direct-positive-M-ISSUE-ADDRESS-SAME-PAGE]",
+    "tests/test_active_scenarios.py::test_issue_gate_admission_and_learning": "testbenches/v_best_offset_prefetch/tests/test_active_scenarios.py::test_issue_gate_admission_and_learning",
+    "tests/test_active_scenarios.py::test_mbist_control_mapping_all_srams": "testbenches/v_best_offset_prefetch/tests/test_active_scenarios.py::test_mbist_control_mapping_all_srams",
+    "tests/test_active_scenarios.py::test_output_backpressure_does_not_consume": "testbenches/v_best_offset_prefetch/tests/test_active_scenarios.py::test_output_backpressure_does_not_consume",
+    "tests/test_active_scenarios.py::test_recent_request_lookup_cases": "testbenches/v_best_offset_prefetch/tests/test_active_scenarios.py::test_recent_request_lookup_cases",
+    "tests/test_active_scenarios.py::test_request_accept_capacity_and_dedup": "testbenches/v_best_offset_prefetch/tests/test_active_scenarios.py::test_request_accept_capacity_and_dedup",
+    "tests/test_active_scenarios.py::test_request_output_identity_and_ready": "testbenches/v_best_offset_prefetch/tests/test_active_scenarios.py::test_request_output_identity_and_ready",
+    "tests/test_active_scenarios.py::test_request_tlb_filter_and_replay": "testbenches/v_best_offset_prefetch/tests/test_active_scenarios.py::test_request_tlb_filter_and_replay",
+    "tests/test_basic_api.py::test_basic_training_accept_and_first_output": "testbenches/v_best_offset_prefetch/tests/test_basic_api.py::test_basic_training_accept_and_first_output",
+    "tests/test_envcheck.py::test_env_managed_driver_monitor_lifecycle": "testbenches/v_best_offset_prefetch/tests/test_envcheck.py::test_env_managed_driver_monitor_lifecycle",
+    "tests/test_envcheck.py::test_env_output_sequence_comparison_positive_and_single_fault_controls": "testbenches/v_best_offset_prefetch/tests/test_envcheck.py::test_env_output_sequence_comparison_positive_and_single_fault_controls",
+    "tests/test_envcheck.py::test_env_real_dut_binding_reset_and_bounded_finish": "testbenches/v_best_offset_prefetch/tests/test_envcheck.py::test_env_real_dut_binding_reset_and_bounded_finish",
+    "tests/test_envcheck.py::test_env_real_dut_training_handshake_and_input_guards": "testbenches/v_best_offset_prefetch/tests/test_envcheck.py::test_env_real_dut_training_handshake_and_input_guards",
+    "tests/test_envcheck.py::test_env_unknown_output_is_rejected_not_zero_filled": "testbenches/v_best_offset_prefetch/tests/test_envcheck.py::test_env_unknown_output_is_rejected_not_zero_filled",
+    "tests/test_envcheck.py::test_transaction_api_rejects_unknown_or_missing_fields_before_drive": "testbenches/v_best_offset_prefetch/tests/test_envcheck.py::test_transaction_api_rejects_unknown_or_missing_fields_before_drive",
+    "tests/test_native_dut_fixture.py::test_native_dut_fixture_exception_release": "testbenches/v_best_offset_prefetch/tests/test_native_dut_fixture.py::test_native_dut_fixture_exception_release",
+    "tests/test_native_dut_fixture.py::test_native_dut_fixture_normal_release": "testbenches/v_best_offset_prefetch/tests/test_native_dut_fixture.py::test_native_dut_fixture_normal_release",
+    "tests/test_native_dut_fixture.py::test_ut_check_fixture_compares_with_real_scoreboard": "testbenches/v_best_offset_prefetch/tests/test_native_dut_fixture.py::test_ut_check_fixture_compares_with_real_scoreboard",
+    "tests/test_random_scenarios.py::test_random_delay_feedback_interior_latency": "testbenches/v_best_offset_prefetch/tests/test_random_scenarios.py::test_random_delay_feedback_interior_latency",
+    "tests/test_random_scenarios.py::test_random_issue_address_output[cross-page]": "testbenches/v_best_offset_prefetch/tests/test_random_scenarios.py::test_random_issue_address_output[cross-page]",
+    "tests/test_random_scenarios.py::test_random_issue_address_output[same-page]": "testbenches/v_best_offset_prefetch/tests/test_random_scenarios.py::test_random_issue_address_output[same-page]",
+    "tests/test_random_scenarios.py::test_random_request_buffer_ready_sequence": "testbenches/v_best_offset_prefetch/tests/test_random_scenarios.py::test_random_request_buffer_ready_sequence",
+    "tests/test_random_scenarios.py::test_random_sram_hold_data_paths[recent_request_table]": "testbenches/v_best_offset_prefetch/tests/test_random_scenarios.py::test_random_sram_hold_data_paths[recent_request_table]",
+    "tests/test_random_scenarios.py::test_random_sram_hold_data_paths[student_filter_0]": "testbenches/v_best_offset_prefetch/tests/test_random_scenarios.py::test_random_sram_hold_data_paths[student_filter_0]",
+    "tests/test_random_scenarios.py::test_random_sram_hold_data_paths[student_filter_1]": "testbenches/v_best_offset_prefetch/tests/test_random_scenarios.py::test_random_sram_hold_data_paths[student_filter_1]",
+    "tests/test_random_scenarios.py::test_random_sram_hold_data_paths[student_filter_2]": "testbenches/v_best_offset_prefetch/tests/test_random_scenarios.py::test_random_sram_hold_data_paths[student_filter_2]",
+    "tests/test_random_scenarios.py::test_random_sram_hold_data_paths[student_filter_3]": "testbenches/v_best_offset_prefetch/tests/test_random_scenarios.py::test_random_sram_hold_data_paths[student_filter_3]",
+    "tests/test_reference_model.py::test_canonical_model_preserves_legacy_oracle_and_provenance": "testbenches/v_best_offset_prefetch/tests/test_reference_model.py::test_canonical_model_preserves_legacy_oracle_and_provenance",
+    "tests/test_reference_model.py::test_reference_model_fixture_isolated_and_cleaned": "testbenches/v_best_offset_prefetch/tests/test_reference_model.py::test_reference_model_fixture_isolated_and_cleaned",
+    "tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-ADDR-CROSS-PAGE]": "testbenches/v_best_offset_prefetch/tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-ADDR-CROSS-PAGE]",
+    "tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-ADDR-NEGATIVE-WRAP]": "testbenches/v_best_offset_prefetch/tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-ADDR-NEGATIVE-WRAP]",
+    "tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-ADDR-POSITIVE]": "testbenches/v_best_offset_prefetch/tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-ADDR-POSITIVE]",
+    "tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-DELAY-ZERO]": "testbenches/v_best_offset_prefetch/tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-DELAY-ZERO]",
+    "tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-ISSUE-GATE]": "testbenches/v_best_offset_prefetch/tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-ISSUE-GATE]",
+    "tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-OUTPUT-DEPTH]": "testbenches/v_best_offset_prefetch/tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-OUTPUT-DEPTH]",
+    "tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-RECENT-DIRECTION]": "testbenches/v_best_offset_prefetch/tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-RECENT-DIRECTION]",
+    "tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-RECENT-KEY]": "testbenches/v_best_offset_prefetch/tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-RECENT-KEY]",
+    "tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-STUDENT-FILTER-COLLISION]": "testbenches/v_best_offset_prefetch/tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-STUDENT-FILTER-COLLISION]",
+    "tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-STUDENT-RANK-TIE]": "testbenches/v_best_offset_prefetch/tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-STUDENT-RANK-TIE]",
+    "tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-STUDENT-VICTIM-TIE]": "testbenches/v_best_offset_prefetch/tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-STUDENT-VICTIM-TIE]",
+    "tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-TEACHER-SATURATION]": "testbenches/v_best_offset_prefetch/tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-TEACHER-SATURATION]",
+    "tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-TEACHER-STRICT-TIE]": "testbenches/v_best_offset_prefetch/tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-TEACHER-STRICT-TIE]",
+    "tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-TLB-FILTER]": "testbenches/v_best_offset_prefetch/tests/test_reference_model.py::test_reference_model_known_answer_and_wrong_control[MODEL-TLB-FILTER]"
+  },
+  "run": "results/20261227T022814Z-538e59dc",
+  "verdict": "INCOMPLETE",
+  "integration_notes": [
+    "The model package preserves the public oracle and its original reference implementation. The repository Agent owns the original driver and rising-edge monitor. Native hits are accessed by index, preserving trigger order."
+  ],
+  "lineage": [
+    {
+      "task": "task-8",
+      "summary_sha256": "5019904f4a36a20c9ea7bb7a54ee637694259af6fe4182e14e68f1fc4048115b",
+      "verdict": "INCOMPLETE"
+    },
+    {
+      "task": "task-000033",
+      "summary_sha256": "42ddc6bc313300101fd42b41273cc9f334c159fac7d1ebdb8b84529e6e803d4a",
+      "verdict": "INCOMPLETE",
+      "report_sha256": "e572d87b37cc501eb3099a6b3b17a155ee8d222a831cc17ef9cf3d4695d68080",
+      "run": "results/20261227T022814Z-538e59dc"
+    }
+  ],
+  "evidence": {
+    "line": [
+      1831,
+      1905,
+      96.11548556430446
+    ],
+    "functional": 100.0,
+    "tests": {
+      "PASS": 63
+    },
+    "raw": {
+      "results/20261227T022814Z-538e59dc/cases.json": "1190ff6f5c8bb7b3aa4d860a4f627a8f5fe41585ff973986f858a2a0436d03c4",
+      "results/20261227T022814Z-538e59dc/junit.xml": "a820eab0b7d44073e2849c2e74e9bbae28f9d6dee17adda8c062b1d8a82976d4",
+      "results/20261227T022814Z-538e59dc/manifest.json": "4e65838d5e17dd7973c63907170e9d5e68ec2f64e2233501d20079bd1261f7d8",
+      "results/20261227T022814Z-538e59dc/receipt.json": "9d7e730d222c9f1736769e04a87a529a080198e5a0ffff392fda04088f7ab37d",
+      "results/20261227T022814Z-538e59dc/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results/20261227T022814Z-538e59dc/stdout.log": "d60f1cf2e37026115e455ebe977c19563b6ebe3a62dfb45b8dfe1f46301da668"
+    },
+    "rtl": {
+      "DelayQueue_1.sv": "ed25484556fa14cdcbed932d4fd435385a6174f4af076c89d494cec240f37d59",
+      "FastArbiter_27.sv": "98c0948cbc094edf9a63cbe6cbd03c6b5aa329f02adf217218020ffc21a71d54",
+      "FastArbiter_29.sv": "ec08561e2faa656dd25319553f4bf6fe74b29a4f02ff2d4bab14d3e8e5368f4e",
+      "OffsetScoreTable_1.sv": "707dd50ac4f05e859c33cf80d821e80a6e691b1ac4effe9e66def7cbf66b728b",
+      "PrefetchReqBuffer.sv": "7ab89e8f54936c5f9e38a64fdfd8336a26fdcea6304f1c6e7e3934808215ac36",
+      "RecentRequestTable_1.sv": "9fa16663ce8729d8cf2e5045ca1c467f2ffa305237edff3cde9a14ca4492263d",
+      "SRAMTemplate_317.sv": "d6047067f36cddf70be33dedd8a71bdafbe0eb4a96529dac327e444cf1897c9a",
+      "SRAMTemplate_318.sv": "05fe4ce8aa796540ea9cef2cd83e835b8ca2ff6b5b04e19143ee6893bd245edd",
+      "SelectByFn_3.sv": "1047005421574334fd5956887dbe20757bc850b3462f562fa5cf598a990c801b",
+      "SelectByFn_4.sv": "78e9940e0f173dd43d115627c08695223285791ff118019b7884f52a6b14ea63",
+      "SelectByFn_5.sv": "32f7a8c2bc375d031a0bd26386d5018a80be5a609644ad53c71b9f20ae1a0b05",
+      "StudentCoverageLearner_1.sv": "05c0a590bea034659956d2059a8b3b7028d875b09ed06e620167b8d1fe6a15ec",
+      "StudentFilterTable_1.sv": "2af0ffbea15b9a5f96711fc8db23c0bf7cf30bd0e6b0b7b0ef17cb9ab7d697ff",
+      "TwoLevelRRArbiter_13.sv": "09237047ac92a9dc6a98c4685f1bdfe8f54f979eece4993609f4b504351a2e7c",
+      "TwoLevelRRArbiter_14.sv": "28369ffeddec60fb07370a44adccfb2d23886038e41acad1d7f56d0198acbe72",
+      "VBestOffsetPrefetch.sv": "0f296c56d2041be85fbc30044117324b3b6e7ef34c4deac069e5dfcaed374b56",
+      "array_256x13.sv": "00546aaf81815449f5d6201baaa96446eb23f4a929986eef2e5d5ff01eda515f",
+      "array_64x64.sv": "a43a52e2d42b2561d984c87c09413309d66428a8450ddb1408dd852091da2ed3",
+      "sram_array_1p256x13m13s1h0l1b_l2_pftch_rrt.sv": "3beab6a8ebd58df1f1d284d759fcf7c8fe0463c8273227c04e7761503af4c6ba",
+      "sram_array_1p64x64m1s1h0l1b_l2_pftch.sv": "8e5f72e8888870ab0248e71f086817538ee83dd5680468f9614d3878a0a4eb40"
+    },
+    "unconfirmed": [
+      "FC-TRAIN-HANDSHAKE",
+      "FC-TRAIN-CONCURRENT",
+      "FC-ISSUE-CALC",
+      "FC-ISSUE-GATING",
+      "FC-FDBK-DEPTH",
+      "FC-DELAY-FEEDBACK",
+      "FC-RECENT-MATCH",
+      "FC-TEACHER-PHASE",
+      "FC-STUDENT-FILTER",
+      "FC-STUDENT-POOL",
+      "FC-REQ-ACCEPT",
+      "FC-REQ-TLB-FILTER",
+      "FC-REQ-OUTPUT",
+      "FC-OUTPUT-STABILITY",
+      "FC-TLB-PROTOCOL",
+      "FC-RESET-CONTROL",
+      "FC-RESET-SCAN",
+      "FC-SRAM-WRAPPER",
+      "FC-MBIST-CONTRACT"
+    ],
+    "execution": "completed",
+    "outcome": "succeeded",
+    "evidence": "accepted",
+    "new_nodes": [
+      "tests/test_active_batch2.py::test_mbist_binary_complement_data_paths",
+      "tests/test_envcheck.py::test_env_managed_driver_monitor_lifecycle",
+      "tests/test_envcheck.py::test_transaction_api_rejects_unknown_or_missing_fields_before_drive",
+      "tests/test_native_dut_fixture.py::test_ut_check_fixture_compares_with_real_scoreboard",
+      "tests/test_reference_model.py::test_canonical_model_preserves_legacy_oracle_and_provenance"
+    ],
+    "line_fields": [
+      "hit",
+      "found",
+      "percent"
+    ]
+  },
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "l2",
+    "dut": "v_best_offset_prefetch",
+    "module_id": "M-4d8ce75cc034",
+    "top": "VBestOffsetPrefetch",
+    "baseline": {
+      "name": "public-9b0eeb0a5",
+      "commit": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/v_best_offset_prefetch",
+      "design_spec": "docs/spec/design/v_best_offset_prefetch.md",
+      "verification_spec": "docs/spec/verification/v_best_offset_prefetch.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_complete": true,
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "lineage_path": "lineage",
+    "node_mapping_path": "current_to_schema2",
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "Schema2 packaging and source traceability. Native evidence comes from the UCAgent workspace. Unconfirmed requirements remain OPEN."
+  },
+  "repository_regression": {
+    "status": "PASS",
+    "hardware_verdict": "PASS",
+    "counts": {
+      "PASS": 63
+    },
+    "selection": "all mapped nodes",
+    "seed": 1,
+    "workers": 1,
+    "source_sha256": "9da06271600a75a36a72d16357e46228e8eb91795d742c26faf6e00954f09d71",
+    "completed_at": "2026-12-27T03:35:13.120846+00:00",
+    "sha256": {
+      "regression-rrihegmj/run/run.json": "863618708bf59391e1ba3c695efd266aeab1b857813b8dddf7de179c1776a81e",
+      "regression-rrihegmj/run/summary.json": "c40b38fb7b5907db1defe3aa48c1bbb439b3b155250406d2ac00f24f46082107",
+      "regression-rrihegmj/run/l2-builds.json": "900752a6b0cc62e70040146bd0dbf7c7cbbf5cfb426d362de51f897e37a85cc2",
+      "regression-rrihegmj/run/cases/l2/cases.json": "5952df34f5d7e8c5bfc968aa7c8099363e3315be7501f77b7b482d8ffa48ea8a",
+      "build-fywjebwh/execution.log": "a2241c8234fee92a6569ceb5c65a4456ad3613a4a6486fdef0c8dfcef690dba2",
+      "regression-rrihegmj/execution.log": "382f3da4efa291d8af6a6cc103f2f676e220e6524a57d450bec591bc690d954e",
+      "regression-rrihegmj/exit.json": "a7a86841f5e68e326860e25d8921a46070ea2a86930b97170e52b5f8d4f2e6fc",
+      "build-fywjebwh/exit.json": "2238b7e174dad896d5a15e16f0b39b608d3d0fcc271e6ec09d83ade9fa9cd4d6"
+    },
+    "scope": "Repository replay only. The original UCAgent verdict and open requirements remain unchanged."
+  }
+}

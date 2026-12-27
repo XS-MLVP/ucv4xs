@@ -1,7 +1,11 @@
 """Register testbench-owned fixtures here; keep one suite pytest root."""
 import pytest
 
-pytest_plugins = ("ucv.pytest_selftest",)
+pytest_plugins = (
+    "suites.cache.l2.testbenches.v_best_offset_prefetch.tests.probes",
+    "suites.cache.l2.testbenches.v_best_offset_prefetch.tests.fixtures",
+    "ucv.pytest_selftest",
+)
 
 
 @pytest.fixture
