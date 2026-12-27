@@ -422,18 +422,18 @@
       "testbench": "cdp_prefetcher",
       "design_spec": "docs/spec/design/cdp_prefetcher.md",
       "verification_spec": "docs/spec/verification/cdp_prefetcher.md",
-      "environment": "testbenches/cdp_prefetcher/env.py",
+      "environment": "testbenches/cdp_prefetcher/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/prefetch/CDP.scala"
       ],
       "tests": [
         "testbenches/cdp_prefetcher/tests"
       ],
-      "smoke": "testbenches/cdp_prefetcher/tests/test_cdp_prefetcher_smoke.py::test_smoke",
+      "smoke": "testbenches/cdp_prefetcher/tests/test_api.py::test_sram_full_word_first_readback",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "CDPPrefetcher",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.prefetcher.cdp",
         "direct_parents": [
@@ -448,7 +448,8 @@
           "line": 1319
         }
       },
-      "module_id": "M-90c00edbb784"
+      "module_id": "M-90c00edbb784",
+      "source_manifest": "manifest/cdp_prefetcher.json"
     },
     "v_best_offset_prefetch": {
       "testbench": "v_best_offset_prefetch",
