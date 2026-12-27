@@ -22,7 +22,7 @@
 | `sn_xbar` / `SNXbar` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](sn_xbar.md) | [实现、用例与命令](../../../testbenches/sn_xbar/README.md) |
 | `transmitter_link_monitor` / `TransmitterLinkMonitor` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](transmitter_link_monitor.md) | [实现、用例与命令](../../../testbenches/transmitter_link_monitor/README.md) |
 | `receiver_link_monitor` / `ReceiverLinkMonitor` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](receiver_link_monitor.md) | [实现、用例与命令](../../../testbenches/receiver_link_monitor/README.md) |
-| `refill_unit` / `RefillUnit` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](refill_unit.md) | [实现、用例与命令](../../../testbenches/refill_unit/README.md) |
+| `refill_unit` / `RefillUnit` | 接入状态未登记；查合同与运行证据 | [范围、工作与完成条件](refill_unit.md) | [实现、用例与命令](../../../testbenches/refill_unit/README.md) |
 | `rn_link_monitor` / `RNLinkMonitor` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](rn_link_monitor.md) | [实现、用例与命令](../../../testbenches/rn_link_monitor/README.md) |
 | `snoop_unit` / `SnoopUnit` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](snoop_unit.md) | [实现、用例与命令](../../../testbenches/snoop_unit/README.md) |
 | `sn_link_monitor` / `SNLinkMonitor` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](sn_link_monitor.md) | [实现、用例与命令](../../../testbenches/sn_link_monitor/README.md) |

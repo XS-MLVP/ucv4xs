@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/refill_unit.md](../../docs/spec/design/refill_unit.md)
 - 验证合同与计划：[docs/spec/verification/refill_unit.md](../../docs/spec/verification/refill_unit.md)
-- 公开环境：[testbenches/refill_unit/env.py](env.py)
+- 公开环境：[testbenches/refill_unit/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/refill_unit/tests](tests)
-- 实现职责：[testbenches/refill_unit/transactions.py](transactions.py)
+- 实现职责：[testbenches/refill_unit/model](model) · [testbenches/refill_unit/coverage](coverage)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info llc --dut refill_unit
 ./scripts/ucv run llc --dut refill_unit --collect-only --workers 1
-./scripts/ucv run llc --dut refill_unit --workers 1 -- testbenches/refill_unit/tests/test_refill_unit_smoke.py::test_smoke
+./scripts/ucv run llc --dut refill_unit --workers 1 -- testbenches/refill_unit/tests/test_api_functional.py::test_api_basic_refill_transaction
 ./scripts/ucv report
 ```
 
