@@ -15,7 +15,7 @@
 | `request_arb` / `RequestArb` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](request_arb.md) | [实现、用例与命令](../../../testbenches/request_arb/README.md) |
 | `mshr_ctl` / `MSHRCtl` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](mshr_ctl.md) | [实现、用例与命令](../../../testbenches/mshr_ctl/README.md) |
 | `directory` / `Directory` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](directory.md) | [实现、用例与命令](../../../testbenches/directory/README.md) |
-| `rxsnp` / `RXSNP` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](rxsnp.md) | [实现、用例与命令](../../../testbenches/rxsnp/README.md) |
+| `rxsnp` / `RXSNP` | 接入状态未登记；查合同与运行证据 | [范围、工作与完成条件](rxsnp.md) | [实现、用例与命令](../../../testbenches/rxsnp/README.md) |
 | `request_buffer` / `RequestBuffer` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](request_buffer.md) | [实现、用例与命令](../../../testbenches/request_buffer/README.md) |
 | `arbiter` / `Arbiter16_CHIDAT` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](arbiter.md) | [实现、用例与命令](../../../testbenches/arbiter/README.md) |
 | `sink_c` / `SinkC` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](sink_c.md) | [实现、用例与命令](../../../testbenches/sink_c/README.md) |

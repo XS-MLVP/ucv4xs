@@ -122,18 +122,18 @@
       "testbench": "rxsnp",
       "design_spec": "docs/spec/design/rxsnp.md",
       "verification_spec": "docs/spec/verification/rxsnp.md",
-      "environment": "testbenches/rxsnp/env.py",
+      "environment": "testbenches/rxsnp/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/RXSNP.scala"
       ],
       "tests": [
         "testbenches/rxsnp/tests"
       ],
-      "smoke": "testbenches/rxsnp/tests/test_rxsnp_smoke.py::test_smoke",
+      "smoke": "testbenches/rxsnp/tests/test_rxsnp_api.py::test_public_api_handoff_fields_and_bounded_completion",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "RXSNP",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.slices_0.rxsnp",
         "direct_parents": [
@@ -163,7 +163,8 @@
           "line": 29
         }
       },
-      "module_id": "M-e5acc80ae226"
+      "module_id": "M-e5acc80ae226",
+      "source_manifest": "manifest/rxsnp.json"
     },
     "request_buffer": {
       "testbench": "request_buffer",
