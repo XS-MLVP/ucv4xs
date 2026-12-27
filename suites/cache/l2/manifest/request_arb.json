@@ -1,0 +1,254 @@
+{
+  "dut": "l2/request_arb",
+  "baseline": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+  "source_links": {
+    "baseline.json": {
+      "sha256": "90c9e75d3aac434e8212d1ec369ac3180e407c3dde2733343fcff6b7f1cb3be6"
+    },
+    "inputs/rtl/RequestArb.sv": {
+      "sha256": "7d08a8cf322512adedcb18a0e5f479ab995eea11231dd63e412a08dd59630c1d"
+    },
+    "ut_project/workspace.json": {
+      "sha256": "8909fe428400d0cd303eaffc8e5f87e0bb286630f8ddbd50b8d16e041085eb72"
+    },
+    "ut_project/results/input_inventory.json": {
+      "sha256": "3b3f52f55b51c87c5b38197019ef6d05b5bab8f3d1d6e79b02abeb36541c11d1"
+    },
+    "previous_project/workspace.json": {
+      "sha256": "8909fe428400d0cd303eaffc8e5f87e0bb286630f8ddbd50b8d16e041085eb72"
+    }
+  },
+  "specs": {
+    "design": {
+      "source_sha256": "d17256b1acba0445465169320c32e29bb441139f71e9c68f001e7131f95ce4c8",
+      "migrated_sha256": "5ae43d1f1e5d0e2ed4b587eff4ae53f6bf8d89a950ba6a765350ef3569963ace",
+      "prior_sha256": "2983ccc4301a1771292f937d51e3ca431437d5b75f98330e90d2433beddd6edd"
+    },
+    "verification": {
+      "source_sha256": "e7e9ec95dbb4800f8b5941c63587753a92398cc7d33c5c6bd41be359933ca0b9",
+      "migrated_sha256": "9901035042346e35a639a65280e909e548a93fd2d2fcdc5314fd35e83fe34988",
+      "prior_sha256": "33ea15deffefa39c9690d528067e54b279cff47dc13044dc7993f2f4ad84c404"
+    }
+  },
+  "prior_task": "task-000016",
+  "current_task": "task-000051",
+  "previous_to_current": {
+    "tests/test_basic_api.py::test_ordinary_mshr_transaction[after-rejected-inputs]": "tests/test_basic_api.py::test_ordinary_mshr_transaction[after-rejected-inputs]",
+    "tests/test_basic_api.py::test_ordinary_mshr_transaction[baseline]": "tests/test_basic_api.py::test_ordinary_mshr_transaction[baseline]",
+    "tests/test_environment.py::test_bundle_binding": "tests/test_environment.py::test_bundle_binding",
+    "tests/test_environment.py::test_environment_idle": "tests/test_environment.py::test_environment_idle",
+    "tests/test_environment.py::test_mshr_completion": "tests/test_environment.py::test_mshr_completion",
+    "tests/test_environment.py::test_reject_emitted_field_mismatch": "tests/test_environment.py::test_reject_emitted_field_mismatch",
+    "tests/test_environment.py::test_reject_emitted_uid_mismatch": "tests/test_environment.py::test_reject_emitted_uid_mismatch",
+    "tests/test_environment.py::test_reject_uncompleted_mshr": "tests/test_environment.py::test_reject_uncompleted_mshr",
+    "tests/test_model.py::test_mshr_same_edge_replacement[same-address-and-id]": "tests/test_model.py::test_mshr_same_edge_replacement[same-address-and-id]",
+    "tests/test_model.py::test_mshr_same_edge_replacement[same-address]": "tests/test_model.py::test_mshr_same_edge_replacement[same-address]",
+    "tests/test_model.py::test_mshr_same_edge_replacement[same-id]": "tests/test_model.py::test_mshr_same_edge_replacement[same-id]",
+    "tests/test_model.py::test_ordinary_mshr_completion": "tests/test_model.py::test_ordinary_mshr_completion",
+    "tests/test_model.py::test_reset_cancels_both_mshr_obligations": "tests/test_model.py::test_reset_cancels_both_mshr_obligations",
+    "tests/test_request_arb_random.py::test_seeded_ordinary_mshr_exchange[distinct-address-and-id]": "tests/test_request_arb_random.py::test_seeded_ordinary_mshr_exchange[distinct-address-and-id]",
+    "tests/test_request_arb_random.py::test_seeded_ordinary_mshr_exchange[same-address-and-id]": "tests/test_request_arb_random.py::test_seeded_ordinary_mshr_exchange[same-address-and-id]",
+    "tests/test_request_arb_random.py::test_seeded_ordinary_mshr_exchange[same-address]": "tests/test_request_arb_random.py::test_seeded_ordinary_mshr_exchange[same-address]",
+    "tests/test_request_arb_random.py::test_seeded_ordinary_mshr_exchange[same-id]": "tests/test_request_arb_random.py::test_seeded_ordinary_mshr_exchange[same-id]",
+    "tests/test_request_arb_scenarios.py::test_async_reset_clears_each_observable_prestate": "tests/test_request_arb_scenarios.py::test_async_reset_clears_each_observable_prestate",
+    "tests/test_request_arb_scenarios.py::test_bank_cooldown_and_two_hint_exceptions": "tests/test_request_arb_scenarios.py::test_bank_cooldown_and_two_hint_exceptions",
+    "tests/test_request_arb_scenarios.py::test_buffer_read_classes_independent_valids_and_indices": "tests/test_request_arb_scenarios.py::test_buffer_read_classes_independent_valids_and_indices",
+    "tests/test_request_arb_scenarios.py::test_directory_retry_mask_and_live_a_fields": "tests/test_request_arb_scenarios.py::test_directory_retry_mask_and_live_a_fields",
+    "tests/test_request_arb_scenarios.py::test_directory_valid_and_fire_by_request_class": "tests/test_request_arb_scenarios.py::test_directory_valid_and_fire_by_request_class",
+    "tests/test_request_arb_scenarios.py::test_entrance_notice_during_directory_wait": "tests/test_request_arb_scenarios.py::test_entrance_notice_during_directory_wait",
+    "tests/test_request_arb_scenarios.py::test_first_post_edge_s2_preserves_full_task": "tests/test_request_arb_scenarios.py::test_first_post_edge_s2_preserves_full_task",
+    "tests/test_request_arb_scenarios.py::test_hint_full_alone_and_with_bank_cooldown": "tests/test_request_arb_scenarios.py::test_hint_full_alone_and_with_bank_cooldown",
+    "tests/test_request_arb_scenarios.py::test_mshr_wait_release_and_same_edge_refill": "tests/test_request_arb_scenarios.py::test_mshr_wait_release_and_same_edge_refill",
+    "tests/test_request_arb_scenarios.py::test_replacement_waits_and_leaves_exchange_gap": "tests/test_request_arb_scenarios.py::test_replacement_waits_and_leaves_exchange_gap",
+    "tests/test_request_arb_scenarios.py::test_sink_c_hint_and_mshr_exchange_phase": "tests/test_request_arb_scenarios.py::test_sink_c_hint_and_mshr_exchange_phase",
+    "tests/test_request_arb_scenarios.py::test_sink_priority_and_source_feedback": "tests/test_request_arb_scenarios.py::test_sink_priority_and_source_feedback",
+    "tests/test_request_arb_scenarios.py::test_sink_reopen_boundary_and_early_mshr": "tests/test_request_arb_scenarios.py::test_sink_reopen_boundary_and_early_mshr",
+    "tests/test_request_arb_scenarios.py::test_sink_wait_and_dual_admission": "tests/test_request_arb_scenarios.py::test_sink_wait_and_dual_admission",
+    "tests/test_request_arb_scenarios.py::test_status_addresses_and_phase_specific_qualification": "tests/test_request_arb_scenarios.py::test_status_addresses_and_phase_specific_qualification",
+    "tests/test_request_arb_scenarios.py::test_unused_feedback_matched_histories": "tests/test_request_arb_scenarios.py::test_unused_feedback_matched_histories",
+    "tests/test_request_arb_scenarios.py::test_wait_snapshots_without_a_handshake": "tests/test_request_arb_scenarios.py::test_wait_snapshots_without_a_handshake",
+    "tests/test_request_arb_scenarios.py::test_waiting_source_holds_its_offer": "tests/test_request_arb_scenarios.py::test_waiting_source_holds_its_offer"
+  },
+  "current_to_schema2": {
+    "tests/test_basic_api.py::test_ordinary_mshr_transaction[after-rejected-inputs]": "testbenches/request_arb/tests/test_basic_api.py::test_ordinary_mshr_transaction[after-rejected-inputs]",
+    "tests/test_basic_api.py::test_ordinary_mshr_transaction[baseline]": "testbenches/request_arb/tests/test_basic_api.py::test_ordinary_mshr_transaction[baseline]",
+    "tests/test_environment.py::test_bundle_binding": "testbenches/request_arb/tests/test_environment.py::test_bundle_binding",
+    "tests/test_environment.py::test_environment_idle": "testbenches/request_arb/tests/test_environment.py::test_environment_idle",
+    "tests/test_environment.py::test_mshr_completion": "testbenches/request_arb/tests/test_environment.py::test_mshr_completion",
+    "tests/test_environment.py::test_reject_emitted_field_mismatch": "testbenches/request_arb/tests/test_environment.py::test_reject_emitted_field_mismatch",
+    "tests/test_environment.py::test_reject_emitted_uid_mismatch": "testbenches/request_arb/tests/test_environment.py::test_reject_emitted_uid_mismatch",
+    "tests/test_environment.py::test_reject_uncompleted_mshr": "testbenches/request_arb/tests/test_environment.py::test_reject_uncompleted_mshr",
+    "tests/test_model.py::test_mshr_same_edge_replacement[same-address-and-id]": "testbenches/request_arb/tests/test_model.py::test_mshr_same_edge_replacement[same-address-and-id]",
+    "tests/test_model.py::test_mshr_same_edge_replacement[same-address]": "testbenches/request_arb/tests/test_model.py::test_mshr_same_edge_replacement[same-address]",
+    "tests/test_model.py::test_mshr_same_edge_replacement[same-id]": "testbenches/request_arb/tests/test_model.py::test_mshr_same_edge_replacement[same-id]",
+    "tests/test_model.py::test_ordinary_mshr_completion": "testbenches/request_arb/tests/test_model.py::test_ordinary_mshr_completion",
+    "tests/test_model.py::test_reset_cancels_both_mshr_obligations": "testbenches/request_arb/tests/test_model.py::test_reset_cancels_both_mshr_obligations",
+    "tests/test_model.py::test_sink_and_mshr_dual_admission": "testbenches/request_arb/tests/test_model.py::test_sink_and_mshr_dual_admission",
+    "tests/test_model.py::test_two_sink_handoffs_rejected_without_commit": "testbenches/request_arb/tests/test_model.py::test_two_sink_handoffs_rejected_without_commit",
+    "tests/test_request_arb_random.py::test_seeded_ordinary_mshr_exchange[distinct-address-and-id]": "testbenches/request_arb/tests/test_request_arb_random.py::test_seeded_ordinary_mshr_exchange[distinct-address-and-id]",
+    "tests/test_request_arb_random.py::test_seeded_ordinary_mshr_exchange[same-address-and-id]": "testbenches/request_arb/tests/test_request_arb_random.py::test_seeded_ordinary_mshr_exchange[same-address-and-id]",
+    "tests/test_request_arb_random.py::test_seeded_ordinary_mshr_exchange[same-address]": "testbenches/request_arb/tests/test_request_arb_random.py::test_seeded_ordinary_mshr_exchange[same-address]",
+    "tests/test_request_arb_random.py::test_seeded_ordinary_mshr_exchange[same-id]": "testbenches/request_arb/tests/test_request_arb_random.py::test_seeded_ordinary_mshr_exchange[same-id]",
+    "tests/test_request_arb_scenarios.py::test_async_reset_clears_each_observable_prestate": "testbenches/request_arb/tests/test_request_arb_scenarios.py::test_async_reset_clears_each_observable_prestate",
+    "tests/test_request_arb_scenarios.py::test_bank_cooldown_and_two_hint_exceptions": "testbenches/request_arb/tests/test_request_arb_scenarios.py::test_bank_cooldown_and_two_hint_exceptions",
+    "tests/test_request_arb_scenarios.py::test_buffer_read_classes_independent_valids_and_indices": "testbenches/request_arb/tests/test_request_arb_scenarios.py::test_buffer_read_classes_independent_valids_and_indices",
+    "tests/test_request_arb_scenarios.py::test_directory_retry_mask_and_live_a_fields": "testbenches/request_arb/tests/test_request_arb_scenarios.py::test_directory_retry_mask_and_live_a_fields",
+    "tests/test_request_arb_scenarios.py::test_directory_valid_and_fire_by_request_class": "testbenches/request_arb/tests/test_request_arb_scenarios.py::test_directory_valid_and_fire_by_request_class",
+    "tests/test_request_arb_scenarios.py::test_entrance_notice_during_directory_wait": "testbenches/request_arb/tests/test_request_arb_scenarios.py::test_entrance_notice_during_directory_wait",
+    "tests/test_request_arb_scenarios.py::test_first_post_edge_s2_preserves_full_task": "testbenches/request_arb/tests/test_request_arb_scenarios.py::test_first_post_edge_s2_preserves_full_task",
+    "tests/test_request_arb_scenarios.py::test_hint_full_alone_and_with_bank_cooldown": "testbenches/request_arb/tests/test_request_arb_scenarios.py::test_hint_full_alone_and_with_bank_cooldown",
+    "tests/test_request_arb_scenarios.py::test_mshr_wait_release_and_same_edge_refill": "testbenches/request_arb/tests/test_request_arb_scenarios.py::test_mshr_wait_release_and_same_edge_refill",
+    "tests/test_request_arb_scenarios.py::test_payload_control_and_channel_bit_pressure": "testbenches/request_arb/tests/test_request_arb_scenarios.py::test_payload_control_and_channel_bit_pressure",
+    "tests/test_request_arb_scenarios.py::test_replacement_waits_and_leaves_exchange_gap": "testbenches/request_arb/tests/test_request_arb_scenarios.py::test_replacement_waits_and_leaves_exchange_gap",
+    "tests/test_request_arb_scenarios.py::test_sink_c_hint_and_mshr_exchange_phase": "testbenches/request_arb/tests/test_request_arb_scenarios.py::test_sink_c_hint_and_mshr_exchange_phase",
+    "tests/test_request_arb_scenarios.py::test_sink_priority_and_source_feedback": "testbenches/request_arb/tests/test_request_arb_scenarios.py::test_sink_priority_and_source_feedback",
+    "tests/test_request_arb_scenarios.py::test_sink_reopen_boundary_and_early_mshr": "testbenches/request_arb/tests/test_request_arb_scenarios.py::test_sink_reopen_boundary_and_early_mshr",
+    "tests/test_request_arb_scenarios.py::test_sink_wait_and_dual_admission": "testbenches/request_arb/tests/test_request_arb_scenarios.py::test_sink_wait_and_dual_admission",
+    "tests/test_request_arb_scenarios.py::test_status_addresses_and_phase_specific_qualification": "testbenches/request_arb/tests/test_request_arb_scenarios.py::test_status_addresses_and_phase_specific_qualification",
+    "tests/test_request_arb_scenarios.py::test_unused_feedback_matched_histories": "testbenches/request_arb/tests/test_request_arb_scenarios.py::test_unused_feedback_matched_histories",
+    "tests/test_request_arb_scenarios.py::test_wait_snapshots_without_a_handshake": "testbenches/request_arb/tests/test_request_arb_scenarios.py::test_wait_snapshots_without_a_handshake",
+    "tests/test_request_arb_scenarios.py::test_waiting_source_holds_its_offer": "testbenches/request_arb/tests/test_request_arb_scenarios.py::test_waiting_source_holds_its_offer"
+  },
+  "run": "results/20261227T053424Z-2c298c37",
+  "verdict": "INCOMPLETE",
+  "lineage": [
+    {
+      "task": "task-000016",
+      "summary_sha256": "b7404507794a49c7040176c7d3521a2cbae6a19ff70962a47c77c7652bd7a5a5",
+      "verdict": "INCOMPLETE",
+      "baseline": "public-292ba8ef6"
+    },
+    {
+      "task": "task-000051",
+      "summary_sha256": "2f19d3a33c967af7fd4e7e1c4ae9baee68e8f5e9b2d4ee4553eaa638abb8c96e",
+      "verdict": "INCOMPLETE",
+      "report_sha256": "e8a8b04d1a5b36252289e61c85bd4828b17336bb08cecb7316ed70ab321f1cbf",
+      "run": "results/20261227T053424Z-2c298c37",
+      "baseline": "public-9b0eeb0a5"
+    }
+  ],
+  "evidence": {
+    "line": [
+      1091,
+      1093,
+      99.81701738334858
+    ],
+    "functional": 100.0,
+    "tests": {
+      "PASS": 38
+    },
+    "raw": {
+      "results/20261227T053424Z-2c298c37/cases.json": "84763261c35b8a36d165ff39f12e43bf9c2d4a0388c60cd10b6c105e26cb7e7e",
+      "results/20261227T053424Z-2c298c37/junit.xml": "e673d0459df04db2b294889da8bbf371b1a283cc7da4c0abf89346680c54cdff",
+      "results/20261227T053424Z-2c298c37/manifest.json": "e937c20b053351c789894a3842abcdd514bb66902089e388cac58d0d627f2f85",
+      "results/20261227T053424Z-2c298c37/receipt.json": "60facec90dd47691b91ff17085337a337ecdce9937a03c34cc10c665041b3343",
+      "results/20261227T053424Z-2c298c37/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results/20261227T053424Z-2c298c37/stdout.log": "f0d57744a038d1ee193c585679bba5608f7b21972e38946775b3dfbd2f0a88c0"
+    },
+    "rtl": {
+      "RequestArb.sv": "7d08a8cf322512adedcb18a0e5f479ab995eea11231dd63e412a08dd59630c1d"
+    },
+    "unconfirmed": [
+      "P-SINK",
+      "P-MSHR",
+      "P-STALL",
+      "P-DIR",
+      "P-BUFFER",
+      "P-RESET",
+      "OPEN-PARENT-01",
+      "OPEN-DIR-01",
+      "OPEN-BUF-01",
+      "OPEN-RESET-01"
+    ],
+    "execution": "completed",
+    "outcome": "succeeded",
+    "evidence": "accepted",
+    "new_nodes": [
+      "tests/test_model.py::test_sink_and_mshr_dual_admission",
+      "tests/test_model.py::test_two_sink_handoffs_rejected_without_commit",
+      "tests/test_request_arb_scenarios.py::test_payload_control_and_channel_bit_pressure"
+    ],
+    "line_fields": [
+      "hit",
+      "found",
+      "percent"
+    ]
+  },
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "l2",
+    "dut": "request_arb",
+    "module_id": "M-c010adb45e13",
+    "top": "RequestArb",
+    "baseline": {
+      "name": "public-9b0eeb0a5",
+      "commit": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/request_arb",
+      "design_spec": "docs/spec/design/request_arb.md",
+      "verification_spec": "docs/spec/verification/request_arb.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_complete": true,
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "lineage_path": "lineage",
+    "node_mapping_path": "current_to_schema2",
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "The mapping covers every node in the signed 9b0eeb0a5 full run. The 292ba8ef6 selection is separately inventoried. Structural acceptance does not certify equivalence across baselines or close unresolved requirements."
+  },
+  "historical_node_delta": {
+    "same_id": [
+      "tests/test_basic_api.py::test_ordinary_mshr_transaction[after-rejected-inputs]",
+      "tests/test_basic_api.py::test_ordinary_mshr_transaction[baseline]",
+      "tests/test_environment.py::test_bundle_binding",
+      "tests/test_environment.py::test_environment_idle",
+      "tests/test_environment.py::test_mshr_completion",
+      "tests/test_environment.py::test_reject_emitted_field_mismatch",
+      "tests/test_environment.py::test_reject_emitted_uid_mismatch",
+      "tests/test_environment.py::test_reject_uncompleted_mshr",
+      "tests/test_model.py::test_mshr_same_edge_replacement[same-address-and-id]",
+      "tests/test_model.py::test_mshr_same_edge_replacement[same-address]",
+      "tests/test_model.py::test_mshr_same_edge_replacement[same-id]",
+      "tests/test_model.py::test_ordinary_mshr_completion",
+      "tests/test_model.py::test_reset_cancels_both_mshr_obligations",
+      "tests/test_request_arb_random.py::test_seeded_ordinary_mshr_exchange[distinct-address-and-id]",
+      "tests/test_request_arb_random.py::test_seeded_ordinary_mshr_exchange[same-address-and-id]",
+      "tests/test_request_arb_random.py::test_seeded_ordinary_mshr_exchange[same-address]",
+      "tests/test_request_arb_random.py::test_seeded_ordinary_mshr_exchange[same-id]",
+      "tests/test_request_arb_scenarios.py::test_async_reset_clears_each_observable_prestate",
+      "tests/test_request_arb_scenarios.py::test_bank_cooldown_and_two_hint_exceptions",
+      "tests/test_request_arb_scenarios.py::test_buffer_read_classes_independent_valids_and_indices",
+      "tests/test_request_arb_scenarios.py::test_directory_retry_mask_and_live_a_fields",
+      "tests/test_request_arb_scenarios.py::test_directory_valid_and_fire_by_request_class",
+      "tests/test_request_arb_scenarios.py::test_entrance_notice_during_directory_wait",
+      "tests/test_request_arb_scenarios.py::test_first_post_edge_s2_preserves_full_task",
+      "tests/test_request_arb_scenarios.py::test_hint_full_alone_and_with_bank_cooldown",
+      "tests/test_request_arb_scenarios.py::test_mshr_wait_release_and_same_edge_refill",
+      "tests/test_request_arb_scenarios.py::test_replacement_waits_and_leaves_exchange_gap",
+      "tests/test_request_arb_scenarios.py::test_sink_c_hint_and_mshr_exchange_phase",
+      "tests/test_request_arb_scenarios.py::test_sink_priority_and_source_feedback",
+      "tests/test_request_arb_scenarios.py::test_sink_reopen_boundary_and_early_mshr",
+      "tests/test_request_arb_scenarios.py::test_sink_wait_and_dual_admission",
+      "tests/test_request_arb_scenarios.py::test_status_addresses_and_phase_specific_qualification",
+      "tests/test_request_arb_scenarios.py::test_unused_feedback_matched_histories",
+      "tests/test_request_arb_scenarios.py::test_wait_snapshots_without_a_handshake",
+      "tests/test_request_arb_scenarios.py::test_waiting_source_holds_its_offer"
+    ],
+    "prior_only": [],
+    "current_only": [
+      "tests/test_model.py::test_sink_and_mshr_dual_admission",
+      "tests/test_model.py::test_two_sink_handoffs_rejected_without_commit",
+      "tests/test_request_arb_scenarios.py::test_payload_control_and_channel_bit_pressure"
+    ],
+    "scope": "Exact node IDs across independent baseline runs. No equivalence is claimed for renamed, split, or retired tests. Only the current full selection maps to this schema2 testbench."
+  },
+  "integration_notes": [
+    "Native package and fixture names follow the suite bindings. The original UCAgent verdict and unresolved requirements remain in force."
+  ]
+}

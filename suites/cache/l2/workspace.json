@@ -6,18 +6,18 @@
       "testbench": "request_arb",
       "design_spec": "docs/spec/design/request_arb.md",
       "verification_spec": "docs/spec/verification/request_arb.md",
-      "environment": "testbenches/request_arb/env.py",
+      "environment": "testbenches/request_arb/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/RequestArb.scala"
       ],
       "tests": [
         "testbenches/request_arb/tests"
       ],
-      "smoke": "testbenches/request_arb/tests/test_request_arb_smoke.py::test_smoke",
+      "smoke": "testbenches/request_arb/tests/test_request_arb_scenarios.py::test_bank_cooldown_and_two_hint_exceptions",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "RequestArb",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.slices_0.reqArb",
         "direct_parents": [
@@ -47,7 +47,8 @@
           "line": 29
         }
       },
-      "module_id": "M-c010adb45e13"
+      "module_id": "M-c010adb45e13",
+      "source_manifest": "manifest/request_arb.json"
     },
     "mshr_ctl": {
       "testbench": "mshr_ctl",
