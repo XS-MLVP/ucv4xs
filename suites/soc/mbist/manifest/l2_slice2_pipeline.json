@@ -1,0 +1,287 @@
+{
+  "dut": "mbist/l2_slice2_pipeline",
+  "baseline": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+  "source_links": {
+    "inputs/rtl/L2Slice_2.sv": {
+      "sha256": "ebaba4af45fb99bdfab0a2151765a438d32efdbfc8ab12f5d790c69b53ba918b"
+    },
+    "baseline.json": {
+      "sha256": "522a46d9f23b81cdaca391832260482573f0ab62df0b396103ce65c9c04cf83c"
+    },
+    "ucagent-ut.yaml": {
+      "category": "private run configuration omitted"
+    },
+    "ut_project/workspace.json": {
+      "sha256": "d2f8d46d237d57c699ceda1e4151d86a56110e0d0483f0a585ab5a5665c02965"
+    },
+    "ut_project/pytest.ini": {
+      "sha256": "b4cc135326400d4cdfad52ffa74246002bb81c649781f69ada21e6521b670105"
+    },
+    "ut_project/toffee.toml": {
+      "sha256": "83d6922dd74ed1659963e6bdc6249e149af14af43d405dc5d3f1f25348ef0753"
+    },
+    "previous_project/workspace.json": {
+      "sha256": "d2f8d46d237d57c699ceda1e4151d86a56110e0d0483f0a585ab5a5665c02965"
+    },
+    "previous_project/docs/delivery-summary.json": {
+      "sha256": "ee81dce8311590e124bfd93587af2d569e74f68e355572ff20126cb53e2bbf0e"
+    },
+    "previous_project/docs/spec/design/l2_slice2_pipeline.md": {
+      "sha256": "b9dd8c35736d13b81670fd77a70e508284985743793103e6cb54216cde3b74df"
+    },
+    "COVERAGE-POLICY.json": {
+      "sha256": "3a95e8faab7919e4d5b2ccddb64456321d3f8243c5bdc6264ad37110e737dc11"
+    }
+  },
+  "specs": {
+    "design": {
+      "source_sha256": "d3736d9a5e09f3056df7ad5b72d22679e3741d842b077a9a9ac63db2579bb56b",
+      "migrated_sha256": "31a9001cccc934690f9d3a0308f8292f641e81e17984460cb86299a767eeb83a",
+      "prior_sha256": "b9dd8c35736d13b81670fd77a70e508284985743793103e6cb54216cde3b74df"
+    },
+    "verification": {
+      "source_sha256": "416a082fa4f5ae0811cd02071187e6716a0fb53cc4e53a55eec8da5088d6c729",
+      "migrated_sha256": "416a082fa4f5ae0811cd02071187e6716a0fb53cc4e53a55eec8da5088d6c729",
+      "prior_sha256": "47f86d2eae97e9e8b98feb567635be3568af3d8004d93ed1494ec1ffb917cb0c"
+    }
+  },
+  "prior_task": "task-000001",
+  "current_task": "task-000047",
+  "previous_to_current": {
+    "tests/test_environment.py::test_failed_setup_releases_execution_claim": "tests/test_environment.py::test_failed_setup_releases_execution_claim",
+    "tests/test_environment.py::test_idle_windows": "tests/test_environment.py::test_idle_windows",
+    "tests/test_environment.py::test_missing_post_fails_finish": "tests/test_environment.py::test_missing_post_fails_finish",
+    "tests/test_environment.py::test_native_comb_stable_runtime": "tests/test_environment.py::test_native_comb_stable_runtime",
+    "tests/test_environment.py::test_post_ack_mismatch": "tests/test_environment.py::test_post_ack_mismatch",
+    "tests/test_environment.py::test_registered_native_fixture": "tests/test_environment.py::test_registered_native_fixture",
+    "tests/test_environment.py::test_reset_at_first_evaluation[reset-high]": "tests/test_environment.py::test_reset_at_first_evaluation[reset-high]",
+    "tests/test_environment.py::test_reset_at_first_evaluation[reset-low]": "tests/test_environment.py::test_reset_at_first_evaluation[reset-low]",
+    "tests/test_l2_slice2_pipeline_api.py::test_inter_edge_ack_uses_sampled_request": "tests/test_l2_slice2_pipeline_api.py::test_inter_edge_ack_uses_sampled_request",
+    "tests/test_l2_slice2_pipeline_api.py::test_set_reset_clears_commands_and_preserves_return_until_edge[active-edge-updates-return]": "tests/test_l2_slice2_pipeline_api.py::test_set_reset_clears_commands_and_preserves_return_until_edge[active-edge-updates-return]",
+    "tests/test_l2_slice2_pipeline_api.py::test_set_reset_clears_commands_and_preserves_return_until_edge[inactive-edge-holds-return]": "tests/test_l2_slice2_pipeline_api.py::test_set_reset_clears_commands_and_preserves_return_until_edge[inactive-edge-holds-return]"
+  },
+  "current_to_schema2": {
+    "tests/test_environment.py::test_bundle_rejects_missing_or_unexpected_export": "testbenches/l2_slice2_pipeline/tests/test_environment.py::test_bundle_rejects_missing_or_unexpected_export",
+    "tests/test_environment.py::test_drive_contract_rejects_partial_and_out_of_range_values": "testbenches/l2_slice2_pipeline/tests/test_environment.py::test_drive_contract_rejects_partial_and_out_of_range_values",
+    "tests/test_environment.py::test_failed_setup_releases_execution_claim": "testbenches/l2_slice2_pipeline/tests/test_environment.py::test_failed_setup_releases_execution_claim",
+    "tests/test_environment.py::test_idle_windows": "testbenches/l2_slice2_pipeline/tests/test_environment.py::test_idle_windows",
+    "tests/test_environment.py::test_missing_post_fails_finish": "testbenches/l2_slice2_pipeline/tests/test_environment.py::test_missing_post_fails_finish",
+    "tests/test_environment.py::test_native_comb_stable_runtime": "testbenches/l2_slice2_pipeline/tests/test_environment.py::test_native_comb_stable_runtime",
+    "tests/test_environment.py::test_post_ack_mismatch": "testbenches/l2_slice2_pipeline/tests/test_environment.py::test_post_ack_mismatch",
+    "tests/test_environment.py::test_registered_native_fixture": "testbenches/l2_slice2_pipeline/tests/test_environment.py::test_registered_native_fixture",
+    "tests/test_environment.py::test_reset_at_first_evaluation[reset-high]": "testbenches/l2_slice2_pipeline/tests/test_environment.py::test_reset_at_first_evaluation[reset-high]",
+    "tests/test_environment.py::test_reset_at_first_evaluation[reset-low]": "testbenches/l2_slice2_pipeline/tests/test_environment.py::test_reset_at_first_evaluation[reset-low]",
+    "tests/test_l2_slice2_pipeline_api.py::test_inter_edge_ack_uses_sampled_request": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_api.py::test_inter_edge_ack_uses_sampled_request",
+    "tests/test_l2_slice2_pipeline_api.py::test_issue_request_samples_command_and_old_return_path": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_api.py::test_issue_request_samples_command_and_old_return_path",
+    "tests/test_l2_slice2_pipeline_api.py::test_set_reset_clears_commands_and_preserves_return_until_edge[active-edge-updates-return]": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_api.py::test_set_reset_clears_commands_and_preserves_return_until_edge[active-edge-updates-return]",
+    "tests/test_l2_slice2_pipeline_api.py::test_set_reset_clears_commands_and_preserves_return_until_edge[inactive-edge-holds-return]": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_api.py::test_set_reset_clears_commands_and_preserves_return_until_edge[inactive-edge-holds-return]",
+    "tests/test_l2_slice2_pipeline_coverage.py::test_ack_sampled_q_route_ack_cross_and_waits": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_coverage.py::test_ack_sampled_q_route_ack_cross_and_waits",
+    "tests/test_l2_slice2_pipeline_coverage.py::test_payload_activity_route_and_mid_changes": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_coverage.py::test_payload_activity_route_and_mid_changes",
+    "tests/test_l2_slice2_pipeline_coverage.py::test_payload_address_mask_and_data_vectors": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_coverage.py::test_payload_address_mask_and_data_vectors",
+    "tests/test_l2_slice2_pipeline_coverage.py::test_reset_history_activity_release_and_recovery": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_coverage.py::test_reset_history_activity_release_and_recovery",
+    "tests/test_l2_slice2_pipeline_coverage.py::test_return_selection_hold_broadcast_and_transition": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_coverage.py::test_return_selection_hold_broadcast_and_transition",
+    "tests/test_l2_slice2_pipeline_coverage.py::test_select_exhaustive_array_all_req_old_route": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_coverage.py::test_select_exhaustive_array_all_req_old_route",
+    "tests/test_l2_slice2_pipeline_random.py::test_random_payload_ack_return_and_hold_sequences": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_random.py::test_random_payload_ack_return_and_hold_sequences",
+    "tests/test_l2_slice2_pipeline_random.py::test_random_reset_recovery_sequences": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_random.py::test_random_reset_recovery_sequences",
+    "tests/test_l2_slice2_pipeline_scenarios.py::test_fixed_interface_shape": "testbenches/l2_slice2_pipeline/tests/test_l2_slice2_pipeline_scenarios.py::test_fixed_interface_shape",
+    "tests/test_reference_model.py::test_all_128_array_codes_follow_selection_and_payload_history": "testbenches/l2_slice2_pipeline/tests/test_reference_model.py::test_all_128_array_codes_follow_selection_and_payload_history",
+    "tests/test_reference_model.py::test_reference_model_distinguishes_representative_wrong_rules": "testbenches/l2_slice2_pipeline/tests/test_reference_model.py::test_reference_model_distinguishes_representative_wrong_rules",
+    "tests/test_reference_model.py::test_reference_model_native_positive": "testbenches/l2_slice2_pipeline/tests/test_reference_model.py::test_reference_model_native_positive",
+    "tests/test_reference_model.py::test_reference_model_native_single_error_control": "testbenches/l2_slice2_pipeline/tests/test_reference_model.py::test_reference_model_native_single_error_control",
+    "tests/test_reference_model.py::test_reference_model_requires_explicit_history_and_keeps_unknown_readback": "testbenches/l2_slice2_pipeline/tests/test_reference_model.py::test_reference_model_requires_explicit_history_and_keeps_unknown_readback",
+    "tests/test_reference_model.py::test_reference_model_reset_preserves_then_recovers_readback": "testbenches/l2_slice2_pipeline/tests/test_reference_model.py::test_reference_model_reset_preserves_then_recovers_readback",
+    "tests/test_reference_model.py::test_reference_model_return_uses_pre_edge_route": "testbenches/l2_slice2_pipeline/tests/test_reference_model.py::test_reference_model_return_uses_pre_edge_route",
+    "tests/test_reference_model.py::test_reference_model_select_payload_and_ack_known_samples": "testbenches/l2_slice2_pipeline/tests/test_reference_model.py::test_reference_model_select_payload_and_ack_known_samples",
+    "tests/test_reference_model.py::test_window_clock_position_fixed_vectors_and_rejections": "testbenches/l2_slice2_pipeline/tests/test_reference_model.py::test_window_clock_position_fixed_vectors_and_rejections",
+    "tests/test_transaction_api.py::test_native_api_boundaries_and_completion_receipt": "testbenches/l2_slice2_pipeline/tests/test_transaction_api.py::test_native_api_boundaries_and_completion_receipt",
+    "tests/test_transaction_api.py::test_public_api_rejects_bad_types_before_touching_drivers": "testbenches/l2_slice2_pipeline/tests/test_transaction_api.py::test_public_api_rejects_bad_types_before_touching_drivers",
+    "tests/test_transaction_api.py::test_request_issue_separates_emission_acceptance_and_response_level": "testbenches/l2_slice2_pipeline/tests/test_transaction_api.py::test_request_issue_separates_emission_acceptance_and_response_level",
+    "tests/test_transaction_api.py::test_transaction_constructors_reject_missing_unknown_and_out_of_range_fields": "testbenches/l2_slice2_pipeline/tests/test_transaction_api.py::test_transaction_constructors_reject_missing_unknown_and_out_of_range_fields",
+    "tests/test_transaction_api.py::test_window_plan_requires_exact_input_and_output_fields": "testbenches/l2_slice2_pipeline/tests/test_transaction_api.py::test_window_plan_requires_exact_input_and_output_fields"
+  },
+  "run": "results/20261227T053330Z-51d68c6d",
+  "verdict": "INCOMPLETE",
+  "lineage": [
+    {
+      "task": "task-000001",
+      "summary_sha256": "ee81dce8311590e124bfd93587af2d569e74f68e355572ff20126cb53e2bbf0e",
+      "verdict": "INCOMPLETE",
+      "baseline": "public-292ba8ef6",
+      "historical_pr": 6,
+      "commit": "a2079dc0d0e6af1411fbf4dca3dadb8372e6e368",
+      "manifest": "manifest/l2_slice2_pipeline-ucagent.json",
+      "manifest_sha256": "332c9587f0cf256bb0e8277a687cd1b04099f45a10a29b7c96cd8b84d947316d"
+    },
+    {
+      "task": "task-000047",
+      "summary_sha256": "a8999f02d51b55c4daa7dd0437ab4efa72ddc89c6dd65d0639173d251a5235cb",
+      "verdict": "INCOMPLETE",
+      "report_sha256": "9f16d843d48fb8444d3d982e379a1b795a56a41b8f10cc1f97430c6a9c321878",
+      "run": "results/20261227T053330Z-51d68c6d",
+      "baseline": "public-9b0eeb0a5"
+    }
+  ],
+  "evidence": {
+    "line": [
+      47,
+      49,
+      95.91836734693878
+    ],
+    "functional": 100.0,
+    "tests": {
+      "PASS": 37
+    },
+    "raw": {
+      "results/20261227T053330Z-51d68c6d/cases.json": "0d1b4892b4524fa46e6fbf76ed63c861dc365a6f76f08d7e793e70fd52290e84",
+      "results/20261227T053330Z-51d68c6d/junit.xml": "8dfd9173d5fc530edd390344ecb8e3f33c3c8d6635e616c3867f610ab24f073a",
+      "results/20261227T053330Z-51d68c6d/manifest.json": "93bfda13cebd63c80fb9d40655d3fe69e99617150c8f22586969b36399886646",
+      "results/20261227T053330Z-51d68c6d/receipt.json": "a01376d32b2b0492830257ba0d9b61c63fe354dceaf5a54f9fb07b1bd29e0de2",
+      "results/20261227T053330Z-51d68c6d/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results/20261227T053330Z-51d68c6d/stdout.log": "bec7420521eae6874b242a4e28fc116f76c3fcc201591586e50f6bdd0fb1fce9"
+    },
+    "rtl": {
+      "L2Slice_2.sv": "ebaba4af45fb99bdfab0a2151765a438d32efdbfc8ab12f5d790c69b53ba918b"
+    },
+    "unconfirmed": [
+      "P-INTERFACE",
+      "P-SELECT",
+      "P-PAYLOAD",
+      "P-ACK",
+      "P-RETURN",
+      "P-RESET",
+      "OPEN-CTRL-01",
+      "OPEN-ACK-01",
+      "OPEN-DATA-01",
+      "OPEN-RESET-01",
+      "OPEN-X-01",
+      "OPEN-EXEC-01"
+    ],
+    "execution": "completed",
+    "outcome": "succeeded",
+    "evidence": "accepted",
+    "new_nodes": [
+      "tests/test_environment.py::test_bundle_rejects_missing_or_unexpected_export",
+      "tests/test_environment.py::test_drive_contract_rejects_partial_and_out_of_range_values",
+      "tests/test_l2_slice2_pipeline_api.py::test_issue_request_samples_command_and_old_return_path",
+      "tests/test_l2_slice2_pipeline_coverage.py::test_ack_sampled_q_route_ack_cross_and_waits",
+      "tests/test_l2_slice2_pipeline_coverage.py::test_payload_activity_route_and_mid_changes",
+      "tests/test_l2_slice2_pipeline_coverage.py::test_payload_address_mask_and_data_vectors",
+      "tests/test_l2_slice2_pipeline_coverage.py::test_reset_history_activity_release_and_recovery",
+      "tests/test_l2_slice2_pipeline_coverage.py::test_return_selection_hold_broadcast_and_transition",
+      "tests/test_l2_slice2_pipeline_coverage.py::test_select_exhaustive_array_all_req_old_route",
+      "tests/test_l2_slice2_pipeline_random.py::test_random_payload_ack_return_and_hold_sequences",
+      "tests/test_l2_slice2_pipeline_random.py::test_random_reset_recovery_sequences",
+      "tests/test_l2_slice2_pipeline_scenarios.py::test_fixed_interface_shape",
+      "tests/test_reference_model.py::test_all_128_array_codes_follow_selection_and_payload_history",
+      "tests/test_reference_model.py::test_reference_model_distinguishes_representative_wrong_rules",
+      "tests/test_reference_model.py::test_reference_model_native_positive",
+      "tests/test_reference_model.py::test_reference_model_native_single_error_control",
+      "tests/test_reference_model.py::test_reference_model_requires_explicit_history_and_keeps_unknown_readback",
+      "tests/test_reference_model.py::test_reference_model_reset_preserves_then_recovers_readback",
+      "tests/test_reference_model.py::test_reference_model_return_uses_pre_edge_route",
+      "tests/test_reference_model.py::test_reference_model_select_payload_and_ack_known_samples",
+      "tests/test_reference_model.py::test_window_clock_position_fixed_vectors_and_rejections",
+      "tests/test_transaction_api.py::test_native_api_boundaries_and_completion_receipt",
+      "tests/test_transaction_api.py::test_public_api_rejects_bad_types_before_touching_drivers",
+      "tests/test_transaction_api.py::test_request_issue_separates_emission_acceptance_and_response_level",
+      "tests/test_transaction_api.py::test_transaction_constructors_reject_missing_unknown_and_out_of_range_fields",
+      "tests/test_transaction_api.py::test_window_plan_requires_exact_input_and_output_fields"
+    ],
+    "line_fields": [
+      "hit",
+      "found",
+      "percent"
+    ]
+  },
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "mbist",
+    "dut": "l2_slice2_pipeline",
+    "module_id": "M-d4e79a1206d1",
+    "top": "L2Slice_2",
+    "baseline": {
+      "name": "public-9b0eeb0a5",
+      "commit": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/l2_slice2_pipeline",
+      "design_spec": "docs/spec/design/l2_slice2_pipeline.md",
+      "verification_spec": "docs/spec/verification/l2_slice2_pipeline.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_complete": true,
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "lineage_path": "lineage",
+    "node_mapping_path": "current_to_schema2",
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "The mapping covers every node in the signed 9b0eeb0a5 full run. The 292ba8ef6 selection is separately inventoried. Structural acceptance does not certify equivalence across baselines or close unresolved requirements."
+  },
+  "historical_node_delta": {
+    "same_id": [
+      "tests/test_environment.py::test_failed_setup_releases_execution_claim",
+      "tests/test_environment.py::test_idle_windows",
+      "tests/test_environment.py::test_missing_post_fails_finish",
+      "tests/test_environment.py::test_native_comb_stable_runtime",
+      "tests/test_environment.py::test_post_ack_mismatch",
+      "tests/test_environment.py::test_registered_native_fixture",
+      "tests/test_environment.py::test_reset_at_first_evaluation[reset-high]",
+      "tests/test_environment.py::test_reset_at_first_evaluation[reset-low]",
+      "tests/test_l2_slice2_pipeline_api.py::test_inter_edge_ack_uses_sampled_request",
+      "tests/test_l2_slice2_pipeline_api.py::test_set_reset_clears_commands_and_preserves_return_until_edge[active-edge-updates-return]",
+      "tests/test_l2_slice2_pipeline_api.py::test_set_reset_clears_commands_and_preserves_return_until_edge[inactive-edge-holds-return]"
+    ],
+    "prior_only": [
+      "tests/test_l2_slice2_pipeline_api.py::test_cycle_samples_new_command_and_old_return_path",
+      "tests/test_l2_slice2_pipeline_api.py::test_random_ack_wait_and_request_history",
+      "tests/test_l2_slice2_pipeline_api.py::test_random_reset_retained_word_and_recovery",
+      "tests/test_l2_slice2_pipeline_api.py::test_random_route_history_and_wide_words",
+      "tests/test_l2_slice2_pipeline_scenarios.py::test_ack_sampled_request_across_command_histories",
+      "tests/test_l2_slice2_pipeline_scenarios.py::test_native_feedback_word_rails_by_selected_lane",
+      "tests/test_l2_slice2_pipeline_scenarios.py::test_payload_activity_enables_and_lane_widths",
+      "tests/test_l2_slice2_pipeline_scenarios.py::test_reset_from_known_zero_return[active-edge]",
+      "tests/test_l2_slice2_pipeline_scenarios.py::test_reset_from_known_zero_return[inactive-edge]",
+      "tests/test_l2_slice2_pipeline_scenarios.py::test_return_old_selection_and_new_command_cross",
+      "tests/test_l2_slice2_pipeline_scenarios.py::test_select_array_domain_and_command_history",
+      "tests/test_reference_model.py::test_reference_model_known_windows",
+      "tests/test_reference_model.py::test_reference_model_rejects_completed_edge_for_pre",
+      "tests/test_reference_model.py::test_reference_model_rejects_post_on_low_half_tick"
+    ],
+    "current_only": [
+      "tests/test_environment.py::test_bundle_rejects_missing_or_unexpected_export",
+      "tests/test_environment.py::test_drive_contract_rejects_partial_and_out_of_range_values",
+      "tests/test_l2_slice2_pipeline_api.py::test_issue_request_samples_command_and_old_return_path",
+      "tests/test_l2_slice2_pipeline_coverage.py::test_ack_sampled_q_route_ack_cross_and_waits",
+      "tests/test_l2_slice2_pipeline_coverage.py::test_payload_activity_route_and_mid_changes",
+      "tests/test_l2_slice2_pipeline_coverage.py::test_payload_address_mask_and_data_vectors",
+      "tests/test_l2_slice2_pipeline_coverage.py::test_reset_history_activity_release_and_recovery",
+      "tests/test_l2_slice2_pipeline_coverage.py::test_return_selection_hold_broadcast_and_transition",
+      "tests/test_l2_slice2_pipeline_coverage.py::test_select_exhaustive_array_all_req_old_route",
+      "tests/test_l2_slice2_pipeline_random.py::test_random_payload_ack_return_and_hold_sequences",
+      "tests/test_l2_slice2_pipeline_random.py::test_random_reset_recovery_sequences",
+      "tests/test_l2_slice2_pipeline_scenarios.py::test_fixed_interface_shape",
+      "tests/test_reference_model.py::test_all_128_array_codes_follow_selection_and_payload_history",
+      "tests/test_reference_model.py::test_reference_model_distinguishes_representative_wrong_rules",
+      "tests/test_reference_model.py::test_reference_model_native_positive",
+      "tests/test_reference_model.py::test_reference_model_native_single_error_control",
+      "tests/test_reference_model.py::test_reference_model_requires_explicit_history_and_keeps_unknown_readback",
+      "tests/test_reference_model.py::test_reference_model_reset_preserves_then_recovers_readback",
+      "tests/test_reference_model.py::test_reference_model_return_uses_pre_edge_route",
+      "tests/test_reference_model.py::test_reference_model_select_payload_and_ack_known_samples",
+      "tests/test_reference_model.py::test_window_clock_position_fixed_vectors_and_rejections",
+      "tests/test_transaction_api.py::test_native_api_boundaries_and_completion_receipt",
+      "tests/test_transaction_api.py::test_public_api_rejects_bad_types_before_touching_drivers",
+      "tests/test_transaction_api.py::test_request_issue_separates_emission_acceptance_and_response_level",
+      "tests/test_transaction_api.py::test_transaction_constructors_reject_missing_unknown_and_out_of_range_fields",
+      "tests/test_transaction_api.py::test_window_plan_requires_exact_input_and_output_fields"
+    ],
+    "scope": "Exact node IDs across independent baseline runs. No equivalence is claimed for renamed, split, or retired tests. Only the current full selection maps to this schema2 testbench."
+  },
+  "integration_notes": [
+    "Native package and fixture names follow the suite bindings. The original UCAgent verdict and unresolved requirements remain in force."
+  ]
+}
