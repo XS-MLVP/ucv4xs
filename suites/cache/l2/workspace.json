@@ -902,18 +902,18 @@
       "testbench": "l_credit2_decoupled",
       "design_spec": "docs/spec/design/l_credit2_decoupled.md",
       "verification_spec": "docs/spec/verification/l_credit2_decoupled.md",
-      "environment": "testbenches/l_credit2_decoupled/env.py",
+      "environment": "testbenches/l_credit2_decoupled/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/xscache/chi/LinkLayer.scala"
       ],
       "tests": [
         "testbenches/l_credit2_decoupled/tests"
       ],
-      "smoke": "testbenches/l_credit2_decoupled/tests/test_l_credit2_decoupled_smoke.py::test_smoke",
+      "smoke": "testbenches/l_credit2_decoupled/tests/test_api.py::test_single_flit_uses_registered_credit_and_completes",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "LCredit2Decoupled",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.linkMonitor.LCredit2Decoupled_rxsnp",
         "direct_parents": [
@@ -928,7 +928,8 @@
           "line": 131
         }
       },
-      "module_id": "M-ba5f0b952b70"
+      "module_id": "M-ba5f0b952b70",
+      "source_manifest": "manifest/l_credit2_decoupled.json"
     },
     "rxrsp": {
       "testbench": "rxrsp",
