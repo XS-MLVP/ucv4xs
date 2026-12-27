@@ -33,7 +33,7 @@
 | `sink_a` / `SinkA` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](sink_a.md) | [实现、用例与命令](../../../testbenches/sink_a/README.md) |
 | `rxdat` / `RXDAT` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](rxdat.md) | [实现、用例与命令](../../../testbenches/rxdat/README.md) |
 | `stash_prefetcher` / `StashPrefetcher` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](stash_prefetcher.md) | [实现、用例与命令](../../../testbenches/stash_prefetcher/README.md) |
-| `queue` / `Queue4_PrefetchTrain` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](queue.md) | [实现、用例与命令](../../../testbenches/queue/README.md) |
+| `queue` / `Queue4_PrefetchTrain` | 接入状态未登记；查合同与运行证据 | [范围、工作与完成条件](queue.md) | [实现、用例与命令](../../../testbenches/queue/README.md) |
 | `l_credit2_decoupled` / `LCredit2Decoupled` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](l_credit2_decoupled.md) | [实现、用例与命令](../../../testbenches/l_credit2_decoupled/README.md) |
 | `rxrsp` / `RXRSP` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](rxrsp.md) | [实现、用例与命令](../../../testbenches/rxrsp/README.md) |
 | `prefetch_controller` / `PrefetchController` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](prefetch_controller.md) | [实现、用例与命令](../../../testbenches/prefetch_controller/README.md) |

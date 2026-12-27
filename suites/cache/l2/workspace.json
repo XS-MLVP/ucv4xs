@@ -864,18 +864,18 @@
       "testbench": "queue",
       "design_spec": "docs/spec/design/queue.md",
       "verification_spec": "docs/spec/verification/queue.md",
-      "environment": "testbenches/queue/env.py",
+      "environment": "testbenches/queue/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/prefetch/Prefetcher.scala"
       ],
       "tests": [
         "testbenches/queue/tests"
       ],
-      "smoke": "testbenches/queue/tests/test_queue_smoke.py::test_smoke",
+      "smoke": "testbenches/queue/tests/test_queue_api.py::test_same_edge_offer_delivers_old_head",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "Queue4_PrefetchTrain",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.prefetcher.vbop_train_buf",
         "direct_parents": [
@@ -896,7 +896,8 @@
         },
         "source_location_kind": "locked-dependency"
       },
-      "module_id": "M-9e6e1d19fbc2"
+      "module_id": "M-9e6e1d19fbc2",
+      "source_manifest": "manifest/queue.json"
     },
     "l_credit2_decoupled": {
       "testbench": "l_credit2_decoupled",

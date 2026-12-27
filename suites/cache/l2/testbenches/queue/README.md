@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/queue.md](../../docs/spec/design/queue.md)
 - 验证合同与计划：[docs/spec/verification/queue.md](../../docs/spec/verification/queue.md)
-- 公开环境：[testbenches/queue/env.py](env.py)
+- 公开环境：[testbenches/queue/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/queue/tests](tests)
-- 实现职责：[testbenches/queue/transactions.py](transactions.py)
+- 实现职责：[testbenches/queue/transactions.py](transactions.py) · [testbenches/queue/model.py](model.py) · [testbenches/queue/checker.py](checker.py) · [testbenches/queue/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info l2 --dut queue
 ./scripts/ucv run l2 --dut queue --collect-only --workers 1
-./scripts/ucv run l2 --dut queue --workers 1 -- testbenches/queue/tests/test_queue_smoke.py::test_smoke
+./scripts/ucv run l2 --dut queue --workers 1 -- testbenches/queue/tests/test_queue_api.py::test_same_edge_offer_delivers_old_head
 ./scripts/ucv report
 ```
 
