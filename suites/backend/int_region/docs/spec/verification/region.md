@@ -31,7 +31,6 @@
 
 - 硬件通过要求全部 active 场景完成并清空在途义务。
 - 未确定的精确非法处理和 RegionIO 调度协议使整体 Region 验收保持 INCOMPLETE；真实 VSet FAIL 需要按 CASE 保存，不能计为硬件通过。
-- 2026-12-27 的 UCAgent `toffee-ut:ut` 运行在阶段 9 构建前阻塞：`Region/rtl/DiffExtVecCSRState.v` 等 13 个文件引用 `DifftestMacros.svh`，但工作区与登记配方均无该头文件/include 路径。该轮硬件用例数为 0，不能作为实现通过证据；补齐真实头文件与构建配方后需重启 UCAgent 全流程。
 - 单次定向运行不能证明所有 vtype 编码或全部 Region 状态；扩大配置/历史组合须保持独立 oracle 并增量复验。
 
 ```yaml
@@ -121,3 +120,20 @@ scenarios:
     status: deferred
     reason: 现有资料没有 RegionIO 调度延迟、背压、重放、取消和合法历史合同。
 ```
+
+## 当前运行与残余（2026-12-28）
+
+UCAgent `toffee-ut:ut` 全量运行 `20261228T033154Z-9a8fbb0a` 在真实 Region DUT 上完成
+15 个用例：10 PASS / 5 FAIL；功能用例 8 个为 3 PASS / 5 FAIL，设施自检 7 PASS，
+功能覆盖 100%。5 个 FAIL 分别为三个合法 `vsetivli` 的 `io_vtype_valid=0`，以及
+fixed-VLMAX 同型误拒/异型误收。
+
+构建使用登记配方和 `ut_project/DifftestMacros.svh` 无宏兼容头完成；`DIFFTEST` 未启用，
+RTL 与构建语义未修改。Region 闭包有 654 个 RTL 源文件，首次 1200 秒构建超时，归档
+残留包并将本地 `ut_timeout` 提高到 3600 秒后完成真实构建。
+
+原生覆盖仍为 line 64.74%、branch 55.27%、toggle 63.83%，有 176,129 个零点和
+36,233 个 mandatory gap 组；`SC-VSET-INVALID` 与 `SC-REGION-SCHED` 因合同缺失保持
+deferred。RTL 失败见 [REGION-VSETIVLI-VTYPE-VALID](../../bugs/open/REGION-VSETIVLI-VTYPE-VALID.md)
+和 [VSET-KEEP-OLD-VTYPE](../../bugs/open/VSET-KEEP-OLD-VTYPE.md)，覆盖与合同缺口见
+[REGION-NATIVE-COVERAGE-CONTRACTS](../../bugs/open/REGION-NATIVE-COVERAGE-CONTRACTS.md)。

@@ -3,9 +3,9 @@
 
 ## 本次对象与版本
 
-- DUT：`Region`，顶层模块 `Region/rtl/Region.sv`，生成工具标记为 `CIRCT firtool-1.162.0-param`。
+- DUT：`Region`，顶层模块 [Region.sv](Region/rtl/Region.sv)，生成工具标记为 `CIRCT firtool-1.162.0-param`。
 - 基线及配置：`public-9b0eeb0a5 / DefaultConfig`。骨架输入记录的单核切分身份为 `int_region/region`，生成源码位置为 `xiangshan/backend/Region.scala:40`。
-- 资料模式：`provided`。原始输入清单保存在 UCAgent 工作区的 `results/input_inventory.json`，不随仓库发布。
+- 资料模式：`provided`。原始输入清单见 [input_inventory.json](/home/wutianze/ucv4xs/results/wtz-ut/88-Region/task-1@Region@toffee-ut@ut/ut_project/results/input_inventory.json)。
 - 构建输入：登记配方以 `Region/rtl/Region.sv` 为顶层源并携带同目录全部依赖，本阶段盘点未报告缺失输入或 `outside_review` 依赖。
 
 ## 职责边界

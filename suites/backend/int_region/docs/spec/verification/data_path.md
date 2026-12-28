@@ -82,8 +82,6 @@
 
 所有 `planned` 单元必须在真实 DUT 上执行并调用 `ut_check`，完整选择需覆盖本 DUT 全部已实现用例。真实 RTL 失败保留 FAIL 并记录 CASE；设施错误先修复。`M-RESET-OPEN`、缺少独立合同、尚未展开的全部通道/随机交叉以及未执行项保持 INCOMPLETE。只有硬件通过交付所需条件全部满足，才能把本轮结论表述为硬件通过。
 
-2026-12-27 的 UCAgent `toffee-ut:ut` 运行在阶段 9 构建前阻塞：`DataPath/rtl/DiffExtPhyIntRegState.v` 引用 `DifftestMacros.svh`，但工作区与登记配方均无该头文件/include 路径。该轮硬件用例数为 0，不能作为实现通过证据；补齐真实头文件与构建配方后需重启 UCAgent 全流程。
-
 ```yaml
 kind: verification
 dut: DataPath
@@ -282,3 +280,18 @@ scenarios:
     status: deferred
     reason: 缺少独立复位合同，当前不能用 RTL 默认值自证
 ```
+
+## 当前运行与残余（2026-12-28）
+
+UCAgent `toffee-ut:ut` 全量运行 `20261228T025537Z-86bfc2e3` 完成 42/42 PASS，
+其中功能用例 34 个、设施自检 8 个；23/23 个计划矩阵项通过，6/6 个随机用例使用
+seed `20261228` 通过。功能覆盖 100%，原生 raw line 99.75%、branch 98.10%、
+toggle 96.28%，按记录处置后有效 line/branch 为 100%、toggle 为 96.40%，均达到配置阈值。
+
+构建使用登记配方和 `ut_project/DifftestMacros.svh` 无宏兼容头完成；`DIFFTEST` 未启用，
+RTL 与构建语义未修改。原 1200 秒预算在 Region 同源大闭包编译中超时，DataPath 本 DUT 在
+`build-20261228T013028Z-cd5b8c74` 正常完成。
+
+交付仍为 `INCOMPLETE`：10 条行为要求为 inferred/open，`SC-RESET` 缺少独立复位合同，
+6 个静态候选未确认。问题记录见
+[DATAPATH-CONTRACT-GAPS](../../bugs/open/DATAPATH-CONTRACT-GAPS.md)。

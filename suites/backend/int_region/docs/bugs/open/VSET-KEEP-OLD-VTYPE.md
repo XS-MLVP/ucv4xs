@@ -11,7 +11,8 @@
       "status": "open",
       "evidence": [
         "VSetUnit / tests/test_vector.py::test_keep / 20261226T042843Z-4a4c62c7 / M-KEEP-0",
-        "VSetUnit / tests/test_vector.py::test_keep / 20261226T043249Z-42e0cf39 / seed 150427 / FAIL"
+        "VSetUnit / tests/test_vector.py::test_keep / 20261226T043249Z-42e0cf39 / seed 150427 / FAIL",
+        "Region / tests/test_vset.py::test_vsetvl_x0_x0_same_vlmax and test_vsetvl_x0_x0_changed_vlmax / run 20261228T033154Z-9a8fbb0a / FAIL"
       ]
     }
   ]

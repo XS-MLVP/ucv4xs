@@ -6,18 +6,18 @@
       "testbench": "region",
       "design_spec": "docs/spec/design/region.md",
       "verification_spec": "docs/spec/verification/region.md",
-      "environment": "testbenches/region/env.py",
+      "environment": "testbenches/region/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/Region.scala"
       ],
       "tests": [
         "testbenches/region/tests"
       ],
-      "smoke": "testbenches/region/tests/test_region_smoke.py::test_smoke",
+      "smoke": "testbenches/region/tests/test_environment_selftest.py::test_checker_accepts_independent_legal_sample",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "Region",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_intRegion",
         "direct_parents": [
@@ -38,18 +38,18 @@
       "testbench": "data_path",
       "design_spec": "docs/spec/design/data_path.md",
       "verification_spec": "docs/spec/verification/data_path.md",
-      "environment": "testbenches/data_path/env.py",
+      "environment": "testbenches/data_path/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/datapath/DataPath.scala"
       ],
       "tests": [
         "testbenches/data_path/tests"
       ],
-      "smoke": "testbenches/data_path/tests/test_data_path_smoke.py::test_smoke",
+      "smoke": "testbenches/data_path/tests/test_coverage_sweep.py::test_int_regfile_full_address_sweep",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "DataPath",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_intRegion.intDataPath",
         "direct_parents": [

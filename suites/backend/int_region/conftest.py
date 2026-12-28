@@ -6,6 +6,7 @@ pytest_plugins = (
     "suites.backend.int_region.testbenches.connect_variant_2.tests.fixtures",
     "suites.backend.int_region.testbenches.connect_variant_4.tests.fixtures",
     "suites.backend.int_region.testbenches.connect_variant_6.tests.fixtures",
+    "suites.backend.int_region.testbenches.data_path.tests.fixtures",
     "suites.backend.int_region.testbenches.exu_block.tests.fixtures",
     "suites.backend.int_region.testbenches.iq_alu_bku_vset.tests.fixtures",
     "suites.backend.int_region.testbenches.iq_alu_csr_fence_link_brh_njmp.tests.fixtures",
@@ -17,4 +18,5 @@ pytest_plugins = (
     "suites.backend.int_region.testbenches.iq_sta_mou_1.tests.fixtures",
     "suites.backend.int_region.testbenches.iq_std_moud.tests.fixtures",
     "suites.backend.int_region.testbenches.iq_std_moud_1.tests.fixtures",
+    "suites.backend.int_region.testbenches.region.tests.fixtures",
 )

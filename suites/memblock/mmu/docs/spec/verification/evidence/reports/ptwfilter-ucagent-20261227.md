@@ -18,7 +18,8 @@
 
 UCAgent 生成顶层未导出 `io_tlb_req_0_ready`，因此无法构造 `M-CAP-FULL-BACKPRESSURE`
 要求的合法背压，`FIL-01` 合同与生成接口之间存在缺口。流程因此在阶段 36 停止，未进入最终
-交付阶段。该结果不能写成全功能通过，也不能作为 RTL 缺陷。
+交付阶段。该结果不能写成全功能通过，也不能作为 RTL 缺陷。问题已登记为
+[PTWFILTER-CAPACITY-READY-GAP](../../../../bugs/open/PTWFILTER-CAPACITY-READY-GAP.md)。
 
 ## 证据边界
 

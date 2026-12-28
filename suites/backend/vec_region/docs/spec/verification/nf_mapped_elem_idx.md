@@ -3,7 +3,14 @@
 
 ## 判据与残余
 
-全部待测。单热候选域穷举可区分 nf 少加一、末组被舍弃和 128 截成零。另观察零热及多热 96 种端口压力，仅记录确定性，不主张生产合法。算法与查表实现分离，语义仍源于 FC-RANGE 推断。需同版父级编码和消费合同补证，真实运行及逐项比较齐备前保持 INCOMPLETE。
+当前基线 UCAgent `toffee-ut:ut` 运行 `20261226T030926Z-881a3af4` 完成 2 个功能
+用例和 1 个设施自检，共 3 PASS；`M-FROM`、`M-UNTIL` 两个 planned 矩阵项均完成
+真实 DUT 比较，功能覆盖 100%。单热候选域穷举可区分 nf 少加一、末组被舍弃和 128
+截成零；零热及多热 96 种端口压力只记录确定性，不主张生产合法。
+
+交付仍为 `INCOMPLETE`：`FC-RANGE` 的语义来源仍是推断，`M-BASIS` 因缺少同版父级
+生产编码、消费槽和半开区间独立合同保持 gap。问题记录见
+[NFMAPPED-FC-RANGE-GAP](../../bugs/open/NFMAPPED-FC-RANGE-GAP.md)。
 
 ```yaml
 kind: verification

@@ -353,3 +353,10 @@ scenarios:
 ## 退出与残余
 
 硬件通过要求所有 active 场景和 planned 单元真实执行、无开放 FAIL、独立依据足够且功能覆盖目标满足。报告交付要求如实列出真实构建、运行节点、PASS/FAIL、未执行/未观察范围和 CASE 位置。当前明确残余包括：非默认 oldVType 不可输入、CSR/Fence 内部状态未证明、jump/link 与非 VSet 操作全集未展开、异常元数据导出不完整以及非 VSet 独立合同缺失。
+
+2026-12-27 的 UCAgent `toffee-ut:ut` 全量运行
+`20261227T041809Z-6c0d2b8b` 为 36/36 PASS，功能覆盖 8 组/56 bin 达 100%；但原生
+line/branch/toggle 分别为 79.20%/57.65%/64.95%，仍有 63,780 个零点和 10,113 个
+gap 组。`I2F FLI` 缺少立即数编码/表常数合同，Mul 内部部分积位与 clock-gate TE
+缺少独立观察或合同，流程因此停在阶段 35 并保持 `INCOMPLETE`。该残余见
+[EXUBLOCK-COVERAGE-CONTRACT](../../bugs/open/EXUBLOCK-COVERAGE-CONTRACT.md)。
