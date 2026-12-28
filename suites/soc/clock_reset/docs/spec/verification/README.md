@@ -18,6 +18,9 @@
 
 <!-- ucv:work-index:end -->
 
+`reset_gen` 已接入真实 RTL 测试环境、独立 checker 和覆盖，当前基线 8 项测试通过；开放
+的父级复位树和覆盖边界使整体交付保持 `INCOMPLETE`。其余复位/时钟原语仍按各自合同推进。
+
 按模块维护场景、独立预期、检查、覆盖与完成条件。
 
 初始模块：[`clock_gate`](clock_gate.md)。新增模块由 `ucv info` 发现。

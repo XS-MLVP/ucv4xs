@@ -6,18 +6,18 @@
       "testbench": "mbist_pipe_frontend",
       "design_spec": "docs/spec/design/mbist_pipe_frontend.md",
       "verification_spec": "docs/spec/verification/mbist_pipe_frontend.md",
-      "environment": "testbenches/mbist_pipe_frontend/env.py",
+      "environment": "testbenches/mbist_pipe_frontend/env/__init__.py",
       "chisel": [
         "utility/src/main/scala/utility/mbist/MbistPipeline.scala"
       ],
       "tests": [
         "testbenches/mbist_pipe_frontend/tests"
       ],
-      "smoke": "testbenches/mbist_pipe_frontend/tests/test_mbist_pipe_frontend_smoke.py::test_smoke",
+      "smoke": "testbenches/mbist_pipe_frontend/tests/test_basic_api.py::test_basic_pipeline_write_transaction",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "MbistPipeFrontend",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.frontend.inner_mbistPl",
         "direct_parents": [
@@ -70,18 +70,18 @@
       "testbench": "mbist_intf_frontend",
       "design_spec": "docs/spec/design/mbist_intf_frontend.md",
       "verification_spec": "docs/spec/verification/mbist_intf_frontend.md",
-      "environment": "testbenches/mbist_intf_frontend/env.py",
+      "environment": "testbenches/mbist_intf_frontend/env/__init__.py",
       "chisel": [
         "utility/src/main/scala/utility/mbist/MbistPipeline.scala"
       ],
       "tests": [
         "testbenches/mbist_intf_frontend/tests"
       ],
-      "smoke": "testbenches/mbist_intf_frontend/tests/test_mbist_intf_frontend_smoke.py::test_smoke",
+      "smoke": "testbenches/mbist_intf_frontend/tests/test_api.py::test_transfer",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "MbistIntfFrontend",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.frontend.inner_mbistIntf",
         "direct_parents": [

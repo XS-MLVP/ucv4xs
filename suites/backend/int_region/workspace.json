@@ -6,18 +6,18 @@
       "testbench": "region",
       "design_spec": "docs/spec/design/region.md",
       "verification_spec": "docs/spec/verification/region.md",
-      "environment": "testbenches/region/env.py",
+      "environment": "testbenches/region/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/Region.scala"
       ],
       "tests": [
         "testbenches/region/tests"
       ],
-      "smoke": "testbenches/region/tests/test_region_smoke.py::test_smoke",
+      "smoke": "testbenches/region/tests/test_environment_selftest.py::test_checker_accepts_independent_legal_sample",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "Region",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_intRegion",
         "direct_parents": [
@@ -38,18 +38,18 @@
       "testbench": "data_path",
       "design_spec": "docs/spec/design/data_path.md",
       "verification_spec": "docs/spec/verification/data_path.md",
-      "environment": "testbenches/data_path/env.py",
+      "environment": "testbenches/data_path/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/datapath/DataPath.scala"
       ],
       "tests": [
         "testbenches/data_path/tests"
       ],
-      "smoke": "testbenches/data_path/tests/test_data_path_smoke.py::test_smoke",
+      "smoke": "testbenches/data_path/tests/test_coverage_sweep.py::test_int_regfile_full_address_sweep",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "DataPath",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_intRegion.intDataPath",
         "direct_parents": [
@@ -70,18 +70,18 @@
       "testbench": "exu_block",
       "design_spec": "docs/spec/design/exu_block.md",
       "verification_spec": "docs/spec/verification/exu_block.md",
-      "environment": "testbenches/exu_block/env.py",
+      "environment": "testbenches/exu_block/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/exu/ExuBlock.scala"
       ],
       "tests": [
         "testbenches/exu_block/tests"
       ],
-      "smoke": "testbenches/exu_block/tests/test_exu_block_smoke.py::test_smoke",
+      "smoke": "testbenches/exu_block/tests/test_api.py::test_alu_basic_api",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "ExuBlock",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_intRegion.intExuBlock",
         "direct_parents": [
@@ -102,18 +102,18 @@
       "testbench": "iq_alu_i2f_brh_njmp",
       "design_spec": "docs/spec/design/iq_alu_i2f_brh_njmp.md",
       "verification_spec": "docs/spec/verification/iq_alu_i2f_brh_njmp.md",
-      "environment": "testbenches/iq_alu_i2f_brh_njmp/env.py",
+      "environment": "testbenches/iq_alu_i2f_brh_njmp/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/issue/IssueQueue.scala"
       ],
       "tests": [
         "testbenches/iq_alu_i2f_brh_njmp/tests"
       ],
-      "smoke": "testbenches/iq_alu_i2f_brh_njmp/tests/test_issue_queue_smoke.py::test_smoke",
+      "smoke": "testbenches/iq_alu_i2f_brh_njmp/tests/test_basic_api.py::test_basic_api_single_alu_transaction",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "IssueQueueAluI2fBrhNjmp",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_intRegion.issueQueueALU2BJU2_AluI2fBrhNjmp",
         "direct_parents": [
@@ -134,18 +134,18 @@
       "testbench": "iq_alu_csr_fence_link_brh_njmp",
       "design_spec": "docs/spec/design/iq_alu_csr_fence_link_brh_njmp.md",
       "verification_spec": "docs/spec/verification/iq_alu_csr_fence_link_brh_njmp.md",
-      "environment": "testbenches/iq_alu_csr_fence_link_brh_njmp/env.py",
+      "environment": "testbenches/iq_alu_csr_fence_link_brh_njmp/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/issue/IssueQueue.scala"
       ],
       "tests": [
         "testbenches/iq_alu_csr_fence_link_brh_njmp/tests"
       ],
-      "smoke": "testbenches/iq_alu_csr_fence_link_brh_njmp/tests/test_iq_alu_csr_fence_link_brh_njmp_smoke.py::test_smoke",
+      "smoke": "testbenches/iq_alu_csr_fence_link_brh_njmp/tests/test_api_basic.py::test_basic_alu_enqueue_dequeue_payload",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "IssueQueueAluCsrFenceLinkBrhNjmp",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_intRegion.issueQueueALU0BJU0_AluCsrFenceLinkBrhNjmp",
         "direct_parents": [
@@ -166,18 +166,18 @@
       "testbench": "iq_alu_div_brh_njmp",
       "design_spec": "docs/spec/design/iq_alu_div_brh_njmp.md",
       "verification_spec": "docs/spec/verification/iq_alu_div_brh_njmp.md",
-      "environment": "testbenches/iq_alu_div_brh_njmp/env.py",
+      "environment": "testbenches/iq_alu_div_brh_njmp/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/issue/IssueQueue.scala"
       ],
       "tests": [
         "testbenches/iq_alu_div_brh_njmp/tests"
       ],
-      "smoke": "testbenches/iq_alu_div_brh_njmp/tests/test_iq_alu_div_brh_njmp_smoke.py::test_smoke",
+      "smoke": "testbenches/iq_alu_div_brh_njmp/tests/test_api.py::test_basic_alu_enqueue_issue_retire",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "IssueQueueAluDivBrhNjmp",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_intRegion.issueQueueALU1BJU1_AluDivBrhNjmp",
         "direct_parents": [
@@ -198,18 +198,18 @@
       "testbench": "iq_alu_bku_vset",
       "design_spec": "docs/spec/design/iq_alu_bku_vset.md",
       "verification_spec": "docs/spec/verification/iq_alu_bku_vset.md",
-      "environment": "testbenches/iq_alu_bku_vset/env.py",
+      "environment": "testbenches/iq_alu_bku_vset/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/issue/IssueQueue.scala"
       ],
       "tests": [
         "testbenches/iq_alu_bku_vset/tests"
       ],
-      "smoke": "testbenches/iq_alu_bku_vset/tests/test_iq_alu_bku_vset_smoke.py::test_smoke",
+      "smoke": "testbenches/iq_alu_bku_vset/tests/test_basic_api.py::test_basic_issue_payload",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "IssueQueueAluBkuVset",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_intRegion.issueQueueALU3_AluBkuVset",
         "direct_parents": [
@@ -230,18 +230,18 @@
       "testbench": "iq_alu_mul",
       "design_spec": "docs/spec/design/iq_alu_mul.md",
       "verification_spec": "docs/spec/verification/iq_alu_mul.md",
-      "environment": "testbenches/iq_alu_mul/env.py",
+      "environment": "testbenches/iq_alu_mul/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/issue/IssueQueue.scala"
       ],
       "tests": [
         "testbenches/iq_alu_mul/tests"
       ],
-      "smoke": "testbenches/iq_alu_mul/tests/test_iq_alu_mul_smoke.py::test_smoke",
+      "smoke": "testbenches/iq_alu_mul/tests/test_basic_api.py::test_single_mul_issue_payload_and_latency",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "IssueQueueAluMul",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_intRegion.issueQueueALU4_AluMul",
         "direct_parents": [
@@ -267,18 +267,18 @@
       "testbench": "iq_ldu",
       "design_spec": "docs/spec/design/iq_ldu.md",
       "verification_spec": "docs/spec/verification/iq_ldu.md",
-      "environment": "testbenches/iq_ldu/env.py",
+      "environment": "testbenches/iq_ldu/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/issue/IssueQueue.scala"
       ],
       "tests": [
         "testbenches/iq_ldu/tests"
       ],
-      "smoke": "testbenches/iq_ldu/tests/test_iq_ldu_smoke.py::test_smoke",
+      "smoke": "testbenches/iq_ldu/tests/test_basic.py::test_single_uop_roundtrip",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "IssueQueueLdu",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_intRegion.issueQueueLDU0_Ldu",
         "direct_parents": [
@@ -309,18 +309,18 @@
       "testbench": "iq_sta_mou",
       "design_spec": "docs/spec/design/iq_sta_mou.md",
       "verification_spec": "docs/spec/verification/iq_sta_mou.md",
-      "environment": "testbenches/iq_sta_mou/env.py",
+      "environment": "testbenches/iq_sta_mou/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/issue/IssueQueue.scala"
       ],
       "tests": [
         "testbenches/iq_sta_mou/tests"
       ],
-      "smoke": "testbenches/iq_sta_mou/tests/test_iq_sta_mou_smoke.py::test_smoke",
+      "smoke": "testbenches/iq_sta_mou/tests/test_basic_api.py::test_single_enqueue_dequeue_api",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "IssueQueueStaMou",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_intRegion.issueQueueSTA0_StaMou",
         "direct_parents": [
@@ -341,18 +341,18 @@
       "testbench": "iq_sta_mou_1",
       "design_spec": "docs/spec/design/iq_sta_mou_1.md",
       "verification_spec": "docs/spec/verification/iq_sta_mou_1.md",
-      "environment": "testbenches/iq_sta_mou_1/env.py",
+      "environment": "testbenches/iq_sta_mou_1/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/issue/IssueQueue.scala"
       ],
       "tests": [
         "testbenches/iq_sta_mou_1/tests"
       ],
-      "smoke": "testbenches/iq_sta_mou_1/tests/test_iq_sta_mou_1_smoke.py::test_smoke",
+      "smoke": "testbenches/iq_sta_mou_1/tests/test_api_contract.py::test_transaction_constructors_validate_fields",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "IssueQueueStaMou_1",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_intRegion.issueQueueSTA1_StaMou",
         "direct_parents": [
@@ -373,18 +373,18 @@
       "testbench": "iq_std_moud",
       "design_spec": "docs/spec/design/iq_std_moud.md",
       "verification_spec": "docs/spec/verification/iq_std_moud.md",
-      "environment": "testbenches/iq_std_moud/env.py",
+      "environment": "testbenches/iq_std_moud/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/issue/IssueQueue.scala"
       ],
       "tests": [
         "testbenches/iq_std_moud/tests"
       ],
-      "smoke": "testbenches/iq_std_moud/tests/test_iq_std_moud_smoke.py::test_smoke",
+      "smoke": "testbenches/iq_std_moud/tests/test_basic_api.py::test_basic_enq0_to_deq_transaction",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "IssueQueueStdMoud",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_intRegion.issueQueueSTD0_StdMoud",
         "direct_parents": [
@@ -405,18 +405,18 @@
       "testbench": "iq_std_moud_1",
       "design_spec": "docs/spec/design/iq_std_moud_1.md",
       "verification_spec": "docs/spec/verification/iq_std_moud_1.md",
-      "environment": "testbenches/iq_std_moud_1/env.py",
+      "environment": "testbenches/iq_std_moud_1/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/issue/IssueQueue.scala"
       ],
       "tests": [
         "testbenches/iq_std_moud_1/tests"
       ],
-      "smoke": "testbenches/iq_std_moud_1/tests/test_iq_std_moud_1_smoke.py::test_smoke",
+      "smoke": "testbenches/iq_std_moud_1/tests/test_basic_api.py::test_basic_ready_transaction",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "IssueQueueStdMoud_1",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_intRegion.issueQueueSTD1_StdMoud",
         "direct_parents": [
@@ -437,18 +437,18 @@
       "testbench": "connect_variant",
       "design_spec": "docs/spec/design/connect_variant.md",
       "verification_spec": "docs/spec/verification/connect_variant.md",
-      "environment": "testbenches/connect_variant/env.py",
+      "environment": "testbenches/connect_variant/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/datapath/NewPipelineConnect.scala"
       ],
       "tests": [
         "testbenches/connect_variant/tests"
       ],
-      "smoke": "testbenches/connect_variant/tests/test_connect_variant_smoke.py::test_smoke",
+      "smoke": "testbenches/connect_variant/tests/test_controls.py::test_controls",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "NewPipelineConnectPipe",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_intRegion.pipeToALU0",
         "direct_parents": [
@@ -469,18 +469,18 @@
       "testbench": "connect_variant_1",
       "design_spec": "docs/spec/design/connect_variant_1.md",
       "verification_spec": "docs/spec/verification/connect_variant_1.md",
-      "environment": "testbenches/connect_variant_1/env.py",
+      "environment": "testbenches/connect_variant_1/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/datapath/NewPipelineConnect.scala"
       ],
       "tests": [
         "testbenches/connect_variant_1/tests"
       ],
-      "smoke": "testbenches/connect_variant_1/tests/test_connect_variant_1_smoke.py::test_smoke",
+      "smoke": "testbenches/connect_variant_1/tests/test_controls.py::test_identity",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "NewPipelineConnectPipe_1",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_intRegion.pipeToBJU0",
         "direct_parents": [
@@ -511,18 +511,18 @@
       "testbench": "connect_variant_2",
       "design_spec": "docs/spec/design/connect_variant_2.md",
       "verification_spec": "docs/spec/verification/connect_variant_2.md",
-      "environment": "testbenches/connect_variant_2/env.py",
+      "environment": "testbenches/connect_variant_2/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/datapath/NewPipelineConnect.scala"
       ],
       "tests": [
         "testbenches/connect_variant_2/tests"
       ],
-      "smoke": "testbenches/connect_variant_2/tests/test_connect_variant_2_smoke.py::test_smoke",
+      "smoke": "testbenches/connect_variant_2/tests/test_env.py::test_ledger",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "NewPipelineConnectPipe_2",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_intRegion.pipeToALU1",
         "direct_parents": [
@@ -553,18 +553,18 @@
       "testbench": "connect_variant_4",
       "design_spec": "docs/spec/design/connect_variant_4.md",
       "verification_spec": "docs/spec/verification/connect_variant_4.md",
-      "environment": "testbenches/connect_variant_4/env.py",
+      "environment": "testbenches/connect_variant_4/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/datapath/NewPipelineConnect.scala"
       ],
       "tests": [
         "testbenches/connect_variant_4/tests"
       ],
-      "smoke": "testbenches/connect_variant_4/tests/test_connect_variant_4_smoke.py::test_smoke",
+      "smoke": "testbenches/connect_variant_4/tests/test_controls.py::test_controls",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "NewPipelineConnectPipe_4",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_intRegion.pipeToALU2",
         "direct_parents": [
@@ -585,18 +585,18 @@
       "testbench": "connect_variant_6",
       "design_spec": "docs/spec/design/connect_variant_6.md",
       "verification_spec": "docs/spec/verification/connect_variant_6.md",
-      "environment": "testbenches/connect_variant_6/env.py",
+      "environment": "testbenches/connect_variant_6/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/datapath/NewPipelineConnect.scala"
       ],
       "tests": [
         "testbenches/connect_variant_6/tests"
       ],
-      "smoke": "testbenches/connect_variant_6/tests/test_connect_variant_6_smoke.py::test_smoke",
+      "smoke": "testbenches/connect_variant_6/tests/test_env.py::test_controls",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "NewPipelineConnectPipe_6",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_intRegion.pipeToALU3",
         "direct_parents": [

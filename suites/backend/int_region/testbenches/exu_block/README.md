@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/exu_block.md](../../docs/spec/design/exu_block.md)
 - 验证合同与计划：[docs/spec/verification/exu_block.md](../../docs/spec/verification/exu_block.md)
-- 公开环境：[testbenches/exu_block/env.py](env.py)
+- 公开环境：[testbenches/exu_block/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/exu_block/tests](tests)
-- 实现职责：[testbenches/exu_block/transactions.py](transactions.py)
+- 实现职责：[testbenches/exu_block/transactions.py](transactions.py) · [testbenches/exu_block/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info int_region --dut exu_block
 ./scripts/ucv run int_region --dut exu_block --collect-only --workers 1
-./scripts/ucv run int_region --dut exu_block --workers 1 -- testbenches/exu_block/tests/test_exu_block_smoke.py::test_smoke
+./scripts/ucv run int_region --dut exu_block --workers 1 -- testbenches/exu_block/tests/test_api.py::test_alu_basic_api
 ./scripts/ucv report
 ```
 

@@ -26,13 +26,23 @@
         "manifest/known-issues.json"
       ],
       "note": "固定 RTL 观察；需设计确认。"
+    },
+    {
+      "baseline": "public-9b0eeb0a5",
+      "status": "open",
+      "evidence": [
+        "docs/spec/verification/evidence/reports/tlbfa-ucagent-20261227.md",
+        "UCAgent TLBFA run 20261227T190303Z-632621e1: 48 PASS / 1 FAIL / 6 UNCERTAIN",
+        "tests/test_lookup.py::test_allstage_fake_pte_level_intent waveform obs-e7adc8e49e02499dbf9be94ade9d55fe at_time=15"
+      ],
+      "note": "当前基线已由真实 UCAgent 用例复现；TLBFA-HIT-04 合同仍待设计 owner 裁决。"
     }
   ]
 }
 ```
 
 
-**当前基线 `public-a0c2a26cb`：unverified（未复验）。**
+**当前基线 `public-9b0eeb0a5`：open（UCAgent 已复现，合同仍待裁决）。**
 
 ## 现象
 
@@ -57,5 +67,6 @@
 ## 历史证据
 
 - [docs/spec/verification/evidence/reports/tlb-20261024.md](../../spec/verification/evidence/reports/tlb-20261024.md)
+- [docs/spec/verification/evidence/reports/tlbfa-ucagent-20261227.md](../../spec/verification/evidence/reports/tlbfa-ucagent-20261227.md)
 - [docs/spec/verification/evidence/reports/verification-soundness-20261025.md](../../spec/verification/evidence/reports/verification-soundness-20261025.md)
 - [manifest/known-issues.json](../../../manifest/known-issues.json)

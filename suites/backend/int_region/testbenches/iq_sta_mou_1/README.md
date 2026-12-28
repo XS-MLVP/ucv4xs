@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/iq_sta_mou_1.md](../../docs/spec/design/iq_sta_mou_1.md)
 - 验证合同与计划：[docs/spec/verification/iq_sta_mou_1.md](../../docs/spec/verification/iq_sta_mou_1.md)
-- 公开环境：[testbenches/iq_sta_mou_1/env.py](env.py)
+- 公开环境：[testbenches/iq_sta_mou_1/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/iq_sta_mou_1/tests](tests)
-- 实现职责：[testbenches/iq_sta_mou_1/transactions.py](transactions.py)
+- 实现职责：[testbenches/iq_sta_mou_1/transactions.py](transactions.py) · [testbenches/iq_sta_mou_1/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info int_region --dut iq_sta_mou_1
 ./scripts/ucv run int_region --dut iq_sta_mou_1 --collect-only --workers 1
-./scripts/ucv run int_region --dut iq_sta_mou_1 --workers 1 -- testbenches/iq_sta_mou_1/tests/test_iq_sta_mou_1_smoke.py::test_smoke
+./scripts/ucv run int_region --dut iq_sta_mou_1 --workers 1 -- testbenches/iq_sta_mou_1/tests/test_api_contract.py::test_transaction_constructors_validate_fields
 ./scripts/ucv report
 ```
 

@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/iq_sta_mou.md](../../docs/spec/design/iq_sta_mou.md)
 - 验证合同与计划：[docs/spec/verification/iq_sta_mou.md](../../docs/spec/verification/iq_sta_mou.md)
-- 公开环境：[testbenches/iq_sta_mou/env.py](env.py)
+- 公开环境：[testbenches/iq_sta_mou/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/iq_sta_mou/tests](tests)
-- 实现职责：[testbenches/iq_sta_mou/transactions.py](transactions.py)
+- 实现职责：[testbenches/iq_sta_mou/transactions.py](transactions.py) · [testbenches/iq_sta_mou/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info int_region --dut iq_sta_mou
 ./scripts/ucv run int_region --dut iq_sta_mou --collect-only --workers 1
-./scripts/ucv run int_region --dut iq_sta_mou --workers 1 -- testbenches/iq_sta_mou/tests/test_iq_sta_mou_smoke.py::test_smoke
+./scripts/ucv run int_region --dut iq_sta_mou --workers 1 -- testbenches/iq_sta_mou/tests/test_basic_api.py::test_single_enqueue_dequeue_api
 ./scripts/ucv report
 ```
 

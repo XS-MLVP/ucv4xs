@@ -171,18 +171,18 @@
       "testbench": "nf_mapped_elem_idx",
       "design_spec": "docs/spec/design/nf_mapped_elem_idx.md",
       "verification_spec": "docs/spec/verification/nf_mapped_elem_idx.md",
-      "environment": "testbenches/nf_mapped_elem_idx/env.py",
+      "environment": "testbenches/nf_mapped_elem_idx/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/VecExcpDataMergeModule.scala"
       ],
       "tests": [
         "testbenches/nf_mapped_elem_idx/tests"
       ],
-      "smoke": "testbenches/nf_mapped_elem_idx/tests/test_nf_mapped_elem_idx_smoke.py",
+      "smoke": "testbenches/nf_mapped_elem_idx/tests/test_controls.py::test_controls",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "NfMappedElemIdx",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_vecExcpMod.NfMappedElemIdx",
         "direct_parents": [
@@ -203,18 +203,18 @@
       "testbench": "get_e8_offset_in_vreg",
       "design_spec": "docs/spec/design/get_e8_offset_in_vreg.md",
       "verification_spec": "docs/spec/verification/get_e8_offset_in_vreg.md",
-      "environment": "testbenches/get_e8_offset_in_vreg/env.py",
+      "environment": "testbenches/get_e8_offset_in_vreg/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/VecExcpDataMergeModule.scala"
       ],
       "tests": [
         "testbenches/get_e8_offset_in_vreg/tests"
       ],
-      "smoke": "testbenches/get_e8_offset_in_vreg/tests/test_get_e8_offset_in_vreg_smoke.py",
+      "smoke": "testbenches/get_e8_offset_in_vreg/tests/test_environment.py::test_snapshot",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "GetE8OffsetInVreg",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_vecExcpMod.GetE8OffsetInVreg",
         "direct_parents": [
@@ -235,18 +235,18 @@
       "testbench": "exception_merge",
       "design_spec": "docs/spec/design/exception_merge.md",
       "verification_spec": "docs/spec/verification/exception_merge.md",
-      "environment": "testbenches/exception_merge/env.py",
+      "environment": "testbenches/exception_merge/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/backend/VecExcpDataMergeModule.scala"
       ],
       "tests": [
         "testbenches/exception_merge/tests"
       ],
-      "smoke": "testbenches/exception_merge/tests/test_exception_merge_smoke.py",
+      "smoke": "testbenches/exception_merge/tests/test_api.py::test_basic_partial_element_transaction",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "VecExcpDataMergeModule",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.core.backend.inner_vecExcpMod",
         "direct_parents": [

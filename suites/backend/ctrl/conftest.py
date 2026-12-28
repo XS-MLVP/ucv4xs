@@ -10,14 +10,17 @@ pytest_plugins = (
     "suites.backend.ctrl.testbenches.dispatch.tests.fixtures",
     "suites.backend.ctrl.testbenches.fusion_decoder.tests.fixtures",
     "suites.backend.ctrl.testbenches.gpa_mem.tests.fixtures",
+    "suites.backend.ctrl.testbenches.h_perf_counter.tests.fixtures",
     "suites.backend.ctrl.testbenches.lsq_enq_ctrl.tests.fixtures",
     "suites.backend.ctrl.testbenches.mem_ctrl.tests.fixtures",
+    "suites.backend.ctrl.testbenches.perf_events_module.tests.fixtures",
     "suites.backend.ctrl.testbenches.pipe_group_connect.tests.fixtures",
     "suites.backend.ctrl.testbenches.pipeline_connect_pipe.tests.fixtures",
     "suites.backend.ctrl.testbenches.redirect_generator.tests.fixtures",
     "suites.backend.ctrl.testbenches.rename.tests.fixtures",
     "suites.backend.ctrl.testbenches.rob.tests.fixtures",
     "suites.backend.ctrl.testbenches.sync_data_module_template_backend_pc_64_entry.tests.fixtures",
+    "suites.backend.ctrl.testbenches.top_down_gen.tests.fixtures",
     "suites.backend.ctrl.testbenches.trace.tests.fixtures",
 )
 

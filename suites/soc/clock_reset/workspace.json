@@ -88,18 +88,18 @@
       "testbench": "reset_gen",
       "design_spec": "docs/spec/design/reset_gen.md",
       "verification_spec": "docs/spec/verification/reset_gen.md",
-      "environment": "testbenches/reset_gen/env.py",
+      "environment": "testbenches/reset_gen/env/__init__.py",
       "chisel": [
         "utility/src/main/scala/utility/ResetGen.scala"
       ],
       "tests": [
         "testbenches/reset_gen/tests"
       ],
-      "smoke": "testbenches/reset_gen/tests/test_reset_gen_smoke.py::test_smoke",
+      "smoke": "testbenches/reset_gen/tests/test_api.py::test_release",
       "binding": {
         "observed_baseline": "public-e716c7658",
         "observed_top": "ResetGen",
-        "verification_state": "scaffold",
+        "verification_state": "existing-unrevalidated",
         "availability": "present",
         "sample_instance": "XSTop.reset_sync_resetSync",
         "direct_parents": [

@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/h_perf_counter.md](../../docs/spec/design/h_perf_counter.md)
 - 验证合同与计划：[docs/spec/verification/h_perf_counter.md](../../docs/spec/verification/h_perf_counter.md)
-- 公开环境：[testbenches/h_perf_counter/env.py](env.py)
+- 公开环境：[testbenches/h_perf_counter/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/h_perf_counter/tests](tests)
-- 实现职责：[testbenches/h_perf_counter/transactions.py](transactions.py)
+- 实现职责：[testbenches/h_perf_counter/transactions.py](transactions.py) · [testbenches/h_perf_counter/model.py](model.py) · [testbenches/h_perf_counter/checker.py](checker.py) · [testbenches/h_perf_counter/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info ctrl --dut h_perf_counter
 ./scripts/ucv run ctrl --dut h_perf_counter --collect-only --workers 1
-./scripts/ucv run ctrl --dut h_perf_counter --workers 1 -- testbenches/h_perf_counter/tests/test_h_perf_counter_smoke.py
+./scripts/ucv run ctrl --dut h_perf_counter --workers 1 -- testbenches/h_perf_counter/tests/test_environment.py::test_observation
 ./scripts/ucv report
 ```
 

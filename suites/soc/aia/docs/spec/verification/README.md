@@ -23,6 +23,10 @@
 
 <!-- ucv:work-index:end -->
 
+`imsic_wrap` 与 `imsic` 已接入真实 RTL 测试环境、独立 checker 和覆盖，当前基线分别有
+2 项测试通过；缺少独立 CSR/MSI/claim 与父级时序合同使交付保持 `INCOMPLETE`。其余 AIA
+模块仍按各自合同推进。
+
 按模块维护场景、独立预期、检查、覆盖与完成条件。
 
 初始模块：[`axi4_aplic`](axi4_aplic.md)。新增模块由 `ucv info` 发现。

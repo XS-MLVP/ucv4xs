@@ -27,6 +27,11 @@
 
 <!-- ucv:work-index:end -->
 
+`mbist_intf_frontend` 已接入真实 RTL 测试环境、独立 checker 和覆盖，当前基线 6 项通过。
+`mbist_pipe_frontend` 已接入 21 项测试，当前基线复跑为 **14 PASS / 7 FAIL**；7 个失败
+保留为 `docs/bugs/open/` 下的独立问题记录，整体交付为 `FAIL`。这些结果不代表 MBIST
+工程或父级内存集成已通过。
+
 按模块维护场景、独立预期、检查、覆盖与完成条件。
 
 初始模块：[`mbist_pipe_frontend`](mbist_pipe_frontend.md)。新增模块由 `ucv info` 发现。
