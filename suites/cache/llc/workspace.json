@@ -533,18 +533,18 @@
       "testbench": "slice",
       "design_spec": "docs/spec/design/slice.md",
       "verification_spec": "docs/spec/verification/slice.md",
-      "environment": "testbenches/slice/env.py",
+      "environment": "testbenches/slice/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/openLLC/Slice.scala"
       ],
       "tests": [
         "testbenches/slice/tests"
       ],
-      "smoke": "testbenches/slice/tests/test_slice_smoke.py::test_smoke",
+      "smoke": "testbenches/slice/tests/test_basic_api.py::test_real_basic_request_accept_response_settle_and_finish",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "Slice_4",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.chi_openllc_opt.slices_0",
         "direct_parents": [
@@ -574,7 +574,8 @@
           "line": 27
         }
       },
-      "module_id": "M-763546fb2eaa"
+      "module_id": "M-763546fb2eaa",
+      "source_manifest": "manifest/slice.json"
     }
   }
 }

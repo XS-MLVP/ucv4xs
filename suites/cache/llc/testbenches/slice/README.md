@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/slice.md](../../docs/spec/design/slice.md)
 - 验证合同与计划：[docs/spec/verification/slice.md](../../docs/spec/verification/slice.md)
-- 公开环境：[testbenches/slice/env.py](env.py)
+- 公开环境：[testbenches/slice/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/slice/tests](tests)
-- 实现职责：[testbenches/slice/transactions.py](transactions.py)
+- 实现职责：[testbenches/slice/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info llc --dut slice
 ./scripts/ucv run llc --dut slice --collect-only --workers 1
-./scripts/ucv run llc --dut slice --workers 1 -- testbenches/slice/tests/test_slice_smoke.py::test_smoke
+./scripts/ucv run llc --dut slice --workers 1 -- testbenches/slice/tests/test_basic_api.py::test_real_basic_request_accept_response_settle_and_finish
 ./scripts/ucv report
 ```
 

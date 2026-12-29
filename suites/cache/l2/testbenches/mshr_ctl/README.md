@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/mshr_ctl.md](../../docs/spec/design/mshr_ctl.md)
 - 验证合同与计划：[docs/spec/verification/mshr_ctl.md](../../docs/spec/verification/mshr_ctl.md)
-- 公开环境：[testbenches/mshr_ctl/env.py](env.py)
+- 公开环境：[testbenches/mshr_ctl/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/mshr_ctl/tests](tests)
-- 实现职责：[testbenches/mshr_ctl/transactions.py](transactions.py)
+- 实现职责：[testbenches/mshr_ctl/transactions.py](transactions.py) · [testbenches/mshr_ctl/model.py](model.py) · [testbenches/mshr_ctl/checker.py](checker.py) · [testbenches/mshr_ctl/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info l2 --dut mshr_ctl
 ./scripts/ucv run l2 --dut mshr_ctl --collect-only --workers 1
-./scripts/ucv run l2 --dut mshr_ctl --workers 1 -- testbenches/mshr_ctl/tests/test_mshr_ctl_smoke.py::test_smoke
+./scripts/ucv run l2 --dut mshr_ctl --workers 1 -- testbenches/mshr_ctl/tests/test_api.py::test_reset_quiet
 ./scripts/ucv report
 ```
 

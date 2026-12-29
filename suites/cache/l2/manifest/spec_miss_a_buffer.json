@@ -1,0 +1,431 @@
+{
+  "lineage": [
+    {
+      "task": "task-000018",
+      "summary_sha256": "5f039a2d33d40b4d38d1a8407ccd506bd1b91eca7ff2ee3f294f08f5cfb63154",
+      "verdict": "INCOMPLETE",
+      "tests": {
+        "PASS": 85
+      },
+      "run": "results/20261224T095205Z-331a3566",
+      "follow_up": {
+        "task": "task-000018",
+        "run": "results/20261228T032957Z-35d5074f",
+        "baseline": "public-292ba8ef6",
+        "receipt_sha256": "9272e82d36fac8a3abc03dc91017b4368145fcfffa22cdde0b4ad2d1ada5019e",
+        "evidence": "accepted",
+        "completed": 32,
+        "skipped": 7,
+        "tests": {
+          "PASS": 102
+        },
+        "source_sha256": "991fc8591b8af8a19ccd2c1a035d6e6ecc7eec31abbce877a87ddbdddadb8fdd"
+      }
+    },
+    {
+      "task": "project-dfb6ed0a81a84fb3",
+      "runner": "UCV direct",
+      "run": "regress-0KZdz9",
+      "verdict": "INCOMPLETE",
+      "regression": {
+        "suite": "l2",
+        "dut": "spec_miss_a_buffer",
+        "run": "regress-0KZdz9",
+        "status": "PASS",
+        "source_stable": true,
+        "source_sha256": "0be719ddcd77f6d6dab8cc6cfd0b15b595c7b2ec4ad71fa746bb4eada28d66bf",
+        "counts": {
+          "PASS": 101
+        },
+        "native": {
+          "branch": {
+            "hit": 10,
+            "found": 10,
+            "coverage": 100.0
+          },
+          "toggle": {
+            "hit": 1474,
+            "found": 1630,
+            "coverage": 90.42944785276073
+          },
+          "line": {
+            "hit": 72,
+            "found": 74,
+            "coverage": 97.29729729729729
+          }
+        },
+        "functional_groups": 8,
+        "seed": 1,
+        "workers": 1,
+        "completed_at": "2026-12-27T13:17:52.777521+00:00",
+        "build": "a3bdc1257da1e9e0a51b671a0a36b0697099c4bab53182856b6dd1afa1e50ed5",
+        "hashes": {
+          "run.json": "fa1a535482fd7c5399f4abc98880cfe70f2790fc12b363636140dd6acd8097f8",
+          "summary.json": "66bc1455da14c8128e89486baabdb4bacb114f4b39df66be8f07a7ed346742a6",
+          "l2-builds.json": "ddb495dc25026ea3b88c9584d09f39a7cc9e2d49819793749e665fffba014777",
+          "cases/l2/cases.json": "49585c73986b58e672145a5fa77afc6f763bb87326def2bc969d4aca4ed16cbf",
+          "l2/manifest.json": "d1fed0d8b1e0c01a7f2172c3c96481925df148bdb854b19ad5916ed291d7893d",
+          "l2/native/a3bdc1257da1e9e0a51b671a0a36b0697099c4bab53182856b6dd1afa1e50ed5/coverage.dat": "3f7f82751351ff132d797b9e982369658acc9f928c9e74b8314c536e768f765c",
+          "logs/l2.log": "df0c413cbed24a370e1dadf3dc56d40152f0445fbef01424f6f83a221030976e"
+        }
+      }
+    }
+  ],
+  "current_to_schema2": {
+    "tests/test_basic_api.py::test_ordinary_load": "testbenches/spec_miss_a_buffer/tests/test_basic_api.py::test_ordinary_load",
+    "tests/test_basic_api.py::test_authorized_candidate_survives_backpressure": "testbenches/spec_miss_a_buffer/tests/test_basic_api.py::test_authorized_candidate_survives_backpressure",
+    "tests/test_basic_api.py::test_cancelled_candidate_has_no_delivery": "testbenches/spec_miss_a_buffer/tests/test_basic_api.py::test_cancelled_candidate_has_no_delivery",
+    "tests/test_basic_api.py::test_remote_authorization_has_no_local_match": "testbenches/spec_miss_a_buffer/tests/test_basic_api.py::test_remote_authorization_has_no_local_match",
+    "tests/test_environment.py::test_real_uid_and_full_payload[grant]": "testbenches/spec_miss_a_buffer/tests/test_environment.py::test_real_uid_and_full_payload[grant]",
+    "tests/test_environment.py::test_real_uid_and_full_payload[cancel]": "testbenches/spec_miss_a_buffer/tests/test_environment.py::test_real_uid_and_full_payload[cancel]",
+    "tests/test_environment.py::test_reject_wrong_payload_field[opcode-1]": "testbenches/spec_miss_a_buffer/tests/test_environment.py::test_reject_wrong_payload_field[opcode-1]",
+    "tests/test_environment.py::test_reject_wrong_payload_field[param-1]": "testbenches/spec_miss_a_buffer/tests/test_environment.py::test_reject_wrong_payload_field[param-1]",
+    "tests/test_environment.py::test_reject_wrong_payload_field[size-1]": "testbenches/spec_miss_a_buffer/tests/test_environment.py::test_reject_wrong_payload_field[size-1]",
+    "tests/test_environment.py::test_reject_wrong_payload_field[source-64]": "testbenches/spec_miss_a_buffer/tests/test_environment.py::test_reject_wrong_payload_field[source-64]",
+    "tests/test_environment.py::test_reject_wrong_payload_field[address-17179869184]": "testbenches/spec_miss_a_buffer/tests/test_environment.py::test_reject_wrong_payload_field[address-17179869184]",
+    "tests/test_environment.py::test_reject_wrong_payload_field[req_source-1]": "testbenches/spec_miss_a_buffer/tests/test_environment.py::test_reject_wrong_payload_field[req_source-1]",
+    "tests/test_environment.py::test_reject_wrong_payload_field[alias-2]": "testbenches/spec_miss_a_buffer/tests/test_environment.py::test_reject_wrong_payload_field[alias-2]",
+    "tests/test_environment.py::test_reject_wrong_payload_field[vaddr-17179869184]": "testbenches/spec_miss_a_buffer/tests/test_environment.py::test_reject_wrong_payload_field[vaddr-17179869184]",
+    "tests/test_environment.py::test_reject_wrong_payload_field[need_hint-1]": "testbenches/spec_miss_a_buffer/tests/test_environment.py::test_reject_wrong_payload_field[need_hint-1]",
+    "tests/test_environment.py::test_reject_wrong_payload_field[corrupt-1]": "testbenches/spec_miss_a_buffer/tests/test_environment.py::test_reject_wrong_payload_field[corrupt-1]",
+    "tests/test_environment.py::test_reject_wrong_identity[resolve-id]": "testbenches/spec_miss_a_buffer/tests/test_environment.py::test_reject_wrong_identity[resolve-id]",
+    "tests/test_environment.py::test_reject_wrong_identity[notice-owner]": "testbenches/spec_miss_a_buffer/tests/test_environment.py::test_reject_wrong_identity[notice-owner]",
+    "tests/test_environment.py::test_local_and_external_decisions_on_one_edge": "testbenches/spec_miss_a_buffer/tests/test_environment.py::test_local_and_external_decisions_on_one_edge",
+    "tests/test_environment.py::test_reject_resolution_without_routed_history": "testbenches/spec_miss_a_buffer/tests/test_environment.py::test_reject_resolution_without_routed_history",
+    "tests/test_environment.py::test_reject_lost_response_at_timeout": "testbenches/spec_miss_a_buffer/tests/test_environment.py::test_reject_lost_response_at_timeout",
+    "tests/test_environment.py::test_reject_duplicate_after_actual_response": "testbenches/spec_miss_a_buffer/tests/test_environment.py::test_reject_duplicate_after_actual_response",
+    "tests/test_environment.py::test_reject_zero_acceptance": "testbenches/spec_miss_a_buffer/tests/test_environment.py::test_reject_zero_acceptance",
+    "tests/test_environment.py::test_reject_accepted_candidate_without_s2": "testbenches/spec_miss_a_buffer/tests/test_environment.py::test_reject_accepted_candidate_without_s2",
+    "tests/test_environment.py::test_reject_drive_field_error": "testbenches/spec_miss_a_buffer/tests/test_environment.py::test_reject_drive_field_error",
+    "tests/test_environment.py::test_reject_changed_input_under_backpressure": "testbenches/spec_miss_a_buffer/tests/test_environment.py::test_reject_changed_input_under_backpressure",
+    "tests/test_environment.py::test_reject_unsettled_unaccepted_offer": "testbenches/spec_miss_a_buffer/tests/test_environment.py::test_reject_unsettled_unaccepted_offer",
+    "tests/test_environment.py::test_reject_second_driver_claim": "testbenches/spec_miss_a_buffer/tests/test_environment.py::test_reject_second_driver_claim",
+    "tests/test_environment.py::test_runtime_reset_discards_only_local_history": "testbenches/spec_miss_a_buffer/tests/test_environment.py::test_runtime_reset_discards_only_local_history",
+    "tests/test_model.py::test_s2_decision_after_two_slice_accepts[same-block-byte-offset-grants]": "testbenches/spec_miss_a_buffer/tests/test_model.py::test_s2_decision_after_two_slice_accepts[same-block-byte-offset-grants]",
+    "tests/test_model.py::test_s2_decision_after_two_slice_accepts[different-s2-id]": "testbenches/spec_miss_a_buffer/tests/test_model.py::test_s2_decision_after_two_slice_accepts[different-s2-id]",
+    "tests/test_model.py::test_s2_decision_after_two_slice_accepts[next-physical-block]": "testbenches/spec_miss_a_buffer/tests/test_model.py::test_s2_decision_after_two_slice_accepts[next-physical-block]",
+    "tests/test_model.py::test_s2_decision_after_two_slice_accepts[different-alias]": "testbenches/spec_miss_a_buffer/tests/test_model.py::test_s2_decision_after_two_slice_accepts[different-alias]",
+    "tests/test_model.py::test_s2_decision_after_two_slice_accepts[invalid-s2]": "testbenches/spec_miss_a_buffer/tests/test_model.py::test_s2_decision_after_two_slice_accepts[invalid-s2]",
+    "tests/test_model.py::test_s2_decision_after_two_slice_accepts[ordinary-s2]": "testbenches/spec_miss_a_buffer/tests/test_model.py::test_s2_decision_after_two_slice_accepts[ordinary-s2]",
+    "tests/test_model.py::test_s2_decision_after_two_slice_accepts[target-unavailable]": "testbenches/spec_miss_a_buffer/tests/test_model.py::test_s2_decision_after_two_slice_accepts[target-unavailable]",
+    "tests/test_model.py::test_s2_decision_after_two_slice_accepts[rejected]": "testbenches/spec_miss_a_buffer/tests/test_model.py::test_s2_decision_after_two_slice_accepts[rejected]",
+    "tests/test_model.py::test_s2_decision_after_two_slice_accepts[existing-or-merge]": "testbenches/spec_miss_a_buffer/tests/test_model.py::test_s2_decision_after_two_slice_accepts[existing-or-merge]",
+    "tests/test_model.py::test_s2_decision_after_two_slice_accepts[conflict-loser]": "testbenches/spec_miss_a_buffer/tests/test_model.py::test_s2_decision_after_two_slice_accepts[conflict-loser]",
+    "tests/test_model.py::test_s2_decision_after_two_slice_accepts[wbq-blocked]": "testbenches/spec_miss_a_buffer/tests/test_model.py::test_s2_decision_after_two_slice_accepts[wbq-blocked]",
+    "tests/test_model.py::test_s2_decision_after_two_slice_accepts[cancelled]": "testbenches/spec_miss_a_buffer/tests/test_model.py::test_s2_decision_after_two_slice_accepts[cancelled]",
+    "tests/test_model.py::test_s2_decision_after_two_slice_accepts[wfi]": "testbenches/spec_miss_a_buffer/tests/test_model.py::test_s2_decision_after_two_slice_accepts[wfi]",
+    "tests/test_model.py::test_requires_prior_edge_and_rejects_extra_or_late_resolve": "testbenches/spec_miss_a_buffer/tests/test_model.py::test_requires_prior_edge_and_rejects_extra_or_late_resolve",
+    "tests/test_model.py::test_remote_grant_leaves_ordinary_uid_eligible": "testbenches/spec_miss_a_buffer/tests/test_model.py::test_remote_grant_leaves_ordinary_uid_eligible",
+    "tests/test_model.py::test_ordinary_winner_does_not_reserve_for_candidate": "testbenches/spec_miss_a_buffer/tests/test_model.py::test_ordinary_winner_does_not_reserve_for_candidate",
+    "tests/test_model.py::test_blocked_candidate_needs_a_new_handshake": "testbenches/spec_miss_a_buffer/tests/test_model.py::test_blocked_candidate_needs_a_new_handshake",
+    "tests/test_model.py::test_checker_settles_only_one_authorized_delivery[none]": "testbenches/spec_miss_a_buffer/tests/test_model.py::test_checker_settles_only_one_authorized_delivery[none]",
+    "tests/test_model.py::test_checker_settles_only_one_authorized_delivery[lost]": "testbenches/spec_miss_a_buffer/tests/test_model.py::test_checker_settles_only_one_authorized_delivery[lost]",
+    "tests/test_model.py::test_checker_settles_only_one_authorized_delivery[duplicate]": "testbenches/spec_miss_a_buffer/tests/test_model.py::test_checker_settles_only_one_authorized_delivery[duplicate]",
+    "tests/test_model.py::test_checker_settles_only_one_authorized_delivery[after-cancel]": "testbenches/spec_miss_a_buffer/tests/test_model.py::test_checker_settles_only_one_authorized_delivery[after-cancel]",
+    "tests/test_native_bundle.py::test_native_bundle": "testbenches/spec_miss_a_buffer/tests/test_native_bundle.py::test_native_bundle",
+    "tests/test_native_bundle.py::test_native_cycle_transport": "testbenches/spec_miss_a_buffer/tests/test_native_bundle.py::test_native_cycle_transport",
+    "tests/test_native_coverage.py::test_clean_flush_after_release_ack": "testbenches/spec_miss_a_buffer/tests/test_native_coverage.py::test_clean_flush_after_release_ack",
+    "tests/test_native_coverage.py::test_cacheable_ddr_bits_and_distinct_clients[slice-0]": "testbenches/spec_miss_a_buffer/tests/test_native_coverage.py::test_cacheable_ddr_bits_and_distinct_clients[slice-0]",
+    "tests/test_native_coverage.py::test_cacheable_ddr_bits_and_distinct_clients[slice-1]": "testbenches/spec_miss_a_buffer/tests/test_native_coverage.py::test_cacheable_ddr_bits_and_distinct_clients[slice-1]",
+    "tests/test_native_coverage.py::test_cacheable_ddr_bits_and_distinct_clients[slice-2]": "testbenches/spec_miss_a_buffer/tests/test_native_coverage.py::test_cacheable_ddr_bits_and_distinct_clients[slice-2]",
+    "tests/test_native_coverage.py::test_cacheable_ddr_bits_and_distinct_clients[slice-3]": "testbenches/spec_miss_a_buffer/tests/test_native_coverage.py::test_cacheable_ddr_bits_and_distinct_clients[slice-3]",
+    "tests/test_native_coverage.py::test_clean_flush_tail_after_independent_fetch": "testbenches/spec_miss_a_buffer/tests/test_native_coverage.py::test_clean_flush_tail_after_independent_fetch",
+    "tests/test_native_coverage.py::test_clean_flush_block_offsets_through_both_slots": "testbenches/spec_miss_a_buffer/tests/test_native_coverage.py::test_clean_flush_block_offsets_through_both_slots",
+    "tests/test_native_coverage.py::test_bare_icache_alias_through_both_slots": "testbenches/spec_miss_a_buffer/tests/test_native_coverage.py::test_bare_icache_alias_through_both_slots",
+    "tests/test_native_coverage.py::test_sv48_dcache_vaddr_through_both_slots": "testbenches/spec_miss_a_buffer/tests/test_native_coverage.py::test_sv48_dcache_vaddr_through_both_slots",
+    "tests/test_native_coverage.py::test_sv48_canonical_halves_through_both_slots": "testbenches/spec_miss_a_buffer/tests/test_native_coverage.py::test_sv48_canonical_halves_through_both_slots",
+    "tests/test_native_coverage.py::test_pma_configured_high_pa_through_both_slots": "testbenches/spec_miss_a_buffer/tests/test_native_coverage.py::test_pma_configured_high_pa_through_both_slots",
+    "tests/test_native_coverage.py::test_sv48_ptw_fsm_get_single_slot": "testbenches/spec_miss_a_buffer/tests/test_native_coverage.py::test_sv48_ptw_fsm_get_single_slot",
+    "tests/test_native_coverage.py::test_sv48_ptw_fsm_get_with_independent_icache": "testbenches/spec_miss_a_buffer/tests/test_native_coverage.py::test_sv48_ptw_fsm_get_with_independent_icache",
+    "tests/test_native_coverage.py::test_ordinary_payload_checker_rejects_changed_field[source-16]": "testbenches/spec_miss_a_buffer/tests/test_native_coverage.py::test_ordinary_payload_checker_rejects_changed_field[source-16]",
+    "tests/test_native_coverage.py::test_ordinary_payload_checker_rejects_changed_field[address-4398046511104]": "testbenches/spec_miss_a_buffer/tests/test_native_coverage.py::test_ordinary_payload_checker_rejects_changed_field[address-4398046511104]",
+    "tests/test_native_coverage.py::test_ordinary_payload_checker_rejects_changed_field[alias-1]": "testbenches/spec_miss_a_buffer/tests/test_native_coverage.py::test_ordinary_payload_checker_rejects_changed_field[alias-1]",
+    "tests/test_native_coverage.py::test_ordinary_payload_checker_rejects_changed_field[alias-2]": "testbenches/spec_miss_a_buffer/tests/test_native_coverage.py::test_ordinary_payload_checker_rejects_changed_field[alias-2]",
+    "tests/test_random.py::test_seeded_local_and_remote_decisions[slice-0]": "testbenches/spec_miss_a_buffer/tests/test_random.py::test_seeded_local_and_remote_decisions[slice-0]",
+    "tests/test_random.py::test_seeded_local_and_remote_decisions[slice-1]": "testbenches/spec_miss_a_buffer/tests/test_random.py::test_seeded_local_and_remote_decisions[slice-1]",
+    "tests/test_random.py::test_seeded_identity_in_independent_histories": "testbenches/spec_miss_a_buffer/tests/test_random.py::test_seeded_identity_in_independent_histories",
+    "tests/test_random.py::test_seeded_tail_decision_and_same_edge_ingress": "testbenches/spec_miss_a_buffer/tests/test_random.py::test_seeded_tail_decision_and_same_edge_ingress",
+    "tests/test_random.py::test_seeded_sustained_input_after_two_accepts": "testbenches/spec_miss_a_buffer/tests/test_random.py::test_seeded_sustained_input_after_two_accepts",
+    "tests/test_random.py::test_routed_payload_pairs[slice-0]": "testbenches/spec_miss_a_buffer/tests/test_random.py::test_routed_payload_pairs[slice-0]",
+    "tests/test_random.py::test_routed_payload_pairs[slice-1]": "testbenches/spec_miss_a_buffer/tests/test_random.py::test_routed_payload_pairs[slice-1]",
+    "tests/test_random.py::test_routed_payload_pairs[slice-2]": "testbenches/spec_miss_a_buffer/tests/test_random.py::test_routed_payload_pairs[slice-2]",
+    "tests/test_random.py::test_routed_payload_pairs[slice-3]": "testbenches/spec_miss_a_buffer/tests/test_random.py::test_routed_payload_pairs[slice-3]",
+    "tests/test_scenarios.py::test_candidate_loses_to_distinct_ordinary_load": "testbenches/spec_miss_a_buffer/tests/test_scenarios.py::test_candidate_loses_to_distinct_ordinary_load",
+    "tests/test_scenarios.py::test_blocked_candidate_creates_no_reservation": "testbenches/spec_miss_a_buffer/tests/test_scenarios.py::test_blocked_candidate_creates_no_reservation",
+    "tests/test_scenarios.py::test_sustained_ordinary_load_resumes_after_full_history": "testbenches/spec_miss_a_buffer/tests/test_scenarios.py::test_sustained_ordinary_load_resumes_after_full_history",
+    "tests/test_scenarios.py::test_owner_notification_with_and_without_target_ready[ready-0]": "testbenches/spec_miss_a_buffer/tests/test_scenarios.py::test_owner_notification_with_and_without_target_ready[ready-0]",
+    "tests/test_scenarios.py::test_owner_notification_with_and_without_target_ready[ready-1]": "testbenches/spec_miss_a_buffer/tests/test_scenarios.py::test_owner_notification_with_and_without_target_ready[ready-1]",
+    "tests/test_scenarios.py::test_owner_notification_with_and_without_target_ready[ready-2]": "testbenches/spec_miss_a_buffer/tests/test_scenarios.py::test_owner_notification_with_and_without_target_ready[ready-2]",
+    "tests/test_scenarios.py::test_owner_notification_with_and_without_target_ready[stopped-0]": "testbenches/spec_miss_a_buffer/tests/test_scenarios.py::test_owner_notification_with_and_without_target_ready[stopped-0]",
+    "tests/test_scenarios.py::test_owner_notification_with_and_without_target_ready[stopped-1]": "testbenches/spec_miss_a_buffer/tests/test_scenarios.py::test_owner_notification_with_and_without_target_ready[stopped-1]",
+    "tests/test_scenarios.py::test_owner_notification_with_and_without_target_ready[stopped-2]": "testbenches/spec_miss_a_buffer/tests/test_scenarios.py::test_owner_notification_with_and_without_target_ready[stopped-2]",
+    "tests/test_scenarios.py::test_other_owner_cancel_has_no_notice_or_delivery[0]": "testbenches/spec_miss_a_buffer/tests/test_scenarios.py::test_other_owner_cancel_has_no_notice_or_delivery[0]",
+    "tests/test_scenarios.py::test_other_owner_cancel_has_no_notice_or_delivery[2]": "testbenches/spec_miss_a_buffer/tests/test_scenarios.py::test_other_owner_cancel_has_no_notice_or_delivery[2]",
+    "tests/test_scenarios.py::test_alternate_candidate_permissions_and_attributes": "testbenches/spec_miss_a_buffer/tests/test_scenarios.py::test_alternate_candidate_permissions_and_attributes",
+    "tests/test_scenarios.py::test_same_reservation_number_for_distinct_owner_histories": "testbenches/spec_miss_a_buffer/tests/test_scenarios.py::test_same_reservation_number_for_distinct_owner_histories",
+    "tests/test_scenarios.py::test_cancel_and_distinct_ingress_with_inactive_resolve_data": "testbenches/spec_miss_a_buffer/tests/test_scenarios.py::test_cancel_and_distinct_ingress_with_inactive_resolve_data",
+    "tests/test_scenarios.py::test_remote_only_grant_preserves_unrelated_ordinary_load": "testbenches/spec_miss_a_buffer/tests/test_scenarios.py::test_remote_only_grant_preserves_unrelated_ordinary_load",
+    "tests/test_scenarios.py::test_empty_and_two_eligible_entries_under_target_backpressure": "testbenches/spec_miss_a_buffer/tests/test_scenarios.py::test_empty_and_two_eligible_entries_under_target_backpressure",
+    "tests/test_scenarios.py::test_old_head_during_new_tail_resolution[tail-grant-head-ready]": "testbenches/spec_miss_a_buffer/tests/test_scenarios.py::test_old_head_during_new_tail_resolution[tail-grant-head-ready]",
+    "tests/test_scenarios.py::test_old_head_during_new_tail_resolution[tail-grant-head-stopped]": "testbenches/spec_miss_a_buffer/tests/test_scenarios.py::test_old_head_during_new_tail_resolution[tail-grant-head-stopped]",
+    "tests/test_scenarios.py::test_old_head_during_new_tail_resolution[tail-cancel-head-ready]": "testbenches/spec_miss_a_buffer/tests/test_scenarios.py::test_old_head_during_new_tail_resolution[tail-cancel-head-ready]",
+    "tests/test_scenarios.py::test_old_head_during_new_tail_resolution[tail-cancel-head-stopped]": "testbenches/spec_miss_a_buffer/tests/test_scenarios.py::test_old_head_during_new_tail_resolution[tail-cancel-head-stopped]",
+    "tests/test_scenarios.py::test_old_head_fire_with_distinct_new_accept": "testbenches/spec_miss_a_buffer/tests/test_scenarios.py::test_old_head_fire_with_distinct_new_accept",
+    "tests/test_scenarios.py::test_isolated_reset_and_first_new_delivery[empty]": "testbenches/spec_miss_a_buffer/tests/test_scenarios.py::test_isolated_reset_and_first_new_delivery[empty]",
+    "tests/test_scenarios.py::test_isolated_reset_and_first_new_delivery[authorized-stall]": "testbenches/spec_miss_a_buffer/tests/test_scenarios.py::test_isolated_reset_and_first_new_delivery[authorized-stall]",
+    "tests/test_scenarios.py::test_isolated_reset_and_first_new_delivery[head-and-pending]": "testbenches/spec_miss_a_buffer/tests/test_scenarios.py::test_isolated_reset_and_first_new_delivery[head-and-pending]"
+  },
+  "specs": {
+    "design": {
+      "source_sha256": "9c7808656ab2cb44e0b0e9358a5b87734dbd0c576c92ff59cbee6358a163d011",
+      "migrated_sha256": "83077bf12439d388ad83afe47930fb2779aa16caf6fb6a0f7c826d29cf1976ce"
+    },
+    "verification": {
+      "source_sha256": "9dcc889949628f5153e7dacb2061cf0c7ffdd07d9700091db42713fc8016369d",
+      "migrated_sha256": "04b3c451edb61e7597be33d129357bd16f0f814f56c428e1ef6931455679357e"
+    }
+  },
+  "historical_reference_sha256": {
+    "spec_miss_a_buffer-line-map.md": "0c5849f51064a69601c9779d6b40622736d6638e63472c03687c6d52d6f5d605"
+  },
+  "rtl": {
+    "commit": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+    "file_hashes": {
+      "SpecMissABuffer.sv": "cf70f0c236d68e7fe959d75c29e48a4103a614cf323fd0ccb13554ed5981a7e8"
+    },
+    "changed": [
+      "SpecMissABuffer.sv"
+    ],
+    "added": [],
+    "removed": [],
+    "delta_sha256": "c040b71321b57be497438a72d9762930bf3322b3628d7f111149ff9255acea76"
+  },
+  "repository_regression": {
+    "suite": "l2",
+    "dut": "spec_miss_a_buffer",
+    "run": "regress-pdvMkI",
+    "status": "PASS",
+    "source_stable": true,
+    "source_sha256": "3fec1da01bd0793e6b11eae45e53a60e562ad97571561c43ee9fec4681b98a7b",
+    "counts": {
+      "PASS": 102
+    },
+    "native": {
+      "branch": {
+        "hit": 10,
+        "found": 10,
+        "coverage": 100.0
+      },
+      "toggle": {
+        "hit": 1518,
+        "found": 1630,
+        "coverage": 93.12883435582822
+      },
+      "line": {
+        "hit": 72,
+        "found": 74,
+        "coverage": 97.29729729729729
+      }
+    },
+    "functional_groups": 8,
+    "seed": 1,
+    "workers": 1,
+    "completed_at": "2026-12-29T02:11:48.663368+00:00",
+    "build": "a3bdc1257da1e9e0a51b671a0a36b0697099c4bab53182856b6dd1afa1e50ed5",
+    "hashes": {
+      "run.json": "4d0b5fc7e40f70bcd081e760cf9034562f7db392eab683fc9402c008d4ab4b81",
+      "summary.json": "b3ccb30aa32abcd6c749f8afb233f99b548ada5bda92f76714f70abba6904d6f",
+      "l2-builds.json": "ddb495dc25026ea3b88c9584d09f39a7cc9e2d49819793749e665fffba014777",
+      "cases/l2/cases.json": "b2ec2e0bbf660271aa62052abd92bdf7efbedcaf4387cebce973fff3967a72cc",
+      "l2/manifest.json": "35280a843d35efc45fad552f7c280d4245c6a509219e1e9f559cd53944488177",
+      "l2/native/a3bdc1257da1e9e0a51b671a0a36b0697099c4bab53182856b6dd1afa1e50ed5/coverage.dat": "97b0482f83c3b3feb4ae9ede4762d24956bb29562d60d9b70d67dddd04e7f978",
+      "logs/l2.log": "0301a5fcc38111dc9f19621db0794ef2388b4d47df90969c8f377224f8c463a5"
+    },
+    "runner": "UCV direct"
+  },
+  "non_pass": {},
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "l2",
+    "dut": "spec_miss_a_buffer",
+    "module_id": "M-9c9cb7655858",
+    "top": "SpecMissABuffer",
+    "baseline": {
+      "name": "public-9b0eeb0a5",
+      "commit": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/spec_miss_a_buffer",
+      "design_spec": "docs/spec/design/spec_miss_a_buffer.md",
+      "verification_spec": "docs/spec/verification/spec_miss_a_buffer.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_complete": true,
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "lineage_path": "lineage",
+    "node_mapping_path": "current_to_schema2",
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "Schema2 integration, source traceability and locked UCV regression. Open requirements and unconfirmed failures remain outside hardware sign-off."
+  },
+  "prior_attempts": [
+    {
+      "run": "regress-1ZAXKs",
+      "status": "ERROR",
+      "source_stable": false,
+      "counts": {
+        "PASS": 101
+      },
+      "sha256": "57640dc97763c891c9011e3b19045d07f5823a95e4daa92bff7ab032c9bd9d43"
+    },
+    {
+      "run": "regress-N2r95d",
+      "status": "ERROR",
+      "source_stable": false,
+      "counts": {
+        "PASS": 101
+      },
+      "sha256": "d46045fe963a125b32381b1f329d805562a2d004f6be9d295235f3546d989933"
+    }
+  ],
+  "functional_coverage": {
+    "coverage": 100.0,
+    "covered": true,
+    "report_sha256": "4878bfdaa435c36708a025732d9ab52e9e0ace2d92efd191d2e21b8deaef43b4",
+    "groups": [
+      {
+        "instance": "spec_miss_a_buffer.G-ADMISSION",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true
+      },
+      {
+        "instance": "spec_miss_a_buffer.G-PAYLOAD",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true
+      },
+      {
+        "instance": "spec_miss_a_buffer.G-RESOLUTION",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true
+      },
+      {
+        "instance": "spec_miss_a_buffer.G-DISTRIBUTION",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true
+      },
+      {
+        "instance": "spec_miss_a_buffer.G-DELIVERY",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true
+      },
+      {
+        "instance": "spec_miss_a_buffer.G-NOTICE",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true
+      },
+      {
+        "instance": "spec_miss_a_buffer.G-COMPACTION",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true
+      },
+      {
+        "instance": "spec_miss_a_buffer.G-RESET",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true
+      }
+    ]
+  },
+  "incremental_review": {
+    "prior_node_count": 85,
+    "retained_node_count": 85,
+    "new_since_prior_summary": [
+      "tests/test_native_coverage.py::test_bare_icache_alias_through_both_slots",
+      "tests/test_native_coverage.py::test_cacheable_ddr_bits_and_distinct_clients[slice-0]",
+      "tests/test_native_coverage.py::test_cacheable_ddr_bits_and_distinct_clients[slice-1]",
+      "tests/test_native_coverage.py::test_cacheable_ddr_bits_and_distinct_clients[slice-2]",
+      "tests/test_native_coverage.py::test_cacheable_ddr_bits_and_distinct_clients[slice-3]",
+      "tests/test_native_coverage.py::test_clean_flush_after_release_ack",
+      "tests/test_native_coverage.py::test_clean_flush_block_offsets_through_both_slots",
+      "tests/test_native_coverage.py::test_clean_flush_tail_after_independent_fetch",
+      "tests/test_native_coverage.py::test_ordinary_payload_checker_rejects_changed_field[address-4398046511104]",
+      "tests/test_native_coverage.py::test_ordinary_payload_checker_rejects_changed_field[alias-1]",
+      "tests/test_native_coverage.py::test_ordinary_payload_checker_rejects_changed_field[alias-2]",
+      "tests/test_native_coverage.py::test_ordinary_payload_checker_rejects_changed_field[source-16]",
+      "tests/test_native_coverage.py::test_pma_configured_high_pa_through_both_slots",
+      "tests/test_native_coverage.py::test_sv48_canonical_halves_through_both_slots",
+      "tests/test_native_coverage.py::test_sv48_dcache_vaddr_through_both_slots",
+      "tests/test_native_coverage.py::test_sv48_ptw_fsm_get_single_slot",
+      "tests/test_native_coverage.py::test_sv48_ptw_fsm_get_with_independent_icache"
+    ],
+    "failed_in_both": [],
+    "new_failure_nodes": [],
+    "prior_failures_not_failing_now": [],
+    "staged_sources_sha256": {
+      "transactions.py": "cfa2c54b8e0ab7f5bfd46f2ffd814343286318ecb245ef9c403a7f99763fd055",
+      "workspace.json": "4345d0df23f11fa649aa6e046d6d4c56ef793600fe147c359cc9bc55c85a8331",
+      "toffee.toml": "83d6922dd74ed1659963e6bdc6249e149af14af43d405dc5d3f1f25348ef0753",
+      "checker.py": "b9f40373f894d194d26fd1e650e6938fb8bc190570b25ba1cbec1446487bb37c",
+      "model.py": "4a266154abe043c2a7b6bacfab820959534f16abd56cb85f8e34851a390b0bb0",
+      "pytest.ini": "1b14ee776e7703dc731ab767fddadee14bed45c740b8c0c912adcb5bc94e1da0",
+      "coverage.py": "8b2eb3bc774c306bc3252d78cdb7d3fcb80761df12ac223ccf3f45cf0ea00915",
+      "conftest.py": "135631bcc8e1f7805bac2c6ce995128e9167f9136fc63e523227a26579ea5bfd",
+      "env/__init__.py": "df232bc846013a41744a9b78e541469ba5cf99fb550eb2641a45f1d6103cce5b",
+      "env/backend.py": "4f5312553a82f682710b8d64c67edc3ae1b4ca89fe182a1e51e264040205ddcd",
+      "env/driver.py": "9ea9e548644ca7e6cd7139a9056b479388eb8d3ee6733bbfef1d166348e8dfd5",
+      "env/bundle.py": "91d0ec6ef34dc7f3293646b7763d5d697d0f17ea3470d5d2f18cdef53bb80c47",
+      "env/agent.py": "a0c1c8334beb93736f073e21a541a6304051ebb965b2f5765a1da1a3b74aee90",
+      "env/monitor.py": "573547831dcc5cb84039040d736dbe0c716c792c62fdddeba55b17133349fcc8",
+      "docs/README.md": "15cc4a408c85e63568604b246aaf901494380dbf57f131d31d6c2e3fca9de701",
+      "docs/delivery-summary.json": "5f039a2d33d40b4d38d1a8407ccd506bd1b91eca7ff2ee3f294f08f5cfb63154",
+      "docs/spec/verification/spec_miss_a_buffer.md": "9dcc889949628f5153e7dacb2061cf0c7ffdd07d9700091db42713fc8016369d",
+      "docs/spec/verification/spec_miss_a_buffer-line-map.md": "0c5849f51064a69601c9779d6b40622736d6638e63472c03687c6d52d6f5d605",
+      "docs/spec/design/spec_miss_a_buffer.md": "9c7808656ab2cb44e0b0e9358a5b87734dbd0c576c92ff59cbee6358a163d011",
+      "docs/bugs/issue_template.md": "50168aae60c7700153ef8184029ab2f78199f9ddc6a4aaf53ad2e872cbe422c6",
+      "tests/test_random.py": "6ad7657ef5dfcbcb1da089d5773fe01b19872ddcb1ed356053ac61a107381661",
+      "tests/test_model.py": "00b9b0415c94b5bc9f6079c067fed1214ce25bc3adc29fafebfaf0b784793e67",
+      "tests/test_native_bundle.py": "2279ba2c89afa4f65d8acc38720b6fd06625879457bb72d2cc727c910e1a95aa",
+      "tests/test_scenarios.py": "00874d22ebfacd19215484d72c39a57b0dfb4f5df4d01a64ffd19a09e28232c0",
+      "tests/test_environment.py": "48a9ab15de374fe30fad8f209eae5b1b6e5f363325ee392e7689c17d3203126f",
+      "tests/test_native_coverage.py": "7f2d2f98dedb6fbcbb668f42f9d7c121ceaf3c90e916cb9cd72705aa0d3ed37a",
+      "tests/test_basic_api.py": "bfa2c733857e00ada37f7e3cdc5fa9c5623edc5faa3063cfeb7cf370baf0aa7c"
+    },
+    "interpretation": "Node overlap alone does not establish identical causes. Every non-pass retains its original verdict. Historical inputs are stimulus only."
+  },
+  "run_scope": "UCV full per-DUT selection including harness self-tests. The coverage report retains its original group goals. No uncovered point excluded."
+}

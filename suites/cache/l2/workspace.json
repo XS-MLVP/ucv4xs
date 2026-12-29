@@ -53,18 +53,18 @@
       "testbench": "mshr_ctl",
       "design_spec": "docs/spec/design/mshr_ctl.md",
       "verification_spec": "docs/spec/verification/mshr_ctl.md",
-      "environment": "testbenches/mshr_ctl/env.py",
+      "environment": "testbenches/mshr_ctl/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/MSHRCtl.scala"
       ],
       "tests": [
         "testbenches/mshr_ctl/tests"
       ],
-      "smoke": "testbenches/mshr_ctl/tests/test_mshr_ctl_smoke.py::test_smoke",
+      "smoke": "testbenches/mshr_ctl/tests/test_api.py::test_reset_quiet",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "MSHRCtl",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.slices_0.mshrCtl",
         "direct_parents": [
@@ -84,24 +84,25 @@
           "line": 32
         }
       },
-      "module_id": "M-10306e133a94"
+      "module_id": "M-10306e133a94",
+      "source_manifest": "manifest/mshr_ctl.json"
     },
     "directory": {
       "testbench": "directory",
       "design_spec": "docs/spec/design/directory.md",
       "verification_spec": "docs/spec/verification/directory.md",
-      "environment": "testbenches/directory/env.py",
+      "environment": "testbenches/directory/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/Directory.scala"
       ],
       "tests": [
         "testbenches/directory/tests"
       ],
-      "smoke": "testbenches/directory/tests/test_directory_smoke.py::test_smoke",
+      "smoke": "testbenches/directory/tests/test_directory_api.py::test_meta_only_update_readback",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "Directory",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.slices_0.directory",
         "direct_parents": [
@@ -116,7 +117,8 @@
           "line": 133
         }
       },
-      "module_id": "M-1318d7bf94fa"
+      "module_id": "M-1318d7bf94fa",
+      "source_manifest": "manifest/directory.json"
     },
     "rxsnp": {
       "testbench": "rxsnp",
@@ -169,18 +171,18 @@
       "testbench": "request_buffer",
       "design_spec": "docs/spec/design/request_buffer.md",
       "verification_spec": "docs/spec/verification/request_buffer.md",
-      "environment": "testbenches/request_buffer/env.py",
+      "environment": "testbenches/request_buffer/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/RequestBuffer.scala"
       ],
       "tests": [
         "testbenches/request_buffer/tests"
       ],
-      "smoke": "testbenches/request_buffer/tests/test_request_buffer_smoke.py::test_smoke",
+      "smoke": "testbenches/request_buffer/tests/test_request_buffer_api.py::test_get_idle_direct_transfer",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "RequestBuffer",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.slices_0.reqBuf",
         "direct_parents": [
@@ -210,7 +212,8 @@
           "line": 72
         }
       },
-      "module_id": "M-208ae61adffb"
+      "module_id": "M-208ae61adffb",
+      "source_manifest": "manifest/request_buffer.json"
     },
     "arbiter": {
       "testbench": "arbiter",
@@ -602,18 +605,18 @@
       "testbench": "txrsp",
       "design_spec": "docs/spec/design/txrsp.md",
       "verification_spec": "docs/spec/verification/txrsp.md",
-      "environment": "testbenches/txrsp/env.py",
+      "environment": "testbenches/txrsp/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/TXRSP.scala"
       ],
       "tests": [
         "testbenches/txrsp/tests"
       ],
-      "smoke": "testbenches/txrsp/tests/test_txrsp_smoke.py::test_smoke",
+      "smoke": "testbenches/txrsp/tests/test_txrsp_api.py::test_empty_first_and_reentry",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "TXRSP",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.slices_0.txrsp",
         "direct_parents": [
@@ -643,24 +646,25 @@
           "line": 33
         }
       },
-      "module_id": "M-799f65c77553"
+      "module_id": "M-799f65c77553",
+      "source_manifest": "manifest/txrsp.json"
     },
     "spec_miss_a_buffer": {
       "testbench": "spec_miss_a_buffer",
       "design_spec": "docs/spec/design/spec_miss_a_buffer.md",
       "verification_spec": "docs/spec/verification/spec_miss_a_buffer.md",
-      "environment": "testbenches/spec_miss_a_buffer/env.py",
+      "environment": "testbenches/spec_miss_a_buffer/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/SpecMissABuffer.scala"
       ],
       "tests": [
         "testbenches/spec_miss_a_buffer/tests"
       ],
-      "smoke": "testbenches/spec_miss_a_buffer/tests/test_spec_miss_a_buffer_smoke.py::test_smoke",
+      "smoke": "testbenches/spec_miss_a_buffer/tests/test_basic_api.py::test_ordinary_load",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "SpecMissABuffer",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l1_l2_fabric.buffer",
         "direct_parents": [
@@ -690,7 +694,8 @@
           "line": 14
         }
       },
-      "module_id": "M-9c9cb7655858"
+      "module_id": "M-9c9cb7655858",
+      "source_manifest": "manifest/spec_miss_a_buffer.json"
     },
     "decoupled2_l_credit": {
       "testbench": "decoupled2_l_credit",
@@ -1156,18 +1161,18 @@
       "testbench": "slice0",
       "design_spec": "docs/spec/design/slice0.md",
       "verification_spec": "docs/spec/verification/slice0.md",
-      "environment": "testbenches/slice0/env.py",
+      "environment": "testbenches/slice0/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/Slice.scala"
       ],
       "tests": [
         "testbenches/slice0/tests"
       ],
-      "smoke": "testbenches/slice0/tests/test_slice0_smoke.py::test_smoke",
+      "smoke": "testbenches/slice0/tests/test_basic_api_contract.py::test_public_api_rejects_unknown_missing_and_out_of_range",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "Slice",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.slices_0",
         "direct_parents": [
@@ -1182,24 +1187,25 @@
           "line": 31
         }
       },
-      "module_id": "M-a6982f38929b"
+      "module_id": "M-a6982f38929b",
+      "source_manifest": "manifest/slice0.json"
     },
     "slice1": {
       "testbench": "slice1",
       "design_spec": "docs/spec/design/slice1.md",
       "verification_spec": "docs/spec/verification/slice1.md",
-      "environment": "testbenches/slice1/env.py",
+      "environment": "testbenches/slice1/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/Slice.scala"
       ],
       "tests": [
         "testbenches/slice1/tests"
       ],
-      "smoke": "testbenches/slice1/tests/test_slice1_smoke.py::test_smoke",
+      "smoke": "testbenches/slice1/tests/test_transaction_api.py::test_independent_response_oracle_and_sampled_widths",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "Slice_1",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.slices_1",
         "direct_parents": [
@@ -1214,24 +1220,25 @@
           "line": 31
         }
       },
-      "module_id": "M-a6982f38929b"
+      "module_id": "M-a6982f38929b",
+      "source_manifest": "manifest/slice1.json"
     },
     "slice2": {
       "testbench": "slice2",
       "design_spec": "docs/spec/design/slice2.md",
       "verification_spec": "docs/spec/verification/slice2.md",
-      "environment": "testbenches/slice2/env.py",
+      "environment": "testbenches/slice2/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/Slice.scala"
       ],
       "tests": [
         "testbenches/slice2/tests"
       ],
-      "smoke": "testbenches/slice2/tests/test_slice2_smoke.py::test_smoke",
+      "smoke": "testbenches/slice2/tests/test_slice2_api.py::test_api_send_bore_minimum_directory_transaction",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "Slice_2",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.slices_2",
         "direct_parents": [
@@ -1246,24 +1253,25 @@
           "line": 31
         }
       },
-      "module_id": "M-a6982f38929b"
+      "module_id": "M-a6982f38929b",
+      "source_manifest": "manifest/slice2.json"
     },
     "slice3": {
       "testbench": "slice3",
       "design_spec": "docs/spec/design/slice3.md",
       "verification_spec": "docs/spec/verification/slice3.md",
-      "environment": "testbenches/slice3/env.py",
+      "environment": "testbenches/slice3/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/Slice.scala"
       ],
       "tests": [
         "testbenches/slice3/tests"
       ],
-      "smoke": "testbenches/slice3/tests/test_slice3_smoke.py::test_smoke",
+      "smoke": "testbenches/slice3/tests/test_basic_api.py::test_minimal_get_round_trip_on_real_dut",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "Slice_3",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache.slices_3",
         "direct_parents": [
@@ -1278,7 +1286,8 @@
           "line": 31
         }
       },
-      "module_id": "M-a6982f38929b"
+      "module_id": "M-a6982f38929b",
+      "source_manifest": "manifest/slice3.json"
     },
     "reri_error_adapter": {
       "testbench": "reri_error_adapter",

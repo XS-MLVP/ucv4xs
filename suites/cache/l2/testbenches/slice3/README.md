@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/slice3.md](../../docs/spec/design/slice3.md)
 - 验证合同与计划：[docs/spec/verification/slice3.md](../../docs/spec/verification/slice3.md)
-- 公开环境：[testbenches/slice3/env.py](env.py)
+- 公开环境：[testbenches/slice3/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/slice3/tests](tests)
-- 实现职责：[testbenches/slice3/transactions.py](transactions.py)
+- 实现职责：[testbenches/slice3/model.py](model.py) · [testbenches/slice3/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info l2 --dut slice3
 ./scripts/ucv run l2 --dut slice3 --collect-only --workers 1
-./scripts/ucv run l2 --dut slice3 --workers 1 -- testbenches/slice3/tests/test_slice3_smoke.py::test_smoke
+./scripts/ucv run l2 --dut slice3 --workers 1 -- testbenches/slice3/tests/test_basic_api.py::test_minimal_get_round_trip_on_real_dut
 ./scripts/ucv report
 ```
 

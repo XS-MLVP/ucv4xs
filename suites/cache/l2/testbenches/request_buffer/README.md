@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/request_buffer.md](../../docs/spec/design/request_buffer.md)
 - 验证合同与计划：[docs/spec/verification/request_buffer.md](../../docs/spec/verification/request_buffer.md)
-- 公开环境：[testbenches/request_buffer/env.py](env.py)
+- 公开环境：[testbenches/request_buffer/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/request_buffer/tests](tests)
-- 实现职责：[testbenches/request_buffer/transactions.py](transactions.py)
+- 实现职责：[testbenches/request_buffer/transactions.py](transactions.py) · [testbenches/request_buffer/model.py](model.py) · [testbenches/request_buffer/checker.py](checker.py) · [testbenches/request_buffer/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info l2 --dut request_buffer
 ./scripts/ucv run l2 --dut request_buffer --collect-only --workers 1
-./scripts/ucv run l2 --dut request_buffer --workers 1 -- testbenches/request_buffer/tests/test_request_buffer_smoke.py::test_smoke
+./scripts/ucv run l2 --dut request_buffer --workers 1 -- testbenches/request_buffer/tests/test_request_buffer_api.py::test_get_idle_direct_transfer
 ./scripts/ucv report
 ```
 

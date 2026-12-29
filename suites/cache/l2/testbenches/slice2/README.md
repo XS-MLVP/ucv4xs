@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/slice2.md](../../docs/spec/design/slice2.md)
 - 验证合同与计划：[docs/spec/verification/slice2.md](../../docs/spec/verification/slice2.md)
-- 公开环境：[testbenches/slice2/env.py](env.py)
+- 公开环境：[testbenches/slice2/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/slice2/tests](tests)
-- 实现职责：[testbenches/slice2/transactions.py](transactions.py)
+- 实现职责：[testbenches/slice2/transactions.py](transactions.py) · [testbenches/slice2/model.py](model.py) · [testbenches/slice2/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info l2 --dut slice2
 ./scripts/ucv run l2 --dut slice2 --collect-only --workers 1
-./scripts/ucv run l2 --dut slice2 --workers 1 -- testbenches/slice2/tests/test_slice2_smoke.py::test_smoke
+./scripts/ucv run l2 --dut slice2 --workers 1 -- testbenches/slice2/tests/test_slice2_api.py::test_api_send_bore_minimum_directory_transaction
 ./scripts/ucv report
 ```
 

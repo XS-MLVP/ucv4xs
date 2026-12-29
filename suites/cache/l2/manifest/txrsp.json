@@ -1,0 +1,376 @@
+{
+  "lineage": [
+    {
+      "task": "task-000009",
+      "summary_sha256": "d922064cca705a2549cd9c4d03533ea2aac17f6efec5bb9ad105fae1bb2f3c87",
+      "verdict": "INCOMPLETE",
+      "tests": {
+        "PASS": 65
+      },
+      "run": "results/20261214T113707Z-c2aca853"
+    },
+    {
+      "task": "project-6143e9df3298094b",
+      "runner": "UCV direct",
+      "run": "regress-lml94C",
+      "verdict": "INCOMPLETE"
+    }
+  ],
+  "current_to_schema2": {
+    "tests/test_coverage_selftest.py::test_coverage_requires_real_phase_and_valid": "testbenches/txrsp/tests/test_coverage_selftest.py::test_coverage_requires_real_phase_and_valid",
+    "tests/test_coverage_selftest.py::test_checked_payload_requires_matched_valid_consumption": "testbenches/txrsp/tests/test_coverage_selftest.py::test_checked_payload_requires_matched_valid_consumption",
+    "tests/test_coverage_selftest.py::test_full_capacity_reuse_requires_pipe_at_next_edge": "testbenches/txrsp/tests/test_coverage_selftest.py::test_full_capacity_reuse_requires_pipe_at_next_edge",
+    "tests/test_coverage_selftest.py::test_dual_offer_changes_only_local_diagnostic": "testbenches/txrsp/tests/test_coverage_selftest.py::test_dual_offer_changes_only_local_diagnostic",
+    "tests/test_coverage_selftest.py::test_recovery_cross_requires_next_edge_acceptance": "testbenches/txrsp/tests/test_coverage_selftest.py::test_recovery_cross_requires_next_edge_acceptance",
+    "tests/test_coverage_selftest.py::test_scenario_routes_resolve_to_defined_coverage_points": "testbenches/txrsp/tests/test_coverage_selftest.py::test_scenario_routes_resolve_to_defined_coverage_points",
+    "tests/test_env_selftest.py::test_native_full_transaction_path": "testbenches/txrsp/tests/test_env_selftest.py::test_native_full_transaction_path",
+    "tests/test_env_selftest.py::test_checker_rejects_one_fault_in_native_trace[field-wrong fields fwdState]": "testbenches/txrsp/tests/test_env_selftest.py::test_checker_rejects_one_fault_in_native_trace[field-wrong fields fwdState]",
+    "tests/test_env_selftest.py::test_checker_rejects_one_fault_in_native_trace[identity-wrong identity]": "testbenches/txrsp/tests/test_env_selftest.py::test_checker_rejects_one_fault_in_native_trace[identity-wrong identity]",
+    "tests/test_env_selftest.py::test_checker_rejects_one_fault_in_native_trace[order-out-of-order]": "testbenches/txrsp/tests/test_env_selftest.py::test_checker_rejects_one_fault_in_native_trace[order-out-of-order]",
+    "tests/test_env_selftest.py::test_checker_rejects_one_fault_in_native_trace[duplicate-duplicate response]": "testbenches/txrsp/tests/test_env_selftest.py::test_checker_rejects_one_fault_in_native_trace[duplicate-duplicate response]",
+    "tests/test_env_selftest.py::test_mshr_not_accepted_until_ready": "testbenches/txrsp/tests/test_env_selftest.py::test_mshr_not_accepted_until_ready",
+    "tests/test_env_selftest.py::test_uncompleted_accepted_offer_is_detected": "testbenches/txrsp/tests/test_env_selftest.py::test_uncompleted_accepted_offer_is_detected",
+    "tests/test_env_selftest.py::test_binding_rejects_missing_and_duplicate_claim": "testbenches/txrsp/tests/test_env_selftest.py::test_binding_rejects_missing_and_duplicate_claim",
+    "tests/test_env_selftest.py::test_fixture_execution_releases_claims_after_exception": "testbenches/txrsp/tests/test_env_selftest.py::test_fixture_execution_releases_claims_after_exception",
+    "tests/test_model_selftest.py::test_fixed_closure_pipe_vector[base]": "testbenches/txrsp/tests/test_model_selftest.py::test_fixed_closure_pipe_vector[base]",
+    "tests/test_model_selftest.py::test_fixed_closure_pipe_vector[high-bit-alias]": "testbenches/txrsp/tests/test_model_selftest.py::test_fixed_closure_pipe_vector[high-bit-alias]",
+    "tests/test_model_selftest.py::test_fixed_closure_pipe_vector[adjacent-opcode]": "testbenches/txrsp/tests/test_model_selftest.py::test_fixed_closure_pipe_vector[adjacent-opcode]",
+    "tests/test_model_selftest.py::test_fixed_closure_mshr_vector": "testbenches/txrsp/tests/test_model_selftest.py::test_fixed_closure_mshr_vector",
+    "tests/test_model_selftest.py::test_empty_stall_overlap_and_drain": "testbenches/txrsp/tests/test_model_selftest.py::test_empty_stall_overlap_and_drain",
+    "tests/test_model_selftest.py::test_fifo_drain_rejects_lifo": "testbenches/txrsp/tests/test_model_selftest.py::test_fifo_drain_rejects_lifo",
+    "tests/test_model_selftest.py::test_mshr_without_admission_has_no_delivery_obligation": "testbenches/txrsp/tests/test_model_selftest.py::test_mshr_without_admission_has_no_delivery_obligation",
+    "tests/test_model_selftest.py::test_declared_without_offer_cannot_finish": "testbenches/txrsp/tests/test_model_selftest.py::test_declared_without_offer_cannot_finish",
+    "tests/test_model_selftest.py::test_reset_epoch_cannot_deliver_stale_head[keep-old]": "testbenches/txrsp/tests/test_model_selftest.py::test_reset_epoch_cannot_deliver_stale_head[keep-old]",
+    "tests/test_model_selftest.py::test_reset_epoch_cannot_deliver_stale_head[cancel-epoch]": "testbenches/txrsp/tests/test_model_selftest.py::test_reset_epoch_cannot_deliver_stale_head[cancel-epoch]",
+    "tests/test_model_selftest.py::test_fixture_teardown_reports_open_work_and_preserves_body_failure": "testbenches/txrsp/tests/test_model_selftest.py::test_fixture_teardown_reports_open_work_and_preserves_body_failure",
+    "tests/test_txrsp_api.py::test_empty_first_and_reentry[pipe-then-mshr]": "testbenches/txrsp/tests/test_txrsp_api.py::test_empty_first_and_reentry[pipe-then-mshr]",
+    "tests/test_txrsp_api.py::test_empty_first_and_reentry[mshr-then-pipe]": "testbenches/txrsp/tests/test_txrsp_api.py::test_empty_first_and_reentry[mshr-then-pipe]",
+    "tests/test_txrsp_api.py::test_hold_append_and_drain": "testbenches/txrsp/tests/test_txrsp_api.py::test_hold_append_and_drain",
+    "tests/test_txrsp_api.py::test_mshr_accepts_with_old_pipe_pop": "testbenches/txrsp/tests/test_txrsp_api.py::test_mshr_accepts_with_old_pipe_pop",
+    "tests/test_txrsp_scenarios.py::test_pipe_capacity_by_block_and_consecutive_edges": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_pipe_capacity_by_block_and_consecutive_edges",
+    "tests/test_txrsp_scenarios.py::test_mshr_accepts_on_edge_after_capacity_release": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_mshr_accepts_on_edge_after_capacity_release",
+    "tests/test_txrsp_scenarios.py::test_mshr_withdrawal_and_explicit_reoffer": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_mshr_withdrawal_and_explicit_reoffer",
+    "tests/test_txrsp_scenarios.py::test_leaf_selection_with_dual_offers_and_pipe_witness": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_leaf_selection_with_dual_offers_and_pipe_witness",
+    "tests/test_txrsp_scenarios.py::test_status_groups_1_and_2_select_channel_bit": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_status_groups_1_and_2_select_channel_bit",
+    "tests/test_txrsp_scenarios.py::test_status_groups_3_and_4_gate_either_hit_path": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_status_groups_3_and_4_gate_either_hit_path",
+    "tests/test_txrsp_scenarios.py::test_four_status_hits_with_three_hit_repeat": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_four_status_hits_with_three_hit_repeat",
+    "tests/test_txrsp_scenarios.py::test_flow_controls_at_both_thresholds_and_on_release": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_flow_controls_at_both_thresholds_and_on_release",
+    "tests/test_txrsp_scenarios.py::test_pipe_denied_and_opcode_projection_pairs": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_pipe_denied_and_opcode_projection_pairs",
+    "tests/test_txrsp_scenarios.py::test_mshr_fields_after_interleaving_and_pipe_slot_reuse": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_mshr_fields_after_interleaving_and_pipe_slot_reuse",
+    "tests/test_txrsp_scenarios.py::test_packing_srcid_pair_and_visible_bit_control": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_packing_srcid_pair_and_visible_bit_control",
+    "tests/test_txrsp_scenarios.py::test_packing_parent_field_pairs_and_isolated_controls": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_packing_parent_field_pairs_and_isolated_controls",
+    "tests/test_txrsp_scenarios.py::test_invalid_empty_window_after_reset_with_inflight_uid": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_invalid_empty_window_after_reset_with_inflight_uid",
+    "tests/test_txrsp_scenarios.py::test_invalid_empty_window_after_settled_silent_reset": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_invalid_empty_window_after_settled_silent_reset",
+    "tests/test_txrsp_scenarios.py::test_full_refuses_pipe_before_and_during_pop": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_full_refuses_pipe_before_and_during_pop",
+    "tests/test_txrsp_scenarios.py::test_pipe_append_during_old_head_pop_at_q1_and_q15": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_pipe_append_during_old_head_pop_at_q1_and_q15",
+    "tests/test_txrsp_scenarios.py::test_fifo_age_across_separate_read_and_write_wraps": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_fifo_age_across_separate_read_and_write_wraps",
+    "tests/test_txrsp_scenarios.py::test_async_clear_before_clock_and_new_epoch_delivery": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_async_clear_before_clock_and_new_epoch_delivery",
+    "tests/test_txrsp_scenarios.py::test_old_head_without_reset[leaf-diagnostic]": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_old_head_without_reset[leaf-diagnostic]",
+    "tests/test_txrsp_scenarios.py::test_old_head_without_reset[tagged-snpresp]": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_old_head_without_reset[tagged-snpresp]",
+    "tests/test_txrsp_scenarios.py::test_settled_empty_reset_logical_phases": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_settled_empty_reset_logical_phases",
+    "tests/test_txrsp_scenarios.py::test_reset_held_pipe_attempt_has_no_valid_delivery": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_reset_held_pipe_attempt_has_no_valid_delivery",
+    "tests/test_txrsp_scenarios.py::test_reset_control_vectors_without_clock_edge": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_reset_control_vectors_without_clock_edge",
+    "tests/test_txrsp_scenarios.py::test_parent_snpresp_consecutive_delivery": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_parent_snpresp_consecutive_delivery",
+    "tests/test_txrsp_scenarios.py::test_parent_snpresp_pipe_admission_at_q13_and_q15": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_parent_snpresp_pipe_admission_at_q13_and_q15",
+    "tests/test_txrsp_scenarios.py::test_parent_legal_empty_first_and_after_drain[pipe]": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_parent_legal_empty_first_and_after_drain[pipe]",
+    "tests/test_txrsp_scenarios.py::test_parent_legal_empty_first_and_after_drain[mshr]": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_parent_legal_empty_first_and_after_drain[mshr]",
+    "tests/test_txrsp_scenarios.py::test_parent_compack_wait_and_retire": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_parent_compack_wait_and_retire",
+    "tests/test_txrsp_scenarios.py::test_compack_release_shift": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_compack_release_shift",
+    "tests/test_txrsp_scenarios.py::test_parent_fifo_q1_across_two_read_and_write_wraps": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_parent_fifo_q1_across_two_read_and_write_wraps",
+    "tests/test_txrsp_scenarios.py::test_parent_fifo_stall_invariance": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_parent_fifo_stall_invariance",
+    "tests/test_txrsp_scenarios.py::test_parent_compack_acceptance_pair[q13-immediate]": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_parent_compack_acceptance_pair[q13-immediate]",
+    "tests/test_txrsp_scenarios.py::test_parent_compack_acceptance_pair[q14-two-waits]": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_parent_compack_acceptance_pair[q14-two-waits]",
+    "tests/test_txrsp_scenarios.py::test_parent_fifo_short_no_wrap": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_parent_fifo_short_no_wrap",
+    "tests/test_txrsp_scenarios.py::test_leaf_snpresp_q15_concurrent_pipe": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_leaf_snpresp_q15_concurrent_pipe",
+    "tests/test_txrsp_scenarios.py::test_paired_drained_reset_recovery": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_paired_drained_reset_recovery",
+    "tests/test_txrsp_scenarios.py::test_paired_pending_reset_recovery": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_paired_pending_reset_recovery",
+    "tests/test_txrsp_scenarios.py::test_tagged_compack_after_cross_source_slot_reuse": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_tagged_compack_after_cross_source_slot_reuse",
+    "tests/test_txrsp_scenarios.py::test_tagged_leaf_transport[empty-pipe]": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_tagged_leaf_transport[empty-pipe]",
+    "tests/test_txrsp_scenarios.py::test_tagged_leaf_transport[empty-mshr]": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_tagged_leaf_transport[empty-mshr]",
+    "tests/test_txrsp_scenarios.py::test_tagged_leaf_transport[hold]": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_tagged_leaf_transport[hold]",
+    "tests/test_txrsp_scenarios.py::test_tagged_leaf_transport[overlap]": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_tagged_leaf_transport[overlap]",
+    "tests/test_txrsp_scenarios.py::test_tagged_same_txnid_distinct_home_hold": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_tagged_same_txnid_distinct_home_hold",
+    "tests/test_txrsp_scenarios.py::test_tagged_compack_withdraw_and_reoffer": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_tagged_compack_withdraw_and_reoffer",
+    "tests/test_txrsp_scenarios.py::test_tagged_selection_during_continuous_wait": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_tagged_selection_during_continuous_wait",
+    "tests/test_txrsp_scenarios.py::test_flow_fixed_head_and_release_windows": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_flow_fixed_head_and_release_windows",
+    "tests/test_txrsp_scenarios.py::test_pipe_capacity_status_through_commit": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_pipe_capacity_status_through_commit",
+    "tests/test_txrsp_scenarios.py::test_first_packet_compack_replay[ack-adj]": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_first_packet_compack_replay[ack-adj]",
+    "tests/test_txrsp_scenarios.py::test_first_packet_compack_replay[ack-gap]": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_first_packet_compack_replay[ack-gap]",
+    "tests/test_txrsp_scenarios.py::test_first_packet_compack_replay[ack-late]": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_first_packet_compack_replay[ack-late]",
+    "tests/test_txrsp_scenarios.py::test_parent_q14_fifo_release_replay[q14-14-1214]": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_parent_q14_fifo_release_replay[q14-14-1214]",
+    "tests/test_txrsp_scenarios.py::test_parent_q14_fifo_release_replay[q14-14-1220]": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_parent_q14_fifo_release_replay[q14-14-1220]",
+    "tests/test_txrsp_scenarios.py::test_parent_q14_fifo_release_replay[q14-try]": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_parent_q14_fifo_release_replay[q14-try]",
+    "tests/test_txrsp_scenarios.py::test_parent_q14_fifo_release_replay[q14-16-1214]": "testbenches/txrsp/tests/test_txrsp_scenarios.py::test_parent_q14_fifo_release_replay[q14-16-1214]"
+  },
+  "specs": {
+    "design": {
+      "source_sha256": "18b02043d3b8951938ee51372e9d776d7a14bb07c52a5e063af5cf0129070e7f",
+      "migrated_sha256": "82cf8edbd7c33f62680c1cfe55d2ac5818dc2ee408aa984db3981f6d5676e0a7"
+    },
+    "verification": {
+      "source_sha256": "0a71122489621bb273e107c12dc2b54a447d2cfd9c60f84d1460c8b8b3341847",
+      "migrated_sha256": "e279b57facdeba5594e0e23452adab39af6fbe7f3e31d0a3131ea1903e14e6ac"
+    }
+  },
+  "historical_reference_sha256": {
+    "../../../results/input_inventory.json": "d54273acc339278be5dc68b4c0f1a9739fa4a69ba09f7ec73c23338422d2cb2e",
+    "../../../workspace.json": "ffb1b79cc117a1255fa3e718760b1eda1da8d3ac500d329560cb249f6254a824",
+    "../../../../workspace.json": "8ef6799391d4667d3ae6e5b77a23ffb0057143241cad51700801eb432e2918f4",
+    "../../../../ucv.json": "fa2d7a4f587256383f29d4fd285982c1fc2d5957d3afc4106a7e673dc78ab87f",
+    "../../../../inputs/context/baseline.json": "35a8585b1c983dfa6d57c8db15d7a1465cf40ac9c562556ee4de354179bcbff2",
+    "../../../../ucagent-ut.yaml": null,
+    "../../../../INPUT-PROVENANCE.json": "ed7c4e7e1ec178f612c5ae53088504d412b04037aa90043e0fb94081af1eb996",
+    "../../../../inputs/context/assignment.md": "7d5cb74791b8d2cb85877cdbea9c0c4b52eb5dd2051b13ae5325ab665877b2f6",
+    "../../../../COVERAGE-POLICY.json": "533a0fd17e106d5c77cf06c2f641ff59a5b3ac36c87228c89ba4174354fab3b0",
+    "../../../../inputs/rtl2spec/TXRSP_design_document_zh.md": "db395794485c0bb04cea209a2fd108f9f72ac85d959e0bdc94ae01564316f86a",
+    "../../../../inputs/rtl2spec/TXRSP_document_quality_review.md": "dbb11222858031aaaec6b3fb823f77f7ec183f6b34854350446866c454bc8f1e",
+    "../../../../inputs/rtl2spec/validation.json": "5a24eefc1d56a6c49f656668a2c1a33f4d49348876d76a2d7610b64ddb1888c4",
+    "../../../../inputs/rtl2spec/semantic_review.json": "fc02e5091bc0d0a13702ae1e80acd15cdc9b14d83d31ce2c39fcb1fba8d1bc23",
+    "../../../../inputs/rtl2spec/evidence/manifest.json": "ef8acf9e9d6efdf4b740630d96690a8150dee18da52fe1528bd9a3febf3c9b26",
+    "../../../../operator_inputs/legacy-handoff/8800-handoff-contract-notes-2026-12-11.md": "71d5430e27b21eb739332bc7bded3eaf8d0d06b0ae1115b35c73d422a9d3e63b",
+    "../../../../inputs/rtl/TXRSP.sv": "bfcc4750ad018dbbe820bf330224b6fa602ec79ff19e88dda5c9f5ece54bcae0",
+    "../../../../inputs/rtl2spec/evidence/ports.csv": "93e9f9d252fdb29418147a9648c87ac82c595e9442491d6c6672e875b9e848ac",
+    "../../../../inputs/rtl2spec/evidence/ports.md": "ca41be9631312ffaf31c23583f4069e6e4030a0b19cb9a1ffbc414c69a9d50af",
+    "../../../../inputs/rtl2spec/evidence/source_map.json": "6442e516e826a392ed684c09dda2ad538357fec19380311cd8593667f6548a01",
+    "../../../../inputs/rtl/Queue16_CHIRSP.sv": "4bbdd9a32dfac0b1f1788da51c0667f5c5c1c2e2dca222f60ee03c32622c853d",
+    "../../../../inputs/rtl/ram_16x62.sv": "04b60ae5a1bd31d043a60a07fe503af663e719ca7777a7af212438fbef1fd386",
+    "../verification/txrsp-line-map.md": "cff5d08ec70c8b308e4e8d8161edb8c39787b860a360467dd6f75c189651d39e",
+    "txrsp-line-map.md": "cff5d08ec70c8b308e4e8d8161edb8c39787b860a360467dd6f75c189651d39e",
+    "../../../../operator_inputs/chi-first-packet-20261216/review.md": "57d435b2cb06d13535f5f5f48b0e3f77e5eca5be30dab4331f3f42ff92302dbc",
+    "../../tests/test_txrsp_scenarios.py": null,
+    "../../reviews/txrsp-stage-evidence.md": "0f32c02a114bcd7e7ad74035e6068b4dd8063353c24f56574e013504267aefed"
+  },
+  "rtl": {
+    "commit": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+    "file_hashes": {
+      "Queue16_CHIRSP.sv": "c03cb7bc474651fdba9d62e54cfa38956f50109d9679d0f223792b4802a18ef7",
+      "TXRSP.sv": "f6c8f1933f0977d3ac1bcc5a54d6a54e22224017a008b9718d10cd15e35fd61e",
+      "ram_16x62.sv": "25528b3bf8611c9cf6a697a0d8166415431dc714ec1652f9f6e331df853812cd"
+    },
+    "changed": [
+      "TXRSP.sv"
+    ],
+    "added": [],
+    "removed": [],
+    "delta_sha256": "dc6a19a34b08216afe05494d60faa5f2ec6cbdc07b23b959ffd9586ce38649b4"
+  },
+  "repository_regression": {
+    "suite": "l2",
+    "dut": "txrsp",
+    "run": "regress-lml94C",
+    "status": "PASS",
+    "source_stable": true,
+    "source_sha256": "b4d0fe6abd2be40e3d303c866eacc62c8170532fd3492a5c024372cdbaa7c33e",
+    "counts": {
+      "PASS": 84
+    },
+    "native": {
+      "branch": {
+        "hit": 11,
+        "found": 12,
+        "coverage": 91.66666666666667
+      },
+      "toggle": {
+        "hit": 1257,
+        "found": 1362,
+        "coverage": 92.29074889867842
+      },
+      "line": {
+        "hit": 21,
+        "found": 26,
+        "coverage": 80.76923076923077
+      }
+    },
+    "functional_groups": 8,
+    "seed": 1,
+    "workers": 1,
+    "completed_at": "2026-12-27T13:03:08.032381+00:00",
+    "build": "ac46463faa44f53ad2d5432717441899131796a285afa476f8999b3006a74078",
+    "hashes": {
+      "run.json": "a53ba1a18d6e1585fbd44b924a93e11d5b3df2940c42b8c5e589aec2666b5fb0",
+      "summary.json": "1d9938607b12d3ad2a04c303f4ee30b2fe58478896adc312ec7c6006a97a948d",
+      "l2-builds.json": "e8913a28c621d7385e7f0bcb6bf6bfe1dd14e672ef618e85b4e16ff230e88ffd",
+      "cases/l2/cases.json": "b0b5a00c12cbb274bab45482cbd0389874bac56c03aab8fefb86bc0dcd7f8bab",
+      "l2/manifest.json": "64bad2d1543895e83214c34c3091b711b45a3428302b752b93f1c8a79b311980",
+      "l2/native/ac46463faa44f53ad2d5432717441899131796a285afa476f8999b3006a74078/coverage.dat": "1a072501f3935de5440367f4edad4c26570c05acda3f468202e2626fc550e216",
+      "logs/l2.log": "cb1e2d92ab9a17354876503fcc08a5f4971c43ed627d07bd70c00f3c70bd465b"
+    }
+  },
+  "non_pass": {},
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "l2",
+    "dut": "txrsp",
+    "module_id": "M-799f65c77553",
+    "top": "TXRSP",
+    "baseline": {
+      "name": "public-9b0eeb0a5",
+      "commit": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/txrsp",
+      "design_spec": "docs/spec/design/txrsp.md",
+      "verification_spec": "docs/spec/verification/txrsp.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_complete": true,
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "lineage_path": "lineage",
+    "node_mapping_path": "current_to_schema2",
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "Schema2 integration, source traceability and locked UCV regression. Open requirements and unconfirmed failures remain outside hardware sign-off."
+  },
+  "prior_attempts": [
+    {
+      "run": "regress-oT2jOj",
+      "status": "FAIL",
+      "source_stable": true,
+      "counts": {
+        "PASS": 74,
+        "FAIL": 10
+      },
+      "sha256": "82be8b1f5d80dbbb9d2fd8bd3bb8a17d1d45b598c8f8ac2c9a3271b7b4c0560b"
+    }
+  ],
+  "functional_coverage": {
+    "coverage": 83.33333333333333,
+    "covered": false,
+    "report_sha256": "ad44b63eb6b0beb6842eec340902109ccb789eeaf600c0af0d7de48ae5918c9b",
+    "groups": [
+      {
+        "instance": "G-TXRSP-PIPE",
+        "coverage": 75.0,
+        "goal": 100.0,
+        "goal_met": false,
+        "items_goal_met": false,
+        "has_illegal": false,
+        "collection_complete": true
+      },
+      {
+        "instance": "G-TXRSP-MSHR",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true
+      },
+      {
+        "instance": "G-TXRSP-SELECT",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true
+      },
+      {
+        "instance": "G-TXRSP-FLOW",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true
+      },
+      {
+        "instance": "G-TXRSP-PAYLOAD",
+        "coverage": 0.0,
+        "goal": 100.0,
+        "goal_met": false,
+        "items_goal_met": false,
+        "has_illegal": false,
+        "collection_complete": true
+      },
+      {
+        "instance": "G-TXRSP-DELIVERY",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true
+      },
+      {
+        "instance": "G-TXRSP-STORAGE",
+        "coverage": 91.66666666666667,
+        "goal": 100.0,
+        "goal_met": false,
+        "items_goal_met": false,
+        "has_illegal": false,
+        "collection_complete": true
+      },
+      {
+        "instance": "G-TXRSP-RESET",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true
+      }
+    ]
+  },
+  "incremental_review": {
+    "prior_node_count": 65,
+    "retained_node_count": 65,
+    "new_since_prior_summary": [
+      "tests/test_coverage_selftest.py::test_full_capacity_reuse_requires_pipe_at_next_edge",
+      "tests/test_txrsp_scenarios.py::test_compack_release_shift",
+      "tests/test_txrsp_scenarios.py::test_first_packet_compack_replay[ack-adj]",
+      "tests/test_txrsp_scenarios.py::test_first_packet_compack_replay[ack-gap]",
+      "tests/test_txrsp_scenarios.py::test_first_packet_compack_replay[ack-late]",
+      "tests/test_txrsp_scenarios.py::test_flow_fixed_head_and_release_windows",
+      "tests/test_txrsp_scenarios.py::test_parent_q14_fifo_release_replay[q14-14-1214]",
+      "tests/test_txrsp_scenarios.py::test_parent_q14_fifo_release_replay[q14-14-1220]",
+      "tests/test_txrsp_scenarios.py::test_parent_q14_fifo_release_replay[q14-16-1214]",
+      "tests/test_txrsp_scenarios.py::test_parent_q14_fifo_release_replay[q14-try]",
+      "tests/test_txrsp_scenarios.py::test_pipe_capacity_status_through_commit",
+      "tests/test_txrsp_scenarios.py::test_tagged_compack_after_cross_source_slot_reuse",
+      "tests/test_txrsp_scenarios.py::test_tagged_compack_withdraw_and_reoffer",
+      "tests/test_txrsp_scenarios.py::test_tagged_leaf_transport[empty-mshr]",
+      "tests/test_txrsp_scenarios.py::test_tagged_leaf_transport[empty-pipe]",
+      "tests/test_txrsp_scenarios.py::test_tagged_leaf_transport[hold]",
+      "tests/test_txrsp_scenarios.py::test_tagged_leaf_transport[overlap]",
+      "tests/test_txrsp_scenarios.py::test_tagged_same_txnid_distinct_home_hold",
+      "tests/test_txrsp_scenarios.py::test_tagged_selection_during_continuous_wait"
+    ],
+    "failed_in_both": [],
+    "new_failure_nodes": [],
+    "prior_failures_not_failing_now": [],
+    "staged_sources_sha256": {
+      "transactions.py": "af1197323c2394810e68594fa25dcadd36dd804559351e3f1c1ee06cee8129fd",
+      "workspace.json": "ffb1b79cc117a1255fa3e718760b1eda1da8d3ac500d329560cb249f6254a824",
+      "toffee.toml": "83d6922dd74ed1659963e6bdc6249e149af14af43d405dc5d3f1f25348ef0753",
+      "checker.py": "4e44b504d5b98d61982d82759689960dd4b037bb7df3e2c003d2a3390be87357",
+      "model.py": "09ea7cb90b22499c95ecd7800373b742000cdac5553997bc8e9b0fc2808a750f",
+      "pytest.ini": "fe4c9454d9a920a5abf167f44b3b1c10886b4e58517b816ebbf78e2e1295ace5",
+      "coverage.py": "fa4a0872b84b702462d4d553a0e42cd4a3a3cf93d36cf3dfef77d0163d3dd9b5",
+      "conftest.py": "aa739ef6c430de3d77d11cba35a605138fcea6c2826ddb7e23987dcf46fcb4ae",
+      "env/replay.py": "0606c6450845c0e63543ec71d8195636b1804cd6f9f8b13cb6ea74e22bc4d206",
+      "env/__init__.py": "c55ef0167f8035288dc9222dffaede0e921c462bab8db155af29dfbba5314053",
+      "env/driver.py": "5ad5ad2c581ed4fd1a696737b15edc29b42dc87f1997c2d3ad3a698615c65d7b",
+      "env/bundle.py": "86116a9c3dfa70d1265e215f8dc750c6d460cfb03252239e0e0202ceb530f643",
+      "env/agent.py": "9ff782a4e5ab81c3a80334f8ce2d38c9eed1729c0bb87e5b929079e4ebb22805",
+      "env/monitor.py": "9011df87fa98dc46d148ca9c56e88f2e028fc2bae6b0ccecb96b1b81bc4c8397",
+      "docs/README.md": "787e3384c1b1b71164a5f057ab81203a29e666d9626e204e360d41f41ed706b9",
+      "docs/delivery-summary.json": "d922064cca705a2549cd9c4d03533ea2aac17f6efec5bb9ad105fae1bb2f3c87",
+      "docs/spec/verification/txrsp-line-map.md": "cff5d08ec70c8b308e4e8d8161edb8c39787b860a360467dd6f75c189651d39e",
+      "docs/spec/verification/txrsp.md": "0a71122489621bb273e107c12dc2b54a447d2cfd9c60f84d1460c8b8b3341847",
+      "docs/spec/design/txrsp.md": "18b02043d3b8951938ee51372e9d776d7a14bb07c52a5e063af5cf0129070e7f",
+      "docs/bugs/issue_template.md": "f9b23290ffe1f8584774bfd0878da13875093735273d3e50daf2a0da79bc1d91",
+      "tests/test_txrsp_scenarios.py": "ac8ff0fc3483cecd687238f7f0a165c592f3b5143167fb16ff56dd9047d525d8",
+      "tests/test_coverage_selftest.py": "d9ad6a3660efc221ad1244545135a6886947228c5e48c1efaa2cdaa9923b7f66",
+      "tests/test_model_selftest.py": "6a3efb2f1185d24d65799cd5a36c759dda82252a28c3b274baacc5e1910c932d",
+      "tests/test_env_selftest.py": "f639c13a625ea8f0cc111e72adfb503fca63850b3f1f29f885a146a561e1e743",
+      "tests/test_txrsp_api.py": "8a26950e10e075c29854eff38b313e7929d499719b041d3b31d76c141d3408a7"
+    },
+    "interpretation": "Node overlap alone does not establish identical causes. Every non-pass retains its original verdict. Historical inputs are stimulus only."
+  },
+  "run_scope": "UCV full per-DUT selection including harness self-tests. The coverage report retains its original group goals. No uncovered point excluded."
+}

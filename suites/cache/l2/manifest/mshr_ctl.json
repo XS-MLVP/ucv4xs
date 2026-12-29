@@ -1,0 +1,436 @@
+{
+  "lineage": [
+    {
+      "task": "task-000014",
+      "summary_sha256": "6ae9d58202dff742f55c422064c9733f2631936b3fe64fdf895d9df1c2c3f52c",
+      "verdict": "INCOMPLETE",
+      "tests": {
+        "PASS": 88
+      },
+      "run": "results/20261224T071447Z-35e007ae"
+    },
+    {
+      "task": "project-0ee005394fa745d5",
+      "runner": "UCV direct",
+      "run": "regress-OPPK21",
+      "verdict": "INCOMPLETE"
+    }
+  ],
+  "current_to_schema2": {
+    "tests/test_api.py::test_reset_quiet": "testbenches/mshr_ctl/tests/test_api.py::test_reset_quiet",
+    "tests/test_api.py::test_wait_empty": "testbenches/mshr_ctl/tests/test_api.py::test_wait_empty",
+    "tests/test_capacity.py::test_capacity[outer-14]": "testbenches/mshr_ctl/tests/test_capacity.py::test_capacity[outer-14]",
+    "tests/test_capacity.py::test_capacity[outer-15]": "testbenches/mshr_ctl/tests/test_capacity.py::test_capacity[outer-15]",
+    "tests/test_capacity.py::test_capacity[inner-14]": "testbenches/mshr_ctl/tests/test_capacity.py::test_capacity[inner-14]",
+    "tests/test_capacity.py::test_capacity[inner-15]": "testbenches/mshr_ctl/tests/test_capacity.py::test_capacity[inner-15]",
+    "tests/test_capacity.py::test_txreq_wait[single]": "testbenches/mshr_ctl/tests/test_capacity.py::test_txreq_wait[single]",
+    "tests/test_capacity.py::test_txreq_wait[same-group]": "testbenches/mshr_ctl/tests/test_capacity.py::test_txreq_wait[same-group]",
+    "tests/test_capacity.py::test_txreq_wait[cross-group]": "testbenches/mshr_ctl/tests/test_capacity.py::test_txreq_wait[cross-group]",
+    "tests/test_capacity.py::test_txreq_wait[high-same-group]": "testbenches/mshr_ctl/tests/test_capacity.py::test_txreq_wait[high-same-group]",
+    "tests/test_capacity.py::test_txreq_wait[high-same-group-9-10]": "testbenches/mshr_ctl/tests/test_capacity.py::test_txreq_wait[high-same-group-9-10]",
+    "tests/test_capacity.py::test_txreq_wait[high-same-group-10-11]": "testbenches/mshr_ctl/tests/test_capacity.py::test_txreq_wait[high-same-group-10-11]",
+    "tests/test_capacity.py::test_txreq_wait[high-same-group-11-12]": "testbenches/mshr_ctl/tests/test_capacity.py::test_txreq_wait[high-same-group-11-12]",
+    "tests/test_capacity.py::test_txreq_wait[high-same-group-12-13]": "testbenches/mshr_ctl/tests/test_capacity.py::test_txreq_wait[high-same-group-12-13]",
+    "tests/test_capacity.py::test_txreq_wait[high-same-group-13-14]": "testbenches/mshr_ctl/tests/test_capacity.py::test_txreq_wait[high-same-group-13-14]",
+    "tests/test_capacity.py::test_serial_local_grants_for_two_reads": "testbenches/mshr_ctl/tests/test_capacity.py::test_serial_local_grants_for_two_reads",
+    "tests/test_capacity.py::test_txrsp_wait[single]": "testbenches/mshr_ctl/tests/test_capacity.py::test_txrsp_wait[single]",
+    "tests/test_capacity.py::test_txrsp_wait[same-group]": "testbenches/mshr_ctl/tests/test_capacity.py::test_txrsp_wait[same-group]",
+    "tests/test_capacity.py::test_txrsp_wait[cross-group]": "testbenches/mshr_ctl/tests/test_capacity.py::test_txrsp_wait[cross-group]",
+    "tests/test_capacity.py::test_txrsp_wait[cross-group-peer-dbid-forward]": "testbenches/mshr_ctl/tests/test_capacity.py::test_txrsp_wait[cross-group-peer-dbid-forward]",
+    "tests/test_capacity.py::test_txrsp_wait[cross-group-peer-dbid-swapped]": "testbenches/mshr_ctl/tests/test_capacity.py::test_txrsp_wait[cross-group-peer-dbid-swapped]",
+    "tests/test_capacity.py::test_txrsp_wait[cross-group-peer-dbid-bit5-bit8]": "testbenches/mshr_ctl/tests/test_capacity.py::test_txrsp_wait[cross-group-peer-dbid-bit5-bit8]",
+    "tests/test_capacity.py::test_txrsp_wait[high-same-group-peer-dbid]": "testbenches/mshr_ctl/tests/test_capacity.py::test_txrsp_wait[high-same-group-peer-dbid]",
+    "tests/test_capacity.py::test_txrsp_wait[same-half-1-2]": "testbenches/mshr_ctl/tests/test_capacity.py::test_txrsp_wait[same-half-1-2]",
+    "tests/test_capacity.py::test_txrsp_wait[same-half-3-4]": "testbenches/mshr_ctl/tests/test_capacity.py::test_txrsp_wait[same-half-3-4]",
+    "tests/test_capacity.py::test_txrsp_wait[same-half-5-6]": "testbenches/mshr_ctl/tests/test_capacity.py::test_txrsp_wait[same-half-5-6]",
+    "tests/test_capacity.py::test_txrsp_wait[same-half-6-7]": "testbenches/mshr_ctl/tests/test_capacity.py::test_txrsp_wait[same-half-6-7]",
+    "tests/test_capacity.py::test_txrsp_wait[same-half-10-11]": "testbenches/mshr_ctl/tests/test_capacity.py::test_txrsp_wait[same-half-10-11]",
+    "tests/test_capacity.py::test_txrsp_wait[same-half-12-13]": "testbenches/mshr_ctl/tests/test_capacity.py::test_txrsp_wait[same-half-12-13]",
+    "tests/test_capacity.py::test_read_retry_after_matching_local_grant": "testbenches/mshr_ctl/tests/test_capacity.py::test_read_retry_after_matching_local_grant",
+    "tests/test_capacity.py::test_read_retry_zero_credit_type": "testbenches/mshr_ctl/tests/test_capacity.py::test_read_retry_zero_credit_type",
+    "tests/test_capacity.py::test_read_retry_high_credit_type": "testbenches/mshr_ctl/tests/test_capacity.py::test_read_retry_high_credit_type",
+    "tests/test_capacity.py::test_read_retry_competes_with_new_read": "testbenches/mshr_ctl/tests/test_capacity.py::test_read_retry_competes_with_new_read",
+    "tests/test_capacity.py::test_mainpipe_wait_for_grantdata": "testbenches/mshr_ctl/tests/test_capacity.py::test_mainpipe_wait_for_grantdata",
+    "tests/test_capacity.py::test_mainpipe_wait_for_two_grantdata_tasks": "testbenches/mshr_ctl/tests/test_capacity.py::test_mainpipe_wait_for_two_grantdata_tasks",
+    "tests/test_capacity.py::test_mainpipe_wait_for_cross_group_grantdata": "testbenches/mshr_ctl/tests/test_capacity.py::test_mainpipe_wait_for_cross_group_grantdata",
+    "tests/test_capacity.py::test_mainpipe_wait_for_low_pair[1-2]": "testbenches/mshr_ctl/tests/test_capacity.py::test_mainpipe_wait_for_low_pair[1-2]",
+    "tests/test_capacity.py::test_mainpipe_wait_for_low_pair[3-4]": "testbenches/mshr_ctl/tests/test_capacity.py::test_mainpipe_wait_for_low_pair[3-4]",
+    "tests/test_capacity.py::test_mainpipe_wait_for_low_pair[5-6]": "testbenches/mshr_ctl/tests/test_capacity.py::test_mainpipe_wait_for_low_pair[5-6]",
+    "tests/test_capacity.py::test_mainpipe_wait_for_low_pair[6-7]": "testbenches/mshr_ctl/tests/test_capacity.py::test_mainpipe_wait_for_low_pair[6-7]",
+    "tests/test_capacity.py::test_compack_uses_peer_dbid[14]": "testbenches/mshr_ctl/tests/test_capacity.py::test_compack_uses_peer_dbid[14]",
+    "tests/test_capacity.py::test_compack_uses_peer_dbid[15]": "testbenches/mshr_ctl/tests/test_capacity.py::test_compack_uses_peer_dbid[15]",
+    "tests/test_capacity.py::test_compack_uses_peer_dbid[slot0-two-generations]": "testbenches/mshr_ctl/tests/test_capacity.py::test_compack_uses_peer_dbid[slot0-two-generations]",
+    "tests/test_capacity.py::test_slot0_compack_checker_control[current-dbid]": "testbenches/mshr_ctl/tests/test_capacity.py::test_slot0_compack_checker_control[current-dbid]",
+    "tests/test_capacity.py::test_slot0_compack_checker_control[stale-dbid]": "testbenches/mshr_ctl/tests/test_capacity.py::test_slot0_compack_checker_control[stale-dbid]",
+    "tests/test_capacity.py::test_capacity_checker_controls": "testbenches/mshr_ctl/tests/test_capacity.py::test_capacity_checker_controls",
+    "tests/test_capacity.py::test_peer_dbid_checker_control": "testbenches/mshr_ctl/tests/test_capacity.py::test_peer_dbid_checker_control",
+    "tests/test_capacity.py::test_txreq_wait_checker_controls": "testbenches/mshr_ctl/tests/test_capacity.py::test_txreq_wait_checker_controls",
+    "tests/test_capacity.py::test_high_txreq_wait_checker_controls": "testbenches/mshr_ctl/tests/test_capacity.py::test_high_txreq_wait_checker_controls",
+    "tests/test_capacity.py::test_serial_local_grants_checker_controls": "testbenches/mshr_ctl/tests/test_capacity.py::test_serial_local_grants_checker_controls",
+    "tests/test_capacity.py::test_txrsp_wait_checker_controls": "testbenches/mshr_ctl/tests/test_capacity.py::test_txrsp_wait_checker_controls",
+    "tests/test_capacity.py::test_cross_group_txrsp_checker_controls": "testbenches/mshr_ctl/tests/test_capacity.py::test_cross_group_txrsp_checker_controls",
+    "tests/test_capacity.py::test_cross_group_peer_dbid_checker_controls": "testbenches/mshr_ctl/tests/test_capacity.py::test_cross_group_peer_dbid_checker_controls",
+    "tests/test_capacity.py::test_high_same_group_txrsp_checker_controls": "testbenches/mshr_ctl/tests/test_capacity.py::test_high_same_group_txrsp_checker_controls",
+    "tests/test_capacity.py::test_adjacent_same_half_txrsp_checker_controls": "testbenches/mshr_ctl/tests/test_capacity.py::test_adjacent_same_half_txrsp_checker_controls",
+    "tests/test_capacity.py::test_read_retry_checker_controls": "testbenches/mshr_ctl/tests/test_capacity.py::test_read_retry_checker_controls",
+    "tests/test_capacity.py::test_read_retry_zero_credit_type_checker_controls": "testbenches/mshr_ctl/tests/test_capacity.py::test_read_retry_zero_credit_type_checker_controls",
+    "tests/test_capacity.py::test_read_retry_high_credit_type_checker_control": "testbenches/mshr_ctl/tests/test_capacity.py::test_read_retry_high_credit_type_checker_control",
+    "tests/test_capacity.py::test_mainpipe_pair_checker_controls": "testbenches/mshr_ctl/tests/test_capacity.py::test_mainpipe_pair_checker_controls",
+    "tests/test_capacity.py::test_retry_new_read_checker_control": "testbenches/mshr_ctl/tests/test_capacity.py::test_retry_new_read_checker_control",
+    "tests/test_capacity.py::test_compack_uses_slot14_peer_dbid": "testbenches/mshr_ctl/tests/test_capacity.py::test_compack_uses_slot14_peer_dbid",
+    "tests/test_capacity.py::test_slot14_peer_dbid_checker_control": "testbenches/mshr_ctl/tests/test_capacity.py::test_slot14_peer_dbid_checker_control",
+    "tests/test_clean_probe.py::test_clean_probe[inner-fast]": "testbenches/mshr_ctl/tests/test_clean_probe.py::test_clean_probe[inner-fast]",
+    "tests/test_clean_probe.py::test_clean_probe[inner-slow]": "testbenches/mshr_ctl/tests/test_clean_probe.py::test_clean_probe[inner-slow]",
+    "tests/test_clean_probe.py::test_clean_probe[outer-fast]": "testbenches/mshr_ctl/tests/test_clean_probe.py::test_clean_probe[outer-fast]",
+    "tests/test_clean_probe.py::test_clean_probe[outer-slow]": "testbenches/mshr_ctl/tests/test_clean_probe.py::test_clean_probe[outer-slow]",
+    "tests/test_clean_probe.py::test_clean_probe_stalled_public_delivery[fast]": "testbenches/mshr_ctl/tests/test_clean_probe.py::test_clean_probe_stalled_public_delivery[fast]",
+    "tests/test_clean_probe.py::test_clean_probe_stalled_public_delivery[slow]": "testbenches/mshr_ctl/tests/test_clean_probe.py::test_clean_probe_stalled_public_delivery[slow]",
+    "tests/test_clean_probe.py::test_clean_probe_stall_checker_controls": "testbenches/mshr_ctl/tests/test_clean_probe.py::test_clean_probe_stall_checker_controls",
+    "tests/test_clean_probe.py::test_clean_probe_checker_controls": "testbenches/mshr_ctl/tests/test_clean_probe.py::test_clean_probe_checker_controls",
+    "tests/test_env.py::test_native_phase_and_quiet_completion": "testbenches/mshr_ctl/tests/test_env.py::test_native_phase_and_quiet_completion",
+    "tests/test_env.py::test_quiet_checker_rejects_single_fault[slot-CK-RESET active slots]": "testbenches/mshr_ctl/tests/test_env.py::test_quiet_checker_rejects_single_fault[slot-CK-RESET active slots]",
+    "tests/test_env.py::test_quiet_checker_rejects_single_fault[ready-as-valid-CK-ARB/CK-WAIT tx.rsp valid]": "testbenches/mshr_ctl/tests/test_env.py::test_quiet_checker_rejects_single_fault[ready-as-valid-CK-ARB/CK-WAIT tx.rsp valid]",
+    "tests/test_env.py::test_quiet_checker_rejects_single_fault[refill-CK-REFILL refill]": "testbenches/mshr_ctl/tests/test_env.py::test_quiet_checker_rejects_single_fault[refill-CK-REFILL refill]",
+    "tests/test_env.py::test_quiet_checker_rejects_single_fault[query-CK-RETRY credit queries]": "testbenches/mshr_ctl/tests/test_env.py::test_quiet_checker_rejects_single_fault[query-CK-RETRY credit queries]",
+    "tests/test_env.py::test_quiet_checker_rejects_single_fault[index-CK-NESTED index notification]": "testbenches/mshr_ctl/tests/test_env.py::test_quiet_checker_rejects_single_fault[index-CK-NESTED index notification]",
+    "tests/test_env.py::test_quiet_checker_rejects_single_fault[last-as-event-CK-TELEMETRY perf]": "testbenches/mshr_ctl/tests/test_env.py::test_quiet_checker_rejects_single_fault[last-as-event-CK-TELEMETRY perf]",
+    "tests/test_env.py::test_quiet_checker_rejects_single_fault[masked-valid-perf-CK-TELEMETRY perf]": "testbenches/mshr_ctl/tests/test_env.py::test_quiet_checker_rejects_single_fault[masked-valid-perf-CK-TELEMETRY perf]",
+    "tests/test_env.py::test_quiet_checker_rejects_single_fault[dropped-edge-CK-SAMPLE paired cycle]": "testbenches/mshr_ctl/tests/test_env.py::test_quiet_checker_rejects_single_fault[dropped-edge-CK-SAMPLE paired cycle]",
+    "tests/test_env.py::test_quiet_checker_rejects_single_fault[unfinished-CK-SAMPLE all offered cycles checked]": "testbenches/mshr_ctl/tests/test_env.py::test_quiet_checker_rejects_single_fault[unfinished-CK-SAMPLE all offered cycles checked]",
+    "tests/test_env.py::test_native_bundle_claims": "testbenches/mshr_ctl/tests/test_env.py::test_native_bundle_claims",
+    "tests/test_env.py::test_wrong_input_cannot_establish_q_history": "testbenches/mshr_ctl/tests/test_env.py::test_wrong_input_cannot_establish_q_history",
+    "tests/test_env.py::test_driver_rejects_bad_vector_before_write": "testbenches/mshr_ctl/tests/test_env.py::test_driver_rejects_bad_vector_before_write",
+    "tests/test_model.py::test_consumer_ready_creates_no_accepts[all-ready]": "testbenches/mshr_ctl/tests/test_model.py::test_consumer_ready_creates_no_accepts[all-ready]",
+    "tests/test_model.py::test_consumer_ready_creates_no_accepts[tx-rsp-ready]": "testbenches/mshr_ctl/tests/test_model.py::test_consumer_ready_creates_no_accepts[tx-rsp-ready]",
+    "tests/test_model.py::test_invalid_payload_has_no_effect[rxrsp]": "testbenches/mshr_ctl/tests/test_model.py::test_invalid_payload_has_no_effect[rxrsp]",
+    "tests/test_model.py::test_invalid_payload_has_no_effect[sinkc]": "testbenches/mshr_ctl/tests/test_model.py::test_invalid_payload_has_no_effect[sinkc]",
+    "tests/test_model.py::test_invalid_payload_has_no_effect[retry]": "testbenches/mshr_ctl/tests/test_model.py::test_invalid_payload_has_no_effect[retry]",
+    "tests/test_model.py::test_invalid_payload_has_no_effect[merge]": "testbenches/mshr_ctl/tests/test_model.py::test_invalid_payload_has_no_effect[merge]",
+    "tests/test_model.py::test_address_without_operation_has_no_effect[set-3]": "testbenches/mshr_ctl/tests/test_model.py::test_address_without_operation_has_no_effect[set-3]",
+    "tests/test_model.py::test_address_without_operation_has_no_effect[set-23]": "testbenches/mshr_ctl/tests/test_model.py::test_address_without_operation_has_no_effect[set-23]",
+    "tests/test_model.py::test_invalid_rxdat_last_never_counts_as_event": "testbenches/mshr_ctl/tests/test_model.py::test_invalid_rxdat_last_never_counts_as_event",
+    "tests/test_model.py::test_reset_preserves_edge_count_and_restarts_performance_window": "testbenches/mshr_ctl/tests/test_model.py::test_reset_preserves_edge_count_and_restarts_performance_window",
+    "tests/test_scenarios.py::test_rsp_invalid_idle": "testbenches/mshr_ctl/tests/test_scenarios.py::test_rsp_invalid_idle",
+    "tests/test_scenarios.py::test_retry_invalid_idle": "testbenches/mshr_ctl/tests/test_scenarios.py::test_retry_invalid_idle",
+    "tests/test_scenarios.py::test_bypass_noop_idle": "testbenches/mshr_ctl/tests/test_scenarios.py::test_bypass_noop_idle",
+    "tests/test_scenarios.py::test_telemetry_idle": "testbenches/mshr_ctl/tests/test_scenarios.py::test_telemetry_idle",
+    "tests/test_scenarios.py::test_random_rsp_invalid_idle": "testbenches/mshr_ctl/tests/test_scenarios.py::test_random_rsp_invalid_idle",
+    "tests/test_scenarios.py::test_random_retry_invalid_idle": "testbenches/mshr_ctl/tests/test_scenarios.py::test_random_retry_invalid_idle",
+    "tests/test_scenarios.py::test_random_bypass_noop_idle": "testbenches/mshr_ctl/tests/test_scenarios.py::test_random_bypass_noop_idle",
+    "tests/test_scenarios.py::test_random_telemetry_idle": "testbenches/mshr_ctl/tests/test_scenarios.py::test_random_telemetry_idle",
+    "tests/test_sourceb_burst.py::test_sourceb_burst[inner-burst60]": "testbenches/mshr_ctl/tests/test_sourceb_burst.py::test_sourceb_burst[inner-burst60]",
+    "tests/test_sourceb_burst.py::test_sourceb_burst[inner-burst0]": "testbenches/mshr_ctl/tests/test_sourceb_burst.py::test_sourceb_burst[inner-burst0]",
+    "tests/test_sourceb_burst.py::test_sourceb_burst[outer-burst60]": "testbenches/mshr_ctl/tests/test_sourceb_burst.py::test_sourceb_burst[outer-burst60]",
+    "tests/test_sourceb_burst.py::test_sourceb_burst[outer-burst0]": "testbenches/mshr_ctl/tests/test_sourceb_burst.py::test_sourceb_burst[outer-burst0]",
+    "tests/test_sourceb_burst.py::test_sourceb_full_queue": "testbenches/mshr_ctl/tests/test_sourceb_burst.py::test_sourceb_full_queue",
+    "tests/test_sourceb_burst.py::test_mixed_snoop_mainpipe_wait": "testbenches/mshr_ctl/tests/test_sourceb_burst.py::test_mixed_snoop_mainpipe_wait",
+    "tests/test_sourceb_burst.py::test_earlier_mixed_snoop_mainpipe_wait": "testbenches/mshr_ctl/tests/test_sourceb_burst.py::test_earlier_mixed_snoop_mainpipe_wait",
+    "tests/test_sourceb_burst.py::test_burst_projection_valid_domains": "testbenches/mshr_ctl/tests/test_sourceb_burst.py::test_burst_projection_valid_domains",
+    "tests/test_sourceb_burst.py::test_burst_checker_controls": "testbenches/mshr_ctl/tests/test_sourceb_burst.py::test_burst_checker_controls",
+    "tests/test_sourceb_burst.py::test_mixed_snoop_mainpipe_checker_controls": "testbenches/mshr_ctl/tests/test_sourceb_burst.py::test_mixed_snoop_mainpipe_checker_controls",
+    "tests/test_sourceb_burst.py::test_full_queue_checker_controls": "testbenches/mshr_ctl/tests/test_sourceb_burst.py::test_full_queue_checker_controls",
+    "tests/test_sourceb_burst.py::test_pending_sourceb_probes[held]": "testbenches/mshr_ctl/tests/test_sourceb_burst.py::test_pending_sourceb_probes[held]",
+    "tests/test_sourceb_burst.py::test_pending_sourceb_probes[open]": "testbenches/mshr_ctl/tests/test_sourceb_burst.py::test_pending_sourceb_probes[open]",
+    "tests/test_sourceb_burst.py::test_pending_sourceb_checker_controls": "testbenches/mshr_ctl/tests/test_sourceb_burst.py::test_pending_sourceb_checker_controls"
+  },
+  "specs": {
+    "design": {
+      "source_sha256": "dbd3553a6f90807a6a13e7637b1955ca09f576aa1e3c5ef31be26dcf610cfbc0",
+      "migrated_sha256": "572c5f9396dde0b2dfe48220ebf80837255d5fca6c3dc36d1bb020c1680216c4"
+    },
+    "verification": {
+      "source_sha256": "96432826ebc29eadd9748e9b28135295c1d8ff8f7d74bb1df4174839294cf306",
+      "migrated_sha256": "d79ce4742e9067d3ff97dba7cdf6e2a674c7911000c8509d501d4e6c2d04943d"
+    }
+  },
+  "historical_reference_sha256": {
+    "../../../../inputs/context/assignment.md": "a867c41b99d7787ee8f27f47806314c6d761cb51b34e1c1f4bcf1638b4993923",
+    "../../../../inputs/context/baseline.json": "68689b01005c7a71d33ae6f3bcc2b23a26d8353170936c6cfaba6d38b024b399",
+    "../../../../inputs/rtl2spec/MSHRCtl_document_quality_review.md": "b7291b7fb07c6792aecaa00c18b33dd2e1518597a7400426d175bad69bb7d4f7",
+    "../../../../inputs/rtl/MSHRCtl.sv": "d7291c4df3b7ed3eca2daa9e5c890bdf403dd1a9482cb892e7a40fcf9caefab2",
+    "../../../../inputs/rtl2spec/evidence/ports.csv": "7ea97c2a7ce34a4c3a71e172a7ed4e6efb399cd2697d7ca6ddf0ef79a32b2a80",
+    "../../../../INPUT-PROVENANCE.json": "a3de4660f96de75778d2b60bb41d886c445a301865cff82a8091dae05022c79d",
+    "../../../results/input_inventory.json": "886a559e7886708eac8e28f020172b6208756eda4f12f2492a5aa36591a93d93",
+    "../../../../inputs/rtl2spec/validation.json": "3ee2da5806f5816a44bb0877edd83df2a9e5e54a7c2c32ba948880b688843892",
+    "../../../../ucagent-ut.yaml": null,
+    "../../../workspace.json": "348cc311b06e545ec977b4907a051e041797a3907e63b49c873f19cd4232b087",
+    "../../../../workspace.json": "80e8a558d88a622b56539f1d5d725d714d8151920689350177978a065eabf64d",
+    "../../../../inputs/rtl2spec/MSHRCtl_design_document_zh.md": "2e619bec45884b9f838ddc937155ff559842afd122710d7682e3936dffc33e8b",
+    "../../../../COVERAGE-POLICY.json": "7076d56332025befd8c606c7fd03977f23627a9cfa9e739e8ce6d05037539723",
+    "../verification/mshr_ctl-line-map.md": "7de52b29e53ab2af8a068293752aee3ccc303af6dd1a2f07dd41eb538f04ac70",
+    "mshr_ctl-line-map.md": "7de52b29e53ab2af8a068293752aee3ccc303af6dd1a2f07dd41eb538f04ac70"
+  },
+  "rtl": {
+    "commit": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+    "file_hashes": {
+      "FastArbiter_23.sv": "c2c2b35a018919f355988f52fe079fc9cab2e455ff32e31bd941c17298c93998",
+      "FastArbiter_43.sv": "816ff141fe65d72251b73e928ddcf2d4fbe68dc9aec582736b8cf4f71b7f9af7",
+      "FastArbiter_45.sv": "d23e55bd7ff7a64f48fcc1860ceabae7b1299fd34514ec27c77ca48c3d5b31ad",
+      "FastArbiter_47.sv": "74fc8529d90ceda4d80287f9ec2d3410f1e93af2b5c5d132a660370d16725490",
+      "FastArbiter_49.sv": "d941263b59ea4ddc3caab98f41c31df53aeacfae7fccdc9385b718c0b3f06662",
+      "MSHR.sv": "9f9278e3c8a8911986cce2ddf375b02f00b0dc94c7c1370756791958768468b9",
+      "MSHRCtl.sv": "d8e23da48a8d9636846506a9f375398421a38b258c626e689996e1a91188f005",
+      "MSHRSelector.sv": "b2ac0c775abb53032275695b5e4704983e1cf503414465c9b561e43fe95d2b07",
+      "SourceB.sv": "5d6732c3539cc1cabed37e2dcfe7081c0cbe932d50d38771aae30cc1660dbdde",
+      "TwoLevelRRArbiter_11.sv": "60834493b8b2405027e6c91ca77f37b5bc71a338d2d6f99c17ee23cd9510c155",
+      "TwoLevelRRArbiter_20.sv": "9b93a739fab0f68053726ed78aa4d40dd12e98e54d67cf4bd5d8678a48b60917",
+      "TwoLevelRRArbiter_21.sv": "2baaffa884bc358bc2360720418867901f22e6235c39030d5b123a18c2d567df",
+      "TwoLevelRRArbiter_22.sv": "6277b3d0293be0fecec728fdfc39e59048d2a95bb57a9f111fbf3161813e0e98",
+      "TwoLevelRRArbiter_23.sv": "937e6dea170a5aa05d9e45a0e188cc2c95600a56a99f070e8357528f6262de1a"
+    },
+    "changed": [
+      "FastArbiter_23.sv",
+      "FastArbiter_43.sv",
+      "FastArbiter_45.sv",
+      "FastArbiter_47.sv",
+      "FastArbiter_49.sv",
+      "MSHR.sv",
+      "MSHRCtl.sv",
+      "TwoLevelRRArbiter_23.sv"
+    ],
+    "added": [],
+    "removed": [],
+    "delta_sha256": "bfac1662d5667018083641b6375b27f4e660da925d86e6cc284769297ddc0c58"
+  },
+  "repository_regression": {
+    "suite": "l2",
+    "dut": "mshr_ctl",
+    "run": "regress-OPPK21",
+    "status": "PASS",
+    "source_stable": true,
+    "source_sha256": "8f5acaf03c21b9298f06a0cc4f88ddace744a8276e4299ab642980cf359c5390",
+    "counts": {
+      "PASS": 115
+    },
+    "native": {
+      "branch": {
+        "hit": 657,
+        "found": 792,
+        "coverage": 82.95454545454545
+      },
+      "toggle": {
+        "hit": 17781,
+        "found": 49398,
+        "coverage": 35.99538442851937
+      },
+      "line": {
+        "hit": 1138,
+        "found": 1238,
+        "coverage": 91.92245557350566
+      }
+    },
+    "functional_groups": 7,
+    "seed": 1,
+    "workers": 1,
+    "completed_at": "2026-12-27T14:00:06.600031+00:00",
+    "build": "6c2406a61cfcd48058e197d48d3a6944229da447e888e419149eebbfaaf6c9ad",
+    "hashes": {
+      "run.json": "6e669720e83ecc2cef95f3c30f5c27686055d27e73840a09e757b478f92e1c94",
+      "summary.json": "4391beca920b3ebe6f948d3066a3e8bd575c97413b7144b692cc4c1b30b85f91",
+      "l2-builds.json": "76a733c43d4552c740703b447e582bd45e402fe09bce61d6522d8716bacc508f",
+      "cases/l2/cases.json": "4d7a96cf2fa002bf4cdb6e612dcd987ffdca033ee46511376f37de7253f29ede",
+      "l2/manifest.json": "787c6420ff91a1c98cee3a829427c212e555136cde6e33e2886d2738711855ea",
+      "l2/native/6c2406a61cfcd48058e197d48d3a6944229da447e888e419149eebbfaaf6c9ad/coverage.dat": "fed73106ca679a99e7c9ff67f045ca747037477a4135c05542e094b20007a310",
+      "logs/l2.log": "9e16460434fb312e79492487068004585b1a137da56fbdc28d24c4439100389e"
+    }
+  },
+  "non_pass": {},
+  "ucv_acceptance": {
+    "schema": 1,
+    "suite": "l2",
+    "dut": "mshr_ctl",
+    "module_id": "M-10306e133a94",
+    "top": "MSHRCtl",
+    "baseline": {
+      "name": "public-9b0eeb0a5",
+      "commit": "9b0eeb0a578200b0cff50e0f03f10d459adef1ab",
+      "config": "DefaultConfig"
+    },
+    "artifacts": {
+      "testbench": "testbenches/mshr_ctl",
+      "design_spec": "docs/spec/design/mshr_ctl.md",
+      "verification_spec": "docs/spec/verification/mshr_ctl.md"
+    },
+    "spec_status": {
+      "design": "complete",
+      "verification": "complete"
+    },
+    "lineage_complete": true,
+    "node_mapping_complete": true,
+    "same_dut_increments_consolidated": true,
+    "lineage_path": "lineage",
+    "node_mapping_path": "current_to_schema2",
+    "semantic_verdict": "INCOMPLETE",
+    "scope": "Schema2 integration, source traceability and locked UCV regression. Open requirements and unconfirmed failures remain outside hardware sign-off."
+  },
+  "prior_attempts": [
+    {
+      "run": "regress-IteHJf",
+      "status": "FAIL",
+      "source_stable": true,
+      "counts": {
+        "PASS": 113,
+        "FAIL": 2
+      },
+      "sha256": "253c016d5f5c5389ebe73e096bfbf7e67e85bd1bb5cf08340e54150191dbef02"
+    },
+    {
+      "run": "regress-fQuBSx",
+      "status": "ERROR",
+      "source_stable": false,
+      "counts": {
+        "PASS": 57,
+        "FAIL": 58
+      },
+      "sha256": "6c037ab97a6180544fcda218a26297d5309ed52dbfd374de6cb3a91d2ed3cf3b"
+    },
+    {
+      "run": "regress-xOJZ8F",
+      "status": "FAIL",
+      "source_stable": true,
+      "counts": {
+        "PASS": 113,
+        "FAIL": 2
+      },
+      "sha256": "d5a5997373eb2a56fdaefec74e61fb1291f42a2c739e6ae19b05a1c2959778f5"
+    }
+  ],
+  "functional_coverage": {
+    "coverage": 100.0,
+    "covered": true,
+    "report_sha256": "9aecba81708db9b1dd31bdaa21064f6090d010528c814ea70f2f308c10c8742a",
+    "groups": [
+      {
+        "instance": "mshr_ctl.reset",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true
+      },
+      {
+        "instance": "mshr_ctl.dispatch",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true
+      },
+      {
+        "instance": "mshr_ctl.response",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true
+      },
+      {
+        "instance": "mshr_ctl.credit",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true
+      },
+      {
+        "instance": "mshr_ctl.pipe_feedback",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true
+      },
+      {
+        "instance": "mshr_ctl.data_source",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true
+      },
+      {
+        "instance": "mshr_ctl.telemetry",
+        "coverage": 100.0,
+        "goal": 100.0,
+        "goal_met": true,
+        "items_goal_met": true,
+        "has_illegal": false,
+        "collection_complete": true
+      }
+    ]
+  },
+  "incremental_review": {
+    "prior_node_count": 88,
+    "retained_node_count": 88,
+    "new_since_prior_summary": [
+      "tests/test_capacity.py::test_adjacent_same_half_txrsp_checker_controls",
+      "tests/test_capacity.py::test_compack_uses_slot14_peer_dbid",
+      "tests/test_capacity.py::test_high_same_group_txrsp_checker_controls",
+      "tests/test_capacity.py::test_high_txreq_wait_checker_controls",
+      "tests/test_capacity.py::test_mainpipe_wait_for_low_pair[1-2]",
+      "tests/test_capacity.py::test_mainpipe_wait_for_low_pair[3-4]",
+      "tests/test_capacity.py::test_mainpipe_wait_for_low_pair[5-6]",
+      "tests/test_capacity.py::test_mainpipe_wait_for_low_pair[6-7]",
+      "tests/test_capacity.py::test_serial_local_grants_checker_controls",
+      "tests/test_capacity.py::test_serial_local_grants_for_two_reads",
+      "tests/test_capacity.py::test_slot14_peer_dbid_checker_control",
+      "tests/test_capacity.py::test_txreq_wait[high-same-group-10-11]",
+      "tests/test_capacity.py::test_txreq_wait[high-same-group-11-12]",
+      "tests/test_capacity.py::test_txreq_wait[high-same-group-12-13]",
+      "tests/test_capacity.py::test_txreq_wait[high-same-group-13-14]",
+      "tests/test_capacity.py::test_txreq_wait[high-same-group-9-10]",
+      "tests/test_capacity.py::test_txreq_wait[high-same-group]",
+      "tests/test_capacity.py::test_txrsp_wait[high-same-group-peer-dbid]",
+      "tests/test_capacity.py::test_txrsp_wait[same-half-1-2]",
+      "tests/test_capacity.py::test_txrsp_wait[same-half-10-11]",
+      "tests/test_capacity.py::test_txrsp_wait[same-half-12-13]",
+      "tests/test_capacity.py::test_txrsp_wait[same-half-3-4]",
+      "tests/test_capacity.py::test_txrsp_wait[same-half-5-6]",
+      "tests/test_capacity.py::test_txrsp_wait[same-half-6-7]",
+      "tests/test_sourceb_burst.py::test_pending_sourceb_checker_controls",
+      "tests/test_sourceb_burst.py::test_pending_sourceb_probes[held]",
+      "tests/test_sourceb_burst.py::test_pending_sourceb_probes[open]"
+    ],
+    "failed_in_both": [],
+    "new_failure_nodes": [],
+    "prior_failures_not_failing_now": [],
+    "staged_sources_sha256": {
+      "transactions.py": "3bfdc488d69ee58a662712c5d2c10a7f775ac826c180ebffb00079b724182095",
+      "workspace.json": "348cc311b06e545ec977b4907a051e041797a3907e63b49c873f19cd4232b087",
+      "toffee.toml": "83d6922dd74ed1659963e6bdc6249e149af14af43d405dc5d3f1f25348ef0753",
+      "checker.py": "62373429742f68b02380d1da858657d734ab45fb5afd47fa2ea87902b8d572f9",
+      "model.py": "fed839783815824986c8b1b3859788f2e32af099bb5e40cfa1e6d508abf59fdc",
+      "pytest.ini": "fe4c9454d9a920a5abf167f44b3b1c10886b4e58517b816ebbf78e2e1295ace5",
+      "coverage.py": "309231f2be9009f02806171aca0a4da3fbee28636000159daeaae4d3e5f103a4",
+      "conftest.py": "6ecfba910a85f65d1c674024afc4d19ecb8b9825cdb25bd380ef53be0f71172d",
+      "env/replay.py": "07fda9d94089bc5bc2c2ff49787b82690ddf312ef617e4a8bddad76c9b5f9eab",
+      "env/__init__.py": "a4924cb29f62d94ab04248c91739c1875f6d22381c447d55db4dcc7c4937ed90",
+      "env/backend.py": "33265ab44203ee1ece2dafc923fd741adfce12041cdd297f7cde1b401b4c0fbe",
+      "env/driver.py": "41095c9c59dd124ae737465f4b59eda82270602bd9fae2c868ca480189e71540",
+      "env/bundle.py": "e384c0047d4adf20bc2b65d6e38cc1d236eb4210e895be3d46d49632ebdd5750",
+      "env/agent.py": "4f4d0874859c60f09c4f331c6239c1eaf2fa74b30c9df391e3c995c38c924914",
+      "env/monitor.py": "92116f0754d2de53cc6c350f547a0ceb6bb5be852084d6ac2a53d44ee66d9c23",
+      "docs/README.md": "5bdcdd71b4adbc72623ee5ae41552597da13c37fd09bdbface5d5d2e5899d268",
+      "docs/delivery-summary.json": "6ae9d58202dff742f55c422064c9733f2631936b3fe64fdf895d9df1c2c3f52c",
+      "docs/spec/verification/mshr_ctl.md": "96432826ebc29eadd9748e9b28135295c1d8ff8f7d74bb1df4174839294cf306",
+      "docs/spec/verification/mshr_ctl-line-map.md": "7de52b29e53ab2af8a068293752aee3ccc303af6dd1a2f07dd41eb538f04ac70",
+      "docs/spec/design/mshr_ctl.md": "dbd3553a6f90807a6a13e7637b1955ca09f576aa1e3c5ef31be26dcf610cfbc0",
+      "docs/bugs/issue_template.md": "e6ee7acdaa983f46e5d5fa67350ebb46874add3931c2f95faff3634d46f2f890",
+      "tests/test_clean_probe.py": "5bcc14bb25c3d5fd0980c71586a89da2555f886bb6e5d09b141ad04ee7f4be37",
+      "tests/test_model.py": "b12fdcd3baba2e8762bd0ad231abbf27ae52eb9927ce03c73615919ad156ac76",
+      "tests/test_sourceb_burst.py": "ca6706040b263b7c7dd39b79cc42d5bde7824d476fe1a68967e55810816e92e7",
+      "tests/test_env.py": "fc19e6622ca8b300adb937cb80144de8a626197aec08429e977af7755f509eb8",
+      "tests/test_capacity.py": "9ee1b49fd4e4bd13913b727f06022133751a103542186f616dff66dd4666ad03",
+      "tests/test_scenarios.py": "9cded63890f2baee1a57b6808361ebb6cecf5320f73a7136f2c9bd7c2c227485",
+      "tests/test_api.py": "0fdf4a64ef081ebb1a73ae72022b7404f44796e3729af7a7334520ce343c8ede"
+    },
+    "interpretation": "Node overlap alone does not establish identical causes. Every non-pass retains its original verdict. Historical inputs are stimulus only."
+  },
+  "run_scope": "UCV full per-DUT selection including harness self-tests. The coverage report retains its original group goals. No uncovered point excluded."
+}

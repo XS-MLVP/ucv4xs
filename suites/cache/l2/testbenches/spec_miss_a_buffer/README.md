@@ -12,9 +12,9 @@
 
 - 设计规格：[docs/spec/design/spec_miss_a_buffer.md](../../docs/spec/design/spec_miss_a_buffer.md)
 - 验证合同与计划：[docs/spec/verification/spec_miss_a_buffer.md](../../docs/spec/verification/spec_miss_a_buffer.md)
-- 公开环境：[testbenches/spec_miss_a_buffer/env.py](env.py)
+- 公开环境：[testbenches/spec_miss_a_buffer/env/__init__.py](env/__init__.py)
 - 用例与自检：[testbenches/spec_miss_a_buffer/tests](tests)
-- 实现职责：[testbenches/spec_miss_a_buffer/transactions.py](transactions.py)
+- 实现职责：[testbenches/spec_miss_a_buffer/transactions.py](transactions.py) · [testbenches/spec_miss_a_buffer/model.py](model.py) · [testbenches/spec_miss_a_buffer/checker.py](checker.py) · [testbenches/spec_miss_a_buffer/coverage.py](coverage.py)
 - 问题：[docs/bugs/README.md](../../docs/bugs/README.md)
 
 ## 从仓库根操作
@@ -22,7 +22,7 @@
 ```sh
 ./scripts/ucv info l2 --dut spec_miss_a_buffer
 ./scripts/ucv run l2 --dut spec_miss_a_buffer --collect-only --workers 1
-./scripts/ucv run l2 --dut spec_miss_a_buffer --workers 1 -- testbenches/spec_miss_a_buffer/tests/test_spec_miss_a_buffer_smoke.py::test_smoke
+./scripts/ucv run l2 --dut spec_miss_a_buffer --workers 1 -- testbenches/spec_miss_a_buffer/tests/test_basic_api.py::test_ordinary_load
 ./scripts/ucv report
 ```
 
